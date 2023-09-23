@@ -1,0 +1,251 @@
+﻿<Window x:Class="WPF.VetApp.Views.SysMenuView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF.VetApp.Views"
+        mc:Ignorable="d"
+        Title="SysMenuView" Height="450" Width="800"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        Background="{x:Null}"
+        WindowState="Maximized">
+    <!--// Background Grid //-->
+    <Grid Background="WhiteSmoke">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!--#region Menu Container-->
+        <Grid Grid.Column="0">
+            <StackPanel Background="#008080"
+                    Width="200"
+                    Orientation="Vertical"
+                    HorizontalAlignment="Left">
+
+                <!--#region  Title-->
+                <Grid Height="50"
+                  VerticalAlignment="Top"
+                  Margin="0,30,0,0">
+
+                    <TextBlock Text="V E T  A P P"
+                           Foreground="#FFFFFF"
+                           FontFamily="Segoe UI"
+                           FontSize="25"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           FontWeight="DemiBold"/>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region  Main Menu-->
+                <Menu Height="450"
+                  Background="Transparent"
+                  Margin="0,40,0,0">
+
+                    <Menu.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </Menu.ItemsPanel>
+
+                    <!--#region Home Menu-->
+                    <MenuItem Header="Home"
+                          Template="{StaticResource Menu_Template}"
+                          x:Name="homeItemMenu"
+                          Click="homeItemMenu_Click">
+                        <MenuItem.Icon>
+                            <Image Source="/Images/HomeMenu.png"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <!--#endregion-->
+
+                    <!--#region Setup Menu Button-->
+                    <MenuItem Header="Setup"
+                          Template="{StaticResource Menu_SubMenu_Template}">
+                        <MenuItem.Icon>
+                            <Image Source="/Images/SetupMenu.png"
+                               Margin="5 0 0 0"/>
+                        </MenuItem.Icon>
+
+                        <!--#region Customer Sub Menu Button-->
+                        <MenuItem Header="Customer"
+                              Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemCustomer"
+                                  Click="menuItemCustomer_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/CustomerSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
+                        <!--#region Pet Sub Menu Button-->
+                        <MenuItem Header="Pet Record"
+                              Template="{StaticResource Item_Template}">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/PetSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
+                    </MenuItem>
+                    <!--#endregion-->
+
+                    <!--#region Transaction Menu Button-->
+                    <MenuItem Header="Transaction"
+                          Template="{StaticResource Menu_SubMenu_Template}">
+                        <MenuItem.Icon>
+                            <Image Source="/Images/TransactionMenu.png"/>
+                        </MenuItem.Icon>
+
+                        <!--#region Stock In Sub Menu Button-->
+                        <MenuItem Header="Stock - In"
+                              Template="{StaticResource Item_Template}">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/StockInSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
+                        <!--#region Stock Out Sub Menu Button-->
+                        <MenuItem Header="Stock - Out"
+                              Template="{StaticResource Item_Template}">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/StockOutSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+                    </MenuItem>
+                    <!--#endregion-->
+
+                    <!--#region Reports Menu Button-->
+                    <MenuItem Header="Report"
+                          Template="{StaticResource Menu_SubMenu_Template}">
+                        <MenuItem.Icon>
+                            <Image Source="/Images/ReportMenu.png"/>
+                        </MenuItem.Icon>
+
+                        <!--#region Sales Report Sub Menu Button-->
+                        <MenuItem Header="Sales"
+                              Template="{StaticResource Menu_SubMenu_Template}">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/ReportsSubMenu.png" />
+                            </MenuItem.Icon>
+
+                            <!--#region Billing Summary App Button-->
+                            <MenuItem Header="Billing Summary"
+                              Template="{StaticResource Item_Template}">
+                                <MenuItem.Icon>
+                                    <Image Source="/Images/PrintSubMenuItem.png" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <!--#endregion-->
+
+                            <!--#region Billing Detail App Button-->
+                            <MenuItem Header="Billing Detail"
+                              Template="{StaticResource Item_Template}">
+                                <MenuItem.Icon>
+                                    <Image Source="/Images/PrintSubMenuItem.png" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <!--#endregion-->
+
+                        </MenuItem>
+                        <!--#endregion-->
+
+                        <!--#region Inventory Report Sub Menu Button-->
+                        <MenuItem Header="Inventory"
+                              Template="{StaticResource Menu_SubMenu_Template}">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/ReportsSubMenu.png" />
+                            </MenuItem.Icon>
+
+                            <!--#region Stock In Summary App Button-->
+                            <MenuItem Header="Stock - In Summary"
+                              Template="{StaticResource Item_Template}">
+                                <MenuItem.Icon>
+                                    <Image Source="/Images/PrintSubMenuItem.png" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <!--#endregion-->
+
+                            <!--#region Stock In Detail App Button-->
+                            <MenuItem Header="Stock - In Detail"
+                              Template="{StaticResource Item_Template}">
+                                <MenuItem.Icon>
+                                    <Image Source="/Images/PrintSubMenuItem.png" />
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <!--#endregion-->
+
+                        </MenuItem>
+                        <!--#endregion-->
+
+                    </MenuItem>
+                    <!--#endregion-->
+
+                    <!--#region Exit Menu Button-->
+                    <MenuItem Header="Exit"
+                          Template="{StaticResource Menu_SubMenu_Template}">
+                        <MenuItem.Icon>
+                            <Image Source="/Images/ExitMenu.png"/>
+                        </MenuItem.Icon>
+
+                        <!--#region Log-out Sub Menu Button-->
+                        <MenuItem Header="Log - out"
+                              Template="{StaticResource Item_Template}"
+                              x:Name="menuItemLogout"
+                              Click="menuItemLogout_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/LogoutSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
+                        <!--#region Stock Out Sub Menu Button-->
+                        <MenuItem Header="Quit"
+                              Template="{StaticResource Item_Template}"
+                              x:Name="menuItemQuit"
+                              Click="menuItemQuit_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/QuitSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
+                    </MenuItem>
+                    <!--#endregion-->
+                </Menu>
+                <!--#endregion-->
+            </StackPanel>
+        </Grid>
+        <!--#endregion-->
+        
+        <!--#region Page Navigation Controls-->
+        <Grid Grid.Column="1">
+            <local:HomeView x:Name="homeView"/>
+            <local:MstCustomerListView x:Name="customerView"/>
+        </Grid>
+        <!--#endregion-->
+        
+        <!--#region Footer-->
+        <TextBlock Grid.Column="0" Text="StreetSmart Software Solutions"
+                   Foreground="WhiteSmoke"
+                   FontFamily="Fonts/#Orbitron Medium"
+                   FontSize="12"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Left"
+                   Margin="10,0,0,25"
+                   FontWeight="DemiBold"/>
+        <TextBlock Grid.Column="0" Text="Version 1.20230908"
+                   Foreground="WhiteSmoke"
+                   FontFamily="Fonts/#Orbitron Medium"
+                   FontSize="10"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Left"
+                   Margin="10,0,0,15"
+                   FontWeight="Light"/>
+        <!--#endregion-->
+    </Grid>
+</Window>

@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using WPF.VetApp.ViewModels;
+
+namespace WPF.VetApp.Views
+{
+    /// <summary>
+    /// Interaction logic for SysMenuView.xaml
+    /// </summary>
+    public partial class SysMenuView : Window
+    {
+        public static DataGrid dataGridCustomerList;
+        public SysMenuView()
+        {
+            InitializeComponent();
+            SetActiveUserControl(homeView);
+        }
+        public void SetActiveUserControl(UserControl control)
+        {
+            homeView.Visibility = Visibility.Collapsed;
+            customerView.Visibility = Visibility.Collapsed;
+
+            control.Visibility = Visibility.Visible;
+        }
+        private void menuItemQuit_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void menuItemLogout_Click(object sender, RoutedEventArgs e)
+        {
+            SysLoginView loginView = new SysLoginView();
+            loginView.Show();
+            Close();
+        }
+
+        private void menuItemCustomer_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(customerView);
+        }
+
+        private void homeItemMenu_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(homeView);
+        }
+    }
+}

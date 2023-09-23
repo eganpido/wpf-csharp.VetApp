@@ -1,0 +1,137 @@
+﻿<Window x:Class="WPF.VetApp.Views.SysLoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF.VetApp.Views"
+        xmlns:customcontrols="clr-namespace:WPF.VetApp.Controls"
+        mc:Ignorable="d"
+        Title="Login" Height="550" Width="360"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        Background="{x:Null}"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="Window_MouseDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!--#region Border Backgrounds-->
+        <Border Grid.Row="0" Background="#008080"
+                CornerRadius="15 15 0 0"
+                Opacity="0.8"/>
+        <Border Grid.Row="1" Background="WhiteSmoke"
+                CornerRadius="0 0 15 15"
+                Opacity="0.9"/>
+        <!--#endregion-->
+        
+        <!--#region Button Exit-->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource ButtonExitStyle}"
+                    HorizontalAlignment="Right"
+                    x:Name="btnExit"
+                    Click="btnExit_Click"/>
+        </StackPanel>        
+        <!--#endregion-->
+        
+        <!--#region Title-->
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="V E T   A p p"
+                       HorizontalAlignment="Center"
+                       Padding="0 70 0 0"
+                       FontWeight="Regular"
+                       FontSize="25"
+                       FontFamily="Segoe UI"
+                       Foreground="WhiteSmoke"/>
+            <TextBlock HorizontalAlignment="Center"
+                       Padding="0 10 0 0"
+                       FontSize="16"
+                       FontFamily="Segoe UI"
+                       Foreground="WhiteSmoke"
+                       FontWeight="Light">
+                <Italic>Login using your account</Italic> 
+            </TextBlock>
+        </StackPanel>
+        <!--#endregion-->
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="40"/>
+            </Grid.RowDefinitions>
+            
+            <!--#region User Inputs-->
+            <StackPanel Grid.Row="0" Orientation="Vertical">
+                <TextBlock Text="Username"
+                           FontSize="12"
+                           Margin="20 20 0 5"/>
+                <TextBox Style="{StaticResource TextboxDefaultStyle}"
+                         Width="320"
+                         Height="40"
+                         Margin="20 0 0 0"
+                         x:Name="txtUsername"
+                         Opacity="0.6"
+                         FontSize="14"
+                         Text="{Binding Path=UserModel.UserName, Mode=TwoWay}"/>
+                <TextBlock Text="Password"
+                           FontSize="12"
+                           Margin="20 20 0 5"/>
+                <customcontrols:BindablePasswordBox Password="{Binding Path=UserModel.Password, Mode=TwoWay}">
+                </customcontrols:BindablePasswordBox>
+                <TextBlock Text="Branch"
+                           FontSize="12"
+                           Margin="20 20 0 5"/>
+                <Border Width="320"
+                        Height="40"
+                        CornerRadius="5"
+                        BorderBrush="Gray"
+                        BorderThickness="1"
+                        Background="WhiteSmoke">
+                    <ComboBox Width="310"
+                          Height="35"
+                          ItemsSource="{Binding Path=UserModel.Branches}"
+                          DisplayMemberPath="Branch"   
+                          SelectedValuePath="Id"
+                          SelectedValue="{Binding SysCurrentModel.CurrentBranchId, Mode=TwoWay}"
+                          FontSize="12"
+                          VerticalContentAlignment="Center"
+                          FontFamily="Segoe UI"
+                          FontWeight="Regular"
+                          x:Name="cbBranch"
+                          ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
+                          Opacity="0.6" 
+                          IsEditable="True" 
+                          BorderBrush="Transparent"
+                          BorderThickness="0">
+                    </ComboBox>
+                </Border>
+                <Button x:Name="btnLogin"
+                        Content="Login"
+                        Margin="0 30 0 0"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource ButtonDefaultStyle}"
+                        FontFamily="Segoe UI"
+                        Width="200"
+                        Height="50"
+                        Command="{Binding LoginCommand}"/>
+            </StackPanel>
+            <!--#endregion-->
+            
+            <!--#region Footer-->
+            <StackPanel Grid.Row="1" Orientation="Vertical">
+                <TextBlock Text="StreetSmart Software Solutions"
+                           FontSize="12"
+                           FontWeight="DemiBold"
+                           Margin="10 0 0 0"/>
+                <TextBlock Text="Version 1.20230908"
+                           FontSize="10"
+                           FontWeight="Light"
+                           Margin="10 0 0 0"/>
+            </StackPanel>
+            <!--#endregion-->
+            
+        </Grid>
+    </Grid>
+</Window>
