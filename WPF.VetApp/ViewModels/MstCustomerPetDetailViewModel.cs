@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
@@ -23,6 +24,7 @@ namespace WPF.VetApp.ViewModels
 		private string createdBy;
 		private string updatedBy;
 		public int _id;
+		public int _customerId;
 		public DateTime DefaulDate = DateTime.Now;
 		public bool CanSave
 		{
@@ -105,9 +107,10 @@ namespace WPF.VetApp.ViewModels
 			}
 		}
 
-		public MstCustomerPetDetailViewModel(int id)
+		public MstCustomerPetDetailViewModel(int id, int customerId)
 		{
 			_id = id;
+			_customerId = customerId;
 			petrepository = new MstCustomerPetRepository();
 			syscurrentrepository = new SysCurrentRepository();
 			ArticlePetModel = new MstArticlePetModel();
@@ -175,28 +178,51 @@ namespace WPF.VetApp.ViewModels
 		{
 			if (_id != 0)
 			{
-				ArticlePetModel.IsLocked = true;
-				ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-				ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-				ArticlePetModel.UpdatedDateTime = DateTime.Now;
-				CreatedBy = SetCreatedBy();
-				UpdatedBy = SetUpdatedBy();
-				petrepository.UpdateRecord(ArticlePetModel);
-				LockControls();
+				if (ArticlePetModel.PetName != null
+				  && ArticlePetModel.Species != null
+				  && ArticlePetModel.Breed != null
+				  && ArticlePetModel.DateOfBirth != null
+				  && ArticlePetModel.Gender != null)
+                {
+					ArticlePetModel.IsLocked = true;
+					ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+					ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+					ArticlePetModel.UpdatedDateTime = DateTime.Now;
+					CreatedBy = SetCreatedBy();
+					UpdatedBy = SetUpdatedBy();
+					petrepository.UpdateRecord(ArticlePetModel);
+					LockControls();
+				}
+                else
+                {
+					MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
 			}
 			else
 			{
-				ArticlePetModel.IsLocked = true;
-				ArticlePetModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-				ArticlePetModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-				ArticlePetModel.CreatedDateTime = DateTime.Now;
-				ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-				ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-				ArticlePetModel.UpdatedDateTime = DateTime.Now;
-				CreatedBy = SetCreatedBy();
-				UpdatedBy = SetUpdatedBy();
-				petrepository.AddRecord(ArticlePetModel);
-				LockControls();
+				if (ArticlePetModel.PetName != null
+				  && ArticlePetModel.Species != null
+				  && ArticlePetModel.Breed != null
+				  && ArticlePetModel.DateOfBirth != null
+				  && ArticlePetModel.Gender != null)
+                {
+					ArticlePetModel.CustomerId = _customerId;
+					ArticlePetModel.IsLocked = true;
+					ArticlePetModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+					ArticlePetModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+					ArticlePetModel.CreatedDateTime = DateTime.Now;
+					ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+					ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+					ArticlePetModel.UpdatedDateTime = DateTime.Now;
+					CreatedBy = SetCreatedBy();
+					UpdatedBy = SetUpdatedBy();
+					petrepository.AddRecord(ArticlePetModel);
+					LockControls();
+				}
+                else
+                {
+					MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
 			}
 		}
 		public string SetCreatedBy()

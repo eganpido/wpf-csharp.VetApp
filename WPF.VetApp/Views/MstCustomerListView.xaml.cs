@@ -43,5 +43,15 @@ namespace WPF.VetApp.Views
         {
             dgCustomerList.SelectedItem = null;
         }
+
+        private void btnEditPet_Click(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
+
+        private void btnDeletePet_Click(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
     }
 }

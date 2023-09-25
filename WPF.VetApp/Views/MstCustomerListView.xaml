@@ -124,7 +124,27 @@
                             Click="btnAdd_Click"/>
                 </StackPanel>
             </Grid>
-
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Top">
+                <Image Source="/Images/CurrentUser.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentUser}"
+                           x:Name="txtCurrentUser"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                            Margin="5 10 10 10"/>
+                <Image Source="/Images/CurrentBranch.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentBranch}"
+                           x:Name="txtCurrentBranch"
+                           FontWeight="DemiBold"
+                           Padding="10 10 15 10"
+                           Margin="5 10 10 10"/>
+            </StackPanel>
             <Grid Grid.Column="1" Margin="0 30 0 0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="325"/>
@@ -132,7 +152,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <!--#region Customer Details-->
-                <Grid Grid.Row="0" Grid.IsSharedSizeScope="True">
+                <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="120"/>
                         <ColumnDefinition Width="*"/>
@@ -336,23 +356,31 @@
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="30"/>
                                             </Grid.ColumnDefinitions>
-                                            <Button x:Name="btnEdit"
+                                            <Button x:Name="btnEditPet"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonEditDGStyle}"
                                                     Grid.Column="0"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditPetCommand}"
-                                                    CommandParameter="{Binding Path=Id}"/>
-                                            <Button x:Name="btnDelete"
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnEditPet_Click"/>
+                                            <Button x:Name="btnDeletePet"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonDeleteDGStyle}"
                                                     Grid.Column="1"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeletePetCommand}"
-                                                    CommandParameter="{Binding Path=Id}"/>
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnDeletePet_Click"/>
                                         </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.PetSelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                     </DataGrid>
                 </Grid>
                 <!--#endregion-->

@@ -20,10 +20,10 @@ namespace WPF.VetApp.Views
     /// </summary>
     public partial class MstCustomerPetDetailView : Window
     {
-        public MstCustomerPetDetailView(int id)
+        public MstCustomerPetDetailView(int id, int customerId)
         {
             InitializeComponent();
-            DataContext = new MstCustomerPetDetailViewModel(id);
+            DataContext = new MstCustomerPetDetailViewModel(id, customerId);
             txtPetName.Focus();
         }
 

@@ -43,15 +43,14 @@ namespace WPF.VetApp.ViewModels
         public void AuthenticateUser()
         {
             var user = userRepository.GetUser(UserModel.UserName, UserModel.Password);
-            UserModel.Id = user.Id;
-            UserModel.UserName = user.UserName;
             if(user != null)
             {
+                UserModel.Id = user.Id;
+                UserModel.UserName = user.UserName;
+                UpdateSysCurrentLogin();
                 SysMenuView sysMenuView = new SysMenuView();
                 sysMenuView.Show();
                 sysLoginView.Hide();
-
-                UpdateSysCurrentLogin();
             }
             else
             {

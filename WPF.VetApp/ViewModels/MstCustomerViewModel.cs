@@ -17,6 +17,7 @@ namespace WPF.VetApp.ViewModels
     public class MstCustomerViewModel : ViewModelBase
     {
 		private ICommand _selectionChangedCommand;
+		private ICommand petselectionChangedCommand;
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
@@ -25,8 +26,35 @@ namespace WPF.VetApp.ViewModels
 		private ICommand deletePetCommand;
 		private MstCustomerRepository _repository;
 		private MstCustomerPetRepository petrepository;
-        public MstArticleModel ArticleModel { get; set; }
+		private SysCurrentRepository syscurrentrepository;
+		private string currentUser;
+		private string currentBranch;
+		public MstArticleModel ArticleModel { get; set; }
         public MstArticlePetModel ArticlePetModel { get; set; }
+		public string CurrentUser
+		{
+			get
+			{
+				return currentUser;
+			}
+			set
+			{
+				currentUser = value;
+				OnPropertyChanged("CurrentUser");
+			}
+		}
+		public string CurrentBranch
+		{
+			get
+			{
+				return currentBranch;
+			}
+			set
+			{
+				currentBranch = value;
+				OnPropertyChanged("CurrentBranch");
+			}
+		}
 		public ICommand SelectionChangedCommand
 		{
 			get
@@ -35,6 +63,16 @@ namespace WPF.VetApp.ViewModels
 					_selectionChangedCommand = new RelayCommand(param => GetSelectedArticle((int)param), null);
 
 				return _selectionChangedCommand;
+			}
+		}
+		public ICommand PetSelectionChangedCommand
+		{
+			get
+			{
+				if (petselectionChangedCommand == null)
+					petselectionChangedCommand = new RelayCommand(param => GetSelectedPetArticle((int)param), null);
+
+				return petselectionChangedCommand;
 			}
 		}
 		public ICommand EditCommand
@@ -123,15 +161,22 @@ namespace WPF.VetApp.ViewModels
 		{
 			if(YesNoDialog("Delete record?", "Delete"))
             {
-				_repository.DeleteRecord(id);
-				GetCustomerList(TextFilter);
-				ArticleModel.SelectedArticle = null;
-				ArticlePetModel.ArticlePetRecords = null;
+				if(ArticleModel.SelectedArticle.IsLocked == false)
+                {
+					_repository.DeleteRecord(id);
+					GetCustomerList(TextFilter);
+					ArticleModel.SelectedArticle = null;
+					ArticlePetModel.ArticlePetRecords = null;
+				}
+                else
+                {
+					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
 			}
 		}
 		private void ViewSelectedPetArticle(int petId)
 		{
-			MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(petId);
+			MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(petId, ArticleModel.SelectedArticle.Id);
 			mstCustomerPetDetailView.Closed += (ss, ee) =>
 			{
 				GetPetList(ArticleModel.SelectedArticle.Id);
@@ -140,7 +185,7 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewAddPetArticle()
 		{
-			MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(0);
+			MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(0, ArticleModel.SelectedArticle.Id);
 			mstCustomerPetDetailView.Closed += (ss, ee) =>
 			{
 				GetPetList(ArticleModel.SelectedArticle.Id);
@@ -151,8 +196,16 @@ namespace WPF.VetApp.ViewModels
 		{
 			if (YesNoDialog("Delete record?", "Delete"))
 			{
-				petrepository.DeleteRecord(petId);
-				GetPetList(ArticleModel.SelectedArticle.Id);
+				if (ArticlePetModel.SelectedArticlePet.IsLocked == false)
+                {
+					petrepository.DeleteRecord(petId);
+					GetPetList(ArticleModel.SelectedArticle.Id);
+					ArticlePetModel.SelectedArticlePet = null;
+				}
+                else
+                {
+					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
 			}
 		}
 		private string textfilter;
@@ -173,10 +226,12 @@ namespace WPF.VetApp.ViewModels
         {
             _repository = new MstCustomerRepository();
             petrepository = new MstCustomerPetRepository();
+            syscurrentrepository = new SysCurrentRepository();
             ArticleModel = new MstArticleModel();
             ArticlePetModel = new MstArticlePetModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo,MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetCustomerList(TextFilter);
+			SetCurrent();
 		}
 		public void GetCustomerList(string filter)
         {
@@ -334,6 +389,25 @@ namespace WPF.VetApp.ViewModels
 
 			GetPetList(id);
 		}
+		public void GetSelectedPetArticle(int id)
+		{
+			var selected = petrepository.Get(id);
+			ArticlePetModel.SelectedArticlePet = new MstArticlePetModel();
+			ArticlePetModel.SelectedArticlePet.Id = selected.Id;
+			ArticlePetModel.SelectedArticlePet.CustomerId = selected.CustomerId;
+			ArticlePetModel.SelectedArticlePet.PetName = selected.PetName;
+			ArticlePetModel.SelectedArticlePet.Species = selected.Species;
+			ArticlePetModel.SelectedArticlePet.Breed = selected.Breed;
+			ArticlePetModel.SelectedArticlePet.DateOfBirth = selected.DateOfBirth;
+			ArticlePetModel.SelectedArticlePet.Gender = selected.Gender;
+			ArticlePetModel.SelectedArticlePet.IsLocked = selected.IsLocked;
+			ArticlePetModel.SelectedArticlePet.CreatedById = selected.CreatedById;
+			ArticlePetModel.SelectedArticlePet.CreatedByUsername = selected.CreatedByUsername;
+			ArticlePetModel.SelectedArticlePet.CreatedDateTime = selected.CreatedDateTime;
+			ArticlePetModel.SelectedArticlePet.UpdatedById = selected.UpdatedById;
+			ArticlePetModel.SelectedArticlePet.UpdatedByUsername = selected.UpdatedByUsername;
+			ArticlePetModel.SelectedArticlePet.UpdatedDateTime = selected.UpdatedDateTime;
+		}
 		public void GetPetList(int customerId)
 		{
 			ArticlePetModel.ArticlePetRecords = new ObservableCollection<MstArticlePetModel>();
@@ -352,6 +426,11 @@ namespace WPF.VetApp.ViewModels
 				UpdatedById = data.UpdatedById,
 				UpdatedDateTime = data.UpdatedDateTime
 			}));
+		}
+		public void SetCurrent()
+        {
+			CurrentUser = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+			CurrentBranch = syscurrentrepository.GetCurrentSettings().CurrentBranchName;
 		}
 	}
 }
