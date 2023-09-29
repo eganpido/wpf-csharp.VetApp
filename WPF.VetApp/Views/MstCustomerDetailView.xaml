@@ -163,37 +163,6 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="380 70 10 10"
                                 HorizontalAlignment="Left">
-                        <TextBlock Text="Account"
-                                   FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"/>
-                        <Border CornerRadius="5"
-                                BorderBrush="Black"
-                                BorderThickness="1"
-                                Background="WhiteSmoke"
-                                Width="350">
-                            <ComboBox Width="342"
-                                      Height="30"
-                                      ItemsSource="{Binding Path=ArticleModel.Accounts}"
-                                      DisplayMemberPath="Account"   
-                                      SelectedValuePath="Id"
-                                      SelectedValue="{Binding ArticleModel.AccountId, Mode=TwoWay}"
-                                      FontSize="12"
-                                      VerticalContentAlignment="Center"
-                                      FontFamily="Segoe UI"
-                                      FontWeight="Regular"
-                                      x:Name="cbAccount"
-                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                      Opacity="0.6" 
-                                      IsEditable="True" 
-                                      BorderBrush="Transparent"
-                                      BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
-                            </ComboBox>
-                        </Border>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="380 130 10 10"
-                                HorizontalAlignment="Left">
                         <TextBlock Text="Term"
                                    FontFamily="Segoe UI"
                                    Padding="0 0 0 2"/>
@@ -223,7 +192,7 @@
                         </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="380 190 10 10">
+                                Margin="380 130 10 10">
                         <TextBlock Text="Particulars"
                                    FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtParticulars"
@@ -291,6 +260,7 @@
                        FontWeight="Light"/>
             </Grid>
             <!--#endregion-->
+            
         </Grid>
     </Border>
 </Window>

@@ -47,8 +47,6 @@ namespace WPF.VetApp.DataAccess
 							  InputTax = d.MstTaxType.TaxType,
 							  WTaxTypeId = d.WTaxTypeId,
 							  WTaxType = d.MstTaxType.TaxType,
-							  Price = d.Price,
-							  Cost = d.Cost,
 							  IsInventory = d.IsInventory,
 							  Particulars = d.Particulars,
 							  Address = d.Address,
@@ -77,6 +75,7 @@ namespace WPF.VetApp.DataAccess
 		public List<MstArticleModel> GetAllFilter(string filter)
 		{
 			var records = from d in db.MstArticles
+						  where d.ArticleTypeId == 2
 						  select new MstArticleModel
 						   {
 							   Id = d.Id,
@@ -105,8 +104,6 @@ namespace WPF.VetApp.DataAccess
 							   InputTax = d.MstTaxType.TaxType,
 							   WTaxTypeId = d.WTaxTypeId,
 							   WTaxType = d.MstTaxType.TaxType,
-							   Price = d.Price,
-							   Cost = d.Cost,
 							   IsInventory = d.IsInventory,
 							   Particulars = d.Particulars,
 							   Address = d.Address,
@@ -136,6 +133,7 @@ namespace WPF.VetApp.DataAccess
 		public List<MstArticleModel> GetAll()
 		{
 			var records = from d in db.MstArticles
+						  where d.ArticleTypeId == 2
 						  select new MstArticleModel
 						  {
 							  Id = d.Id,
@@ -164,8 +162,6 @@ namespace WPF.VetApp.DataAccess
 							  InputTax = d.MstTaxType.TaxType,
 							  WTaxTypeId = d.WTaxTypeId,
 							  WTaxType = d.MstTaxType.TaxType,
-							  Price = d.Price,
-							  Cost = d.Cost,
 							  IsInventory = d.IsInventory,
 							  Particulars = d.Particulars,
 							  Address = d.Address,
@@ -236,7 +232,8 @@ namespace WPF.VetApp.DataAccess
                     CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
                     CreatedDateTime = DateTime.Now,
                     UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
-                    UpdatedDateTime = DateTime.Now
+                    UpdatedDateTime = DateTime.Now,
+					OnhandQty = 0
 				};
                 db.MstArticles.InsertOnSubmit(newRecord);
                 db.SubmitChanges();
@@ -251,7 +248,7 @@ namespace WPF.VetApp.DataAccess
 				record.ManualArticleCode = data.ManualArticleCode;
 				record.Article = data.Article;
 				record.ArticleGroupId = data.ArticleGroupId;
-				record.AccountId = data.AccountId;
+				record.AccountId = record.MstArticleGroup.AccountId;
 				record.SalesAccountId = record.MstArticleGroup.SalesAccountId;
 				record.CostAccountId = record.MstArticleGroup.CostAccountId;
 				record.AssetAccountId = record.MstArticleGroup.AssetAccountId;

@@ -194,15 +194,6 @@ namespace WPF.VetApp.ViewModels
                 ArticleGroup = data.ArticleGroup
             }));
         }
-        public void GetAccountList()
-        {
-            ArticleModel.Accounts = new ObservableCollection<MstAccountModel>();
-            accountrepository.GetAll().ForEach(data => ArticleModel.Accounts.Add(new MstAccountModel()
-            {
-                Id = data.Id,
-                Account = data.Account
-            }));
-        }
         public void GetTermList()
         {
             ArticleModel.Terms = new ObservableCollection<MstTermModel>();
@@ -215,7 +206,6 @@ namespace WPF.VetApp.ViewModels
         public void SetDropdown()
         {
             GetArticleGroupList();
-            GetAccountList();
             GetTermList();
         }
         public void LockControls()
@@ -255,7 +245,6 @@ namespace WPF.VetApp.ViewModels
                   && ArticleModel.ContactPerson != null
                   && ArticleModel.TaxNumber != null
                   && ArticleModel.ArticleGroupId != 0
-                  && ArticleModel.AccountId != 0
                   && ArticleModel.TermId != 0
                   && ArticleModel.Particulars != null)
                 {
@@ -282,7 +271,6 @@ namespace WPF.VetApp.ViewModels
                   && ArticleModel.ContactPerson != null
                   && ArticleModel.TaxNumber != null
                   && ArticleModel.ArticleGroupId != 0
-                  && ArticleModel.AccountId != 0
                   && ArticleModel.TermId != 0
                   && ArticleModel.Particulars != null)
                 {

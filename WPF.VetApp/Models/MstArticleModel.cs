@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -38,8 +39,8 @@ namespace WPF.VetApp.Models
 		public string inputtax;
 		private int _wtaxtypeid;
 		public string wtaxtype;
-		private decimal _price;
-		private decimal _cost;
+		private string _price;
+		private string _cost;
 		private bool _isinventory;
 		private string _particulars;
 		private string _address;
@@ -62,6 +63,7 @@ namespace WPF.VetApp.Models
 		private int _updatedbyid;
 		private string updatedbyusername;
 		private DateTime _updateddatetime;
+		private decimal onhandQty;
 		private MstArticleModel _selectedarticle;
 		public int Id
 		{
@@ -367,7 +369,7 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return wtaxtype;
+				return wtaxtype ;
 			}
 			set
 			{
@@ -375,7 +377,7 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("WTaxType");
 			}
 		}
-		public decimal Price
+		public string Price
 		{
 			get
 			{
@@ -387,11 +389,11 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Price");
 			}
 		}
-		public decimal Cost
+		public string Cost
 		{
 			get
 			{
-				return _cost;
+				return  _cost;
 			}
 			set
 			{
@@ -663,7 +665,19 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
-        public MstArticleModel SelectedArticle
+		public decimal OnhandQty
+		{
+			get
+			{
+				return onhandQty;
+			}
+			set
+			{
+				onhandQty = value;
+				OnPropertyChanged("OnhandQty");
+			}
+		}
+		public MstArticleModel SelectedArticle
         {
             get
             {
@@ -701,17 +715,30 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("ArticleGroups");
 			}
 		}
-		private ObservableCollection<MstAccountModel> accounts;
-		public ObservableCollection<MstAccountModel> Accounts
+		private ObservableCollection<MstUnitModel> units;
+		public ObservableCollection<MstUnitModel> Units
 		{
 			get
 			{
-				return accounts;
+				return units;
 			}
 			set
 			{
-				accounts = value;
-				OnPropertyChanged("Accounts");
+				units = value;
+				OnPropertyChanged("Units");
+			}
+		}
+		private ObservableCollection<MstTaxTypeModel> taxTypes;
+		public ObservableCollection<MstTaxTypeModel> TaxTypes
+		{
+			get
+			{
+				return taxTypes;
+			}
+			set
+			{
+				taxTypes = value;
+				OnPropertyChanged("TaxTypes");
 			}
 		}
 		private ObservableCollection<MstTermModel> terms;

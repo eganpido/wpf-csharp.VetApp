@@ -30,6 +30,8 @@ namespace WPF.VetApp.Views
         {
             homeView.Visibility = Visibility.Collapsed;
             customerView.Visibility = Visibility.Collapsed;
+            itemView.Visibility = Visibility.Collapsed;
+            systemTablesView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -53,6 +55,16 @@ namespace WPF.VetApp.Views
         private void homeItemMenu_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(homeView);
+        }
+
+        private void menuItemItem_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(itemView);
+        }
+
+        private void menuItemSystemTables_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(systemTablesView);
         }
     }
 }

@@ -75,11 +75,17 @@
     <Compile Include="Controls\BindablePasswordBox.xaml.cs">
       <DependentUpon>BindablePasswordBox.xaml</DependentUpon>
     </Compile>
+    <Compile Include="DataAccess\MstAccountCashFlowRepository.cs" />
+    <Compile Include="DataAccess\MstAccountCategoryRepository.cs" />
     <Compile Include="DataAccess\MstAccountRepository.cs" />
+    <Compile Include="DataAccess\MstAccountTypeRepository.cs" />
     <Compile Include="DataAccess\MstArticleGroupRepository.cs" />
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
     <Compile Include="DataAccess\MstCustomerRepository.cs" />
+    <Compile Include="DataAccess\MstItemRepository.cs" />
+    <Compile Include="DataAccess\MstTaxTypeRepository.cs" />
     <Compile Include="DataAccess\MstTermRepository.cs" />
+    <Compile Include="DataAccess\MstUnitRepository.cs" />
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\SysCurrentRepository.cs" />
     <Compile Include="Data\fmisdb.designer.cs">
@@ -87,23 +93,41 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>fmisdb.dbml</DependentUpon>
     </Compile>
+    <Compile Include="Models\MstAccountCashFlowModel.cs" />
+    <Compile Include="Models\MstAccountCategoryModel.cs" />
     <Compile Include="Models\MstAccountModel.cs" />
+    <Compile Include="Models\MstAccountTypeModel.cs" />
     <Compile Include="Models\MstArticleGroupModel.cs" />
     <Compile Include="Models\MstArticleModel.cs" />
     <Compile Include="Models\MstArticlePetModel.cs" />
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstGenderModel.cs" />
+    <Compile Include="Models\MstTaxTypeModel.cs" />
     <Compile Include="Models\MstTermModel.cs" />
+    <Compile Include="Models\MstUnitModel.cs" />
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
+    <Compile Include="ViewModels\MstAccountDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstAccountViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerDetailViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerPetDetailViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerViewModel.cs" />
+    <Compile Include="ViewModels\MstItemDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstItemViewModel.cs" />
     <Compile Include="ViewModels\SysLoginViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
     <Compile Include="Views\HomeView.xaml.cs">
       <DependentUpon>HomeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountDetailView.xaml.cs">
+      <DependentUpon>MstAccountDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountListView.xaml.cs">
+      <DependentUpon>MstAccountListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountTypeListView.xaml.cs">
+      <DependentUpon>MstAccountTypeListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstCustomerDetailView.xaml.cs">
       <DependentUpon>MstCustomerDetailView.xaml</DependentUpon>
@@ -114,6 +138,12 @@
     <Compile Include="Views\MstCustomerPetDetailView.xaml.cs">
       <DependentUpon>MstCustomerPetDetailView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\MstItemDetailView.xaml.cs">
+      <DependentUpon>MstItemDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstItemListView.xaml.cs">
+      <DependentUpon>MstItemListView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\SysLoginView.xaml.cs">
       <DependentUpon>SysLoginView.xaml</DependentUpon>
     </Compile>
@@ -123,6 +153,9 @@
     </Compile>
     <Compile Include="Views\SysMenuView.xaml.cs">
       <DependentUpon>SysMenuView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SysSystemTablesView.xaml.cs">
+      <DependentUpon>SysSystemTablesView.xaml</DependentUpon>
     </Compile>
     <Page Include="Controls\BindablePasswordBox.xaml">
       <SubType>Designer</SubType>
@@ -160,6 +193,18 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\MstAccountDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstAccountListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstAccountTypeListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MstCustomerDetailView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -172,11 +217,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\MstItemDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstItemListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\SysLoginView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\SysMenuView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SysSystemTablesView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -277,6 +334,12 @@
   <ItemGroup>
     <Resource Include="Images\CurrentBranch.png" />
     <Resource Include="Images\CurrentUser.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\ItemSubMenu.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\SystemTablesSubMenu.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -1,0 +1,313 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstItemDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        public int _id;
+        private MstItemRepository itemRepository;
+        private MstArticleGroupRepository articleGroupRepository;
+        private MstUnitRepository unitRepository;
+        private MstTaxTypeRepository taxRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstArticleModel ArticleModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        public MstItemDetailViewModel(int id)
+        {
+            _id = id;
+            itemRepository = new MstItemRepository();
+            articleGroupRepository = new MstArticleGroupRepository();
+            unitRepository = new MstUnitRepository();
+            taxRepository = new MstTaxTypeRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            ArticleModel = new MstArticleModel();
+            if (_id != 0)
+            {
+                GetArticle(_id);
+            }
+            else
+            {
+                ArticleModel.ArticleCode = itemRepository.ItemCode();
+            }
+            SetDropdown();
+            LockControls();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetArticle(int id)
+        {
+            var edit = itemRepository.Get(id);
+            ArticleModel = new MstArticleModel();
+            ArticleModel.Id = edit.Id;
+            ArticleModel.ArticleCode = edit.ArticleCode;
+            ArticleModel.ManualArticleCode = edit.ManualArticleCode;
+            ArticleModel.Article = edit.Article;
+            ArticleModel.Category = edit.Category;
+            ArticleModel.ArticleTypeId = edit.ArticleTypeId;
+            ArticleModel.ArticleGroupId = edit.ArticleGroupId;
+            ArticleModel.ArticleGroup = edit.ArticleGroup;
+            ArticleModel.AccountId = edit.AccountId;
+            ArticleModel.Account = edit.Account;
+            ArticleModel.SalesAccountId = edit.SalesAccountId;
+            ArticleModel.SalesAccount = edit.SalesAccount;
+            ArticleModel.CostAccountId = edit.CostAccountId;
+            ArticleModel.CostAccount = edit.CostAccount;
+            ArticleModel.AssetAccountId = edit.AssetAccountId;
+            ArticleModel.AssetAccount = edit.AssetAccount;
+            ArticleModel.ExpenseAccountId = edit.ExpenseAccountId;
+            ArticleModel.ExpenseAccount = edit.ExpenseAccount;
+            ArticleModel.UnitId = edit.UnitId;
+            ArticleModel.Unit = edit.Unit;
+            ArticleModel.OutputTaxId = edit.OutputTaxId;
+            ArticleModel.OutputTax = edit.OutputTax;
+            ArticleModel.InputTaxId = edit.InputTaxId;
+            ArticleModel.InputTax = edit.InputTax;
+            ArticleModel.WTaxTypeId = edit.WTaxTypeId;
+            ArticleModel.WTaxType = edit.WTaxType;
+            ArticleModel.Price = edit.Price;
+            ArticleModel.Cost = edit.Cost;
+            ArticleModel.IsInventory = edit.IsInventory;
+            ArticleModel.Particulars = edit.Particulars;
+            ArticleModel.Address = edit.Address;
+            ArticleModel.TermId = edit.TermId;
+            ArticleModel.Term = edit.Term;
+            ArticleModel.ContactNumber = edit.ContactNumber;
+            ArticleModel.ContactPerson = edit.ContactPerson;
+            ArticleModel.TaxNumber = edit.TaxNumber;
+            ArticleModel.CreditLimit = edit.CreditLimit;
+            ArticleModel.DateAcquired = edit.DateAcquired;
+            ArticleModel.UsefulLife = edit.UsefulLife;
+            ArticleModel.SalvageValue = edit.SalvageValue;
+            ArticleModel.ManualArticleOldCode = edit.ManualArticleOldCode;
+            ArticleModel.ArticleImage = edit.ArticleImage;
+            ArticleModel.OldArticleImage = edit.OldArticleImage;
+            ArticleModel.IsLocked = edit.IsLocked;
+            ArticleModel.CreatedById = edit.CreatedById;
+            ArticleModel.CreatedByUsername = edit.CreatedByUsername;
+            ArticleModel.CreatedDateTime = edit.CreatedDateTime;
+            ArticleModel.UpdatedById = edit.UpdatedById;
+            ArticleModel.UpdatedByUsername = edit.UpdatedByUsername;
+            ArticleModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void GetArticleGroupList()
+        {
+            ArticleModel.ArticleGroups = new ObservableCollection<MstArticleGroupModel>();
+            articleGroupRepository.GetAll().ForEach(data => ArticleModel.ArticleGroups.Add(new MstArticleGroupModel()
+            {
+                Id = data.Id,
+                ArticleGroup = data.ArticleGroup
+            }));
+        }
+        public void GetUnitList()
+        {
+            ArticleModel.Units = new ObservableCollection<MstUnitModel>();
+            unitRepository.GetAll().ForEach(data => ArticleModel.Units.Add(new MstUnitModel()
+            {
+                Id = data.Id,
+                Unit = data.Unit
+            }));
+        }
+        public void GetTaxTypeList()
+        {
+            ArticleModel.TaxTypes = new ObservableCollection<MstTaxTypeModel>();
+            taxRepository.GetAll().ForEach(data => ArticleModel.TaxTypes.Add(new MstTaxTypeModel()
+            {
+                Id = data.Id,
+                TaxType = data.TaxType
+            }));
+        }
+        public void SetDropdown()
+        {
+            GetArticleGroupList();
+            GetUnitList();
+            GetTaxTypeList();
+        }
+        public void LockControls()
+        {
+            if (ArticleModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            ArticleModel.IsLocked = false;
+            ArticleModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            ArticleModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            ArticleModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            itemRepository.UpdateIsLocked(ArticleModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (ArticleModel.ManualArticleCode != null
+                  && ArticleModel.Article != null
+                  && ArticleModel.Category != null
+                  && ArticleModel.Particulars != null
+                  && ArticleModel.ArticleGroupId != 0
+                  && ArticleModel.UnitId != 0
+                  && ArticleModel.InputTaxId != 0
+                  && ArticleModel.OutputTaxId != 0
+                  && ArticleModel.InputTaxId != 0)
+                {
+                    ArticleModel.IsLocked = true;
+                    ArticleModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ArticleModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ArticleModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    itemRepository.UpdateRecord(ArticleModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (ArticleModel.ManualArticleCode != null
+                  && ArticleModel.Article != null
+                  && ArticleModel.Category != null
+                  && ArticleModel.Particulars != null
+                  && ArticleModel.ArticleGroupId != 0
+                  && ArticleModel.UnitId != 0
+                  && ArticleModel.InputTaxId != 0
+                  && ArticleModel.OutputTaxId != 0
+                  && ArticleModel.InputTaxId != 0)
+                {
+                    ArticleModel.IsLocked = true;
+                    ArticleModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ArticleModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ArticleModel.CreatedDateTime = DateTime.Now;
+                    ArticleModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ArticleModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ArticleModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    itemRepository.AddRecord(ArticleModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + ArticleModel.CreatedByUsername + "  " + ArticleModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + ArticleModel.UpdatedByUsername + "  " + ArticleModel.UpdatedDateTime;
+        }
+    }
+}

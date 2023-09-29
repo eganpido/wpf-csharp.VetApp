@@ -14,56 +14,12 @@
         <elementListCompartment Id="703d1672-74f3-4e6b-af57-2d893ea9f517" absoluteBounds="6.39, 0.96, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <classShape Id="26319bf8-7eb9-40c3-8616-04e9ca7acb41" absoluteBounds="11.125, 0.5, 2, 2.3478011067708335">
-      <DataClassMoniker Name="/fmisdbDataContext/MstAccountCashFlow" />
-      <nestedChildShapes>
-        <elementListCompartment Id="68cb3901-1960-4951-9335-0a89cf4ec529" absoluteBounds="11.14, 0.96, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <classShape Id="f548f85f-cdcf-40f2-8a7f-89a9197c6fac" absoluteBounds="13.375, 0.5, 2, 2.3478011067708335">
-      <DataClassMoniker Name="/fmisdbDataContext/MstAccountCategory" />
-      <nestedChildShapes>
-        <elementListCompartment Id="bee83f73-8d9c-41c2-bd65-2cf143be92af" absoluteBounds="13.39, 0.96, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <classShape Id="567e8a26-babc-4c27-8d49-471295899171" absoluteBounds="15.75, 0.5, 2, 2.7324039713541666">
-      <DataClassMoniker Name="/fmisdbDataContext/MstAccountType" />
-      <nestedChildShapes>
-        <elementListCompartment Id="7f899522-1c5c-485e-a07c-a5bfdb1b2068" absoluteBounds="15.765, 0.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <associationConnector edgePoints="[(15.375 : 1.67390055338542); (15.75 : 1.67390055338542)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccountCategory/MstAccountCategory_MstAccountType" />
-      <nodes>
-        <classShapeMoniker Id="f548f85f-cdcf-40f2-8a7f-89a9197c6fac" />
-        <classShapeMoniker Id="567e8a26-babc-4c27-8d49-471295899171" />
-      </nodes>
-    </associationConnector>
-    <classShape Id="6eea3c83-55c7-455e-8321-61bb4805d2e0" absoluteBounds="8.875, 4.5, 2, 2.7324039713541666">
-      <DataClassMoniker Name="/fmisdbDataContext/MstTaxType" />
-      <nestedChildShapes>
-        <elementListCompartment Id="f543caa3-4259-4a49-96a4-f949d3d5adaa" absoluteBounds="8.89, 4.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <classShape Id="5e126de6-e928-4210-ac3d-db64df71841c" absoluteBounds="13.75, 4.5, 2, 2.1554996744791666">
-      <DataClassMoniker Name="/fmisdbDataContext/MstUnit" />
-      <nestedChildShapes>
-        <elementListCompartment Id="af463951-3054-4afe-9185-e912540b3d37" absoluteBounds="13.765, 4.96, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
     <classShape Id="8e4d7643-2d5b-418a-9945-15864296cf95" absoluteBounds="16.25, 4.5, 2, 1.5785953776041666">
       <DataClassMoniker Name="/fmisdbDataContext/MstArticleUnit" />
       <nestedChildShapes>
         <elementListCompartment Id="78628efd-bd19-41be-a1dc-7672019cbbc0" absoluteBounds="16.265, 4.96, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(15.75 : 5.28929768880208); (16.25 : 5.28929768880208)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstUnit/MstUnit_MstArticleUnit" />
-      <nodes>
-        <classShapeMoniker Id="5e126de6-e928-4210-ac3d-db64df71841c" />
-        <classShapeMoniker Id="8e4d7643-2d5b-418a-9945-15864296cf95" />
-      </nodes>
-    </associationConnector>
     <classShape Id="f7102d6b-eb43-40fe-8d75-4d07c0b07c07" absoluteBounds="6.25, 6.5, 2, 2.3478011067708335">
       <DataClassMoniker Name="/fmisdbDataContext/MstArticleInventory" />
       <nestedChildShapes>
@@ -96,103 +52,27 @@
         <classShapeMoniker Id="93c88a54-48b2-461b-adc0-b32273732aed" />
       </nodes>
     </associationConnector>
-    <classShape Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" absoluteBounds="3.5, 0.5, 2, 7.9245426432291648">
-      <DataClassMoniker Name="/fmisdbDataContext/MstArticle" />
-      <nestedChildShapes>
-        <elementListCompartment Id="df1e28ac-29e9-4cfd-bdd5-165bf395be2d" absoluteBounds="3.515, 0.96, 1.9700000000000002, 7.3645426432291661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <associationConnector edgePoints="[(5.5 : 3.5312515); (5.54964740603129 : 3.5312515 : JumpStart); (5.71631407269796 : 3.5312515 : JumpEnd); (6.04166666666667 : 3.5312515 : JumpStart); (6.20833333333333 : 3.5312515 : JumpEnd); (6.25 : 3.5312515); (6.25 : 6.2420068359375); (8.625 : 6.2420068359375); (8.625 : 7.48240397135417); (8.66666666666667 : 7.48240397135417 : JumpStart); (8.83333333333333 : 7.48240397135417 : JumpEnd); (9.79166666666667 : 7.48240397135417 : JumpStart); (9.95833333333333 : 7.48240397135417 : JumpEnd); (11.0416666666667 : 7.48240397135417 : JumpStart); (11.2083333333333 : 7.48240397135417 : JumpEnd); (17.25 : 7.48240397135417); (17.25 : 6.07859537760417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstArticle/MstArticle_MstArticleUnit" />
-      <nodes>
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-        <classShapeMoniker Id="8e4d7643-2d5b-418a-9945-15864296cf95" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(5.5 : 7.46227132161458); (5.79166666666667 : 7.46227132161458 : JumpStart); (6.08333333333333 : 7.46227132161458 : JumpEnd); (6.25 : 7.46227132161458)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstArticle/MstArticle_MstArticleInventory" />
-      <nodes>
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-        <classShapeMoniker Id="f7102d6b-eb43-40fe-8d75-4d07c0b07c07" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(6.375 : 1.57774983723958); (6.33333333333333 : 1.57774983723958 : JumpStart); (6.16666666666667 : 1.57774983723958 : JumpEnd); (5.8323771050254 : 1.57774983723958 : JumpStart); (5.66571043835874 : 1.57774983723958 : JumpEnd); (5.5 : 1.57774983723958)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstArticleType/MstArticleType_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="7bff4c67-296b-47ac-a7c3-303000edb3ca" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(8.875 : 6.40225341796875); (8.83333333333333 : 6.40225341796875 : JumpStart); (8.54166666666667 : 6.40225341796875 : JumpEnd); (6.08333333333333 : 6.40225341796875 : JumpStart); (5.79166666666667 : 6.40225341796875 : JumpEnd); (5.5 : 6.40225341796875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstTaxType/MstTaxType_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="6eea3c83-55c7-455e-8321-61bb4805d2e0" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(8.875 : 6.0857568359375); (8.77083333333333 : 6.0857568359375 : JumpStart); (8.60416666666667 : 6.0857568359375 : JumpEnd); (6.33333333333333 : 6.0857568359375 : JumpStart); (6.04166666666667 : 6.0857568359375 : JumpEnd); (5.5 : 6.0857568359375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstTaxType/MstTaxType_MstArticle1" />
-      <nodes>
-        <classShapeMoniker Id="6eea3c83-55c7-455e-8321-61bb4805d2e0" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(9.875 : 7.23240397135417); (9.875 : 7.73240397135417); (8.75 : 7.73240397135417); (8.75 : 6.2420068359375); (6.125 : 6.2420068359375); (6.125 : 2.01562575); (5.80636166455411 : 2.01562575 : JumpStart); (5.63969499788744 : 2.01562575 : JumpEnd); (5.5 : 2.01562575)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstTaxType/MstTaxType_MstArticle2" />
-      <nodes>
-        <classShapeMoniker Id="6eea3c83-55c7-455e-8321-61bb4805d2e0" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(14.75 : 4.5); (14.75 : 4.3125); (11.0833333333333 : 4.3125 : JumpStart); (10.9166666666667 : 4.3125 : JumpEnd); (8.89583333333333 : 4.3125 : JumpStart); (8.72916666666667 : 4.3125 : JumpEnd); (8.5625 : 4.3125); (8.5625 : 6.0545068359375); (6.33333333333333 : 6.0545068359375 : JumpStart); (6.04166666666667 : 6.0545068359375 : JumpEnd); (5.59375 : 6.0545068359375); (5.59375 : 4.80850416796875); (5.5 : 4.80850416796875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstUnit/MstUnit_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="5e126de6-e928-4210-ac3d-db64df71841c" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(2.5 : 1.89505126953125); (3.5 : 1.89505126953125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(2.5 : 1.19752563476563); (3.29166666666667 : 1.19752563476562 : JumpStart); (3.45833333333333 : 1.19752563476563 : JumpEnd); (3.5 : 1.19752563476563)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticle1" />
-      <nodes>
-        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
     <classShape Id="8da19f9b-cb27-4c90-8201-16420860e2bd" absoluteBounds="8.75, 0.5, 2, 3.3093082682291666">
       <DataClassMoniker Name="/fmisdbDataContext/MstArticleGroup" />
       <nestedChildShapes>
         <elementListCompartment Id="2e050f74-4a88-4c14-aa9b-e524bab714f5" absoluteBounds="8.765, 0.96, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(8.75 : 2.76524983723958); (6.20833333333333 : 2.76524983723958 : JumpStart); (6.04166666666667 : 2.76524983723958 : JumpEnd); (5.76182438755595 : 2.76524983723958 : JumpStart); (5.59515772088929 : 2.76524983723958 : JumpEnd); (5.5 : 2.76524983723958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstArticleGroup/MstArticleGroup_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(8.375 : 1.57774983723958); (8.75 : 1.57774983723958)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(8.375 : 1.57774983723958); (8.54166666666667 : 1.57774983723958 : JumpStart); (8.70833333333333 : 1.57774983723958 : JumpEnd); (8.75 : 1.57774983723958)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/fmisdbDataContext/MstArticleType/MstArticleType_MstArticleGroup" />
       <nodes>
         <classShapeMoniker Id="7bff4c67-296b-47ac-a7c3-303000edb3ca" />
         <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.5 : 0.681922076923077); (2.75 : 0.431922076923077); (2.75 : -0.1875); (3.10416666666667 : -0.187500000000001 : JumpStart); (3.27083333333333 : -0.1875 : JumpEnd); (5.77047134238311 : -0.187500000000001 : JumpStart); (5.98117322599881 : -0.1875 : JumpEnd); (6.03801282051282 : -0.187500000000001 : JumpStart); (6.27083333333333 : -0.1875 : JumpEnd); (8.03019230769231 : -0.1875); (8.75 : 0.532307692307692)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.5 : 0.681922076923077); (2.75 : 0.431922076923077); (2.75 : -0.625); (5.98820512820513 : -0.625000000000001 : JumpStart); (6.1548717948718 : -0.625 : JumpEnd); (6.16889743589744 : -0.625000000000001 : JumpStart); (6.3355641025641 : -0.625 : JumpEnd); (7.84269230769231 : -0.625); (8.57358516738877 : 0.307283431465304 : JumpStart); (8.73891483261123 : 0.518168112539655 : JumpEnd); (8.75 : 0.532307692307692)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticleGroup" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
         <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.5 : 0.643460538461538); (3.1875 : -0.0440394615384614); (3.1875 : -0.625); (5.9965987933635 : -0.625000000000001 : JumpStart); (6.25588252832439 : -0.625 : JumpEnd); (8.03384515384615 : -0.625); (8.78384515384615 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.5 : 0.643460538461538); (3.1875 : -0.0440394615384614); (3.1875 : -0.375); (5.81871794871795 : -0.375000000000001 : JumpStart); (6.13310256410256 : -0.375 : JumpEnd); (6.16512820512821 : -0.375000000000001 : JumpStart); (6.33179487179487 : -0.375 : JumpEnd); (7.90884515384615 : -0.375); (8.45099049016739 : 0.16714533632123 : JumpStart); (8.74642556509888 : 0.462580411252725 : JumpEnd); (8.78384515384615 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticleGroup1" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
@@ -205,77 +85,35 @@
         <elementListCompartment Id="17f9235b-ecc0-44ea-b6e2-30fbb202738a" absoluteBounds="18.14, 0.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(19.558595625 : 3.23240397135417); (19.558595625 : 7.0088525390625); (17.3333333333333 : 7.0088525390625 : JumpStart); (17.1666666666667 : 7.0088525390625 : JumpEnd); (11.2083333333333 : 7.0088525390625 : JumpStart); (11.0416666666667 : 7.0088525390625 : JumpEnd); (10.875 : 7.0088525390625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstTaxType" />
-      <nodes>
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-        <classShapeMoniker Id="6eea3c83-55c7-455e-8321-61bb4805d2e0" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(18.125 : 0.5); (6.33333333333333 : 0.499999999999999 : JumpStart); (6.16666666666667 : 0.5 : JumpEnd); (5.81307592307692 : 0.5); (5.5 : 5.76950161508413)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(18.1757682307692 : 0.5); (18.0923099963631 : 0.416541765593905 : JumpStart); (17.9744588661654 : 0.298690635396148 : JumpEnd); (17.3632682307692 : -0.3125); (8.32551182051282 : -0.312500000000001 : JumpStart); (8.15884515384615 : -0.3125 : JumpEnd); (6.3125 : -0.3125); (5.5 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle1" />
-      <nodes>
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(18.1511528461538 : 0.5); (17.2597115384615 : -1.09375); (6.32221153846154 : -1.09375); (5.49846153846154 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle2" />
-      <nodes>
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(18.1265374615385 : 0.5); (17.2474038461538 : -0.84375); (6.30990384615385 : -0.84375); (5.69315384729248 : 0.138481479668111 : JumpStart); (5.6045258252032 : 0.279629811143622 : JumpEnd); (5.46615384615385 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle3" />
-      <nodes>
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(18.125 : 0.524615384615384); (17.1316346153846 : -0.46875); (8.22134515384615 : -0.468750000000001 : JumpStart); (8.05467848717949 : -0.46875 : JumpEnd); (6.40259615384615 : -0.46875); (5.6265129776863 : 0.30733317615985 : JumpStart); (5.46174751182422 : 0.472098642021933 : JumpEnd); (5.43384615384615 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle4" />
-      <nodes>
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(18.6406225 : 3.23240397135417); (18.6406225 : 3.55210861979167); (10.75 : 3.55210861979167)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(18.125 : 0.53125); (15.9895833333333 : 0.531249999999999 : JumpStart); (15.8229166666667 : 0.53125 : JumpEnd); (13.7395833333333 : 0.531249999999999 : JumpStart); (13.5104166666667 : 0.53125 : JumpEnd); (12.3333333333333 : 0.531249999999999 : JumpStart); (12.1666666666667 : 0.53125 : JumpEnd); (10.75 : 0.53125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticleGroup" />
       <nodes>
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
         <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(19.2441409375 : 3.23240397135417); (19.2441409375 : 3.74321344401042); (10.75 : 3.74321344401042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(18.7385685865384 : 3.23240397135417); (18.7385685865384 : 3.61460611979167); (18.4838651266026 : 3.61460611979167 : JumpStart); (18.3171984599359 : 3.61460611979167 : JumpEnd); (10.75 : 3.61460611979167)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticleGroup1" />
       <nodes>
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
         <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(18.35155875 : 3.23240397135417); (18.35155875 : 3.58336111979167); (10.75 : 3.58336111979167)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(19.8010735865385 : 3.23240397135417); (19.8010735865385 : 3.48600254557292); (19.4979755064102 : 3.48600254557292 : JumpStart); (19.3313088397436 : 3.48600254557292 : JumpEnd); (18.8219019198718 : 3.48600254557292 : JumpStart); (18.6552352532051 : 3.48600254557292 : JumpEnd); (18.4838651266026 : 3.48600254557292 : JumpStart); (18.3171984599359 : 3.48600254557292 : JumpEnd); (10.75 : 3.48600254557292)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticleGroup2" />
       <nodes>
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
         <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(18.92968625 : 3.23240397135417); (18.92968625 : 3.61461361979167); (10.75 : 3.61461361979167)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(18.4005317932692 : 3.23240397135417); (18.4005317932692 : 3.74320969401042); (10.75 : 3.74320969401042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticleGroup3" />
       <nodes>
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
         <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(19.8730503125 : 3.23240397135417); (19.8730503125 : 3.64586611979167); (19.6419289583333 : 3.64586611979167 : JumpStart); (19.4752622916667 : 3.64586611979167 : JumpEnd); (19.3274742708333 : 3.64586611979167 : JumpStart); (19.1608076041667 : 3.64586611979167 : JumpEnd); (10.75 : 3.64586611979167)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(19.0766053798077 : 3.23240397135417); (19.0766053798077 : 3.51725504557292); (18.8219019198718 : 3.51725504557292 : JumpStart); (18.6552352532051 : 3.51725504557292 : JumpEnd); (18.4838651266026 : 3.51725504557292 : JumpStart); (18.3171984599359 : 3.51725504557292 : JumpEnd); (10.75 : 3.51725504557292)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticleGroup4" />
       <nodes>
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
@@ -289,28 +127,14 @@
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(13.125 : 2.84626164523237); (13.5 : 3.22126164523237); (13.5 : 3.35740397135417); (18.0015374615385 : 3.35740397135417); (18.1265374615385 : 3.23240397135417)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccountCashFlow/MstAccountCashFlow_MstAccount" />
-      <nodes>
-        <classShapeMoniker Id="26319bf8-7eb9-40c3-8616-04e9ca7acb41" />
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(17.75 : 1.91514679336939); (18.125 : 1.91514679336939)]" fixedFrom="NotFixed" fixedTo="NotFixed">
-      <AssociationMoniker Name="/fmisdbDataContext/MstAccountType/MstAccountType_MstAccount" />
-      <nodes>
-        <classShapeMoniker Id="567e8a26-babc-4c27-8d49-471295899171" />
-        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(2.47846153846154 : 0.625); (2.625 : 0.478461538461538); (2.625 : -0.125); (5.73816742081448 : -0.125000000000001 : JumpStart); (5.9419290399523 : -0.125 : JumpEnd); (5.97551282051282 : -0.125000000000001 : JumpStart); (6.20833333333333 : -0.125 : JumpEnd); (8.00935897435897 : -0.125000000000001 : JumpStart); (8.17602564102564 : -0.125 : JumpEnd); (8.28384515384615 : -0.125000000000001 : JumpStart); (8.45051182051282 : -0.125 : JumpEnd); (17.4507692307692 : -0.125); (18.125 : 0.549230769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.47846153846154 : 0.625); (2.625 : 0.478461538461538); (2.625 : -0.125); (2.66666666666667 : -0.125000000000001 : JumpStart); (2.83333333333333 : -0.125 : JumpEnd); (5.64923076923077 : -0.125000000000002 : JumpStart); (6.11410156410256 : -0.125 : JumpEnd); (8.07551182051282 : -0.125000000000001 : JumpStart); (8.31801633560856 : -0.125 : JumpEnd); (17.4261538461538 : -0.125); (18.125 : 0.573846153846154)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccount" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
         <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.47076923076923 : 0.625); (2.69107443490112 : 0.404694795868109 : JumpStart); (2.80892556509888 : 0.286843665670352 : JumpEnd); (2.90625 : 0.189519230769231); (2.90625 : 0.125); (2.93512720512821 : 0.124999999999999 : JumpStart); (3.10179387179487 : 0.125 : JumpEnd); (5.60895173453997 : 0.124999999999999 : JumpStart); (5.95833333333333 : 0.125 : JumpEnd); (8.25935897435897 : 0.124999999999999 : JumpStart); (8.42602564102564 : 0.125 : JumpEnd); (8.45051182051282 : 0.124999999999999 : JumpStart); (8.61717848717949 : 0.125 : JumpEnd); (17.7515374615385 : 0.125); (18.1265374615385 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+    <associationConnector edgePoints="[(2.47076923076923 : 0.625); (2.69107443490112 : 0.404694795868109 : JumpStart); (2.80892556509888 : 0.286843665670352 : JumpEnd); (2.90625 : 0.189519230769231); (2.90625 : 0.15625); (2.97916666666667 : 0.156249999999999 : JumpStart); (3.14583333333333 : 0.15625 : JumpEnd); (5.45855769230769 : 0.156249999999999 : JumpStart); (5.86515925641026 : 0.15625 : JumpEnd); (8.35676182051282 : 0.156249999999999 : JumpStart); (8.53851110131145 : 0.15625 : JumpEnd); (12.1666666666667 : 0.156249999999999 : JumpStart); (12.3333333333333 : 0.15625 : JumpEnd); (17.7320192307692 : 0.15625); (18.125 : 0.549230769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccount1" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
@@ -323,21 +147,14 @@
         <elementListCompartment Id="9efc4da1-5f6e-4c01-8e34-4d58ee99dda4" absoluteBounds="11.39, 4.835, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(11.375 : 5.54890055338542); (11.3333333333333 : 5.54890055338542 : JumpStart); (11.1666666666667 : 5.54890055338542 : JumpEnd); (11.125 : 5.54890055338542); (11.125 : 9.09780110677083); (7.33333333333333 : 9.09780110677083 : JumpStart); (7.16666666666667 : 9.09780110677083 : JumpEnd); (4.5 : 9.09780110677083); (4.5 : 8.42454264322916)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstTerm/MstTerm_MstArticle" />
-      <nodes>
-        <classShapeMoniker Id="022375b6-3206-434c-9798-c196a2279a73" />
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(1.5 : 3.1651025390625); (1.5 : 3.4151025390625); (2.91666666666667 : 3.4151025390625 : JumpStart); (3.08333333333333 : 3.4151025390625 : JumpEnd); (3.25 : 3.4151025390625); (3.25 : 8.67454264322916); (4.41666666666667 : 8.67454264322916 : JumpStart); (4.58333333333333 : 8.67454264322916 : JumpEnd); (5.79166666666667 : 8.67454264322916 : JumpStart); (5.95833333333333 : 8.67454264322916 : JumpEnd); (6 : 8.67454264322916); (6 : 6.2420068359375); (8.8125 : 6.2420068359375); (8.8125 : 4.125); (11 : 4.125); (11 : 4.93069827669271); (11.1666666666667 : 4.93069827669271 : JumpStart); (11.3333333333333 : 4.93069827669271 : JumpEnd); (11.375 : 4.93069827669271)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(1.5 : 3.1651025390625); (1.5 : 3.4151025390625); (2.79166666666667 : 3.4151025390625 : JumpStart); (2.95833333333333 : 3.4151025390625 : JumpEnd); (3.125 : 3.4151025390625); (3.125 : 8.86684407552083); (4.29166666666667 : 8.86684407552083 : JumpStart); (4.45833333333333 : 8.86684407552083 : JumpEnd); (5.54166666666667 : 8.86684407552083 : JumpStart); (5.70833333333333 : 8.86684407552083 : JumpEnd); (6 : 8.86684407552083); (6 : 6.2420068359375); (6.16666666666667 : 6.2420068359375 : JumpStart); (6.39583333333333 : 6.2420068359375 : JumpEnd); (8.29166666666667 : 6.2420068359375 : JumpStart); (8.45833333333333 : 6.2420068359375 : JumpEnd); (8.8125 : 6.2420068359375); (8.8125 : 4.25); (9.26041466666667 : 4.25 : JumpStart); (9.42708133333333 : 4.25 : JumpEnd); (9.79166666666667 : 4.25 : JumpStart); (9.95833333333333 : 4.25 : JumpEnd); (11 : 4.25); (11 : 5.85800169173177); (11.0416666666667 : 5.85800169173177 : JumpStart); (11.2083333333333 : 5.85800169173177 : JumpEnd); (11.375 : 5.85800169173177)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstTerm" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
         <classShapeMoniker Id="022375b6-3206-434c-9798-c196a2279a73" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.031252 : 3.1651025390625); (2.031252 : 3.2901025390625); (3 : 3.2901025390625); (3 : 8.79954264322916); (4.41666666666667 : 8.79954264322916 : JumpStart); (4.58333333333333 : 8.79954264322916 : JumpEnd); (5.875 : 8.79954264322916); (5.875 : 6.2420068359375); (8.6875 : 6.2420068359375); (8.6875 : 4.25); (8.72916666666667 : 4.25 : JumpStart); (8.89583333333333 : 4.25 : JumpEnd); (10.9166666666667 : 4.25 : JumpStart); (11.0833333333333 : 4.25 : JumpEnd); (11.25 : 4.25); (11.25 : 6.16710283007813); (11.375 : 6.16710283007813)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.031252 : 3.1651025390625); (2.031252 : 3.2901025390625); (2.875 : 3.2901025390625); (2.875 : 8.99184407552083); (2.91666666666667 : 8.99184407552083 : JumpStart); (3.08333333333333 : 8.99184407552083 : JumpEnd); (4.29166666666667 : 8.99184407552083 : JumpStart); (4.45833333333333 : 8.99184407552083 : JumpEnd); (5.54166666666667 : 8.99184407552083 : JumpStart); (5.70833333333333 : 8.99184407552083 : JumpEnd); (5.85416666666667 : 8.99184407552083 : JumpStart); (6.02083333333333 : 8.99184407552083 : JumpEnd); (6.125 : 8.99184407552083); (6.125 : 6.2420068359375); (6.16666666666667 : 6.2420068359375 : JumpStart); (6.39583333333333 : 6.2420068359375 : JumpEnd); (8.29166666666667 : 6.2420068359375 : JumpStart); (8.45833333333333 : 6.2420068359375 : JumpEnd); (8.6875 : 6.2420068359375); (8.6875 : 4.25); (8.69791666666667 : 4.25 : JumpStart); (8.86458333333333 : 4.25 : JumpEnd); (9.26041466666667 : 4.25 : JumpStart); (9.42708133333333 : 4.25 : JumpEnd); (9.79166666666667 : 4.25 : JumpStart); (9.95833333333333 : 4.25 : JumpEnd); (11.25 : 4.25); (11.25 : 5.39434998421224); (11.375 : 5.39434998421224)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstTerm1" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
@@ -350,25 +167,278 @@
         <elementListCompartment Id="574762f4-a868-4689-8dc2-9ce6208e5bd5" absoluteBounds="6.515, 3.335, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(5.5 : 4.16987783398437); (5.51170481798064 : 4.16987783398437 : JumpStart); (5.67837148464731 : 4.16987783398437 : JumpEnd); (6.04166666666667 : 4.16987783398437 : JumpStart); (6.33333333333333 : 4.16987783398437 : JumpEnd); (6.5 : 4.16987783398437)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/fmisdbDataContext/MstArticle/MstArticle_MstArticlePet" />
-      <nodes>
-        <classShapeMoniker Id="ae543eb0-ce95-4a36-93b2-ff5eb870430a" />
-        <classShapeMoniker Id="69ef8a67-e052-4934-a6f2-54f7298bcafa" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(2.5 : 2.56132890429688); (3.4375 : 2.56132890429688); (3.4375 : 0.4375); (5.41301282051282 : 0.437499999999999 : JumpStart); (5.64583333333333 : 0.4375 : JumpEnd); (6.3125 : 0.4375); (6.3125 : 2.71799967447917); (7.5 : 2.71799967447917); (7.5 : 2.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.5 : 1.95476430799279); (2.91666666666667 : 1.95476430799279 : JumpStart); (3.20833333333333 : 1.95476430799279 : JumpEnd); (3.3125 : 1.95476430799279); (3.3125 : 0.4375); (5.35262820512821 : 0.437499999999999 : JumpStart); (5.58390925641026 : 0.4375 : JumpEnd); (6.3125 : 0.4375); (6.3125 : 2.71799967447917); (7.5 : 2.71799967447917); (7.5 : 2.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticlePet" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
         <classShapeMoniker Id="69ef8a67-e052-4934-a6f2-54f7298bcafa" />
       </nodes>
     </associationConnector>
-    <associationConnector edgePoints="[(2.5 : 1.54628845214844); (3.375 : 1.54628845214844); (3.375 : 0.375); (5.46130888491354 : 0.374999999999999 : JumpStart); (5.70833333333333 : 0.375 : JumpEnd); (6.25 : 0.375); (6.25 : 2.68674967447917); (6.968748 : 2.68674967447917); (6.968748 : 2.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+    <associationConnector edgePoints="[(2.5 : 2.59118542352764); (2.91666666666667 : 2.59118542352764 : JumpStart); (3.08333333333333 : 2.59118542352764 : JumpEnd); (3.25 : 2.59118542352764); (3.25 : 0.375); (5.31025641025641 : 0.374999999999999 : JumpStart); (5.64640925641026 : 0.375 : JumpEnd); (6.25 : 0.375); (6.25 : 2.78049967447917); (6.968748 : 2.78049967447917); (6.968748 : 2.875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
       <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticlePet1" />
       <nodes>
         <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
         <classShapeMoniker Id="69ef8a67-e052-4934-a6f2-54f7298bcafa" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" absoluteBounds="3.375, 0.5, 2, 8.1168440755208326">
+      <DataClassMoniker Name="/fmisdbDataContext/MstArticle" />
+      <nestedChildShapes>
+        <elementListCompartment Id="db404abe-afef-47b9-a780-86e0698dbf47" absoluteBounds="3.39, 0.96, 1.9700000000000002, 7.556844075520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.375 : 4.44875325520833); (5.4521585410166 : 4.44875325520833 : JumpStart); (5.61882520768327 : 4.44875325520833 : JumpEnd); (5.66666666666667 : 4.44875325520833 : JumpStart); (5.95833333333333 : 4.44875325520833 : JumpEnd); (6.25 : 4.44875325520833); (6.25 : 6.4295068359375); (8.22916666666667 : 6.4295068359375 : JumpStart); (8.52083333333333 : 6.4295068359375 : JumpEnd); (8.625 : 6.4295068359375); (8.625 : 7.48240397135417); (9.79166666666667 : 7.48240397135417 : JumpStart); (9.95833333333333 : 7.48240397135417 : JumpEnd); (10.3229186666667 : 7.48240397135417 : JumpStart); (10.4895853333333 : 7.48240397135417 : JumpEnd); (11.0416666666667 : 7.48240397135417 : JumpStart); (11.2083333333333 : 7.48240397135417 : JumpEnd); (17.25 : 7.48240397135417); (17.25 : 6.07859537760417)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstArticle/MstArticle_MstArticleUnit" />
+      <nodes>
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+        <classShapeMoniker Id="8e4d7643-2d5b-418a-9945-15864296cf95" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.375 : 7.55842203776042); (5.54166666666667 : 7.55842203776042 : JumpStart); (5.70833333333333 : 7.55842203776042 : JumpEnd); (5.85416666666667 : 7.55842203776042 : JumpStart); (6.20833333333333 : 7.55842203776042 : JumpEnd); (6.25 : 7.55842203776042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstArticle/MstArticle_MstArticleInventory" />
+      <nodes>
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+        <classShapeMoniker Id="f7102d6b-eb43-40fe-8d75-4d07c0b07c07" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.375 : 3.63062662760417); (5.52971303602696 : 3.63062662760417 : JumpStart); (5.95833333333333 : 3.63062662760417 : JumpEnd); (6.5 : 3.63062662760417)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstArticle/MstArticle_MstArticlePet" />
+      <nodes>
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+        <classShapeMoniker Id="69ef8a67-e052-4934-a6f2-54f7298bcafa" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(18.2003836153846 : 0.5); (17.1896143846154 : -1); (6.32576923076923 : -1); (5.30884615384615 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(18.1757682307692 : 0.5); (17.1665374615385 : -0.75); (6.35346153846154 : -0.75); (5.34115384615385 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle1" />
+      <nodes>
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(18.1511528461538 : 0.5); (17.1511528461538 : -0.5); (8.02402331467137 : -0.500000000000001 : JumpStart); (7.8573566480047 : -0.5 : JumpEnd); (6.37346153846154 : -0.5); (5.37346153846154 : 0.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle2" />
+      <nodes>
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(18.1265374615385 : 0.5); (17.3765374615385 : -0.25); (8.22001866196283 : -0.250000000000001 : JumpStart); (7.95051182051282 : -0.25 : JumpEnd); (6.15576823076923 : -0.25); (5.375 : 0.530768230769231)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle3" />
+      <nodes>
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(18.125 : 0.524615384615384); (17.6003846153846 : 0); (8.41601400925429 : -7.65617573753255E-16 : JumpStart); (8.20051182051282 : 1.31952674797715E-17 : JumpEnd); (5.93807592307692 : 0); (5.375 : 0.563075923076923)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstArticle4" />
+      <nodes>
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.75 : 0.507032824175824); (8.69049392441573 : 0.55384855047319 : JumpStart); (8.55950607558427 : 0.656901746621032 : JumpEnd); (8.36172976923077 : 0.8125); (6.39583333333333 : 0.812499999999999 : JumpStart); (6.16666666666667 : 0.8125 : JumpEnd); (5.88019130769231 : 0.8125); (5.375 : 6.14179085286458)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstArticleGroup/MstArticleGroup_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="8da19f9b-cb27-4c90-8201-16420860e2bd" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.375 : 1.64284799108574); (6.33333333333333 : 1.64284799108574 : JumpStart); (6.16666666666667 : 1.64284799108574 : JumpEnd); (5.88481161915505 : 1.64284799108574 : JumpStart); (5.71814495248838 : 1.64284799108574 : JumpEnd); (5.375 : 1.64284799108574)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstArticleType/MstArticleType_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="7bff4c67-296b-47ac-a7c3-303000edb3ca" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.375 : 4.93069827669271); (11.3333333333333 : 4.93069827669271 : JumpStart); (11.1666666666667 : 4.93069827669271 : JumpEnd); (11.125 : 4.93069827669271); (11.125 : 7.73240397135417); (10.4895853333333 : 7.73240397135417 : JumpStart); (10.3229186666667 : 7.73240397135417 : JumpEnd); (8.61458333333333 : 7.73240397135417 : JumpStart); (8.44791666666667 : 7.73240397135417 : JumpEnd); (8.375 : 7.73240397135417); (8.375 : 6.1170068359375); (6.39583333333333 : 6.1170068359375 : JumpStart); (6.16666666666667 : 6.1170068359375 : JumpEnd); (5.95833333333333 : 6.1170068359375 : JumpStart); (5.66666666666667 : 6.1170068359375 : JumpEnd); (5.625 : 6.1170068359375); (5.625 : 9.24184407552083); (4.375 : 9.24184407552083); (4.375 : 8.61684407552083)]" fixedFrom="Algorithm" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstTerm/MstTerm_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="022375b6-3206-434c-9798-c196a2279a73" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.5 : 1.28709569245793); (2.91666666666667 : 1.28709569245793 : JumpStart); (3.33333333333333 : 1.28709569245793 : JumpEnd); (3.375 : 1.28709569245793)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.5 : 2.94064398129507); (3.375 : 2.94064398129507)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstArticle1" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="9db6bc44-eded-46d9-9fd0-0e9b152f6620" absoluteBounds="14, 4.25, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/fmisdbDataContext/MstUnit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b18fde84-eac8-495b-b31b-779473db1c5b" absoluteBounds="14.015, 4.71, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(16 : 5.28929768880208); (16.25 : 5.28929768880208)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUnit/MstUnit_MstArticleUnit" />
+      <nodes>
+        <classShapeMoniker Id="9db6bc44-eded-46d9-9fd0-0e9b152f6620" />
+        <classShapeMoniker Id="8e4d7643-2d5b-418a-9945-15864296cf95" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(15 : 4.25); (15 : 4); (9.95833333333333 : 4 : JumpStart); (9.79166666666667 : 4 : JumpEnd); (9.42708133333333 : 4 : JumpStart); (9.26041466666667 : 4 : JumpEnd); (8.75 : 4); (8.75 : 6.2420068359375); (8.45833333333333 : 6.2420068359375 : JumpStart); (8.29166666666667 : 6.2420068359375 : JumpEnd); (6.39583333333333 : 6.2420068359375 : JumpStart); (6.16666666666667 : 6.2420068359375 : JumpEnd); (5.75 : 6.2420068359375); (5.75 : 3.37129387950721); (5.72096320803339 : 3.37129387950721 : JumpStart); (5.55429654136673 : 3.37129387950721 : JumpEnd); (5.375 : 3.37129387950721)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUnit/MstUnit_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="9db6bc44-eded-46d9-9fd0-0e9b152f6620" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(0.968748 : 3.1651025390625); (0.968748 : 3.4776025390625); (2.79166666666667 : 3.4776025390625 : JumpStart); (3.08333333333333 : 3.4776025390625 : JumpEnd); (3.25 : 3.4776025390625); (3.25 : 8.74184407552083); (4.29166666666667 : 8.74184407552083 : JumpStart); (4.45833333333333 : 8.74184407552083 : JumpEnd); (5.54166666666667 : 8.74184407552083 : JumpStart); (5.70833333333333 : 8.74184407552083 : JumpEnd); (5.85416666666667 : 8.74184407552083 : JumpStart); (6.02083333333333 : 8.74184407552083 : JumpEnd); (6.0625 : 8.74184407552083); (6.0625 : 6.2420068359375); (6.16666666666667 : 6.2420068359375 : JumpStart); (6.39583333333333 : 6.2420068359375 : JumpEnd); (8.29166666666667 : 6.2420068359375 : JumpStart); (8.45833333333333 : 6.2420068359375 : JumpEnd); (8.78125 : 6.2420068359375); (8.78125 : 4.125); (9.26041466666667 : 4.125 : JumpStart); (9.42708133333333 : 4.125 : JumpEnd); (9.79166666666667 : 4.125 : JumpStart); (9.95833333333333 : 4.125 : JumpEnd); (13.625 : 4.125); (13.625 : 5.32774983723958); (14 : 5.32774983723958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstUnit" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="9db6bc44-eded-46d9-9fd0-0e9b152f6620" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.296878 : 3.1651025390625); (2.296878 : 3.3526025390625); (3 : 3.3526025390625); (3 : 9.11684407552083); (4.29166666666667 : 9.11684407552083 : JumpStart); (4.45833333333333 : 9.11684407552083 : JumpEnd); (5.54166666666667 : 9.11684407552083 : JumpStart); (5.70833333333333 : 9.11684407552083 : JumpEnd); (5.9375 : 9.11684407552083); (5.9375 : 6.2420068359375); (6.16666666666667 : 6.2420068359375 : JumpStart); (6.39583333333333 : 6.2420068359375 : JumpEnd); (8.29166666666667 : 6.2420068359375 : JumpStart); (8.45833333333333 : 6.2420068359375 : JumpEnd); (8.71875 : 6.2420068359375); (8.71875 : 4.125); (9.26041466666667 : 4.125 : JumpStart); (9.42708133333333 : 4.125 : JumpEnd); (9.79166666666667 : 4.125 : JumpStart); (9.95833333333333 : 4.125 : JumpEnd); (13.75 : 4.125); (13.75 : 4.75762291861979); (14 : 4.75762291861979)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstUnit1" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="9db6bc44-eded-46d9-9fd0-0e9b152f6620" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" absoluteBounds="8.875, 4.5, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/fmisdbDataContext/MstTaxType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="976fc504-8136-49e7-87c7-25ca70155e76" absoluteBounds="8.89, 4.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(9.875 : 7.23240397135417); (9.875 : 7.60740397135417); (8.61458333333333 : 7.60740397135417 : JumpStart); (8.44791666666667 : 7.60740397135417 : JumpEnd); (8.4375 : 7.60740397135417); (8.4375 : 6.3045068359375); (8.39583333333333 : 6.3045068359375 : JumpStart); (8.22916666666667 : 6.3045068359375 : JumpEnd); (6.33333333333333 : 6.3045068359375 : JumpStart); (6.16666666666667 : 6.3045068359375 : JumpEnd); (5.875 : 6.3045068359375); (5.875 : 1.70304029877804); (5.375 : 1.70304029877804)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstTaxType/MstTaxType_MstArticle" />
+      <nodes>
+        <classShapeMoniker Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(9.343748 : 7.23240397135417); (9.343748 : 7.35740397135417); (8.70833333333333 : 7.35740397135417 : JumpStart); (8.35416666666667 : 7.35740397135417 : JumpEnd); (8.3125 : 7.35740397135417); (8.3125 : 6.1795068359375); (6.375 : 6.1795068359375); (6.375 : 5.31413254557292); (6.33333333333333 : 5.31413254557291 : JumpStart); (6.16666666666667 : 5.31413254557292 : JumpEnd); (5.95833333333333 : 5.31413254557291 : JumpStart); (5.66666666666667 : 5.31413254557292 : JumpEnd); (5.375 : 5.31413254557292)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstTaxType/MstTaxType_MstArticle1" />
+      <nodes>
+        <classShapeMoniker Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.406252 : 7.23240397135417); (10.406252 : 8.10740397135417); (8.53125 : 8.10740397135417); (8.53125 : 6.3670068359375); (8.45833333333333 : 6.3670068359375 : JumpStart); (8.22916666666667 : 6.3670068359375 : JumpEnd); (6.3125 : 6.3670068359375); (6.3125 : 3.58337396484375); (5.95833333333333 : 3.58337396484375 : JumpStart); (5.5341923626674 : 3.58337396484375 : JumpEnd); (5.375 : 3.58337396484375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstTaxType/MstTaxType_MstArticle2" />
+      <nodes>
+        <classShapeMoniker Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" />
+        <classShapeMoniker Id="438c4820-8467-48ea-ac57-c2e527b9c2a1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(19.4146421730769 : 3.23240397135417); (19.4146421730769 : 7.0088525390625); (17.3333333333333 : 7.0088525390625 : JumpStart); (17.1666666666667 : 7.0088525390625 : JumpEnd); (11.2083333333333 : 7.0088525390625 : JumpStart); (11.0416666666667 : 7.0088525390625 : JumpEnd); (10.875 : 7.0088525390625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccount/MstAccount_MstTaxType" />
+      <nodes>
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+        <classShapeMoniker Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.5 : 1.62093000022536); (2.91666666666667 : 1.62093000022536 : JumpStart); (3.08333333333333 : 1.62093000022536 : JumpEnd); (3.1875 : 1.62093000022536); (3.1875 : 0.3125); (5.35262820512821 : 0.312499999999999 : JumpStart); (5.70890925641026 : 0.3125 : JumpEnd); (8.49434152670194 : 0.312499999999999 : JumpStart); (8.67967848717949 : 0.3125 : JumpEnd); (8.6875 : 0.3125); (8.6875 : 3.87180826822917); (9.875 : 3.87180826822917); (9.875 : 4.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstTaxType" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.5 : 2.27297486576022); (2.91666666666667 : 2.27297486576022 : JumpStart); (3.08333333333333 : 2.27297486576022 : JumpEnd); (3.125 : 2.27297486576022); (3.125 : 0.25); (5.395 : 0.249999999999999 : JumpStart); (5.77140925641026 : 0.25 : JumpEnd); (8.44534268987908 : 0.249999999999999 : JumpStart); (8.61717848717949 : 0.25 : JumpEnd); (8.625 : 0.25); (8.625 : 3.87180826822917); (9.343748 : 3.87180826822917); (9.343748 : 4.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstTaxType1" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="62a8bac1-4b62-4b62-9a43-14e832ac1530" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="a2b1d9fb-a9d9-4764-b926-eb74e9396e73" absoluteBounds="11.25, 0.625, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/fmisdbDataContext/MstAccountType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0856c94c-7d8f-4da7-a786-d04d66f8fac5" absoluteBounds="11.265, 1.085, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(13.25 : 3.1338525390625); (18.125 : 3.1338525390625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccountType/MstAccountType_MstAccount" />
+      <nodes>
+        <classShapeMoniker Id="a2b1d9fb-a9d9-4764-b926-eb74e9396e73" />
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.5 : 0.984508884690505); (3.0625 : 0.984508884690505); (3.0625 : 0.0625); (5.52211538461539 : 0.0624999999999985 : JumpStart); (5.95890925641026 : 0.0625 : JumpEnd); (8.26301182051282 : 0.0624999999999993 : JumpStart); (8.46501284607715 : 0.0625 : JumpEnd); (12.25 : 0.0625); (12.25 : 0.625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccountType" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="a2b1d9fb-a9d9-4764-b926-eb74e9396e73" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.5 : 2.76591470241136); (3 : 2.76591470241136); (3 : 0.46875); (3.04166666666667 : 0.468749999999999 : JumpStart); (3.33333333333333 : 0.46875 : JumpEnd); (5.3536848974359 : 0.468749999999999 : JumpStart); (5.55265925641026 : 0.46875 : JumpEnd); (6.16666666666667 : 0.468749999999999 : JumpStart); (6.33333333333333 : 0.46875 : JumpEnd); (8.54166666666667 : 0.468749999999999 : JumpStart); (8.77083333333333 : 0.46875 : JumpEnd); (11.718748 : 0.46875); (11.718748 : 0.625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccountType1" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="a2b1d9fb-a9d9-4764-b926-eb74e9396e73" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="e8359d24-4252-4b97-8535-d9942b6293b8" absoluteBounds="13.75, 0.625, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/fmisdbDataContext/MstAccountCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bbaf3ded-007e-4843-8277-9964e7e97fee" absoluteBounds="13.765, 1.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(13.75 : 1.79890055338542); (13.6770833333333 : 1.79890055338542 : JumpStart); (13.5104166666667 : 1.79890055338542 : JumpEnd); (13.25 : 1.79890055338542)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccountCategory/MstAccountCategory_MstAccountType" />
+      <nodes>
+        <classShapeMoniker Id="e8359d24-4252-4b97-8535-d9942b6293b8" />
+        <classShapeMoniker Id="a2b1d9fb-a9d9-4764-b926-eb74e9396e73" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.45413261538462 : 0.625); (1.45413261538462 : 0.40625); (2.13327674358974 : 0.406249999999999 : JumpStart); (2.29994341025641 : 0.40625 : JumpEnd); (2.6061858974359 : 0.406249999999999 : JumpStart); (2.82054387179487 : 0.40625 : JumpEnd); (2.97916666666667 : 0.406249999999999 : JumpStart); (3.27083333333333 : 0.40625 : JumpEnd); (5.28907051282051 : 0.406249999999999 : JumpStart); (5.61515925641026 : 0.40625 : JumpEnd); (8.54166666666667 : 0.406249999999999 : JumpStart); (8.77342848717949 : 0.40625 : JumpEnd); (12.1666666666667 : 0.406249999999999 : JumpStart); (12.3333333333333 : 0.40625 : JumpEnd); (13.65625 : 0.40625); (13.65625 : 1.18069827669271); (13.75 : 1.18069827669271)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccountCategory" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="e8359d24-4252-4b97-8535-d9942b6293b8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.96245092307692 : 0.625); (1.96245092307692 : 0.34375); (2.13327674358974 : 0.343749999999999 : JumpStart); (2.29994341025641 : 0.34375 : JumpEnd); (2.54166666666667 : 0.343749999999999 : JumpStart); (2.88304387179487 : 0.34375 : JumpEnd); (2.97916666666667 : 0.343749999999999 : JumpStart); (3.20833333333333 : 0.34375 : JumpEnd); (5.33144230769231 : 0.343749999999999 : JumpStart); (5.67765925641026 : 0.34375 : JumpEnd); (8.51884094511338 : 0.343749999999999 : JumpStart); (8.71092848717949 : 0.34375 : JumpEnd); (12.1666666666667 : 0.343749999999999 : JumpStart); (12.3333333333333 : 0.34375 : JumpEnd); (13.59375 : 0.34375); (13.59375 : 2.41710283007813); (13.75 : 2.41710283007813)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccountCategory1" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="e8359d24-4252-4b97-8535-d9942b6293b8" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="e71ca0b8-0a2c-4783-825f-061f07b03b80" absoluteBounds="16, 0.625, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/fmisdbDataContext/MstAccountCashFlow" />
+      <nestedChildShapes>
+        <elementListCompartment Id="16e6bac7-9e61-4987-89b5-744c624fef11" absoluteBounds="16.015, 1.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(18 : 1.79890055338542); (18.125 : 1.79890055338542)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstAccountCashFlow/MstAccountCashFlow_MstAccount" />
+      <nodes>
+        <classShapeMoniker Id="e71ca0b8-0a2c-4783-825f-061f07b03b80" />
+        <classShapeMoniker Id="eaa945e2-be52-43c3-a226-422249eaee21" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(0.945814307692308 : 0.625); (0.945814307692308 : 0.28125); (2.54166666666667 : 0.281249999999999 : JumpStart); (2.94554387179487 : 0.28125 : JumpEnd); (2.97916666666667 : 0.281249999999999 : JumpStart); (3.14583333333333 : 0.28125 : JumpEnd); (5.3738141025641 : 0.281249999999999 : JumpStart); (5.74015925641026 : 0.28125 : JumpEnd); (8.46984210829051 : 0.281249999999999 : JumpStart); (8.64842848717949 : 0.28125 : JumpEnd); (12.1666666666667 : 0.281249999999999 : JumpStart); (12.3333333333333 : 0.28125 : JumpEnd); (15.90625 : 0.28125); (15.90625 : 1.79890055338542); (16 : 1.79890055338542)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccountCashFlow" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="e71ca0b8-0a2c-4783-825f-061f07b03b80" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.21661007692308 : 0.625); (2.21661007692308 : 0.21875); (2.54166666666667 : 0.218749999999999 : JumpStart); (2.83333333333333 : 0.21875 : JumpEnd); (2.84137720512821 : 0.218749999999999 : JumpStart); (3.14583333333333 : 0.21875 : JumpEnd); (5.4161858974359 : 0.218749999999999 : JumpStart); (5.80265925641026 : 0.21875 : JumpEnd); (8.41926182051282 : 0.218749999999999 : JumpStart); (8.58750993813431 : 0.21875 : JumpEnd); (12.1666666666667 : 0.218749999999999 : JumpStart); (12.3333333333333 : 0.21875 : JumpEnd); (15.90625 : 0.21875); (15.90625 : 1.18069827669271); (16 : 1.18069827669271)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/fmisdbDataContext/MstUser/MstUser_MstAccountCashFlow1" />
+      <nodes>
+        <classShapeMoniker Id="1bf1409b-6055-4656-95fa-31dec287e804" />
+        <classShapeMoniker Id="e71ca0b8-0a2c-4783-825f-061f07b03b80" />
       </nodes>
     </associationConnector>
   </nestedChildShapes>

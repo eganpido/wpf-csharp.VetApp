@@ -1,0 +1,202 @@
+﻿<UserControl x:Class="WPF.VetApp.Views.MstAccountListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WPF.VetApp.Views"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border Background="WhiteSmoke">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="600"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--#region  Title-->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Account List"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region  Search Bar-->
+            <StackPanel Grid.Column="0">
+                <TextBox x:Name="txtSearch"
+                         Style="{StaticResource SearchBarStyle}"
+                         Margin="5 45 5 0"
+                         Height="35"
+                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="0">
+                <Image Style="{StaticResource IconSearchStyle}"
+                       Margin="10 50 5 5"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region Datagrid Account List-->
+            <Grid x:Name="dgAccountListContainer" Grid.Column="0">
+                <DataGrid Style="{StaticResource DatagridStyle}"
+                          Margin="5,85,5,64.6" x:Name="dgAccountList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding AccountModel.Accounts}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Binding="{Binding Path=Id}"
+                                            Visibility="Hidden"/>
+                        <DataGridTextColumn Header="Code"
+                                            IsReadOnly="True"
+                                            Width="120"
+                                            Binding="{Binding Path=AccountCode}"/>
+                        <DataGridTextColumn Header="Account"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=Account}"/>
+                        <DataGridCheckBoxColumn Header="Saved"
+                                            IsReadOnly="True"
+                                            Width="50"
+                                            Binding="{Binding Path=IsLocked}"/>
+                        <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="30"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonEditDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnEdit_Click"/>
+                                        <Button x:Name="btnDelete"
+                                                Cursor="Hand"
+                                                Style="{StaticResource ButtonDeleteDGStyle}"
+                                                Grid.Column="1"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click= "btnDelete_Click"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </DataGrid>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region  Add Item-->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Item Details-->
+            <Grid Grid.Column="1" Margin="0 30 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="7*"/>
+                    <ColumnDefinition Width="13*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="150"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <!--#region Customer Details-->
+                <Grid Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,0.4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Margin="10 5 5 5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0"
+                                   Text="Code : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="Account : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="Account Type : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="Account Cash Flow : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Grid Grid.Column="1" Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock  Grid.Row="0"
+                                    Text="{Binding Path=AccountModel.SelectedAccount.AccountCode, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.Account, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.AccountType, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.AccountCashFlow, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+                <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Add Account"
+                            Width="120"
+                            Height="40"
+                            Margin="0 60 10 10"
+                            x:Name="btnAdd"
+                            Command="{Binding AddCommand}"
+                            Click="btnAdd_Click"/>
+                </StackPanel>
+            </Grid>
+            <!--#endregion-->
+        </Grid>
+    </Border>
+</UserControl>

@@ -80,14 +80,28 @@
                         </MenuItem>
                         <!--#endregion-->
 
-                        <!--#region Pet Sub Menu Button-->
-                        <MenuItem Header="Pet Record"
-                              Template="{StaticResource Item_Template}">
+                        <!--#region Item Sub Menu Button-->
+                        <MenuItem Header="Item"
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemItem"
+                                  Click="menuItemItem_Click">
                             <MenuItem.Icon>
-                                <Image Source="/Images/PetSubMenu.png" />
+                                <Image Source="/Images/ItemSubMenu.png" />
                             </MenuItem.Icon>
                         </MenuItem>
                         <!--#endregion-->
+
+                        <!--#region System Tables Sub Menu Button-->
+                        <MenuItem Header="System Tables"
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemSystemTables"
+                                  Click="menuItemSystemTables_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/SystemTablesSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
 
                     </MenuItem>
                     <!--#endregion-->
@@ -226,6 +240,8 @@
         <Grid Grid.Column="1">
             <local:HomeView x:Name="homeView"/>
             <local:MstCustomerListView x:Name="customerView"/>
+            <local:MstItemListView x:Name="itemView"/>
+            <local:SysSystemTablesView x:Name="systemTablesView"/>
         </Grid>
         <!--#endregion-->
         
