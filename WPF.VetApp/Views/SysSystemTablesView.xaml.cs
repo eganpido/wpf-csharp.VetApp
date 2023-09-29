@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
@@ -23,6 +24,7 @@ namespace WPF.VetApp.Views
         public SysSystemTablesView()
         {
             InitializeComponent();
+            DataContext = new SysSystemTablesViewModel();
             SetActiveUserControl(accountView);
             SetBackGroundColor(accountView);
         }
@@ -74,6 +76,51 @@ namespace WPF.VetApp.Views
         {
             SetActiveUserControl(accountTypeView);
             SetBackGroundColor(accountTypeView);
+        }
+
+        private void btnAccountCashFlow_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnAccountCategory_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnDiscount_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnArticleGroup_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnArticleType_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnPayType_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnUnit_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnTaxType_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnTerm_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

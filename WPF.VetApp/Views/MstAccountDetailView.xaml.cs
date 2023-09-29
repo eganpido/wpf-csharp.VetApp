@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
@@ -22,6 +23,8 @@ namespace WPF.VetApp.Views
         public MstAccountDetailView(int id)
         {
             InitializeComponent();
+            DataContext = new MstAccountDetailViewModel(id);
+            txtAccountCode.Focus();
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)

@@ -116,6 +116,7 @@
     <Compile Include="ViewModels\MstItemViewModel.cs" />
     <Compile Include="ViewModels\SysLoginViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
+    <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
     <Compile Include="Views\HomeView.xaml.cs">
       <DependentUpon>HomeView.xaml</DependentUpon>
