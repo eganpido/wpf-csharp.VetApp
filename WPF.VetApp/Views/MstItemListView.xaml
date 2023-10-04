@@ -29,7 +29,8 @@
                          Style="{StaticResource SearchBarStyle}"
                          Margin="5 45 5 0"
                          Height="35"
-                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"/>
+                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                         GotFocus="txtSearch_GotFocus"/>
             </StackPanel>
             <StackPanel Grid.Column="0">
                 <Image Style="{StaticResource IconSearchStyle}"
@@ -144,7 +145,7 @@
             <!--#region Item Details-->
             <Grid Grid.Column="1" Margin="0 80 0 0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="400"/>
+                    <RowDefinition Height="500"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <!--#region Customer Details-->
@@ -155,6 +156,10 @@
                     </Grid.ColumnDefinitions>
                     <Grid Grid.Column="0" Margin="10 5 5 5">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
@@ -234,9 +239,33 @@
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="13"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="14"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="15"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="16"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
                     </Grid>
                     <Grid Grid.Column="1" Margin="5">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
@@ -303,21 +332,40 @@
                                    Text="{Binding Path=ArticleModel.SelectedArticle.OnhandQty, Mode=OneWay}"
                                    FontSize="13"
                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="13"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.CreatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="14"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.CreatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="15"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.UpdatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="16"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.UpdatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
                     </Grid>
                 </Grid>
-                <StackPanel Grid.Row="1" Orientation="Horizontal"
+            </Grid>
+            <!--#endregion-->
+            
+            <!--#region Add Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                <Button Style="{StaticResource ButtonDefaultStyle}"
                             Content="Add Item"
                             Width="120"
                             Height="40"
-                            Margin="0 60 15 18"
+                            Margin="0 0 0 15"
                             x:Name="btnAdd"
                             Command="{Binding AddCommand}"
                             Click="btnAdd_Click"/>
-                </StackPanel>
-            </Grid>
+            </StackPanel>
             <!--#endregion-->
         </Grid>
     </Border>

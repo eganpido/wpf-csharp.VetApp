@@ -10,7 +10,8 @@
         WindowStyle="None"
         Background="{x:Null}"
         WindowStartupLocation="CenterScreen"
-        MouseDown="Window_MouseDown">
+        MouseDown="Window_MouseDown"
+        Loaded="Window_Loaded">
     <Border CornerRadius="5"
             Background="WhiteSmoke"
             BorderBrush="#046767"
@@ -83,18 +84,39 @@
                                  Width="350"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.Article, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtName_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="10 190 10 10">
+                                Margin="10 190 10 10"
+                                HorizontalAlignment="Left">
                         <TextBlock Text="Category"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtCategory"
-                                 Style="{StaticResource TextboxDefaultStyle}"
-                                 Width="350"
-                                 Height="30"
-                                 Text="{Binding Path=ArticleModel.Category, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                   FontFamily="Segoe UI"
+                                   Padding="0 0 0 2"/>
+                        <Border CornerRadius="5"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                Background="WhiteSmoke"
+                                Width="350">
+                            <ComboBox Width="342"
+                                      Height="30"
+                                      ItemsSource="{Binding Path=ArticleModel.Categories}"
+                                      DisplayMemberPath="Category"   
+                                      SelectedValuePath="Category"
+                                      SelectedValue="{Binding ArticleModel.Category, Mode=TwoWay}"
+                                      FontSize="12"
+                                      VerticalContentAlignment="Center"
+                                      FontFamily="Segoe UI"
+                                      FontWeight="Regular"
+                                      x:Name="cbCategory"
+                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
+                                      Opacity="0.6" 
+                                      IsEditable="True" 
+                                      BorderBrush="Transparent"
+                                      BorderThickness="0"
+                                      IsEnabled="{Binding Path=EnableInputs}">
+                            </ComboBox>
+                        </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 250 10 10">
@@ -105,7 +127,8 @@
                                  Width="100"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.Cost, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtCost_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="120 250 10 10">
@@ -116,7 +139,8 @@
                                  Width="100"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.Price, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtPrice_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="230 250 10 10">
@@ -124,8 +148,8 @@
                                    FontFamily="Segoe UI"
                                    Margin="5 0 0 0"/>
                         <CheckBox x:Name="checkIsInventory"
-                                 Width="50"
-                                 Height="30"
+                                 Width="Auto"
+                                 Height="Auto"
                                  HorizontalAlignment="Left"
                                  Margin="20 10 0 0"
                                  IsChecked="{Binding Path=ArticleModel.IsInventory, Mode=TwoWay}"
@@ -140,7 +164,8 @@
                                  Width="350"
                                  Height="150"
                                  Text="{Binding Path=ArticleModel.Particulars, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtParticulars_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="380 10 10 10"
@@ -329,7 +354,8 @@
                             Margin="5"
                             x:Name="btnEdit"
                             IsEnabled="{Binding Path=CanEdit}"
-                            Command="{Binding EditCommand}"/>
+                            Command="{Binding EditCommand}"
+                            Click="btnEdit_Click"/>
                     <Button Content="Save"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"

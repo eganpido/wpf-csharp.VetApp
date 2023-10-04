@@ -207,9 +207,22 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("AccountTypes");
 			}
 		}
+		private ObservableCollection<MstAccountCategoryModel> accountCategories;
+		public ObservableCollection<MstAccountCategoryModel> AccountCategories
+		{
+			get
+			{
+				return accountCategories;
+			}
+			set
+			{
+				accountCategories = value;
+				OnPropertyChanged("AccountCategories");
+			}
+		}
 		private void AccountTypeModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 		{
-			OnPropertyChanged("Accounts");
+			OnPropertyChanged("AccountTypes");
 		}
 	}
 }

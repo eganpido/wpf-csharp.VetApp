@@ -1,0 +1,215 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstAccountCashFlowDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        public int _id;
+        private MstAccountCashFlowRepository accountCashFlowRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstAccountCashFlowModel AccountCashFlowModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        public MstAccountCashFlowDetailViewModel(int id)
+        {
+            _id = id;
+            accountCashFlowRepository = new MstAccountCashFlowRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            AccountCashFlowModel = new MstAccountCashFlowModel();
+            if (_id != 0)
+            {
+                GetAccountCashFlow(_id);
+            }
+            LockControls();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetAccountCashFlow(int id)
+        {
+            var edit = accountCashFlowRepository.Get(id);
+            AccountCashFlowModel = new MstAccountCashFlowModel();
+            AccountCashFlowModel.Id = edit.Id;
+            AccountCashFlowModel.AccountCashFlowCode = edit.AccountCashFlowCode;
+            AccountCashFlowModel.AccountCashFlow = edit.AccountCashFlow;
+            AccountCashFlowModel.IsLocked = edit.IsLocked;
+            AccountCashFlowModel.CreatedById = edit.CreatedById;
+            AccountCashFlowModel.CreatedByUsername = edit.CreatedByUsername;
+            AccountCashFlowModel.CreatedDateTime = edit.CreatedDateTime;
+            AccountCashFlowModel.UpdatedById = edit.UpdatedById;
+            AccountCashFlowModel.UpdatedByUsername = edit.UpdatedByUsername;
+            AccountCashFlowModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void LockControls()
+        {
+            if (AccountCashFlowModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            AccountCashFlowModel.IsLocked = false;
+            AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            accountCashFlowRepository.UpdateIsLocked(AccountCashFlowModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (AccountCashFlowModel.AccountCashFlowCode != null
+                  && AccountCashFlowModel.AccountCashFlow != null)
+                {
+                    AccountCashFlowModel.IsLocked = true;
+                    AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    accountCashFlowRepository.UpdateRecord(AccountCashFlowModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (AccountCashFlowModel.AccountCashFlowCode != null
+                  && AccountCashFlowModel.AccountCashFlow != null)
+                {
+                    AccountCashFlowModel.IsLocked = true;
+                    AccountCashFlowModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    AccountCashFlowModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    AccountCashFlowModel.CreatedDateTime = DateTime.Now;
+                    AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    accountCashFlowRepository.AddRecord(AccountCashFlowModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + AccountCashFlowModel.CreatedByUsername + "  " + AccountCashFlowModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + AccountCashFlowModel.UpdatedByUsername + "  " + AccountCashFlowModel.UpdatedDateTime;
+        }
+    }
+}

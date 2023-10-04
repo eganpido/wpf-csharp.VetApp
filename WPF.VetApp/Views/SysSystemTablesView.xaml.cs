@@ -32,6 +32,7 @@ namespace WPF.VetApp.Views
         {
             accountView.Visibility = Visibility.Collapsed;
             accountTypeView.Visibility = Visibility.Collapsed;
+            accountCashFlowView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -43,12 +44,14 @@ namespace WPF.VetApp.Views
                 {
                     BrushConverter bc = new BrushConverter();
                     btnAccount.Background = (Brush)bc.ConvertFrom("#DC143C");
+                    btnAccount.Height = 37;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
                 btnAccount.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                btnAccount.Height = 40;
             }
 
             if (control.Name == "accountTypeView")
@@ -57,12 +60,30 @@ namespace WPF.VetApp.Views
                 {
                     BrushConverter bc = new BrushConverter();
                     btnAccountType.Background = (Brush)bc.ConvertFrom("#DC143C");
+                    btnAccountType.Height = 37;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
                 btnAccountType.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                btnAccountType.Height = 40;
+            }
+
+            if (control.Name == "accountCashFlowView")
+            {
+                if (control.Visibility == Visibility.Visible)
+                {
+                    BrushConverter bc = new BrushConverter();
+                    btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#DC143C");
+                    btnAccountCashFlow.Height = 37;
+                }
+            }
+            else
+            {
+                BrushConverter bc = new BrushConverter();
+                btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                btnAccountCashFlow.Height = 40;
             }
         }
 
@@ -80,7 +101,8 @@ namespace WPF.VetApp.Views
 
         private void btnAccountCashFlow_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(accountCashFlowView);
+            SetBackGroundColor(accountCashFlowView);
         }
 
         private void btnAccountCategory_Click(object sender, RoutedEventArgs e)

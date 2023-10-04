@@ -196,6 +196,23 @@ namespace WPF.VetApp.DataAccess
 
 			return records.ToList();
 		}
+		public List<MstArticleCategoryModel> GetCategories()
+        {
+			var record = from d in db.MstArticles
+						 where d.IsLocked == true
+						 && d.ArticleTypeId == 1
+						 group d by new
+						 {
+							 d.Category
+						 }
+						 into g
+						 select new MstArticleCategoryModel
+						 {
+							 Category = g.Key.Category
+						 };
+						
+			return record.ToList();
+        }
 		public void AddRecord(MstArticleModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();

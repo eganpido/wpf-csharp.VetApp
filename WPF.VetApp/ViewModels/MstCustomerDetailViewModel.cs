@@ -17,7 +17,6 @@ namespace WPF.VetApp.ViewModels
         private ICommand saveCommand;
         private MstCustomerRepository _repository;
         private MstArticleGroupRepository articleGrouprepository;
-        private MstAccountRepository accountrepository;
         private MstTermRepository termrepository;
         private SysCurrentRepository syscurrentrepository;
         public MstArticleModel ArticleModel { get; set; }
@@ -113,7 +112,6 @@ namespace WPF.VetApp.ViewModels
             _id = id;
             _repository = new MstCustomerRepository();
             articleGrouprepository = new MstArticleGroupRepository();
-            accountrepository = new MstAccountRepository();
             termrepository = new MstTermRepository();
             syscurrentrepository = new SysCurrentRepository();
             ArticleModel = new MstArticleModel();
@@ -124,6 +122,13 @@ namespace WPF.VetApp.ViewModels
             else
             {
                 ArticleModel.ArticleCode = _repository.CustomerCode();
+                ArticleModel.ManualArticleCode = _repository.CustomerCode();
+                ArticleModel.Article = "NA";
+                ArticleModel.Address = "NA";
+                ArticleModel.ContactNumber = "NA";
+                ArticleModel.ContactPerson = "NA";
+                ArticleModel.TaxNumber = "NA";
+                ArticleModel.Particulars = "NA";
             }
             SetDropdown();
             LockControls();

@@ -97,6 +97,7 @@
     <Compile Include="Models\MstAccountCategoryModel.cs" />
     <Compile Include="Models\MstAccountModel.cs" />
     <Compile Include="Models\MstAccountTypeModel.cs" />
+    <Compile Include="Models\MstArticleCategoryModel.cs" />
     <Compile Include="Models\MstArticleGroupModel.cs" />
     <Compile Include="Models\MstArticleModel.cs" />
     <Compile Include="Models\MstArticlePetModel.cs" />
@@ -107,7 +108,11 @@
     <Compile Include="Models\MstUnitModel.cs" />
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
+    <Compile Include="ViewModels\MstAccountCashFlowDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstAccountDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstAccountTypeDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstAccountTypeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerDetailViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerPetDetailViewModel.cs" />
@@ -121,11 +126,20 @@
     <Compile Include="Views\HomeView.xaml.cs">
       <DependentUpon>HomeView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\MstAccountCashFlowDetailView.xaml.cs">
+      <DependentUpon>MstAccountCashFlowDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountCashFlowListView.xaml.cs">
+      <DependentUpon>MstAccountCashFlowListView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\MstAccountDetailView.xaml.cs">
       <DependentUpon>MstAccountDetailView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstAccountListView.xaml.cs">
       <DependentUpon>MstAccountListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountTypeDetailView.xaml.cs">
+      <DependentUpon>MstAccountTypeDetailView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstAccountTypeListView.xaml.cs">
       <DependentUpon>MstAccountTypeListView.xaml</DependentUpon>
@@ -194,11 +208,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\MstAccountCashFlowDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstAccountCashFlowListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MstAccountDetailView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstAccountListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstAccountTypeDetailView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

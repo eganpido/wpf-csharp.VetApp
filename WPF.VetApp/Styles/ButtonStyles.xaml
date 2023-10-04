@@ -34,7 +34,7 @@
     <Style TargetType="{x:Type Button}" x:Key="ButtonPrintStyle">
         <Setter Property="Background" Value="#2E8B57" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontFamily" Value="./#Segoe UI" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
 
@@ -68,7 +68,7 @@
     <Style TargetType="{x:Type Button}" x:Key="ButtonDefaultStyle">
         <Setter Property="Background" Value="#008080" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontFamily" Value="./#Segoe UI" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
 
@@ -109,7 +109,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border CornerRadius="4" Background="{TemplateBinding Background}">
+                    <Border CornerRadius="4 4 0 0" Background="{TemplateBinding Background}">
                         <Grid>
                             <ContentPresenter x:Name="MyContentPresenter" Cursor="Hand" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0" />
                         </Grid>
@@ -140,7 +140,7 @@
     <Style TargetType="{x:Type Button}" x:Key="ButtonDeleteStyle">
         <Setter Property="Background" Value="#D2042D" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontFamily" Value="./#Segoe UI" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
 
@@ -230,7 +230,7 @@
     <Style TargetType="{x:Type Button}" x:Key="ButtonCloseStyle">
         <Setter Property="Background" Value="#D2042D" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="FontFamily" Value="./#Segoe UI" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
 

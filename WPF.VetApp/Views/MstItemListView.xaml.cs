@@ -38,5 +38,10 @@ namespace WPF.VetApp.Views
         {
             dgItemList.SelectedItem = null;
         }
+
+        private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
+        {
+            dgItemList.SelectedItem = null;
+        }
     }
 }

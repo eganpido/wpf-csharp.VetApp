@@ -121,7 +121,7 @@
                     <ColumnDefinition Width="13*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="150"/>
+                    <RowDefinition Height="250"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <!--#region Customer Details-->
@@ -136,9 +136,13 @@
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0"
-                                   Text="Code : "
+                                   Text="Account Code : "
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
@@ -157,9 +161,33 @@
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="6"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="7"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
                     </Grid>
                     <Grid Grid.Column="1" Margin="5">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
@@ -181,21 +209,40 @@
                                    Text="{Binding Path=AccountModel.SelectedAccount.AccountCashFlow, Mode=OneWay}"
                                    FontSize="13"
                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.CreatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.CreatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="6"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.UpdatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="7"
+                                   Text="{Binding Path=AccountModel.SelectedAccount.UpdatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
                     </Grid>
                 </Grid>
-                <StackPanel Grid.Row="1" Orientation="Horizontal"
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Add Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
                             HorizontalAlignment="Right"
-                            VerticalAlignment="Bottom" Grid.ColumnSpan="2">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultStyle}"
                             Content="Add Account"
                             Width="120"
                             Height="40"
-                            Margin="0 60 10 10"
+                            Margin="0 0 0 15"
                             x:Name="btnAdd"
                             Command="{Binding AddCommand}"
                             Click="btnAdd_Click"/>
-                </StackPanel>
-            </Grid>
+            </StackPanel>
             <!--#endregion-->
         </Grid>
     </Border>

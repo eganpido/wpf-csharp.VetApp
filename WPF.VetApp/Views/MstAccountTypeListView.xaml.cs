@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
@@ -23,6 +24,7 @@ namespace WPF.VetApp.Views
         public MstAccountTypeListView()
         {
             InitializeComponent();
+            DataContext = new MstAccountTypeViewModel();
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
@@ -37,6 +39,11 @@ namespace WPF.VetApp.Views
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            dgAccountTypeList.SelectedItem = null;
+        }
+
+        private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
         {
             dgAccountTypeList.SelectedItem = null;
         }

@@ -21,7 +21,7 @@ namespace WPF.VetApp.Models
 		private int updatedById;
 		private string updatedByUsername;
 		private DateTime updateDateTime;
-		private MstAccountCategoryModel selectedAccountCategory;
+		private MstAccountCashFlowModel selectedAccountCashFlow;
 
 		public int Id
 		{
@@ -143,16 +143,16 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
-		public MstAccountCategoryModel SelectedAccountCategory
+		public MstAccountCashFlowModel SelectedAccountCashFlow
 		{
 			get
 			{
-				return selectedAccountCategory;
+				return selectedAccountCashFlow;
 			}
 			set
 			{
-				selectedAccountCategory = value;
-				OnPropertyChanged("SelectedAccountCategory");
+				selectedAccountCashFlow = value;
+				OnPropertyChanged("SelectedAccountCashFlow");
 			}
 		}
 		private ObservableCollection<MstAccountCashFlowModel> accountCashFlows;

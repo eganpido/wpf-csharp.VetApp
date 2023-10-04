@@ -26,6 +26,7 @@ namespace WPF.VetApp.DataAccess
 							 AccountType = d.AccountType,
 							 AccountCategoryId = d.AccountCategoryId,
 							 AccountCategory = d.MstAccountCategory.AccountCategory,
+							 SubCategoryDescription = d.SubCategoryDescription,
 							 IsLocked = d.IsLocked,
 							 CreatedById = d.CreatedById,
 							 CreatedByUsername = d.MstUser.UserName,

@@ -754,6 +754,19 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Terms");
 			}
 		}
+		private ObservableCollection<MstArticleCategoryModel> categories;
+		public ObservableCollection<MstArticleCategoryModel> Categories
+		{
+			get
+			{
+				return categories;
+			}
+			set
+			{
+				categories = value;
+				OnPropertyChanged("Categories");
+			}
+		}
 		private void ArticleModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 		{
 			OnPropertyChanged("ArticleRecords");

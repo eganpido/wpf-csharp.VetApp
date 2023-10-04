@@ -148,18 +148,22 @@
             </StackPanel>
             <Grid Grid.Column="1" Margin="0 30 0 0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="325"/>
+                    <RowDefinition Height="390"/>
                     <RowDefinition Height="40"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <!--#region Customer Details-->
                 <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="150"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Grid Grid.Column="0" Margin="5">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
@@ -221,9 +225,33 @@
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="10"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="11"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="12"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="13"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
                     </Grid>
                     <Grid Grid.Column="1" Margin="5">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="*"/>
@@ -276,21 +304,23 @@
                                    Text="{Binding Path=ArticleModel.SelectedArticle.Particulars, Mode=OneWay}"
                                    FontSize="13"
                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="10"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.CreatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="11"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.CreatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="12"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.UpdatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="13"
+                                   Text="{Binding Path=ArticleModel.SelectedArticle.UpdatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
                     </Grid>
-                    <StackPanel Grid.Column="1" >
-                        <StackPanel Orientation="Horizontal">
-
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal">
-
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal">
-
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal">
-
-                        </StackPanel>
-                    </StackPanel>
                 </Grid>
                 <!--#endregion-->
 

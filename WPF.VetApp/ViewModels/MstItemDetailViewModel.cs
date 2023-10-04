@@ -42,7 +42,15 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
+                decimal cost = 0;
+                decimal price = 0;
                 ArticleModel.ArticleCode = itemRepository.ItemCode();
+                ArticleModel.ManualArticleCode = itemRepository.ItemCode();
+                ArticleModel.Article = "NA";
+                ArticleModel.IsInventory = false;
+                ArticleModel.Particulars = "NA";
+                ArticleModel.Cost = string.Format("{0:0.00}", cost);
+                ArticleModel.Price = string.Format("{0:0.00}", price);
             }
             SetDropdown();
             LockControls();
@@ -211,11 +219,20 @@ namespace WPF.VetApp.ViewModels
                 TaxType = data.TaxType
             }));
         }
+        public void GetCategoryList()
+        {
+            ArticleModel.Categories = new ObservableCollection<MstArticleCategoryModel>();
+            itemRepository.GetCategories().ForEach(data => ArticleModel.Categories.Add(new MstArticleCategoryModel()
+            {
+                Category = data.Category
+            }));
+        }
         public void SetDropdown()
         {
             GetArticleGroupList();
             GetUnitList();
             GetTaxTypeList();
+            GetCategoryList();
         }
         public void LockControls()
         {

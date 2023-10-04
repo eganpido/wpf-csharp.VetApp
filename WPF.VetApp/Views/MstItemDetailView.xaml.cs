@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         {
             InitializeComponent();
             DataContext = new MstItemDetailViewModel(id);
-            txtManualArticleCode.Focus();
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
@@ -36,6 +35,38 @@ namespace WPF.VetApp.Views
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            Keyboard.Focus(txtManualArticleCode);
+            txtManualArticleCode.SelectAll();
+        }
+
+        private void txtName_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtName.SelectAll();
+        }
+
+        private void txtCost_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtCost.SelectAll();
+        }
+
+        private void txtPrice_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtPrice.SelectAll();
+        }
+
+        private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtParticulars.SelectAll();
+        }
+
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        {
+            txtManualArticleCode.Focusable = true;
+            Keyboard.Focus(txtManualArticleCode);
         }
     }
 }

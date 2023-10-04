@@ -171,6 +171,7 @@
                   Margin="15 120 20 20">
                 <local:MstAccountListView x:Name="accountView"/>
                 <local:MstAccountTypeListView x:Name="accountTypeView"/>
+                <local:MstAccountCashFlowListView x:Name="accountCashFlowView"/>
             </Grid>
             <!--#endregion-->
             
