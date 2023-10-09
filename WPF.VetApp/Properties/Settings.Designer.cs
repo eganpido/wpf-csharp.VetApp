@@ -42,5 +42,27 @@ namespace WPF.VetApp.Properties {
                 return ((string)(this["webfmisdbConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost;Initial Catalog=fmisdb;Persist Security Info=True;User ID=s" +
+            "a")]
+        public string fmisdbConnectionString {
+            get {
+                return ((string)(this["fmisdbConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost;Initial Catalog=fmisdb;Persist Security Info=True;User ID=s" +
+            "a;Password=easyfis")]
+        public string fmisdbConnectionString1 {
+            get {
+                return ((string)(this["fmisdbConnectionString1"]));
+            }
+        }
     }
 }

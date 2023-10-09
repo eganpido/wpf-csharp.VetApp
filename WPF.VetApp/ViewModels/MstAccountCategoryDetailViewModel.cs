@@ -1,0 +1,214 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstAccountCategoryDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        public int _id;
+        private MstAccountCategoryRepository accountCategoryRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstAccountCategoryModel AccountCategoryModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        public MstAccountCategoryDetailViewModel(int id)
+        {
+            _id = id;
+            accountCategoryRepository = new MstAccountCategoryRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            AccountCategoryModel = new MstAccountCategoryModel();
+            if (_id != 0)
+            {
+                GetAccountCategory(_id);
+            }
+            LockControls();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetAccountCategory(int id)
+        {
+            var edit = accountCategoryRepository.Get(id);
+            AccountCategoryModel = new MstAccountCategoryModel();
+            AccountCategoryModel.Id = edit.Id;
+            AccountCategoryModel.AccountCategoryCode = edit.AccountCategoryCode;
+            AccountCategoryModel.AccountCategory = edit.AccountCategory;
+            AccountCategoryModel.IsLocked = edit.IsLocked;
+            AccountCategoryModel.CreatedById = edit.CreatedById;
+            AccountCategoryModel.CreatedByUsername = edit.CreatedByUsername;
+            AccountCategoryModel.CreatedDateTime = edit.CreatedDateTime;
+            AccountCategoryModel.UpdatedById = edit.UpdatedById;
+            AccountCategoryModel.UpdatedByUsername = edit.UpdatedByUsername;
+            AccountCategoryModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void LockControls()
+        {
+            if (AccountCategoryModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            AccountCategoryModel.IsLocked = false;
+            AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            AccountCategoryModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            accountCategoryRepository.UpdateIsLocked(AccountCategoryModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (AccountCategoryModel.AccountCategoryCode != null
+                  && AccountCategoryModel.AccountCategory != null)
+                {
+                    AccountCategoryModel.IsLocked = true;
+                    AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    AccountCategoryModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    accountCategoryRepository.UpdateRecord(AccountCategoryModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (AccountCategoryModel.AccountCategoryCode != null
+                  && AccountCategoryModel.AccountCategory != null)
+                {
+                    AccountCategoryModel.IsLocked = true;
+                    AccountCategoryModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    AccountCategoryModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    AccountCategoryModel.CreatedDateTime = DateTime.Now;
+                    AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    AccountCategoryModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    accountCategoryRepository.AddRecord(AccountCategoryModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + AccountCategoryModel.CreatedByUsername + "  " + AccountCategoryModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + AccountCategoryModel.UpdatedByUsername + "  " + AccountCategoryModel.UpdatedDateTime;
+        }
+    }
+}

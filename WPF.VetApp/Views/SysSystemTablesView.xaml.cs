@@ -33,6 +33,7 @@ namespace WPF.VetApp.Views
             accountView.Visibility = Visibility.Collapsed;
             accountTypeView.Visibility = Visibility.Collapsed;
             accountCashFlowView.Visibility = Visibility.Collapsed;
+            accountCategoryView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -43,8 +44,8 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccount.Background = (Brush)bc.ConvertFrom("#DC143C");
-                    btnAccount.Height = 37;
+                    btnAccount.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    btnAccount.Height = 36;
                 }
             }
             else
@@ -59,8 +60,8 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccountType.Background = (Brush)bc.ConvertFrom("#DC143C");
-                    btnAccountType.Height = 37;
+                    btnAccountType.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    btnAccountType.Height = 36;
                 }
             }
             else
@@ -75,8 +76,8 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#DC143C");
-                    btnAccountCashFlow.Height = 37;
+                    btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    btnAccountCashFlow.Height = 36;
                 }
             }
             else
@@ -84,6 +85,22 @@ namespace WPF.VetApp.Views
                 BrushConverter bc = new BrushConverter();
                 btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#C41E3A");
                 btnAccountCashFlow.Height = 40;
+            }
+
+            if (control.Name == "accountCategoryView")
+            {
+                if (control.Visibility == Visibility.Visible)
+                {
+                    BrushConverter bc = new BrushConverter();
+                    btnAccountCategory.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    btnAccountCategory.Height = 36;
+                }
+            }
+            else
+            {
+                BrushConverter bc = new BrushConverter();
+                btnAccountCategory.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                btnAccountCategory.Height = 40;
             }
         }
 
@@ -107,7 +124,8 @@ namespace WPF.VetApp.Views
 
         private void btnAccountCategory_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(accountCategoryView);
+            SetBackGroundColor(accountCategoryView);
         }
 
         private void btnDiscount_Click(object sender, RoutedEventArgs e)

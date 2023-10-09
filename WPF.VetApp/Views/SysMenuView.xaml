@@ -113,6 +113,17 @@
                             <Image Source="/Images/TransactionMenu.png"/>
                         </MenuItem.Icon>
 
+                        <!--#region Veterinary Record Sub Menu Button-->
+                        <MenuItem Header="Veterinary Record"
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemVetRecord"
+                                  Click="menuItemVetRecord_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/VetRecordSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
                         <!--#region Stock In Sub Menu Button-->
                         <MenuItem Header="Stock - In"
                               Template="{StaticResource Item_Template}">
@@ -242,6 +253,7 @@
             <local:MstCustomerListView x:Name="customerView"/>
             <local:MstItemListView x:Name="itemView"/>
             <local:SysSystemTablesView x:Name="systemTablesView"/>
+            <local:TrnVetRecordListView x:Name="vetRecordView"/>
         </Grid>
         <!--#endregion-->
         

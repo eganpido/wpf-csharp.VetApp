@@ -66,7 +66,7 @@
                                 Margin="10 70 10 10">
                     <TextBlock Text="Account Cash Flow"
                                    FontFamily="Segoe UI"/>
-                    <TextBox x:Name="txtAccountType"
+                    <TextBox x:Name="txtAccountCashFlow"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="350"
                                  Height="30"

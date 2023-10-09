@@ -172,6 +172,7 @@
                 <local:MstAccountListView x:Name="accountView"/>
                 <local:MstAccountTypeListView x:Name="accountTypeView"/>
                 <local:MstAccountCashFlowListView x:Name="accountCashFlowView"/>
+                <local:MstAccountCategoryListView x:Name="accountCategoryView"/>
             </Grid>
             <!--#endregion-->
             

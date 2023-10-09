@@ -106,14 +106,6 @@
             </Grid>
             <!--#endregion-->
 
-            <!--#region  Add Item-->
-            <Grid Grid.Column="0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-            </Grid>
-            <!--#endregion-->
-
             <!--#region Item Details-->
             <Grid Grid.Column="1" Margin="0 30 0 0">
                 <Grid.ColumnDefinitions>

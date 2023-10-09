@@ -108,6 +108,7 @@
             </Grid>
             <!--#endregion-->
             
+            <!--#region Button Add Customer-->
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -125,6 +126,9 @@
                             Click="btnAdd_Click"/>
                 </StackPanel>
             </Grid>
+            <!--#endregion-->
+            
+            <!--#region  Current User and Branch-->
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
                         VerticalAlignment="Top">
                 <Image Source="/Images/CurrentUser.png"
@@ -146,6 +150,8 @@
                            Padding="10 10 15 10"
                            Margin="5 10 10 10"/>
             </StackPanel>
+            <!--#endregion-->
+            
             <Grid Grid.Column="1" Margin="0 30 0 0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="390"/>

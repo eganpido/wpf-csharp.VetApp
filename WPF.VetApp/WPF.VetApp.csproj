@@ -82,12 +82,14 @@
     <Compile Include="DataAccess\MstArticleGroupRepository.cs" />
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
     <Compile Include="DataAccess\MstCustomerRepository.cs" />
+    <Compile Include="DataAccess\MstDoctorRepository.cs" />
     <Compile Include="DataAccess\MstItemRepository.cs" />
     <Compile Include="DataAccess\MstTaxTypeRepository.cs" />
     <Compile Include="DataAccess\MstTermRepository.cs" />
     <Compile Include="DataAccess\MstUnitRepository.cs" />
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\SysCurrentRepository.cs" />
+    <Compile Include="DataAccess\TrnVetRecordRepository.cs" />
     <Compile Include="Data\fmisdb.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -102,14 +104,20 @@
     <Compile Include="Models\MstArticleModel.cs" />
     <Compile Include="Models\MstArticlePetModel.cs" />
     <Compile Include="Models\MstBranchModel.cs" />
+    <Compile Include="Models\MstDoctorModel.cs" />
     <Compile Include="Models\MstGenderModel.cs" />
     <Compile Include="Models\MstTaxTypeModel.cs" />
     <Compile Include="Models\MstTermModel.cs" />
     <Compile Include="Models\MstUnitModel.cs" />
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
+    <Compile Include="Models\TrnVetRecordModel.cs" />
+    <Compile Include="Models\TrnVetRecordPrescriptionItemModel.cs" />
+    <Compile Include="Models\TrnVetRecordPrescriptionModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
+    <Compile Include="ViewModels\MstAccountCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstAccountCategoryViewModel.cs" />
     <Compile Include="ViewModels\MstAccountDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountTypeDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountTypeViewModel.cs" />
@@ -122,6 +130,7 @@
     <Compile Include="ViewModels\SysLoginViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
     <Compile Include="Views\HomeView.xaml.cs">
       <DependentUpon>HomeView.xaml</DependentUpon>
@@ -131,6 +140,12 @@
     </Compile>
     <Compile Include="Views\MstAccountCashFlowListView.xaml.cs">
       <DependentUpon>MstAccountCashFlowListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountCategoryDetailView.xaml.cs">
+      <DependentUpon>MstAccountCategoryDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstAccountCategoryListView.xaml.cs">
+      <DependentUpon>MstAccountCategoryListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstAccountDetailView.xaml.cs">
       <DependentUpon>MstAccountDetailView.xaml</DependentUpon>
@@ -171,6 +186,12 @@
     </Compile>
     <Compile Include="Views\SysSystemTablesView.xaml.cs">
       <DependentUpon>SysSystemTablesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordDetailView.xaml.cs">
+      <DependentUpon>TrnVetRecordDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordListView.xaml.cs">
+      <DependentUpon>TrnVetRecordListView.xaml</DependentUpon>
     </Compile>
     <Page Include="Controls\BindablePasswordBox.xaml">
       <SubType>Designer</SubType>
@@ -213,6 +234,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstAccountCashFlowListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstAccountCategoryDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstAccountCategoryListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -261,6 +290,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\SysSystemTablesView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -367,6 +404,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\SystemTablesSubMenu.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\VetRecordSubMenu.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -39,7 +39,7 @@
             </StackPanel>
             <!--#endregion-->
 
-            <!--#region Datagrid Account Type List-->
+            <!--#region Datagrid Account Cash Flow List-->
             <Grid x:Name="dgAccountCashFlowListContainer" Grid.Column="0">
                 <DataGrid Style="{StaticResource DatagridStyle}"
                           Margin="5,85,5,64.6" x:Name="dgAccountCashFlowList"
@@ -104,14 +104,6 @@
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                 </DataGrid>
-            </Grid>
-            <!--#endregion-->
-
-            <!--#region  Add Item-->
-            <Grid Grid.Column="0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
             </Grid>
             <!--#endregion-->
 
