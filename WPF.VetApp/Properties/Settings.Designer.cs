@@ -64,5 +64,15 @@ namespace WPF.VetApp.Properties {
                 return ((string)(this["fmisdbConnectionString1"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost;Initial Catalog=vetappdb;User ID=sa;Password=easyfis")]
+        public string vetappdbConnectionString {
+            get {
+                return ((string)(this["vetappdbConnectionString"]));
+            }
+        }
     }
 }

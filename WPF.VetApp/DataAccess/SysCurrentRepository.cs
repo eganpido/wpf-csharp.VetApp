@@ -12,10 +12,10 @@ namespace WPF.VetApp.DataAccess
 {
     public class SysCurrentRepository
     {
-        private fmisdbDataContext db = null;
+        private vetappdbDataContext db = null;
         public SysCurrentRepository()
         {
-            db = new fmisdbDataContext();
+            db = new vetappdbDataContext();
         }
         public string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), @"Settings/SysCurrent.json");
 

@@ -10,10 +10,10 @@ namespace WPF.VetApp.DataAccess
 {
     public class MstArticleGroupRepository
     {
-		private fmisdbDataContext db = null;
+		private vetappdbDataContext db = null;
 		public MstArticleGroupRepository()
 		{
-			db = new fmisdbDataContext();
+			db = new vetappdbDataContext();
 		}
 		public MstArticleGroupModel Get(int id)
 		{

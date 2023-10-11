@@ -10,10 +10,10 @@ namespace WPF.VetApp.DataAccess
 {
     public class MstAccountCategoryRepository
     {
-		private fmisdbDataContext db = null;
+		private vetappdbDataContext db = null;
 		public MstAccountCategoryRepository()
 		{
-			db = new fmisdbDataContext();
+			db = new vetappdbDataContext();
 		}
 		public MstAccountCategoryModel Get(int id)
 		{

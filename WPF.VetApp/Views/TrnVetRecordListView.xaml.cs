@@ -61,5 +61,20 @@ namespace WPF.VetApp.Views
         {
             dgVeterinaryRecordList.SelectedItem = null;
         }
+
+        private void btnViewBiling_Click(object sender, RoutedEventArgs e)
+        {
+            dgVeterinaryRecordList.SelectedItem = null;
+        }
+
+        private void txtStartDate_GotFocus(object sender, RoutedEventArgs e)
+        {
+            dgVeterinaryRecordList.SelectedItem = null;
+        }
+
+        private void txtEndDate_GotFocus(object sender, RoutedEventArgs e)
+        {
+            dgVeterinaryRecordList.SelectedItem = null;
+        }
     }
 }

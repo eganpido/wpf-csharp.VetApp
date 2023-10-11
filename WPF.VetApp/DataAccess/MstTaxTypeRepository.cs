@@ -10,10 +10,10 @@ namespace WPF.VetApp.DataAccess
 {
     public class MstTaxTypeRepository
     {
-		private fmisdbDataContext db = null;
+		private vetappdbDataContext db = null;
 		public MstTaxTypeRepository()
 		{
-			db = new fmisdbDataContext();
+			db = new vetappdbDataContext();
 		}
 		public MstTaxTypeModel Get(int id)
 		{

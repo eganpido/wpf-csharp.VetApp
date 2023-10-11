@@ -9,14 +9,15 @@ using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Models
 {
-   public class TrnVetRecordPrescriptionModel : ViewModelBase
+    public class TrnVetRecordPrescriptionModel : ViewModelBase
     {
 		private int id;
 		private int vrId;
-		private string returnDate;
-		private string prescriptionDate;
-		private string prescription;
-		private bool isLocked;
+		private int itemId;
+		private string item;
+		private string quantity;
+		private string price;
+		private string remarks;
 		private int createdById;
 		private string createdByUsername;
 		private DateTime createdDateTime;
@@ -49,52 +50,64 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("VRId");
 			}
 		}
-		public string ReturnDate
+		public int ItemId
 		{
 			get
 			{
-				return returnDate;
+				return itemId;
 			}
 			set
 			{
-				returnDate = value;
-				OnPropertyChanged("ReturnDate");
+				itemId = value;
+				OnPropertyChanged("ItemId");
 			}
 		}
-		public string PrescriptionDate
+		public string Item
 		{
 			get
 			{
-				return prescriptionDate;
+				return item;
 			}
 			set
 			{
-				prescriptionDate = value;
-				OnPropertyChanged("PrescriptionDate");
+				item = value;
+				OnPropertyChanged("Item");
 			}
 		}
-		public string Prescription
+		public string Quantity
 		{
 			get
 			{
-				return prescription;
+				return quantity;
 			}
 			set
 			{
-				prescription = value;
-				OnPropertyChanged("Prescription");
+				quantity = value;
+				OnPropertyChanged("Quantity");
 			}
 		}
-		public bool IsLocked
+		public string Price
 		{
 			get
 			{
-				return isLocked;
+				return price;
 			}
 			set
 			{
-				isLocked = value;
-				OnPropertyChanged("IsLocked");
+				price = value;
+				OnPropertyChanged("Price");
+			}
+		}
+		public string Remarks
+		{
+			get
+			{
+				return remarks;
+			}
+			set
+			{
+				remarks = value;
+				OnPropertyChanged("Remarks");
 			}
 		}
 		public int CreatedById
@@ -192,6 +205,19 @@ namespace WPF.VetApp.Models
 			{
 				vetRecordPrescriptions = value;
 				OnPropertyChanged("VetRecordPrescriptions");
+			}
+		}
+		private ObservableCollection<MstArticleModel> items;
+		public ObservableCollection<MstArticleModel> Items
+		{
+			get
+			{
+				return items;
+			}
+			set
+			{
+				items = value;
+				OnPropertyChanged("Items");
 			}
 		}
 		private void VetRecordPrescriptionModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)

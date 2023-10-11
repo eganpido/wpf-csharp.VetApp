@@ -40,7 +40,7 @@
                     <DatePicker x:Name="txtStartDate"
                                 Style="{StaticResource DatePickerStyle}"
                                 SelectedDate="{Binding StartDateFilter, UpdateSourceTrigger=PropertyChanged}"
-                                />
+                                GotFocus="txtStartDate_GotFocus"/>
                 </Border>
             </StackPanel>
             <StackPanel Orientation="Vertical"
@@ -58,7 +58,7 @@
                     <DatePicker x:Name="txtEndDate"
                                 Style="{StaticResource DatePickerStyle}"
                                 SelectedDate="{Binding EndDateFilter, UpdateSourceTrigger=PropertyChanged}"
-                                />
+                                GotFocus="txtEndDate_GotFocus"/>
                 </Border>
             </StackPanel>
             <!--#endregion-->
@@ -394,9 +394,9 @@
                             Content="View Services"
                             Width="120"
                             Height="40"
-                            Margin="0 0 165 15"
+                            Margin="0 0 315 15"
                             x:Name="btnViewService"
-                            Command="{Binding AddCommand}"
+                            Command="{Binding ViewServiceCommand}"
                             Click="btnViewService_Click"/>
                     </StackPanel>
                     <!--#endregion-->
@@ -406,16 +406,31 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
                         <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="View Prescriptions"
+                            Content="View Prescription"
                             Width="140"
                             Height="40"
-                            Margin="0 0 15 15"
+                            Margin="0 0 165 15"
                             x:Name="btnViewPrescription"
-                            Command="{Binding AddCommand}"
+                            Command="{Binding ViewPrescriptionCommand}"
                             Click="btnViewPrescription_Click"/>
                     </StackPanel>
                     <!--#endregion-->
-                    
+
+                    <!--#region View Billing Button-->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom">
+                        <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="View Billing"
+                            Width="140"
+                            Height="40"
+                            Margin="0 0 15 15"
+                            x:Name="btnViewBiling"
+                            Command="{Binding ViewPrescriptionCommand}"
+                            Click="btnViewBiling_Click"/>
+                    </StackPanel>
+                    <!--#endregion-->
+
                 </Grid>
             </Grid>
             <!--#endregion-->

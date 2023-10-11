@@ -10,10 +10,10 @@ namespace WPF.VetApp.DataAccess
 {
     public class TrnVetRecordRepository
     {
-		private fmisdbDataContext db = null;
+		private vetappdbDataContext db = null;
 		public TrnVetRecordRepository()
 		{
-			db = new fmisdbDataContext();
+			db = new vetappdbDataContext();
 		}
 		public TrnVetRecordModel Get(int id)
 		{
@@ -30,8 +30,8 @@ namespace WPF.VetApp.DataAccess
 							 Customer = d.MstArticle.Article,
 							 PetId = d.PetId,
 							 PetName = d.MstArticlePet.PetName,
-							 Weight = d.Weight,
-							 Temperature = d.Temperature,
+							 Weight = string.Format("{0:0.00}", d.Weight),
+							 Temperature = string.Format("{0:0.00}", d.Temperature),
 							 Note = d.Note,
 							 DoctorNotes = d.DoctorNotes,
 							 Diagnosis = d.Diagnosis,
@@ -64,8 +64,8 @@ namespace WPF.VetApp.DataAccess
 							  Customer = d.MstArticle.Article,
 							  PetId = d.PetId,
 							  PetName = d.MstArticlePet.PetName,
-							  Weight = d.Weight,
-							  Temperature = d.Temperature,
+							  Weight = string.Format("{0:0.00}", d.Weight),
+							  Temperature = string.Format("{0:0.00}", d.Temperature),
 							  Note = d.Note,
 							  DoctorNotes = d.DoctorNotes,
 							  Diagnosis = d.Diagnosis,
@@ -98,8 +98,8 @@ namespace WPF.VetApp.DataAccess
 							  Customer = d.MstArticle.Article,
 							  PetId = d.PetId,
 							  PetName = d.MstArticlePet.PetName,
-							  Weight = d.Weight,
-							  Temperature = d.Temperature,
+							  Weight = string.Format("{0:0.00}", d.Weight),
+							  Temperature = string.Format("{0:0.00}", d.Temperature),
 							  Note = d.Note,
 							  DoctorNotes = d.DoctorNotes,
 							  Diagnosis = d.Diagnosis,
@@ -129,13 +129,13 @@ namespace WPF.VetApp.DataAccess
 					VetRecordDate = Convert.ToDateTime(record.VetRecordDate),
 					CustomerId = record.CustomerId,
 					PetId = record.PetId,
-					Weight = record.Weight,
-					Temperature = record.Temperature,
+					Weight = Convert.ToDecimal(record.Weight),
+					Temperature = Convert.ToDecimal(record.Temperature),
 					Note = record.Note,
 					DoctorNotes = record.DoctorNotes,
 					Diagnosis = record.Diagnosis,
 					DoctorId = record.DoctorId,
-					IsPrinted = false,
+					IsPrinted = record.IsPrinted,
 					IsLocked = true,
 					CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					CreatedDateTime = DateTime.Now,
@@ -155,13 +155,13 @@ namespace WPF.VetApp.DataAccess
 				record.VetRecordDate = Convert.ToDateTime(data.VetRecordDate);
 				record.CustomerId = data.CustomerId;
 				record.PetId = data.PetId;
-				record.Weight = data.Weight;
-				record.Temperature = data.Temperature;
+				record.Weight = Convert.ToDecimal(data.Weight);
+				record.Temperature = Convert.ToDecimal(data.Temperature);
 				record.Note = data.Note;
 				record.DoctorNotes = data.DoctorNotes;
 				record.Diagnosis = data.Diagnosis;
 				record.DoctorId = data.DoctorId;
-				record.IsPrinted = false;
+				record.IsPrinted = data.IsPrinted;
 				record.IsLocked = true;
 				record.UpdatedById = data.UpdatedById;
 				record.UpdatedDateTime = DateTime.Now;
@@ -170,7 +170,7 @@ namespace WPF.VetApp.DataAccess
 		}
 		public void UpdateIsLocked(int id)
 		{
-			var record = (from d in db.MstAccountCategories where d.Id == id select d).Single();
+			var record = (from d in db.TrnVetRecords where d.Id == id select d).Single();
 			if (record != null)
 			{
 				if (record.IsLocked == true)
@@ -186,12 +186,38 @@ namespace WPF.VetApp.DataAccess
 		}
 		public void DeleteRecord(int id)
 		{
-			var record = (from d in db.MstAccountCategories where d.Id == id select d).Single();
+			var record = (from d in db.TrnVetRecords where d.Id == id select d).Single();
 			if (record != null)
 			{
-				db.MstAccountCategories.DeleteOnSubmit(record);
+				db.TrnVetRecords.DeleteOnSubmit(record);
 				db.SubmitChanges();
 			}
+		}
+		// ===================
+		// Fill Leading Zeroes
+		// ===================
+		public string FillLeadingZeroes(Int32 number, Int32 length)
+		{
+			var result = number.ToString();
+			var pad = length - result.Length;
+			while (pad > 0)
+			{
+				result = '0' + result;
+				pad--;
+			}
+
+			return result;
+		}
+		public string VetRecordNumber()
+		{
+			String code = "0000000001";
+			var lastCode = from d in db.TrnVetRecords.OrderByDescending(d => d.Id) select d;
+			if (lastCode.Any())
+			{
+				Int32 newCode = Convert.ToInt32(lastCode.FirstOrDefault().VetRecordNumber) + 1;
+				code = FillLeadingZeroes(newCode, 10);
+			}
+			return code;
 		}
 	}
 }

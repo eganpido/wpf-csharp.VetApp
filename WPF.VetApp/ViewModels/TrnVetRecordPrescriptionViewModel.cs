@@ -1,0 +1,170 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnVetRecordPrescriptionViewModel : ViewModelBase
+    {
+        public int _vrId;
+        private string currentUser;
+        private string currentBranch;
+        private TrnVetRecordPrescriptionRepository prescriptionRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        private ICommand selectionChangedCommand;
+        private ICommand editCommand;
+        private ICommand addCommand;
+        private ICommand deleteCommand;
+        public TrnVetRecordPrescriptionModel PrescriptionModel { get; set; }
+        public TrnVetRecordPrescriptionViewModel(int vrId)
+        {
+            _vrId = vrId;
+            prescriptionRepository = new TrnVetRecordPrescriptionRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            PrescriptionModel = new TrnVetRecordPrescriptionModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            GetPrescriptionList(_vrId);
+            SetCurrent();
+        }
+        public string CurrentUser
+        {
+            get
+            {
+                return currentUser;
+            }
+            set
+            {
+                currentUser = value;
+                OnPropertyChanged("CurrentUser");
+            }
+        }
+        public string CurrentBranch
+        {
+            get
+            {
+                return currentBranch;
+            }
+            set
+            {
+                currentBranch = value;
+                OnPropertyChanged("CurrentBranch");
+            }
+        }
+        public ICommand SelectionChangedCommand
+        {
+            get
+            {
+                if (selectionChangedCommand == null)
+                    selectionChangedCommand = new RelayCommand(param => GetSelectedPrescription((int)param), null);
+
+                return selectionChangedCommand;
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => ViewSelectedPrescription((int)param), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand DeleteCommand
+        {
+            get
+            {
+                if (deleteCommand == null)
+                    deleteCommand = new RelayCommand(param => DeleteSelectedPrescription((int)param), null);
+
+                return deleteCommand;
+            }
+        }
+        public ICommand AddCommand
+        {
+            get
+            {
+                if (addCommand == null)
+                    addCommand = new RelayCommand(param => ViewAddPrescription(), null);
+
+                return addCommand;
+            }
+        }
+        public void GetPrescriptionList(int vrId)
+        {
+            PrescriptionModel.VetRecordPrescriptions = new ObservableCollection<TrnVetRecordPrescriptionModel>();
+            prescriptionRepository.GetAll(vrId).ForEach(data => PrescriptionModel.VetRecordPrescriptions.Add(new TrnVetRecordPrescriptionModel()
+            {
+                Id = data.Id,
+                ItemId = data.ItemId,
+                Item = data.Item,
+                Quantity = data.Quantity,
+                Price = data.Price,
+                Remarks = data.Remarks,
+                CreatedById = data.CreatedById,
+                CreatedDateTime = data.CreatedDateTime,
+                UpdatedById = data.UpdatedById,
+                UpdatedDateTime = data.UpdatedDateTime
+            }));
+        }
+        public void SetCurrent()
+        {
+            CurrentUser = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            CurrentBranch = sysCurrentRepository.GetCurrentSettings().CurrentBranchName;
+        }
+        public void GetSelectedPrescription(int id)
+        {
+            var selected = prescriptionRepository.Get(id);
+            PrescriptionModel.SelectedVetRecordPrescription = new TrnVetRecordPrescriptionModel();
+            PrescriptionModel.SelectedVetRecordPrescription.Id = selected.Id;
+            PrescriptionModel.SelectedVetRecordPrescription.ItemId = selected.ItemId;
+            PrescriptionModel.SelectedVetRecordPrescription.Item = selected.Item;
+            PrescriptionModel.SelectedVetRecordPrescription.Quantity = selected.Quantity;
+            PrescriptionModel.SelectedVetRecordPrescription.Price = selected.Price;
+            PrescriptionModel.SelectedVetRecordPrescription.Remarks = selected.Remarks;
+            PrescriptionModel.SelectedVetRecordPrescription.CreatedById = selected.CreatedById;
+            PrescriptionModel.SelectedVetRecordPrescription.CreatedByUsername = selected.CreatedByUsername;
+            PrescriptionModel.SelectedVetRecordPrescription.CreatedDateTime = selected.CreatedDateTime;
+            PrescriptionModel.SelectedVetRecordPrescription.UpdatedById = selected.UpdatedById;
+            PrescriptionModel.SelectedVetRecordPrescription.UpdatedByUsername = selected.UpdatedByUsername;
+            PrescriptionModel.SelectedVetRecordPrescription.UpdatedDateTime = selected.UpdatedDateTime;
+        }
+        private void ViewSelectedPrescription(int id)
+        {
+            TrnVetRecordPrescriptionDetailView trnVetRecordPrescriptionDetailView = new TrnVetRecordPrescriptionDetailView(id, _vrId);
+            trnVetRecordPrescriptionDetailView.Closed += (ss, ee) =>
+            {
+                GetPrescriptionList(_vrId);
+                PrescriptionModel.SelectedVetRecordPrescription = null;
+            };
+            trnVetRecordPrescriptionDetailView.Show();
+        }
+        private void DeleteSelectedPrescription(int id)
+        {
+            if (YesNoDialog("Delete record?", "Delete"))
+            {
+                prescriptionRepository.DeleteRecord(id);
+                GetPrescriptionList(_vrId);
+                PrescriptionModel.SelectedVetRecordPrescription = null;
+            }
+        }
+        private void ViewAddPrescription()
+        {
+            TrnVetRecordPrescriptionDetailView trnVetRecordPrescriptionDetailView = new TrnVetRecordPrescriptionDetailView(0, _vrId);
+            trnVetRecordPrescriptionDetailView.Closed += (ss, ee) =>
+            {
+                GetPrescriptionList(_vrId);
+                PrescriptionModel.SelectedVetRecordPrescription = null;
+            };
+            trnVetRecordPrescriptionDetailView.Show();
+        }
+    }
+}

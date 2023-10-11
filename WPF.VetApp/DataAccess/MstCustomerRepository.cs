@@ -10,10 +10,10 @@ namespace WPF.VetApp.DataAccess
 {
     public class MstCustomerRepository
     {
-        private fmisdbDataContext db = null;
+        private vetappdbDataContext db = null;
         public MstCustomerRepository()
         {
-            db = new fmisdbDataContext();
+            db = new vetappdbDataContext();
         }
 		public MstArticleModel Get(int id)
 		{
@@ -296,7 +296,7 @@ namespace WPF.VetApp.DataAccess
 		// ===================
 		// Fill Leading Zeroes
 		// ===================
-		public String FillLeadingZeroes(Int32 number, Int32 length)
+		public string FillLeadingZeroes(Int32 number, Int32 length)
 		{
 			var result = number.ToString();
 			var pad = length - result.Length;
@@ -308,7 +308,7 @@ namespace WPF.VetApp.DataAccess
 
 			return result;
 		}
-		public String CustomerCode()
+		public string CustomerCode()
         {
 			String code = "0000000001";
 			var lastCode = from d in db.MstArticles.Where(a => a.ArticleTypeId == 2).OrderByDescending(d => d.Id) select d;

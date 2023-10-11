@@ -89,11 +89,13 @@
     <Compile Include="DataAccess\MstUnitRepository.cs" />
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\SysCurrentRepository.cs" />
+    <Compile Include="DataAccess\TrnVetRecordServiceRepository.cs" />
+    <Compile Include="DataAccess\TrnVetRecordPrescriptionRepository.cs" />
     <Compile Include="DataAccess\TrnVetRecordRepository.cs" />
-    <Compile Include="Data\fmisdb.designer.cs">
+    <Compile Include="Data\vetappdb.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>fmisdb.dbml</DependentUpon>
+      <DependentUpon>vetappdb.dbml</DependentUpon>
     </Compile>
     <Compile Include="Models\MstAccountCashFlowModel.cs" />
     <Compile Include="Models\MstAccountCategoryModel.cs" />
@@ -112,7 +114,7 @@
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
     <Compile Include="Models\TrnVetRecordModel.cs" />
-    <Compile Include="Models\TrnVetRecordPrescriptionItemModel.cs" />
+    <Compile Include="Models\TrnVetRecordServiceModel.cs" />
     <Compile Include="Models\TrnVetRecordPrescriptionModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
@@ -130,6 +132,10 @@
     <Compile Include="ViewModels\SysLoginViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordServiceViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordPrescriptionViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
     <Compile Include="Views\HomeView.xaml.cs">
@@ -192,6 +198,18 @@
     </Compile>
     <Compile Include="Views\TrnVetRecordListView.xaml.cs">
       <DependentUpon>TrnVetRecordListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordPrescriptionDetailView.xaml.cs">
+      <DependentUpon>TrnVetRecordPrescriptionDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordPrescriptionListView.xaml.cs">
+      <DependentUpon>TrnVetRecordPrescriptionListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordServiceDetailView.xaml.cs">
+      <DependentUpon>TrnVetRecordServiceDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordServiceListView.xaml.cs">
+      <DependentUpon>TrnVetRecordServiceListView.xaml</DependentUpon>
     </Compile>
     <Page Include="Controls\BindablePasswordBox.xaml">
       <SubType>Designer</SubType>
@@ -301,6 +319,22 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\TrnVetRecordPrescriptionDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordPrescriptionListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordServiceDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordServiceListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -320,13 +354,13 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="Data\fmisdb.dbml">
+    <None Include="Data\vetappdb.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>fmisdb.designer.cs</LastGenOutput>
+      <LastGenOutput>vetappdb.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="Data\fmisdb.dbml.layout">
-      <DependentUpon>fmisdb.dbml</DependentUpon>
+    <None Include="Data\vetappdb.dbml.layout">
+      <DependentUpon>vetappdb.dbml</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

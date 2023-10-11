@@ -20,8 +20,8 @@ namespace WPF.VetApp.Models
 		private string customer;
 		private int petId;
 		private string petName;
-		private decimal weight;
-		private decimal temperature;
+		private string weight;
+		private string temperature;
 		private string note;
 		private string doctorNotes;
 		private string diagnosis;
@@ -145,7 +145,7 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("PetName");
 			}
 		}
-		public decimal Weight
+		public string Weight
 		{
 			get
 			{
@@ -157,7 +157,7 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Weight");
 			}
 		}
-		public decimal Temperature
+		public string Temperature
 		{
 			get
 			{
@@ -363,19 +363,6 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Customers");
 			}
 		}
-		private ObservableCollection<MstUserModel> users;
-		public ObservableCollection<MstUserModel> Users
-		{
-			get
-			{
-				return users;
-			}
-			set
-			{
-				users = value;
-				OnPropertyChanged("Users");
-			}
-		}
 		private ObservableCollection<MstArticlePetModel> pets;
 		public ObservableCollection<MstArticlePetModel> Pets
 		{
@@ -387,6 +374,19 @@ namespace WPF.VetApp.Models
 			{
 				pets = value;
 				OnPropertyChanged("Pets");
+			}
+		}
+		private ObservableCollection<MstUserModel> users;
+		public ObservableCollection<MstUserModel> Users
+		{
+			get
+			{
+				return users;
+			}
+			set
+			{
+				users = value;
+				OnPropertyChanged("Users");
 			}
 		}
 		private ObservableCollection<MstDoctorModel> doctors;

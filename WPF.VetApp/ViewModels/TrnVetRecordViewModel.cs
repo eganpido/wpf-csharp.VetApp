@@ -25,6 +25,8 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		private ICommand viewPrescriptionCommand;
+		private ICommand viewServiceCommand;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
 		{
@@ -140,6 +142,26 @@ namespace WPF.VetApp.ViewModels
 				return addCommand;
 			}
 		}
+		public ICommand ViewPrescriptionCommand
+		{
+			get
+			{
+				if (viewPrescriptionCommand == null)
+					viewPrescriptionCommand = new RelayCommand(param => ViewPrescriptionList(), null);
+
+				return viewPrescriptionCommand;
+			}
+		}
+		public ICommand ViewServiceCommand
+		{
+			get
+			{
+				if (viewServiceCommand == null)
+					viewServiceCommand = new RelayCommand(param => ViewServiceList(), null);
+
+				return viewServiceCommand;
+			}
+		}
 		public void GetVetRecordList(string filter, string startDate, string endDate)
 		{
 			VetRecordModel.VetRecords = new ObservableCollection<TrnVetRecordModel>();
@@ -247,6 +269,18 @@ namespace WPF.VetApp.ViewModels
 				VetRecordModel.SelectedVetRecord = null;
 			};
 			trnVetRecordDetailView.Show();
+		}
+		private void ViewPrescriptionList()
+		{
+			TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.SelectedVetRecord.Id);
+			VetRecordModel.SelectedVetRecord = null;
+			trnVetRecordPrescriptionListView.Show();
+		}
+		private void ViewServiceList()
+		{
+			TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.SelectedVetRecord.Id);
+			VetRecordModel.SelectedVetRecord = null;
+			trnVetRecordServiceListView.Show();
 		}
 	}
 }
