@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
         Title="TrnVetRecordPrescriptionDetailView" Height="550" Width="500"
@@ -80,6 +81,11 @@
                                       IsEditable="True" 
                                       BorderBrush="Transparent"
                                       BorderThickness="0">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding ItemSelectionChangeCommand}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
                             </ComboBox>
                         </Border>
                     </StackPanel>
@@ -131,7 +137,7 @@
                     </StackPanel>
                 </Grid>
 
-                <!--#region  Edit and Save Button-->
+                <!--#region Save Button-->
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="220"/>

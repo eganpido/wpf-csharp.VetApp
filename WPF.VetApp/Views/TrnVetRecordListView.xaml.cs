@@ -16,9 +16,6 @@ using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
-    /// <summary>
-    /// Interaction logic for TrnVetRecordListView.xaml
-    /// </summary>
     public partial class TrnVetRecordListView : UserControl
     {
         public TrnVetRecordListView()
@@ -46,27 +43,6 @@ namespace WPF.VetApp.Views
         {
             dgVeterinaryRecordList.SelectedItem = null;
         }
-
-        private void btnViewPrescription_Click(object sender, RoutedEventArgs e)
-        {
-            dgVeterinaryRecordList.SelectedItem = null;
-        }
-
-        private void btnViewBilling_Click(object sender, RoutedEventArgs e)
-        {
-            dgVeterinaryRecordList.SelectedItem = null;
-        }
-
-        private void btnViewService_Click(object sender, RoutedEventArgs e)
-        {
-            dgVeterinaryRecordList.SelectedItem = null;
-        }
-
-        private void btnViewBiling_Click(object sender, RoutedEventArgs e)
-        {
-            dgVeterinaryRecordList.SelectedItem = null;
-        }
-
         private void txtStartDate_GotFocus(object sender, RoutedEventArgs e)
         {
             dgVeterinaryRecordList.SelectedItem = null;

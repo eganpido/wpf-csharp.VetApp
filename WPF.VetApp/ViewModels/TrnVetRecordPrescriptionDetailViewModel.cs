@@ -82,16 +82,16 @@ namespace WPF.VetApp.ViewModels
                 return saveCommand;
             }
         }
-        //public ICommand ItemSelectionChangeCommand
-        //{
-        //    get
-        //    {
-        //        if (itemSelectionChangeCommand == null)
-        //            itemSelectionChangeCommand = new RelayCommand(param => GetPetList(), null);
+        public ICommand ItemSelectionChangeCommand
+        {
+            get
+            {
+                if (itemSelectionChangeCommand == null)
+                    itemSelectionChangeCommand = new RelayCommand(param => SetPrice(), null);
 
-        //        return itemSelectionChangeCommand;
-        //    }
-        //}
+                return itemSelectionChangeCommand;
+            }
+        }
         private ObservableCollection<MstArticleModel> items;
         public ObservableCollection<MstArticleModel> Items
         {
@@ -194,6 +194,11 @@ namespace WPF.VetApp.ViewModels
         public string SetUpdatedBy()
         {
             return "Updated by :  " + PrescriptionModel.UpdatedByUsername + "  " + PrescriptionModel.UpdatedDateTime;
+        }
+        public void SetPrice()
+        {
+            var edit = itemRepository.Get(PrescriptionModel.ItemId);
+            PrescriptionModel.Price = edit.Price;
         }
     }
 }

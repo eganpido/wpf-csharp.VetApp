@@ -54,7 +54,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
                 <Button Style="{StaticResource ButtonDefaultStyle}"
-                        Content="Add Vet Record"
+                        Content="Add Service"
                         Width="140"
                         Height="40"
                         x:Name="btnAdd"

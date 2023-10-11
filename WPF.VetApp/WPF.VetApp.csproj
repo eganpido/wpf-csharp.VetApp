@@ -133,6 +133,7 @@
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordServiceDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionViewModel.cs" />

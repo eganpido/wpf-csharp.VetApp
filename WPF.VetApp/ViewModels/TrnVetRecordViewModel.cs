@@ -273,13 +273,11 @@ namespace WPF.VetApp.ViewModels
 		private void ViewPrescriptionList()
 		{
 			TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.SelectedVetRecord.Id);
-			VetRecordModel.SelectedVetRecord = null;
 			trnVetRecordPrescriptionListView.Show();
 		}
 		private void ViewServiceList()
 		{
 			TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.SelectedVetRecord.Id);
-			VetRecordModel.SelectedVetRecord = null;
 			trnVetRecordServiceListView.Show();
 		}
 	}
