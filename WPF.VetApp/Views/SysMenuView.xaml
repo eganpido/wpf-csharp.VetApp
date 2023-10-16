@@ -258,7 +258,7 @@
         <!--#endregion-->
         
         <!--#region Footer-->
-        <TextBlock Grid.Column="0" Text="StreetSmart Software Solutions"
+        <TextBlock Grid.Column="0" Text="{Binding Path=CompanyName}"
                    Foreground="WhiteSmoke"
                    FontFamily="Fonts/#Orbitron Medium"
                    FontSize="12"
@@ -266,7 +266,7 @@
                    HorizontalAlignment="Left"
                    Margin="10,0,0,25"
                    FontWeight="DemiBold"/>
-        <TextBlock Grid.Column="0" Text="Version 1.20230908"
+        <TextBlock Grid.Column="0" Text="{Binding Path=ProgramVersion}"
                    Foreground="WhiteSmoke"
                    FontFamily="Fonts/#Orbitron Medium"
                    FontSize="10"

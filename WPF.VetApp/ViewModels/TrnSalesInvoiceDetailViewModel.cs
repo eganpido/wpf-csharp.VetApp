@@ -1,0 +1,429 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnSalesInvoiceDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool canAddItem;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        public int _customerId;
+        public int _vrId;
+        private TrnSalesInvoiceRepository salesInvoiceRepository;
+        private TrnSalesInvoiceItemRepository salesInvoiceItemRepository;
+        private MstCustomerRepository customerRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public TrnSalesInvoiceModel InvoiceModel { get; set; }
+        public TrnSalesInvoiceItemModel InvoiceItemModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        private ICommand addItemCommand;
+        private ICommand editInvoiceItemCommand;
+        private ICommand deleteCommand;
+        private ICommand selectionChangedCommand;
+        public TrnSalesInvoiceDetailViewModel(int id, int customerId, int vrId)
+        {
+            _id = id;
+            _customerId = customerId;
+            _vrId = vrId;
+            salesInvoiceRepository = new TrnSalesInvoiceRepository();
+            salesInvoiceItemRepository = new TrnSalesInvoiceItemRepository();
+            customerRepository = new MstCustomerRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            InvoiceModel = new TrnSalesInvoiceModel();
+            InvoiceItemModel = new TrnSalesInvoiceItemModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            if (_id != 0)
+            {
+                GetInvoice(_id);
+                GetSalesInvoiceItemList(_id);
+            }
+            else
+            {
+                decimal amount = 0;
+                InvoiceModel.VRId = _vrId;
+                InvoiceModel.BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+                InvoiceModel.SINumber = salesInvoiceRepository.SalesInvoiceNumber();
+                InvoiceModel.SIDate = DateTime.Now.ToShortDateString();
+                InvoiceModel.CustomerId = _customerId;
+                InvoiceModel.TermId = 1;
+                InvoiceModel.DocumentReference = "NA";
+                InvoiceModel.ManualSINumber = "NA";
+                InvoiceModel.Remarks = "NA";
+                InvoiceModel.Amount = string.Format("{0:0.00}", amount);
+            }
+            SetDropdown();
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool CanAddItem
+        {
+            get
+            {
+                return canAddItem;
+            }
+            set
+            {
+                canAddItem = value;
+                OnPropertyChanged("CanAddItem");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public ICommand AddItemCommand
+        {
+            get
+            {
+                if (addItemCommand == null)
+                    addItemCommand = new RelayCommand(param => ViewAddItem(), null);
+
+                return addItemCommand;
+            }
+        }
+        public ICommand SelectionChangedCommand
+        {
+            get
+            {
+                if (selectionChangedCommand == null)
+                    selectionChangedCommand = new RelayCommand(param => GetSelectedInvoiceItem((int)param), null);
+
+                return selectionChangedCommand;
+            }
+        }
+        public ICommand EditInvoiceItemCommand
+        {
+            get
+            {
+                if (editInvoiceItemCommand == null)
+                    editInvoiceItemCommand = new RelayCommand(param => ViewSelectedInvoiceItem((int)param), null);
+
+                return editInvoiceItemCommand;
+            }
+        }
+        public ICommand DeleteCommand
+        {
+            get
+            {
+                if (deleteCommand == null)
+                    deleteCommand = new RelayCommand(param => DeleteSelectedInvoiceItem((int)param), null);
+
+                return deleteCommand;
+            }
+        }
+        public void GetInvoice(int id)
+        {
+            var edit = salesInvoiceRepository.Get(id);
+            InvoiceModel = new TrnSalesInvoiceModel();
+            InvoiceModel.Id = edit.Id;
+            InvoiceModel.VRId = edit.VRId;
+            InvoiceModel.VetRecordNumber = edit.VetRecordNumber;
+            InvoiceModel.BranchId = edit.BranchId;
+            InvoiceModel.BranchName = edit.BranchName;
+            InvoiceModel.SINumber = edit.SINumber;
+            InvoiceModel.SIDate = edit.SIDate;
+            InvoiceModel.CustomerId = edit.CustomerId;
+            InvoiceModel.TermId = edit.TermId;
+            InvoiceModel.DocumentReference = edit.DocumentReference;
+            InvoiceModel.ManualSINumber = edit.ManualSINumber;
+            InvoiceModel.Remarks = edit.Remarks;
+            InvoiceModel.Amount = edit.Amount;
+            InvoiceModel.IsLocked = edit.IsLocked;
+            InvoiceModel.CreatedById = edit.CreatedById;
+            InvoiceModel.CreatedByUsername = edit.CreatedByUsername;
+            InvoiceModel.CreatedDateTime = edit.CreatedDateTime;
+            InvoiceModel.UpdatedById = edit.UpdatedById;
+            InvoiceModel.UpdatedByUsername = edit.UpdatedByUsername;
+            InvoiceModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void GetCustomerList()
+        {
+            InvoiceModel.Customers = new ObservableCollection<MstArticleModel>();
+            customerRepository.GetAll().ForEach(data => InvoiceModel.Customers.Add(new MstArticleModel()
+            {
+                Id = data.Id,
+                Article = data.Article
+            }));
+        }
+        public void SetDropdown()
+        {
+            GetCustomerList();
+        }
+        public void LockControls()
+        {
+            if (InvoiceModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                CanAddItem = false;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                CanAddItem = true;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            InvoiceModel.IsLocked = false;
+            InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            InvoiceModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            salesInvoiceRepository.UpdateIsLocked(InvoiceModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (InvoiceModel.SIDate != ""
+              && InvoiceModel.CustomerId != 0
+              && InvoiceModel.Remarks != "")
+            {
+                InvoiceModel.IsLocked = true;
+                InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                InvoiceModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                salesInvoiceRepository.UpdateRecord(InvoiceModel);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddItem()
+        {
+            int newInvoiceId;
+            if (_id == 0)
+            {
+                if (InvoiceModel.SIDate != ""
+                  && InvoiceModel.CustomerId != 0
+                  && InvoiceModel.Remarks != "")
+                {
+                    InvoiceModel.IsLocked = false;
+                    InvoiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    InvoiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    InvoiceModel.CreatedDateTime = DateTime.Now;
+                    InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    InvoiceModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    newInvoiceId = salesInvoiceRepository.AddRecord(InvoiceModel);
+
+                    TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(0, newInvoiceId);
+                    trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                    {
+                        _id = newInvoiceId;
+                        GetSalesInvoiceItemList(_id);
+                        InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                    };
+                    trnSalesInvoiceItemDetailView.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(0, _id);
+                trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                {
+                    GetSalesInvoiceItemList(_id);
+                    InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                };
+                trnSalesInvoiceItemDetailView.Show();
+            }
+        }
+        public void GetSalesInvoiceItemList(int siId)
+        {
+            InvoiceItemModel.InvoiceItems = new ObservableCollection<TrnSalesInvoiceItemModel>();
+            salesInvoiceItemRepository.GetAll(siId).ForEach(data => InvoiceItemModel.InvoiceItems.Add(new TrnSalesInvoiceItemModel()
+            {
+                Id = data.Id,
+                SIId = data.SIId,
+                ItemId = data.ItemId,
+                Barcode = data.Barcode,
+                Item = data.Item,
+                Particulars = data.Particulars,
+                UnitId = data.UnitId,
+                Unit = data.Unit,
+                Quantity = data.Quantity,
+                Price = data.Price,
+                Amount = data.Amount
+            }));
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + InvoiceModel.CreatedByUsername + "  " + InvoiceModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + InvoiceModel.UpdatedByUsername + "  " + InvoiceModel.UpdatedDateTime;
+        }
+        public void GetSelectedInvoiceItem(int id)
+        {
+            var selected = salesInvoiceItemRepository.Get(id);
+            InvoiceItemModel.SelectedInvoiceItemRecord = new TrnSalesInvoiceItemModel();
+            InvoiceItemModel.SelectedInvoiceItemRecord.Id = selected.Id;
+            InvoiceItemModel.SelectedInvoiceItemRecord.SIId = selected.SIId;
+            InvoiceItemModel.SelectedInvoiceItemRecord.ItemId = selected.ItemId;
+            InvoiceItemModel.SelectedInvoiceItemRecord.Particulars = selected.Particulars;
+            InvoiceItemModel.SelectedInvoiceItemRecord.UnitId = selected.UnitId;
+            InvoiceItemModel.SelectedInvoiceItemRecord.Quantity = selected.Quantity;
+            InvoiceItemModel.SelectedInvoiceItemRecord.Price = selected.Price;
+            InvoiceItemModel.SelectedInvoiceItemRecord.Amount = selected.Amount;
+        }
+        private void ViewSelectedInvoiceItem(int id)
+        {
+            TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(id, InvoiceItemModel.SelectedInvoiceItemRecord.SIId);
+            trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+            {
+                GetSalesInvoiceItemList(_id);
+                InvoiceItemModel.SelectedInvoiceItemRecord = null;
+            };
+            trnSalesInvoiceItemDetailView.Show();
+        }
+        private void DeleteSelectedInvoiceItem(int id)
+        {
+            if (YesNoDialog("Delete record?", "Delete"))
+            {
+                salesInvoiceItemRepository.DeleteRecord(id);
+                GetSalesInvoiceItemList(_id);
+                InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                InvoiceItemModel.SelectedInvoiceItemRecord = null;
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

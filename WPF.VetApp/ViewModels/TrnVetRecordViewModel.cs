@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand deleteCommand;
 		private ICommand viewPrescriptionCommand;
 		private ICommand viewServiceCommand;
+		private ICommand viewBillingCommand;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
 		{
@@ -162,6 +163,16 @@ namespace WPF.VetApp.ViewModels
 				return viewServiceCommand;
 			}
 		}
+		public ICommand ViewBillingCommand
+		{
+			get
+			{
+				if (viewBillingCommand == null)
+					viewBillingCommand = new RelayCommand(param => ViewBillingList(), null);
+
+				return viewBillingCommand;
+			}
+		}
 		public void GetVetRecordList(string filter, string startDate, string endDate)
 		{
 			VetRecordModel.VetRecords = new ObservableCollection<TrnVetRecordModel>();
@@ -180,7 +191,10 @@ namespace WPF.VetApp.ViewModels
 					CreatedById = data.CreatedById,
 					CreatedDateTime = data.CreatedDateTime,
 					UpdatedById = data.UpdatedById,
-					UpdatedDateTime = data.UpdatedDateTime
+					UpdatedDateTime = data.UpdatedDateTime,
+					PaidAmount = data.PaidAmount,
+					AdjustmentAmount = data.AdjustmentAmount,
+					BalanceAmount = data.BalanceAmount
 				}));
 			}
 			else
@@ -198,7 +212,10 @@ namespace WPF.VetApp.ViewModels
 					CreatedById = data.CreatedById,
 					CreatedDateTime = data.CreatedDateTime,
 					UpdatedById = data.UpdatedById,
-					UpdatedDateTime = data.UpdatedDateTime
+					UpdatedDateTime = data.UpdatedDateTime,
+					PaidAmount = data.PaidAmount,
+					AdjustmentAmount = data.AdjustmentAmount,
+					BalanceAmount = data.BalanceAmount
 				}));
 			}
 		}
@@ -233,6 +250,9 @@ namespace WPF.VetApp.ViewModels
 			VetRecordModel.SelectedVetRecord.UpdatedById = selected.UpdatedById;
 			VetRecordModel.SelectedVetRecord.UpdatedByUsername = selected.UpdatedByUsername;
 			VetRecordModel.SelectedVetRecord.UpdatedDateTime = selected.UpdatedDateTime;
+			VetRecordModel.SelectedVetRecord.PaidAmount = selected.PaidAmount;
+			VetRecordModel.SelectedVetRecord.AdjustmentAmount = selected.AdjustmentAmount;
+			VetRecordModel.SelectedVetRecord.BalanceAmount = selected.BalanceAmount;
 		}
 		private void ViewSelectedVetRecord(int id)
 		{
@@ -272,13 +292,27 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewPrescriptionList()
 		{
-			TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.SelectedVetRecord.Id);
-			trnVetRecordPrescriptionListView.Show();
+			if (VetRecordModel.SelectedVetRecord != null)
+            {
+				TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.SelectedVetRecord.Id);
+				trnVetRecordPrescriptionListView.Show();
+			}
 		}
 		private void ViewServiceList()
 		{
-			TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.SelectedVetRecord.Id);
-			trnVetRecordServiceListView.Show();
+			if (VetRecordModel.SelectedVetRecord != null)
+            {
+				TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.SelectedVetRecord.Id);
+				trnVetRecordServiceListView.Show();
+			}
+		}
+		private void ViewBillingList()
+		{
+			if(VetRecordModel.SelectedVetRecord != null)
+            {
+				TrnSalesInvoiceListView trnSalesInvoiceListView = new TrnSalesInvoiceListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
+				trnSalesInvoiceListView.Show();
+			}
 		}
 	}
 }

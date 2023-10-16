@@ -16,6 +16,8 @@ namespace WPF.VetApp.ViewModels
     {
         private string createdBy;
         private string updatedBy;
+        private string companyName;
+        private string programVersion;
         public int _id;
         public int _vrId;
         public TrnVetRecordPrescriptionDetailView trnVetRecordPrescriptionDetailView;
@@ -47,6 +49,7 @@ namespace WPF.VetApp.ViewModels
                 PrescriptionModel.Remarks = "NA";
             }
             SetDropdown();
+            SetCurrent();
         }
         public string CreatedBy
         {
@@ -70,6 +73,30 @@ namespace WPF.VetApp.ViewModels
             {
                 updatedBy = value;
                 OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
             }
         }
         public ICommand SaveCommand
@@ -199,6 +226,11 @@ namespace WPF.VetApp.ViewModels
         {
             var edit = itemRepository.Get(PrescriptionModel.ItemId);
             PrescriptionModel.Price = edit.Price;
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
         }
     }
 }

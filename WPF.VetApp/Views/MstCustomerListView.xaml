@@ -436,7 +436,7 @@
                             Margin="0,-10,15,10"
                             x:Name="btnAddPet"
                             Command="{Binding AddPetCommand}"
-                            Click="btnAdd_Click"/>
+                            Click="btnAddPet_Click"/>
                     </StackPanel>
                 </Grid>
             </Grid>

@@ -17,6 +17,8 @@ namespace WPF.VetApp.ViewModels
         public int _vrId;
         private string currentUser;
         private string currentBranch;
+        private string companyName;
+        private string programVersion;
         private TrnVetRecordServiceRepository serviceRepository;
         private SysCurrentRepository sysCurrentRepository;
         private ICommand selectionChangedCommand;
@@ -56,6 +58,30 @@ namespace WPF.VetApp.ViewModels
             {
                 currentBranch = value;
                 OnPropertyChanged("CurrentBranch");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
             }
         }
         public ICommand SelectionChangedCommand
@@ -118,6 +144,8 @@ namespace WPF.VetApp.ViewModels
         {
             CurrentUser = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
             CurrentBranch = sysCurrentRepository.GetCurrentSettings().CurrentBranchName;
+            CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
         }
         public void GetSelectedService(int id)
         {

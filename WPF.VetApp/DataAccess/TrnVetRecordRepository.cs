@@ -30,8 +30,8 @@ namespace WPF.VetApp.DataAccess
 							 Customer = d.MstArticle.Article,
 							 PetId = d.PetId,
 							 PetName = d.MstArticlePet.PetName,
-							 Weight = string.Format("{0:0.00}", d.Weight),
-							 Temperature = string.Format("{0:0.00}", d.Temperature),
+							 Weight = string.Format("{0:#,0.00}", d.Weight),
+							 Temperature = string.Format("{0:#,0.00}", d.Temperature),
 							 Note = d.Note,
 							 DoctorNotes = d.DoctorNotes,
 							 Diagnosis = d.Diagnosis,
@@ -44,7 +44,11 @@ namespace WPF.VetApp.DataAccess
 							 CreatedDateTime = d.CreatedDateTime,
 							 UpdatedById = d.UpdatedById,
 							 UpdatedByUsername = d.MstUser1.UserName,
-							 UpdatedDateTime = d.UpdatedDateTime
+							 UpdatedDateTime = d.UpdatedDateTime,
+							 PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
+							 AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
+							 BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
+
 						 };
 			return record.Single();
 		}
@@ -64,8 +68,8 @@ namespace WPF.VetApp.DataAccess
 							  Customer = d.MstArticle.Article,
 							  PetId = d.PetId,
 							  PetName = d.MstArticlePet.PetName,
-							  Weight = string.Format("{0:0.00}", d.Weight),
-							  Temperature = string.Format("{0:0.00}", d.Temperature),
+							  Weight = string.Format("{0:#,0.00}", d.Weight),
+							  Temperature = string.Format("{0:#,0.00}", d.Temperature),
 							  Note = d.Note,
 							  DoctorNotes = d.DoctorNotes,
 							  Diagnosis = d.Diagnosis,
@@ -78,7 +82,10 @@ namespace WPF.VetApp.DataAccess
 							  CreatedDateTime = d.CreatedDateTime,
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
-							  UpdatedDateTime = d.UpdatedDateTime
+							  UpdatedDateTime = d.UpdatedDateTime,
+							  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
+							  AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
+							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
 						  };
 			return records.ToList();
 		}
@@ -98,8 +105,8 @@ namespace WPF.VetApp.DataAccess
 							  Customer = d.MstArticle.Article,
 							  PetId = d.PetId,
 							  PetName = d.MstArticlePet.PetName,
-							  Weight = string.Format("{0:0.00}", d.Weight),
-							  Temperature = string.Format("{0:0.00}", d.Temperature),
+							  Weight = string.Format("{0:#,0.00}", d.Weight),
+							  Temperature = string.Format("{0:#,0.00}", d.Temperature),
 							  Note = d.Note,
 							  DoctorNotes = d.DoctorNotes,
 							  Diagnosis = d.Diagnosis,
@@ -112,7 +119,10 @@ namespace WPF.VetApp.DataAccess
 							  CreatedDateTime = d.CreatedDateTime,
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
-							  UpdatedDateTime = d.UpdatedDateTime
+							  UpdatedDateTime = d.UpdatedDateTime,
+							  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
+							  AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
+							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
 						  };
 			return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Customer.ToUpper().Contains(filter.ToUpper()) || d.PetName.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
@@ -141,6 +151,9 @@ namespace WPF.VetApp.DataAccess
 					CreatedDateTime = DateTime.Now,
 					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					UpdatedDateTime = DateTime.Now,
+					PaidAmount = 0,
+					AdjustmentAmount = 0,
+					BalanceAmount = 0
 				};
 				db.TrnVetRecords.InsertOnSubmit(newRecord);
 				db.SubmitChanges();

@@ -180,6 +180,7 @@ namespace WPF.VetApp.ViewModels
 			mstCustomerPetDetailView.Closed += (ss, ee) =>
 			{
 				GetPetList(ArticleModel.SelectedArticle.Id);
+				ArticlePetModel.SelectedArticlePet = null;
 			};
 			mstCustomerPetDetailView.Show();
 		}
@@ -189,6 +190,7 @@ namespace WPF.VetApp.ViewModels
 			mstCustomerPetDetailView.Closed += (ss, ee) =>
 			{
 				GetPetList(ArticleModel.SelectedArticle.Id);
+				ArticlePetModel.SelectedArticlePet = null;
 			};
 			mstCustomerPetDetailView.Show();
 		}
@@ -323,15 +325,6 @@ namespace WPF.VetApp.ViewModels
 				}));
 			}
 		}
-   //     private bool Filter(object customerName)
-   //     {
-   //         if (!string.IsNullOrEmpty(TextFilter))
-   //         {
-			//	var customer = customerName as MstArticleModel;
-			//	return customer != null && (customer.Article.ToLower().Contains(TextFilter) || customer.ManualArticleCode.ToLower().Contains(TextFilter));
-			//}
-			//return true;
-   //     }
         public void GetSelectedArticle(int id)
 		{
 			var selected = _repository.Get(id);

@@ -23,6 +23,8 @@ namespace WPF.VetApp.ViewModels
 		private bool enableInputs;
 		private string createdBy;
 		private string updatedBy;
+		private string companyName;
+		private string programVersion;
 		public int _id;
 		public int _customerId;
 		public DateTime DefaulDate = DateTime.Now;
@@ -86,6 +88,30 @@ namespace WPF.VetApp.ViewModels
 				OnPropertyChanged("UpdatedBy");
 			}
 		}
+		public string CompanyName
+		{
+			get
+			{
+				return companyName;
+			}
+			set
+			{
+				companyName = value;
+				OnPropertyChanged("CompanyName");
+			}
+		}
+		public string ProgramVersion
+		{
+			get
+			{
+				return programVersion;
+			}
+			set
+			{
+				programVersion = value;
+				OnPropertyChanged("ProgramVersion");
+			}
+		}
 		public ICommand EditCommand
 		{
 			get
@@ -120,6 +146,7 @@ namespace WPF.VetApp.ViewModels
 			}
 			GetGenderList();
 			LockControls();
+			SetCurrent();
 		}
 		public void GetArticlePet(int id)
 		{
@@ -232,6 +259,11 @@ namespace WPF.VetApp.ViewModels
 		public string SetUpdatedBy()
 		{
 			return "Updated by :  " + ArticlePetModel.UpdatedByUsername + "  " + ArticlePetModel.UpdatedDateTime;
+		}
+		public void SetCurrent()
+		{
+			CompanyName = syscurrentrepository.GetCurrentSettings().CompanyName;
+			ProgramVersion = syscurrentrepository.GetCurrentSettings().ProgramVersion;
 		}
 	}
 }

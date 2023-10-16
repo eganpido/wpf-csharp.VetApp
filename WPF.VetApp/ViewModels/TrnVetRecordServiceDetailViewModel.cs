@@ -16,6 +16,8 @@ namespace WPF.VetApp.ViewModels
     {
         private string createdBy;
         private string updatedBy;
+        private string companyName;
+        private string programVersion;
         public int _id;
         public int _vrId;
         public TrnVetRecordServiceDetailView trnVetRecordServiceDetailView;
@@ -41,6 +43,7 @@ namespace WPF.VetApp.ViewModels
                 ServiceModel.Activity = "NA";
                 ServiceModel.ScheduleDate = DateTime.Now.ToShortDateString();
             }
+            SetCurrent();
         }
         public string CreatedBy
         {
@@ -64,6 +67,30 @@ namespace WPF.VetApp.ViewModels
             {
                 updatedBy = value;
                 OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
             }
         }
         public ICommand SaveCommand
@@ -148,6 +175,11 @@ namespace WPF.VetApp.ViewModels
         public string SetUpdatedBy()
         {
             return "Updated by :  " + ServiceModel.UpdatedByUsername + "  " + ServiceModel.UpdatedDateTime;
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
         }
     }
 }

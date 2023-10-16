@@ -35,6 +35,9 @@ namespace WPF.VetApp.Models
 		private int updatedById;
 		private string updatedByUsername;
 		private DateTime updateDateTime;
+		private string paidAmount;
+		private string adjustmentAmount;
+		private string balanceAmount;
 		private TrnVetRecordModel selectedVetRecord;
 
 		public int Id
@@ -323,6 +326,42 @@ namespace WPF.VetApp.Models
 			{
 				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
+			}
+		}
+		public string PaidAmount
+		{
+			get
+			{
+				return paidAmount;
+			}
+			set
+			{
+				paidAmount = value;
+				OnPropertyChanged("PaidAmount");
+			}
+		}
+		public string AdjustmentAmount
+		{
+			get
+			{
+				return adjustmentAmount;
+			}
+			set
+			{
+				adjustmentAmount = value;
+				OnPropertyChanged("AdjustmentAmount");
+			}
+		}
+		public string BalanceAmount
+		{
+			get
+			{
+				return balanceAmount;
+			}
+			set
+			{
+				balanceAmount = value;
+				OnPropertyChanged("BalanceAmount");
 			}
 		}
 		public TrnVetRecordModel SelectedVetRecord

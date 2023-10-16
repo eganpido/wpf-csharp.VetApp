@@ -137,23 +137,23 @@
                   Background="#046767">
                 <TextBlock Grid.Column="0"
                        Grid.Row="2"
-                       Text="StreetSmart Software Solutions"
+                       Text="{Binding Path=CompanyName}"
                        Foreground="WhiteSmoke"
                        FontFamily="Segoe UI"
                        FontSize="12"
                        VerticalAlignment="Bottom"
                        HorizontalAlignment="Left"
-                       Margin="10,0,0,25"
+                       Margin="10,0,0,35"
                        FontWeight="DemiBold"/>
                 <TextBlock Grid.Column="0" 
                        Grid.Row="2"
-                       Text="Version 1.20230908"
+                       Text="{Binding Path=ProgramVersion}"
                        Foreground="WhiteSmoke"
                        FontFamily="Segoe UI"
                        FontSize="10"
                        VerticalAlignment="Bottom"
                        HorizontalAlignment="Left"
-                       Margin="10,0,0,15"
+                       Margin="10,0,0,25"
                        FontWeight="Light"/>
             </Grid>
             <!--#endregion-->

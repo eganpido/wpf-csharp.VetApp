@@ -121,11 +121,11 @@
             
             <!--#region Footer-->
             <StackPanel Grid.Row="1" Orientation="Vertical">
-                <TextBlock Text="StreetSmart Software Solutions"
+                <TextBlock Text="{Binding SysCurrentModel.CompanyName, Mode=TwoWay}"
                            FontSize="12"
                            FontWeight="DemiBold"
                            Margin="10 0 0 0"/>
-                <TextBlock Text="Version 1.20230908"
+                <TextBlock Text="{Binding SysCurrentModel.ProgramVersion, Mode=TwoWay}"
                            FontSize="10"
                            FontWeight="Light"
                            Margin="10 0 0 0"/>

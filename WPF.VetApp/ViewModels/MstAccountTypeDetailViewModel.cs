@@ -18,6 +18,8 @@ namespace WPF.VetApp.ViewModels
         private bool enableInputs;
         private string createdBy;
         private string updatedBy;
+        private string companyName;
+        private string programVersion;
         public int _id;
         private MstAccountTypeRepository accountTypeRepository;
         private MstAccountCategoryRepository accountCategoryRepository;
@@ -38,6 +40,7 @@ namespace WPF.VetApp.ViewModels
             }
             SetDropdown();
             LockControls();
+            SetCurrent();
         }
         public bool CanSave
         {
@@ -97,6 +100,30 @@ namespace WPF.VetApp.ViewModels
             {
                 updatedBy = value;
                 OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
             }
         }
         public ICommand EditCommand
@@ -231,6 +258,11 @@ namespace WPF.VetApp.ViewModels
         public string SetUpdatedBy()
         {
             return "Updated by :  " + AccountTypeModel.UpdatedByUsername + "  " + AccountTypeModel.UpdatedDateTime;
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
         }
     }
 }

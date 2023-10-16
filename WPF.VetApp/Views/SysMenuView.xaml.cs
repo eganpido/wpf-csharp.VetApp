@@ -24,6 +24,7 @@ namespace WPF.VetApp.Views
         public SysMenuView()
         {
             InitializeComponent();
+            DataContext = new SysMenuViewModel();
             SetActiveUserControl(homeView);
         }
         public void SetActiveUserControl(UserControl control)

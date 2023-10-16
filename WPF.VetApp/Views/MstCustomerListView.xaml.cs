@@ -53,5 +53,10 @@ namespace WPF.VetApp.Views
         {
             dgPetList.SelectedItem = null;
         }
+
+        private void btnAddPet_Click(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
     }
 }
