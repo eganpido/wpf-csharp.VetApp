@@ -35,6 +35,7 @@ namespace WPF.VetApp.Models
 		private int updatedById;
 		private string updatedByUsername;
 		private DateTime updateDateTime;
+		private string billedAmount;
 		private string paidAmount;
 		private string adjustmentAmount;
 		private string balanceAmount;
@@ -326,6 +327,18 @@ namespace WPF.VetApp.Models
 			{
 				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
+			}
+		}
+		public string BilledAmount
+		{
+			get
+			{
+				return billedAmount;
+			}
+			set
+			{
+				billedAmount = value;
+				OnPropertyChanged("BilledAmount");
 			}
 		}
 		public string PaidAmount

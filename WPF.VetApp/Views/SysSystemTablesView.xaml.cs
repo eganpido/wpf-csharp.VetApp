@@ -25,15 +25,15 @@ namespace WPF.VetApp.Views
         {
             InitializeComponent();
             DataContext = new SysSystemTablesViewModel();
-            SetActiveUserControl(accountView);
-            SetBackGroundColor(accountView);
+            //SetActiveUserControl(accountView);
+            //SetBackGroundColor(accountView);
         }
         public void SetActiveUserControl(UserControl control)
         {
-            accountView.Visibility = Visibility.Collapsed;
-            accountTypeView.Visibility = Visibility.Collapsed;
-            accountCashFlowView.Visibility = Visibility.Collapsed;
-            accountCategoryView.Visibility = Visibility.Collapsed;
+            //accountView.Visibility = Visibility.Collapsed;
+            //accountTypeView.Visibility = Visibility.Collapsed;
+            //accountCashFlowView.Visibility = Visibility.Collapsed;
+            //accountCategoryView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -44,15 +44,15 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccount.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    btnAccount.Height = 36;
+                    //btnAccount.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    //btnAccount.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                btnAccount.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                btnAccount.Height = 40;
+                //btnAccount.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                //btnAccount.Height = 40;
             }
 
             if (control.Name == "accountTypeView")
@@ -60,15 +60,15 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccountType.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    btnAccountType.Height = 36;
+                    //btnAccountType.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    //btnAccountType.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                btnAccountType.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                btnAccountType.Height = 40;
+                //btnAccountType.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                //btnAccountType.Height = 40;
             }
 
             if (control.Name == "accountCashFlowView")
@@ -76,15 +76,15 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    btnAccountCashFlow.Height = 36;
+                    //btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    //btnAccountCashFlow.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                btnAccountCashFlow.Height = 40;
+                //btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                //btnAccountCashFlow.Height = 40;
             }
 
             if (control.Name == "accountCategoryView")
@@ -92,40 +92,40 @@ namespace WPF.VetApp.Views
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    btnAccountCategory.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    btnAccountCategory.Height = 36;
+                    //btnAccountCategory.Background = (Brush)bc.ConvertFrom("#FAA0A0");
+                    //btnAccountCategory.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                btnAccountCategory.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                btnAccountCategory.Height = 40;
+                //btnAccountCategory.Background = (Brush)bc.ConvertFrom("#C41E3A");
+                //btnAccountCategory.Height = 40;
             }
         }
 
         private void btnAccount_Click(object sender, RoutedEventArgs e)
         {
-            SetActiveUserControl(accountView);
-            SetBackGroundColor(accountView);
+            //SetActiveUserControl(accountView);
+            //SetBackGroundColor(accountView);
         }
 
         private void btnAccountType_Click(object sender, RoutedEventArgs e)
         {
-            SetActiveUserControl(accountTypeView);
-            SetBackGroundColor(accountTypeView);
+            //SetActiveUserControl(accountTypeView);
+            //SetBackGroundColor(accountTypeView);
         }
 
         private void btnAccountCashFlow_Click(object sender, RoutedEventArgs e)
         {
-            SetActiveUserControl(accountCashFlowView);
-            SetBackGroundColor(accountCashFlowView);
+            //SetActiveUserControl(accountCashFlowView);
+            //SetBackGroundColor(accountCashFlowView);
         }
 
         private void btnAccountCategory_Click(object sender, RoutedEventArgs e)
         {
-            SetActiveUserControl(accountCategoryView);
-            SetBackGroundColor(accountCategoryView);
+            //SetActiveUserControl(accountCategoryView);
+            //SetBackGroundColor(accountCategoryView);
         }
 
         private void btnDiscount_Click(object sender, RoutedEventArgs e)

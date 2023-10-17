@@ -72,6 +72,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Business\Receivables.cs" />
     <Compile Include="Controls\BindablePasswordBox.xaml.cs">
       <DependentUpon>BindablePasswordBox.xaml</DependentUpon>
     </Compile>
@@ -91,8 +92,12 @@
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\SysCurrentRepository.cs" />
     <Compile Include="DataAccess\TrnCollectionLineRepository.cs" />
+    <Compile Include="DataAccess\TrnStockOutItemRepository.cs" />
+    <Compile Include="DataAccess\TrnStockInItemRepository.cs" />
     <Compile Include="DataAccess\TrnSalesInvoiceItemRepository.cs" />
     <Compile Include="DataAccess\TrnCollectionRepository.cs" />
+    <Compile Include="DataAccess\TrnStockOutRepository.cs" />
+    <Compile Include="DataAccess\TrnStockInRepository.cs" />
     <Compile Include="DataAccess\TrnSalesInvoiceRepository.cs" />
     <Compile Include="DataAccess\TrnVetRecordServiceRepository.cs" />
     <Compile Include="DataAccess\TrnVetRecordPrescriptionRepository.cs" />
@@ -120,6 +125,10 @@
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
     <Compile Include="Models\TrnCollectionLineModel.cs" />
+    <Compile Include="Models\TrnStockOutItemModel.cs" />
+    <Compile Include="Models\TrnStockInItemModel.cs" />
+    <Compile Include="Models\TrnStockOutModel.cs" />
+    <Compile Include="Models\TrnStockInModel.cs" />
     <Compile Include="Models\TrnSalesInvoiceItemModel.cs" />
     <Compile Include="Models\TrnCollectionModel.cs" />
     <Compile Include="Models\TrnSalesInvoiceModel.cs" />
@@ -144,6 +153,8 @@
     <Compile Include="ViewModels\SysMenuViewModel.cs" />
     <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
     <Compile Include="ViewModels\TrnCollectionDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnStockInItemDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnStockInDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnSalesInvoiceDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnCollectionLineDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnSalesInvoiceItemDetailViewModel.cs" />
@@ -154,6 +165,7 @@
     <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionViewModel.cs" />
+    <Compile Include="ViewModels\TrnStockInViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
     <Compile Include="Views\HomeView.xaml.cs">
@@ -228,6 +240,15 @@
     </Compile>
     <Compile Include="Views\TrnSalesInvoiceListView.xaml.cs">
       <DependentUpon>TrnSalesInvoiceListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnStockInDetailView.xaml.cs">
+      <DependentUpon>TrnStockInDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnStockInItemDetailView.xaml.cs">
+      <DependentUpon>TrnStockInItemDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnStockInListView.xaml.cs">
+      <DependentUpon>TrnStockInListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\TrnVetRecordDetailView.xaml.cs">
       <DependentUpon>TrnVetRecordDetailView.xaml</DependentUpon>
@@ -368,6 +389,18 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\TrnSalesInvoiceListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnStockInDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnStockInItemDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnStockInListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

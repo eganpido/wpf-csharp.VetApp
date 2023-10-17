@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WPF.VetApp.Business;
 using WPF.VetApp.Data;
 using WPF.VetApp.Models;
 
@@ -140,6 +141,7 @@ namespace WPF.VetApp.DataAccess
 			var record = (from d in db.TrnCollections where d.Id == data.Id select d).Single();
 			if (record != null)
 			{
+				db.Refresh(System.Data.Linq.RefreshMode.OverwriteCurrentValues, record);
 				record.ORDate = Convert.ToDateTime(data.ORDate);
 				record.CustomerId = data.CustomerId;
 				record.Particulars = data.Particulars;
@@ -148,8 +150,11 @@ namespace WPF.VetApp.DataAccess
 				record.Amount = Convert.ToDecimal(data.Amount);
 				record.IsLocked = true;
 				record.UpdatedById = data.UpdatedById;
-				record.UpdatedDateTime = DateTime.Now;
+				record.UpdatedDateTime = data.UpdatedDateTime;
 				db.SubmitChanges();
+
+				Receivables receivables = new Receivables();
+				receivables.UpdateReceivables(record.VRId);
 			}
 		}
 		public void UpdateIsLocked(int id)
@@ -161,11 +166,10 @@ namespace WPF.VetApp.DataAccess
 				{
 					record.IsLocked = false;
 				}
-				else
-				{
-					record.IsLocked = true;
-				}
 				db.SubmitChanges();
+
+				Receivables receivables = new Receivables();
+				receivables.UpdateReceivables(record.VRId);
 			}
 		}
 		public void DeleteRecord(int id)

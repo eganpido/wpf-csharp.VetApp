@@ -15,9 +15,6 @@ using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
-    /// <summary>
-    /// Interaction logic for SysMenuView.xaml
-    /// </summary>
     public partial class SysMenuView : Window
     {
         public static DataGrid dataGridCustomerList;
@@ -34,6 +31,7 @@ namespace WPF.VetApp.Views
             itemView.Visibility = Visibility.Collapsed;
             systemTablesView.Visibility = Visibility.Collapsed;
             vetRecordView.Visibility = Visibility.Collapsed;
+            stockInView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -71,6 +69,10 @@ namespace WPF.VetApp.Views
         private void menuItemVetRecord_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(vetRecordView);
+        }
+        private void menuItemStockIn_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(stockInView);
         }
     }
 }

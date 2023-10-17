@@ -203,6 +203,7 @@ namespace WPF.VetApp.ViewModels
 					CreatedDateTime = data.CreatedDateTime,
 					UpdatedById = data.UpdatedById,
 					UpdatedDateTime = data.UpdatedDateTime,
+					BilledAmount = data.BilledAmount,
 					PaidAmount = data.PaidAmount,
 					AdjustmentAmount = data.AdjustmentAmount,
 					BalanceAmount = data.BalanceAmount
@@ -224,6 +225,7 @@ namespace WPF.VetApp.ViewModels
 					CreatedDateTime = data.CreatedDateTime,
 					UpdatedById = data.UpdatedById,
 					UpdatedDateTime = data.UpdatedDateTime,
+					BilledAmount = data.BilledAmount,
 					PaidAmount = data.PaidAmount,
 					AdjustmentAmount = data.AdjustmentAmount,
 					BalanceAmount = data.BalanceAmount
@@ -261,6 +263,7 @@ namespace WPF.VetApp.ViewModels
 			VetRecordModel.SelectedVetRecord.UpdatedById = selected.UpdatedById;
 			VetRecordModel.SelectedVetRecord.UpdatedByUsername = selected.UpdatedByUsername;
 			VetRecordModel.SelectedVetRecord.UpdatedDateTime = selected.UpdatedDateTime;
+			VetRecordModel.SelectedVetRecord.BilledAmount = selected.BilledAmount;
 			VetRecordModel.SelectedVetRecord.PaidAmount = selected.PaidAmount;
 			VetRecordModel.SelectedVetRecord.AdjustmentAmount = selected.AdjustmentAmount;
 			VetRecordModel.SelectedVetRecord.BalanceAmount = selected.BalanceAmount;
@@ -322,6 +325,10 @@ namespace WPF.VetApp.ViewModels
 			if(VetRecordModel.SelectedVetRecord != null)
             {
 				TrnSalesInvoiceListView trnSalesInvoiceListView = new TrnSalesInvoiceListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
+				trnSalesInvoiceListView.Closed += (ss, ee) =>
+				{
+					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
+				};
 				trnSalesInvoiceListView.Show();
 			}
 		}
@@ -330,6 +337,10 @@ namespace WPF.VetApp.ViewModels
 			if (VetRecordModel.SelectedVetRecord != null)
 			{
 				TrnCollectionListView trnCollectionListView = new TrnCollectionListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
+				trnCollectionListView.Closed += (ss, ee) =>
+				{
+					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
+				};
 				trnCollectionListView.Show();
 			}
 		}

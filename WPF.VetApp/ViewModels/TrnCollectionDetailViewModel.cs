@@ -301,6 +301,10 @@ namespace WPF.VetApp.ViewModels
               && CollectionModel.CustomerId != 0
               && CollectionModel.Particulars != "")
             {
+                if(CollectionModel.Id == 0)
+                {
+                    CollectionModel.Id = _id;
+                }
                 CollectionModel.IsLocked = true;
                 CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
@@ -403,6 +407,7 @@ namespace WPF.VetApp.ViewModels
             trnCollectionLineDetailView.Closed += (ss, ee) =>
             {
                 GetCollectionLineList(_id);
+                CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
                 CollectionLineModel.SelectedCollectionLine = null;
             };
             trnCollectionLineDetailView.Show();

@@ -45,6 +45,7 @@ namespace WPF.VetApp.DataAccess
 							 UpdatedById = d.UpdatedById,
 							 UpdatedByUsername = d.MstUser1.UserName,
 							 UpdatedDateTime = d.UpdatedDateTime,
+							 BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
 							 PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
 							 AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
 							 BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
@@ -83,6 +84,7 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
 							  UpdatedDateTime = d.UpdatedDateTime,
+							  BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
 							  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
 							  AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
 							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
@@ -120,6 +122,7 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
 							  UpdatedDateTime = d.UpdatedDateTime,
+							  BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
 							  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
 							  AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
 							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
@@ -151,6 +154,7 @@ namespace WPF.VetApp.DataAccess
 					CreatedDateTime = DateTime.Now,
 					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					UpdatedDateTime = DateTime.Now,
+					BilledAmount = 0,
 					PaidAmount = 0,
 					AdjustmentAmount = 0,
 					BalanceAmount = 0

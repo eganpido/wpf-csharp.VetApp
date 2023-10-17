@@ -51,46 +51,6 @@
                             HorizontalAlignment="Left"
                             VerticalAlignment="Top"
                             Height="Auto">
-                    <Button x:Name="btnAccount"
-                            Style="{StaticResource ButtonTabStyle}"
-                            Width="100"
-                            Height="40"
-                            Content="Account"
-                            Margin="5 5 2 5"
-                            Click="btnAccount_Click"
-                            FontFamily="Segoe UI"
-                            FontSize="13"
-                            FontWeight="DemiBold"/>
-                    <Button x:Name="btnAccountType"
-                            Style="{StaticResource ButtonTabStyle}"
-                            Width="110"
-                            Height="40"
-                            Content="Account Type "
-                            Margin="0 5 2 5"
-                            Click="btnAccountType_Click"
-                            FontFamily="Segoe UI"
-                            FontSize="13"
-                            FontWeight="DemiBold"/>
-                    <Button x:Name="btnAccountCashFlow"
-                            Style="{StaticResource ButtonTabStyle}"
-                            Width="150"
-                            Height="40"
-                            Content="Account Cash Flow "
-                            Margin="0 5 2 5"
-                            Click="btnAccountCashFlow_Click"
-                            FontFamily="Segoe UI"
-                            FontSize="13"
-                            FontWeight="DemiBold"/>
-                    <Button x:Name="btnAccountCategory"
-                            Style="{StaticResource ButtonTabStyle}"
-                            Width="140"
-                            Height="40"
-                            Content="Account Category "
-                            Margin="0 5 2 5"
-                            Click="btnAccountCategory_Click"
-                            FontFamily="Segoe UI"
-                            FontSize="13"
-                            FontWeight="DemiBold"/>
                     <Button x:Name="btnArticleGroup"
                             Style="{StaticResource ButtonTabStyle}"
                             Width="110"
@@ -169,10 +129,10 @@
             <!--#region Tab Contents-->
             <Grid Background="Transparent"
                   Margin="15 120 20 20">
-                <local:MstAccountListView x:Name="accountView"/>
+                <!--<local:MstAccountListView x:Name="accountView"/>
                 <local:MstAccountTypeListView x:Name="accountTypeView"/>
                 <local:MstAccountCashFlowListView x:Name="accountCashFlowView"/>
-                <local:MstAccountCategoryListView x:Name="accountCategoryView"/>
+                <local:MstAccountCategoryListView x:Name="accountCategoryView"/>-->
             </Grid>
             <!--#endregion-->
             

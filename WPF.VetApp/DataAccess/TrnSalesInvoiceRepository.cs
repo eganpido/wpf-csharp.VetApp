@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WPF.VetApp.Business;
 using WPF.VetApp.Data;
 using WPF.VetApp.Models;
 
@@ -34,7 +35,6 @@ namespace WPF.VetApp.DataAccess
 							 DocumentReference = d.DocumentReference,
 							 ManualSINumber = d.ManualSINumber,
 							 Remarks = d.Remarks,
-							 Amount = string.Format("{0:#,0.00}", d.Amount),
 							 IsLocked = d.IsLocked,
 							 CreatedById = d.CreatedById,
 							 CreatedByUsername = d.MstUser.UserName,
@@ -64,7 +64,6 @@ namespace WPF.VetApp.DataAccess
 							  DocumentReference = d.DocumentReference,
 							  ManualSINumber = d.ManualSINumber,
 							  Remarks = d.Remarks,
-							  Amount = string.Format("{0:#,0.00}", d.Amount),
 							  IsLocked = d.IsLocked,
 							  CreatedById = d.CreatedById,
 							  CreatedByUsername = d.MstUser.UserName,
@@ -94,7 +93,6 @@ namespace WPF.VetApp.DataAccess
 							  DocumentReference = d.DocumentReference,
 							  ManualSINumber = d.ManualSINumber,
 							  Remarks = d.Remarks,
-							  Amount = string.Format("{0:#,0.00}", d.Amount),
 							  IsLocked = d.IsLocked,
 							  CreatedById = d.CreatedById,
 							  CreatedByUsername = d.MstUser.UserName,
@@ -122,7 +120,6 @@ namespace WPF.VetApp.DataAccess
 					DocumentReference = record.DocumentReference,
 					ManualSINumber = record.ManualSINumber,
 					Remarks = record.Remarks,
-					Amount = Convert.ToDecimal(record.Amount),
 					IsLocked = record.IsLocked,
 					CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					CreatedDateTime = DateTime.Now,
@@ -144,14 +141,18 @@ namespace WPF.VetApp.DataAccess
 			var record = (from d in db.TrnSalesInvoices where d.Id == data.Id select d).Single();
 			if (record != null)
 			{
+				db.Refresh(System.Data.Linq.RefreshMode.OverwriteCurrentValues, record);
+
 				record.SIDate = Convert.ToDateTime(data.SIDate);
 				record.CustomerId = data.CustomerId;
 				record.Remarks = data.Remarks;
-				record.Amount = Convert.ToDecimal(data.Amount);
 				record.IsLocked = true;
 				record.UpdatedById = data.UpdatedById;
-				record.UpdatedDateTime = DateTime.Now;
+				record.UpdatedDateTime = data.UpdatedDateTime;
 				db.SubmitChanges();
+
+				Receivables receivables = new Receivables();
+				receivables.UpdateReceivables(record.VRId);
 			}
 		}
 		public void UpdateIsLocked(int id)
@@ -163,11 +164,10 @@ namespace WPF.VetApp.DataAccess
 				{
 					record.IsLocked = false;
 				}
-				else
-				{
-					record.IsLocked = true;
-				}
 				db.SubmitChanges();
+
+				Receivables receivables = new Receivables();
+				receivables.UpdateReceivables(record.VRId);
 			}
 		}
 		public void DeleteRecord(int id)

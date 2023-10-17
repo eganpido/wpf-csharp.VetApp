@@ -126,7 +126,9 @@
 
                         <!--#region Stock In Sub Menu Button-->
                         <MenuItem Header="Stock - In"
-                              Template="{StaticResource Item_Template}">
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemStockIn"
+                                  Click="menuItemStockIn_Click">
                             <MenuItem.Icon>
                                 <Image Source="/Images/StockInSubMenu.png" />
                             </MenuItem.Icon>
@@ -254,6 +256,7 @@
             <local:MstItemListView x:Name="itemView"/>
             <local:SysSystemTablesView x:Name="systemTablesView"/>
             <local:TrnVetRecordListView x:Name="vetRecordView"/>
+            <local:TrnStockInListView x:Name="stockInView"/>
         </Grid>
         <!--#endregion-->
         

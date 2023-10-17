@@ -15,9 +15,6 @@ using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
-    /// <summary>
-    /// Interaction logic for TrnSalesInvoiceItemDetailView.xaml
-    /// </summary>
     public partial class TrnSalesInvoiceItemDetailView : Window
     {
         public TrnSalesInvoiceItemDetailView(int id, int siId)
@@ -28,7 +25,8 @@ namespace WPF.VetApp.Views
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
         {
-
+            if (e.LeftButton == MouseButtonState.Pressed)
+                DragMove();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

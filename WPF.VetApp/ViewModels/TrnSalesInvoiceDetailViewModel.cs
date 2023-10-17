@@ -302,6 +302,10 @@ namespace WPF.VetApp.ViewModels
               && InvoiceModel.CustomerId != 0
               && InvoiceModel.Remarks != "")
             {
+                if (InvoiceModel.Id == 0)
+                {
+                    InvoiceModel.Id = _id;
+                }
                 InvoiceModel.IsLocked = true;
                 InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
@@ -406,6 +410,7 @@ namespace WPF.VetApp.ViewModels
             trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
             {
                 GetSalesInvoiceItemList(_id);
+                InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
                 InvoiceItemModel.SelectedInvoiceItemRecord = null;
             };
             trnSalesInvoiceItemDetailView.Show();

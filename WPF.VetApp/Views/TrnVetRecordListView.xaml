@@ -212,6 +212,7 @@
                             <RowDefinition Height="30"/>
                             <RowDefinition Height="30"/>
                             <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0"
                                    Text="Record No. : "
@@ -287,16 +288,21 @@
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="18"
-                                   Text="Paid Amount : "
+                                   Text="Billed Amount : "
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="19"
-                                   Text="Adjustment Amount : "
+                                   Text="Paid Amount : "
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="20"
+                                   Text="Adjustment Amount : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="21"
                                    Text="Balance Amount : "
                                    FontSize="13"
                                    FontWeight="DemiBold"
@@ -307,6 +313,7 @@
                     <!--#region  Data-->
                     <Grid Grid.Column="1">
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
                             <RowDefinition Height="30"/>
                             <RowDefinition Height="30"/>
                             <RowDefinition Height="30"/>
@@ -406,16 +413,21 @@
                                     x:Name="txtUpdatedDateTime"
                                     VerticalAlignment="Center"/>
                         <TextBlock  Grid.Row="18"
+                                    Text="{Binding Path=VetRecordModel.SelectedVetRecord.BilledAmount, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtBilledAmount"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="19"
                                     Text="{Binding Path=VetRecordModel.SelectedVetRecord.PaidAmount, Mode=OneWay}"
                                     FontSize="13"
                                     x:Name="txtPaidAmount"
                                     VerticalAlignment="Center"/>
-                        <TextBlock  Grid.Row="19"
+                        <TextBlock  Grid.Row="20"
                                     Text="{Binding Path=VetRecordModel.SelectedVetRecord.AdjustmentAmount, Mode=OneWay}"
                                     FontSize="13"
                                     x:Name="txtAdjustmentAmount"
                                     VerticalAlignment="Center"/>
-                        <TextBlock  Grid.Row="20"
+                        <TextBlock  Grid.Row="21"
                                     Text="{Binding Path=VetRecordModel.SelectedVetRecord.BalanceAmount, Mode=OneWay}"
                                     FontSize="13"
                                     x:Name="txtBalanceAmount"
