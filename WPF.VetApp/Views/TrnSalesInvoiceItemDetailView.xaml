@@ -161,7 +161,7 @@
                              Text="{Binding Path=InvoiceItemModel.Price, Mode=TwoWay}"
                              IsEnabled="False"
                              FontWeight="Regular"
-                             HorizontalContentAlignment="Center"
+                             HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"/>
             </StackPanel>
             <StackPanel Orientation="Vertical"
@@ -178,11 +178,6 @@
                              FontWeight="Regular"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center">
-                    <!--<i:Interaction.Triggers>
-                        <i:EventTrigger EventName="TextChanged">
-                            <i:InvokeCommandAction Command="{Binding QuantityTextChangedCommand}" />
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>-->
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Vertical"
@@ -197,7 +192,7 @@
                              Text="{Binding Path=InvoiceItemModel.Amount, Mode=TwoWay}"
                              IsEnabled="False"
                              FontWeight="DemiBold"
-                             HorizontalContentAlignment="Center"
+                             HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"/>
             </StackPanel>
             <!--#endregion-->

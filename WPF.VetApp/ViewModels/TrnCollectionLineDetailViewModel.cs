@@ -1,0 +1,158 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnCollectionLineDetailViewModel : ViewModelBase
+    {
+        public int _id;
+        public int _orId;
+        private string companyName;
+        private string programVersion;
+        public TrnCollectionLineDetailView trnCollectionLineDetailView;
+        private TrnCollectionLineRepository collectionLineRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        private MstPayTypeRepository payTypeRepository;
+        public TrnCollectionLineModel CollectionLineModel { get; set; }
+        private ICommand saveCommand;
+        public TrnCollectionLineDetailViewModel(int id, int orId, TrnCollectionLineDetailView collectionLineDetailView)
+        {
+            _id = id;
+            _orId = orId;
+            trnCollectionLineDetailView = collectionLineDetailView;
+            collectionLineRepository = new TrnCollectionLineRepository();
+            payTypeRepository = new MstPayTypeRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            CollectionLineModel = new TrnCollectionLineModel();
+            if (_id != 0)
+            {
+                GetCollectionLine(_id);
+            }
+            else
+            {
+                decimal amount = 0;
+                CollectionLineModel.PayTypeId = 1;
+                CollectionLineModel.Amount = string.Format("{0:0.00}", amount);
+                CollectionLineModel.Particulars = "NA";
+                CollectionLineModel.CheckNumber = "NA";
+                CollectionLineModel.CheckDate = DateTime.Now.ToShortDateString();
+                CollectionLineModel.CheckBank = "NA";
+            }
+            SetDropdown();
+            SetCurrent();
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetCollectionLine(int id)
+        {
+            var edit = collectionLineRepository.Get(id);
+            CollectionLineModel = new TrnCollectionLineModel();
+            CollectionLineModel.Id = edit.Id;
+            CollectionLineModel.ORId = edit.ORId;
+            CollectionLineModel.PayTypeId = edit.PayTypeId;
+            CollectionLineModel.PayType = edit.PayType;
+            CollectionLineModel.Amount = edit.Amount;
+            CollectionLineModel.Particulars = edit.Particulars;
+            CollectionLineModel.CheckNumber = edit.CheckNumber;
+            CollectionLineModel.CheckDate = edit.CheckDate;
+            CollectionLineModel.CheckBank = edit.CheckBank;
+        }
+        public void GetPayTypeList()
+        {
+            CollectionLineModel.PayTypes = new ObservableCollection<MstPayTypeModel>();
+            payTypeRepository.GetAll().ForEach(data => CollectionLineModel.PayTypes.Add(new MstPayTypeModel()
+            {
+                Id = data.Id,
+                PayType = data.PayType
+            }));
+        }
+        public void SetDropdown()
+        {
+            GetPayTypeList();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (CollectionLineModel.PayTypeId != 0
+                  && CollectionLineModel.Amount != null
+                  && CollectionLineModel.CheckNumber != ""
+                  && CollectionLineModel.CheckDate != null
+                  && CollectionLineModel.CheckBank != "")
+                {
+                    collectionLineRepository.UpdateRecord(CollectionLineModel);
+
+                    trnCollectionLineDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (CollectionLineModel.PayTypeId != 0
+                  && CollectionLineModel.Amount != null
+                  && CollectionLineModel.CheckNumber != ""
+                  && CollectionLineModel.CheckDate != null
+                  && CollectionLineModel.CheckBank != "")
+                {
+                    CollectionLineModel.ORId = _orId;
+                    collectionLineRepository.AddRecord(CollectionLineModel);
+
+                    trnCollectionLineDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

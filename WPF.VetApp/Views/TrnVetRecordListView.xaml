@@ -476,7 +476,7 @@
                             Height="40"
                             Margin="0 0 15 15"
                             x:Name="btnPayment"
-                            Command="{Binding ViewPrescriptionCommand}"/>
+                            Command="{Binding ViewPaymentCommand}"/>
                     </StackPanel>
                     <!--#endregion-->
 

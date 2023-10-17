@@ -148,7 +148,7 @@
                              IsEnabled="False"
                              FontWeight="DemiBold"
                              FontSize="14"
-                             HorizontalContentAlignment="Center"
+                             HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"

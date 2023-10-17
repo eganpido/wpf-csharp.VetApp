@@ -42,7 +42,7 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                decimal quantity = 0;
+                decimal quantity = 1;
                 decimal price = 0;
                 PrescriptionModel.Quantity = string.Format("{0:0.00}", quantity);
                 PrescriptionModel.Price = string.Format("{0:0.00}", price);

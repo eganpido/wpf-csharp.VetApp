@@ -1,0 +1,426 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnCollectionDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool canAddLine;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        public int _customerId;
+        public int _vrId;
+        private TrnCollectionRepository collectionRepository;
+        private TrnCollectionLineRepository collectionLineRepository;
+        private MstCustomerRepository customerRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public TrnCollectionModel CollectionModel { get; set; }
+        public TrnCollectionLineModel CollectionLineModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        private ICommand addLineCommand;
+        private ICommand editLineCommand;
+        private ICommand deleteCommand;
+        private ICommand selectionChangedCommand;
+        public TrnCollectionDetailViewModel(int id, int customerId, int vrId)
+        {
+            _id = id;
+            _customerId = customerId;
+            _vrId = vrId;
+            collectionRepository = new TrnCollectionRepository();
+            collectionLineRepository = new TrnCollectionLineRepository();
+            customerRepository = new MstCustomerRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            CollectionModel = new TrnCollectionModel();
+            CollectionLineModel = new TrnCollectionLineModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            if (_id != 0)
+            {
+                GetCollection(_id);
+                GetCollectionLineList(_id);
+            }
+            else
+            {
+                decimal balanceAmount = 0;
+                decimal amount = 0;
+                CollectionModel.BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+                CollectionModel.VRId = _vrId;
+                CollectionModel.ORNumber = collectionRepository.CollectionNumber();
+                CollectionModel.ORDate = DateTime.Now.ToShortDateString();
+                CollectionModel.CustomerId = _customerId;
+                CollectionModel.Particulars = "NA";
+                CollectionModel.ManualORNumber = collectionRepository.CollectionNumber();
+                CollectionModel.BalanceAmount = string.Format("{0:0.00}", balanceAmount);
+                CollectionModel.Amount = string.Format("{0:0.00}", amount);
+            }
+            SetDropdown();
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool CanAddLine
+        {
+            get
+            {
+                return canAddLine;
+            }
+            set
+            {
+                canAddLine = value;
+                OnPropertyChanged("CanAddLine");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public ICommand AddLineCommand
+        {
+            get
+            {
+                if (addLineCommand == null)
+                    addLineCommand = new RelayCommand(param => ViewAddLine(), null);
+
+                return addLineCommand;
+            }
+        }
+        public ICommand SelectionChangedCommand
+        {
+            get
+            {
+                if (selectionChangedCommand == null)
+                    selectionChangedCommand = new RelayCommand(param => GetSelectedCollectionLine((int)param), null);
+
+                return selectionChangedCommand;
+            }
+        }
+        public ICommand EditLineCommand
+        {
+            get
+            {
+                if (editLineCommand == null)
+                    editLineCommand = new RelayCommand(param => ViewSelectedCollectionLine((int)param), null);
+
+                return editLineCommand;
+            }
+        }
+        public ICommand DeleteCommand
+        {
+            get
+            {
+                if (deleteCommand == null)
+                    deleteCommand = new RelayCommand(param => DeleteSelectedCollectionLine((int)param), null);
+
+                return deleteCommand;
+            }
+        }
+        public void GetCollection(int id)
+        {
+            var edit = collectionRepository.Get(id);
+            CollectionModel = new TrnCollectionModel();
+            CollectionModel.Id = edit.Id;
+            CollectionModel.BranchId = edit.BranchId;
+            CollectionModel.BranchName = edit.BranchName;
+            CollectionModel.VRId = edit.VRId;
+            CollectionModel.VetRecordNumber = edit.VetRecordNumber;
+            CollectionModel.ORNumber = edit.ORNumber;
+            CollectionModel.ORDate = edit.ORDate;
+            CollectionModel.CustomerId = edit.CustomerId;
+            CollectionModel.Particulars = edit.Particulars;
+            CollectionModel.ManualORNumber = edit.ManualORNumber;
+            CollectionModel.BalanceAmount = edit.BalanceAmount;
+            CollectionModel.Amount = edit.Amount;
+            CollectionModel.IsLocked = edit.IsLocked;
+            CollectionModel.CreatedById = edit.CreatedById;
+            CollectionModel.CreatedByUsername = edit.CreatedByUsername;
+            CollectionModel.CreatedDateTime = edit.CreatedDateTime;
+            CollectionModel.UpdatedById = edit.UpdatedById;
+            CollectionModel.UpdatedByUsername = edit.UpdatedByUsername;
+            CollectionModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void GetCustomerList()
+        {
+            CollectionModel.Customers = new ObservableCollection<MstArticleModel>();
+            customerRepository.GetAll().ForEach(data => CollectionModel.Customers.Add(new MstArticleModel()
+            {
+                Id = data.Id,
+                Article = data.Article
+            }));
+        }
+        public void SetDropdown()
+        {
+            GetCustomerList();
+        }
+        public void LockControls()
+        {
+            if (CollectionModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                CanAddLine = false;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                CanAddLine = true;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            CollectionModel.IsLocked = false;
+            CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            CollectionModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            collectionRepository.UpdateIsLocked(CollectionModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (CollectionModel.ORDate != ""
+              && CollectionModel.CustomerId != 0
+              && CollectionModel.Particulars != "")
+            {
+                CollectionModel.IsLocked = true;
+                CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                CollectionModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                collectionRepository.UpdateRecord(CollectionModel);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddLine()
+        {
+            int newORId;
+            if (_id == 0)
+            {
+                if (CollectionModel.ORDate != ""
+                  && CollectionModel.CustomerId != 0
+                  && CollectionModel.Particulars != "")
+                {
+                    CollectionModel.IsLocked = false;
+                    CollectionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    CollectionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    CollectionModel.CreatedDateTime = DateTime.Now;
+                    CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    CollectionModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    newORId = collectionRepository.AddRecord(CollectionModel);
+
+                    TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, newORId);
+                    trnCollectionLineDetailView.Closed += (ss, ee) =>
+                    {
+                        _id = newORId;
+                        GetCollectionLineList(_id);
+                        CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                    };
+                    trnCollectionLineDetailView.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, _id);
+                trnCollectionLineDetailView.Closed += (ss, ee) =>
+                {
+                    GetCollectionLineList(_id);
+                    CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                };
+                trnCollectionLineDetailView.Show();
+            }
+        }
+        public void GetCollectionLineList(int orId)
+        {
+            CollectionLineModel.CollectionLines = new ObservableCollection<TrnCollectionLineModel>();
+            collectionLineRepository.GetAll(orId).ForEach(data => CollectionLineModel.CollectionLines.Add(new TrnCollectionLineModel()
+            {
+                Id = data.Id,
+                ORId = data.ORId,
+                Particulars = data.Particulars,
+                PayTypeId = data.PayTypeId,
+                PayType = data.PayType,
+                Amount = data.Amount,
+                CheckNumber = data.CheckNumber,
+                CheckDate = data.CheckDate,
+                CheckBank = data.CheckBank
+            }));
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + CollectionModel.CreatedByUsername + "  " + CollectionModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + CollectionModel.UpdatedByUsername + "  " + CollectionModel.UpdatedDateTime;
+        }
+        public void GetSelectedCollectionLine(int id)
+        {
+            var selected = collectionLineRepository.Get(id);
+            CollectionLineModel.SelectedCollectionLine = new TrnCollectionLineModel();
+            CollectionLineModel.SelectedCollectionLine.Id = selected.Id;
+            CollectionLineModel.SelectedCollectionLine.ORId = selected.ORId;
+            CollectionLineModel.SelectedCollectionLine.Particulars = selected.Particulars;
+            CollectionLineModel.SelectedCollectionLine.PayTypeId = selected.PayTypeId;
+            CollectionLineModel.SelectedCollectionLine.Amount = selected.Amount;
+            CollectionLineModel.SelectedCollectionLine.CheckNumber = selected.CheckNumber;
+            CollectionLineModel.SelectedCollectionLine.CheckDate = selected.CheckDate;
+            CollectionLineModel.SelectedCollectionLine.CheckBank = selected.CheckBank;
+        }
+        private void ViewSelectedCollectionLine(int id)
+        {
+            TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(id, CollectionLineModel.SelectedCollectionLine.ORId);
+            trnCollectionLineDetailView.Closed += (ss, ee) =>
+            {
+                GetCollectionLineList(_id);
+                CollectionLineModel.SelectedCollectionLine = null;
+            };
+            trnCollectionLineDetailView.Show();
+        }
+        private void DeleteSelectedCollectionLine(int id)
+        {
+            if (YesNoDialog("Delete record?", "Delete"))
+            {
+                collectionLineRepository.DeleteRecord(id);
+                GetCollectionLineList(_id);
+                CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                CollectionModel.SelectedCollection = null;
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

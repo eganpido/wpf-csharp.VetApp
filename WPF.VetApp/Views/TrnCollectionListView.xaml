@@ -1,0 +1,340 @@
+﻿<Window x:Class="WPF.VetApp.Views.TrnCollectionListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:local="clr-namespace:WPF.VetApp.Views"
+        mc:Ignorable="d"
+        Title="TrnCollectionListView" Height="600" Width="1070"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        Background="{x:Null}"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="Window_MouseDown">
+    <Border CornerRadius="5"
+            Background="WhiteSmoke"
+            BorderBrush="#046767"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+
+            <!--#region Header Title and Close Button-->
+            <Grid Grid.Row="0">
+                <Grid Grid.Row="0" Background="#046767">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Text="Payment List"
+                       FontSize="18"
+                       FontWeight="DemiBold"
+                       Foreground="WhiteSmoke"
+                       HorizontalAlignment="Left"
+                       Padding="15"/>
+                    <Button Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource ButtonExitStyle}"
+                        x:Name="btnClose"
+                        Click="btnClose_Click"
+                        Margin="15"/>
+                </Grid>
+            </Grid>
+            <!--#endregion-->
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="330"/>
+                </Grid.ColumnDefinitions>
+
+                <!--#region  Search Bar-->
+                <StackPanel Grid.Column="0">
+                    <TextBox x:Name="txtSearch"
+                        Style="{StaticResource SearchBarStyle}"
+                        Margin="5 5 5 0"
+                        Height="35"
+                        Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                        GotFocus="txtSearch_GotFocus"/>
+                </StackPanel>
+                <StackPanel Grid.Column="0">
+                    <Image Style="{StaticResource IconSearchStyle}"
+                    Margin="10 10.5 5 5"/>
+                </StackPanel>
+                <!--#endregion-->
+            </Grid>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="330"/>
+                </Grid.ColumnDefinitions>
+
+                <!--#region Datagrid Collection List-->
+                <Grid x:Name="dgCollectionListContainer" Grid.Row="2" Grid.Column="0">
+                    <DataGrid Style="{StaticResource DatagridStyle}"
+                          Margin="5,5,5,64.6" x:Name="dgCollectionList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding CollectionModel.Collections}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Binding="{Binding Path=Id}"
+                                            Visibility="Hidden"/>
+                            <DataGridTextColumn Header="Date"
+                                            IsReadOnly="True"
+                                            Width="90"
+                                            Binding="{Binding Path=ORDate}"/>
+                            <DataGridTextColumn Header="OR No."
+                                            IsReadOnly="True"
+                                            Width="100"
+                                            Binding="{Binding Path=ORNumber}"/>
+                            <DataGridTextColumn Header="Particulars"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=Particulars}"/>
+                            <DataGridTextColumn Header="Amount"
+                                            IsReadOnly="True"
+                                            Width="100"
+                                            Binding="{Binding Path=Amount}"/>
+                            <DataGridCheckBoxColumn Header="Saved"
+                                            IsReadOnly="True"
+                                            Width="70"
+                                            Binding="{Binding Path=IsLocked}"/>
+                            <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="30"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonEditDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnEdit_Click"/>
+                                            <Button x:Name="btnDelete"
+                                                Cursor="Hand"
+                                                Style="{StaticResource ButtonDeleteDGStyle}"
+                                                Grid.Column="1"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnDelete_Click"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </DataGrid>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region Add Button-->
+                <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Grid.Column="0">
+                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                        Content="Add Payment"
+                        Width="140"
+                        Height="40"
+                        x:Name="btnAdd"
+                        Margin="5 5 5 10"
+                        Command="{Binding AddCommand}"
+                        Click="btnAdd_Click"/>
+                </StackPanel>
+                <!--#endregion-->
+
+                <!--#region Details-->
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!--#region  Labels-->
+                    <Grid Grid.Column="0"
+                          Margin="10 0 0 0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="70"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="OR No. : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="OR Date : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="Vet Record No. : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="Customer : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="Particulars : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="Amount : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="6"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="7"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="8"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="9"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <!--#endregion-->
+
+                    <!--#region Data-->
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="70"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock  Grid.Row="0"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.ORNumber, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="1"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.ORDate, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="2"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.VetRecordNumber, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="3"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.Customer, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="4"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.Particulars, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="5"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.Amount, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="6"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.CreatedByUsername, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="7"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.CreatedDateTime, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="8"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.UpdatedByUsername, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="9"
+                                    Text="{Binding Path=CollectionModel.SelectedCollection.UpdatedDateTime, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                    </Grid>
+                    <!--#endregion-->
+
+                </Grid>
+                <!--#endregion-->
+
+            </Grid>
+
+            <!--#region Footer-->
+            <Grid Grid.Row="3"
+                  Background="#046767">
+                <TextBlock Grid.Column="0"
+                       Grid.Row="2"
+                       Text="{Binding Path=CompanyName}"
+                       Foreground="WhiteSmoke"
+                       FontFamily="Segoe UI"
+                       FontSize="12"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Left"
+                       Margin="10,0,0,35"
+                       FontWeight="DemiBold"/>
+                <TextBlock Grid.Column="0" 
+                       Grid.Row="2"
+                       Text="{Binding Path=ProgramVersion}"
+                       Foreground="WhiteSmoke"
+                       FontFamily="Segoe UI"
+                       FontSize="10"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Left"
+                       Margin="10,0,0,25"
+                       FontWeight="Light"/>
+            </Grid>
+            <!--#endregion-->
+        </Grid>
+    </Border>
+</Window>

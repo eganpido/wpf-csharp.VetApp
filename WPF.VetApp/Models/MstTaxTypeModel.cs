@@ -12,8 +12,8 @@ namespace WPF.VetApp.Models
     public class MstTaxTypeModel : ViewModelBase
     {
 		private int id;
-		private string taxtType;
-		private decimal taxtRate;
+		private string taxType;
+		private decimal taxRate;
 		private bool isInclusive;
 		private int accountId;
 		private string account;
@@ -41,11 +41,11 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return taxtType;
+				return taxType;
 			}
 			set
 			{
-				taxtType = value;
+				taxType = value;
 				OnPropertyChanged("TaxType");
 			}
 		}
@@ -53,11 +53,11 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return taxtRate;
+				return taxRate;
 			}
 			set
 			{
-				taxtRate = value;
+				taxRate = value;
 				OnPropertyChanged("TaxRate");
 			}
 		}

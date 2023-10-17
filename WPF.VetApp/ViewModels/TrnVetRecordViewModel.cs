@@ -28,6 +28,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand viewPrescriptionCommand;
 		private ICommand viewServiceCommand;
 		private ICommand viewBillingCommand;
+		private ICommand viewPaymentCommand;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
 		{
@@ -173,6 +174,16 @@ namespace WPF.VetApp.ViewModels
 				return viewBillingCommand;
 			}
 		}
+		public ICommand ViewPaymentCommand
+		{
+			get
+			{
+				if (viewPaymentCommand == null)
+					viewPaymentCommand = new RelayCommand(param => ViewPaymentList(), null);
+
+				return viewPaymentCommand;
+			}
+		}
 		public void GetVetRecordList(string filter, string startDate, string endDate)
 		{
 			VetRecordModel.VetRecords = new ObservableCollection<TrnVetRecordModel>();
@@ -312,6 +323,14 @@ namespace WPF.VetApp.ViewModels
             {
 				TrnSalesInvoiceListView trnSalesInvoiceListView = new TrnSalesInvoiceListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
 				trnSalesInvoiceListView.Show();
+			}
+		}
+		private void ViewPaymentList()
+		{
+			if (VetRecordModel.SelectedVetRecord != null)
+			{
+				TrnCollectionListView trnCollectionListView = new TrnCollectionListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
+				trnCollectionListView.Show();
 			}
 		}
 	}
