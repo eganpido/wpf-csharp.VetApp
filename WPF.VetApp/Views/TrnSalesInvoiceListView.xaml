@@ -101,7 +101,7 @@
                                             IsReadOnly="True"
                                             Width="100"
                                             Binding="{Binding Path=SINumber}"/>
-                            <DataGridTextColumn Header="Remarks"
+                            <DataGridTextColumn Header="Particulars"
                                             IsReadOnly="True"
                                             Width="*"
                                             Binding="{Binding Path=Remarks}"/>

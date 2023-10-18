@@ -64,7 +64,7 @@
                             />
                     <Button x:Name="btnArticleType"
                             Style="{StaticResource ButtonTabStyle}"
-                            Width="100"
+                            Width="110"
                             Height="40"
                             Content="Article Type"
                             Margin="0 5 2 5"
@@ -72,19 +72,9 @@
                             FontFamily="Segoe UI"
                             FontSize="13"
                             FontWeight="DemiBold"/>
-                    <Button x:Name="btnDiscount"
-                            Style="{StaticResource ButtonTabStyle}"
-                            Width="80"
-                            Height="40"
-                            Content="Discount"
-                            Margin="0 5 2 5"
-                            Click="btnDiscount_Click"
-                            FontFamily="Segoe UI"
-                            FontSize="13"
-                            FontWeight="DemiBold"/>
                     <Button x:Name="btnPayType"
                             Style="{StaticResource ButtonTabStyle}"
-                            Width="80"
+                            Width="110"
                             Height="40"
                             Content="Pay Type"
                             Margin="0 5 2 5"
@@ -94,7 +84,7 @@
                             FontWeight="DemiBold"/>
                     <Button x:Name="btnUnit"
                             Style="{StaticResource ButtonTabStyle}"
-                            Width="80"
+                            Width="110"
                             Height="40"
                             Content="Unit"
                             Margin="0 5 2 5"
@@ -104,7 +94,7 @@
                             FontWeight="DemiBold"/>
                     <Button x:Name="btnTaxType"
                             Style="{StaticResource ButtonTabStyle}"
-                            Width="80"
+                            Width="110"
                             Height="40"
                             Content="Tax Type"
                             Margin="0 5 2 5"
@@ -114,7 +104,7 @@
                             FontWeight="DemiBold"/>
                     <Button x:Name="btnTerm"
                             Style="{StaticResource ButtonTabStyle}"
-                            Width="80"
+                            Width="110"
                             Height="40"
                             Content="Term"
                             Margin="0 5 2 5"

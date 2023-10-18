@@ -34,7 +34,7 @@ namespace WPF.VetApp.ViewModels
 			sysCurrentRepository = new SysCurrentRepository();
 			InvoiceModel = new TrnSalesInvoiceModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-			GetSalesInvoiceList(TextFilter, _vrId);
+			GetSalesInvoiceList(TextFilter);
 			SetCurrent();
 		}
 		public string TextFilter
@@ -47,7 +47,7 @@ namespace WPF.VetApp.ViewModels
 			{
 				textfilter = value;
 				OnPropertyChanged("TextFilter");
-				GetSalesInvoiceList(TextFilter, _vrId);
+				GetSalesInvoiceList(TextFilter);
 			}
 		}
 		public string CompanyName
@@ -114,12 +114,12 @@ namespace WPF.VetApp.ViewModels
 				return addCommand;
 			}
 		}
-		public void GetSalesInvoiceList(string filter, int vrId)
+		public void GetSalesInvoiceList(string filter)
 		{
 			InvoiceModel.Invoices = new ObservableCollection<TrnSalesInvoiceModel>();
 			if (filter != null)
 			{
-				salesInvoiceRepository.GetAllFilter(filter, vrId).ForEach(data => InvoiceModel.Invoices.Add(new TrnSalesInvoiceModel()
+				salesInvoiceRepository.GetAllFilter(filter, _vrId).ForEach(data => InvoiceModel.Invoices.Add(new TrnSalesInvoiceModel()
 				{
 					Id = data.Id,
 					VRId = data.VRId,
@@ -199,7 +199,7 @@ namespace WPF.VetApp.ViewModels
 			TrnSalesInvoiceDetailView trnSalesInvoiceDetailView = new TrnSalesInvoiceDetailView(id, InvoiceModel.SelectedInvoiceRecord.CustomerId, InvoiceModel.SelectedInvoiceRecord.VRId);
 			trnSalesInvoiceDetailView.Closed += (ss, ee) =>
 			{
-				GetSalesInvoiceList(TextFilter, _vrId);
+				GetSalesInvoiceList(TextFilter);
 				InvoiceModel.SelectedInvoiceRecord = null;
 			};
 			trnSalesInvoiceDetailView.Show();
@@ -211,7 +211,7 @@ namespace WPF.VetApp.ViewModels
 				if (InvoiceModel.SelectedInvoiceRecord.IsLocked == false)
 				{
 					salesInvoiceRepository.DeleteRecord(id);
-					GetSalesInvoiceList(TextFilter, _vrId);
+					GetSalesInvoiceList(TextFilter);
 					InvoiceModel.SelectedInvoiceRecord = null;
 				}
 				else
@@ -225,7 +225,7 @@ namespace WPF.VetApp.ViewModels
 			TrnSalesInvoiceDetailView trnSalesInvoiceDetailView = new TrnSalesInvoiceDetailView(0, _customerId, _vrId);
 			trnSalesInvoiceDetailView.Closed += (ss, ee) =>
 			{
-				GetSalesInvoiceList(TextFilter, _vrId);
+				GetSalesInvoiceList(TextFilter);
 				InvoiceModel.SelectedInvoiceRecord = null;
 			};
 			trnSalesInvoiceDetailView.Show();

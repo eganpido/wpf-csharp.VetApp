@@ -91,6 +91,17 @@
                         </MenuItem>
                         <!--#endregion-->
 
+                        <!--#region Company Sub Menu Button-->
+                        <MenuItem Header="Company"
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemCompany"
+                                  Click="menuItemCompany_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/CompanySubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
                         <!--#region System Tables Sub Menu Button-->
                         <MenuItem Header="System Tables"
                                   Template="{StaticResource Item_Template}"
@@ -101,7 +112,6 @@
                             </MenuItem.Icon>
                         </MenuItem>
                         <!--#endregion-->
-
 
                     </MenuItem>
                     <!--#endregion-->

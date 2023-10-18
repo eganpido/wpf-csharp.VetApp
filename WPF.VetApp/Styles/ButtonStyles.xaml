@@ -226,6 +226,34 @@
     </Style>
     <!--#endregion-->
 
+    <!--#region Datagrid Add Vet Record Button-->
+    <ImageBrush x:Key="addvetlight" ImageSource="/Images/AddVetRecordLight.png"/>
+    <ImageBrush x:Key="addvetdark" ImageSource="/Images/AddVetRecordDark.png"/>
+    <Style x:Key="ButtonAddVetDGStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="25"/>
+        <Setter Property="Width" Value="25" />
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            BorderThickness="0"
+                            Background="{StaticResource addvetdark}"/>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource addvetlight}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource addvetlight}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!--#endregion-->
+
     <!--#region Button Close-->
     <Style TargetType="{x:Type Button}" x:Key="ButtonCloseStyle">
         <Setter Property="Background" Value="#D2042D" />

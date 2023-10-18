@@ -175,6 +175,34 @@
             </StackPanel>
             <!--#endregion-->
 
+            <!--#region View Prescription Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="left"
+                            VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Prescription"
+                            Width="100"
+                            Height="40"
+                            Margin="15 0 0 15"
+                            x:Name="btnPrescription"
+                            Command="{Binding ViewPrescriptionCommand}"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region View Service Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Services"
+                            Width="80"
+                            Height="40"
+                            Margin="125 0 0 15"
+                            x:Name="btnService"
+                            Command="{Binding ViewServiceCommand}"/>
+            </StackPanel>
+            <!--#endregion-->
+
             <!--#region  Vet Record Details-->
             <Grid Grid.Column="1" Margin ="10 60 0 0">
                 <Grid.RowDefinitions>
@@ -298,7 +326,7 @@
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="20"
-                                   Text="Adjustment Amount : "
+                                   Text="Return Amount : "
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
@@ -423,7 +451,7 @@
                                     x:Name="txtPaidAmount"
                                     VerticalAlignment="Center"/>
                         <TextBlock  Grid.Row="20"
-                                    Text="{Binding Path=VetRecordModel.SelectedVetRecord.AdjustmentAmount, Mode=OneWay}"
+                                    Text="{Binding Path=VetRecordModel.SelectedVetRecord.ReturnAmount, Mode=OneWay}"
                                     FontSize="13"
                                     x:Name="txtAdjustmentAmount"
                                     VerticalAlignment="Center"/>
@@ -436,34 +464,6 @@
                     <!--#endregion-->
                 </Grid>
                 <Grid Grid.Row="1">
-                    <!--#region View Service Button-->
-                    <StackPanel Grid.Row="1" Orientation="Horizontal"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Bottom">
-                        <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Services"
-                            Width="80"
-                            Height="40"
-                            Margin="0 0 315 15"
-                            x:Name="btnService"
-                            Command="{Binding ViewServiceCommand}"/>
-                    </StackPanel>
-                    <!--#endregion-->
-                    
-                    <!--#region View Prescription Button-->
-                    <StackPanel Grid.Row="1" Orientation="Horizontal"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Bottom">
-                        <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Prescription"
-                            Width="100"
-                            Height="40"
-                            Margin="0 0 208 15"
-                            x:Name="btnPrescription"
-                            Command="{Binding ViewPrescriptionCommand}"/>
-                    </StackPanel>
-                    <!--#endregion-->
-
                     <!--#region View Billing Button-->
                     <StackPanel Grid.Row="1" Orientation="Horizontal"
                             HorizontalAlignment="Right"
@@ -472,7 +472,7 @@
                             Content="Billing"
                             Width="90"
                             Height="40"
-                            Margin="0 0 112 15"
+                            Margin="0 0 210 15"
                             x:Name="btnBiling"
                             Command="{Binding ViewBillingCommand}"/>
                     </StackPanel>
@@ -486,9 +486,23 @@
                             Content="Payment"
                             Width="90"
                             Height="40"
-                            Margin="0 0 15 15"
+                            Margin="0 0 112 15"
                             x:Name="btnPayment"
                             Command="{Binding ViewPaymentCommand}"/>
+                    </StackPanel>
+                    <!--#endregion-->
+
+                    <!--#region View Return Button-->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom">
+                        <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Return"
+                            Width="90"
+                            Height="40"
+                            Margin="0 0 15 15"
+                            x:Name="btnReturn"
+                            Command="{Binding ViewReturnCommand}"/>
                     </StackPanel>
                     <!--#endregion-->
 

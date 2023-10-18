@@ -47,7 +47,7 @@ namespace WPF.VetApp.DataAccess
 							 UpdatedDateTime = d.UpdatedDateTime,
 							 BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
 							 PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
-							 AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
+							 ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
 							 BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
 
 						 };
@@ -86,7 +86,7 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedDateTime = d.UpdatedDateTime,
 							  BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
 							  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
-							  AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
+							  ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
 							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
 						  };
 			return records.ToList();
@@ -124,7 +124,7 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedDateTime = d.UpdatedDateTime,
 							  BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
 							  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
-							  AdjustmentAmount = string.Format("{0:#,0.00}", d.AdjustmentAmount),
+							  ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
 							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
 						  };
 			return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Customer.ToUpper().Contains(filter.ToUpper()) || d.PetName.ToUpper().Contains(filter.ToUpper())).ToList();
@@ -156,7 +156,7 @@ namespace WPF.VetApp.DataAccess
 					UpdatedDateTime = DateTime.Now,
 					BilledAmount = 0,
 					PaidAmount = 0,
-					AdjustmentAmount = 0,
+					ReturnAmount = 0,
 					BalanceAmount = 0
 				};
 				db.TrnVetRecords.InsertOnSubmit(newRecord);

@@ -18,6 +18,7 @@ namespace WPF.VetApp.Business
         {
             decimal billingAmount = 0;
             decimal paymentAmount = 0;
+            decimal returnAmount = 0;
             decimal balanceAmount = 0;
             var billings = from d in db.TrnSalesInvoices
                            where d.VRId == vrId
@@ -37,13 +38,23 @@ namespace WPF.VetApp.Business
                 paymentAmount = payments.Sum(a => a.Amount);
             }
 
-            balanceAmount = billingAmount - paymentAmount;
+            var returns = from d in db.TrnReturns
+                           where d.VRId == vrId
+                           && d.IsLocked == true
+                           select d;
+            if (returns.Any())
+            {
+                returnAmount = returns.Sum(a => a.Amount);
+            }
+
+            balanceAmount = billingAmount - paymentAmount + returnAmount;
 
             var record = (from d in db.TrnVetRecords where d.Id == vrId select d).Single();
             if (record != null)
             {
                 record.BilledAmount = billingAmount;
                 record.PaidAmount = paymentAmount;
+                record.ReturnAmount = returnAmount;
                 record.BalanceAmount = balanceAmount;
                 db.SubmitChanges();
             }

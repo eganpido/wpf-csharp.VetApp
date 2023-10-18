@@ -35,6 +35,7 @@ namespace WPF.VetApp.DataAccess
 							 DocumentReference = d.DocumentReference,
 							 ManualSINumber = d.ManualSINumber,
 							 Remarks = d.Remarks,
+							 Amount = string.Format("{0:#,0.00}", d.Amount),
 							 IsLocked = d.IsLocked,
 							 CreatedById = d.CreatedById,
 							 CreatedByUsername = d.MstUser.UserName,
@@ -64,6 +65,7 @@ namespace WPF.VetApp.DataAccess
 							  DocumentReference = d.DocumentReference,
 							  ManualSINumber = d.ManualSINumber,
 							  Remarks = d.Remarks,
+							  Amount = string.Format("{0:#,0.00}", d.Amount),
 							  IsLocked = d.IsLocked,
 							  CreatedById = d.CreatedById,
 							  CreatedByUsername = d.MstUser.UserName,
@@ -93,6 +95,7 @@ namespace WPF.VetApp.DataAccess
 							  DocumentReference = d.DocumentReference,
 							  ManualSINumber = d.ManualSINumber,
 							  Remarks = d.Remarks,
+							  Amount = string.Format("{0:#,0.00}", d.Amount),
 							  IsLocked = d.IsLocked,
 							  CreatedById = d.CreatedById,
 							  CreatedByUsername = d.MstUser.UserName,
@@ -120,6 +123,7 @@ namespace WPF.VetApp.DataAccess
 					DocumentReference = record.DocumentReference,
 					ManualSINumber = record.ManualSINumber,
 					Remarks = record.Remarks,
+					Amount = Convert.ToDecimal(record.Amount),
 					IsLocked = record.IsLocked,
 					CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					CreatedDateTime = DateTime.Now,
@@ -146,6 +150,7 @@ namespace WPF.VetApp.DataAccess
 				record.SIDate = Convert.ToDateTime(data.SIDate);
 				record.CustomerId = data.CustomerId;
 				record.Remarks = data.Remarks;
+				record.Amount = Convert.ToDecimal(data.Amount);
 				record.IsLocked = true;
 				record.UpdatedById = data.UpdatedById;
 				record.UpdatedDateTime = data.UpdatedDateTime;

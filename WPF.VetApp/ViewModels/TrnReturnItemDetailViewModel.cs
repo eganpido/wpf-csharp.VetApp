@@ -1,0 +1,243 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnReturnItemDetailViewModel : ViewModelBase
+    {
+        public int _id;
+        public int _returnId;
+        private string companyName;
+        private string programVersion;
+        public TrnReturnItemDetailView trnReturnItemDetailView;
+        private TrnReturnItemRepository returnItemRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        private MstItemRepository itemRepository;
+        private MstUnitRepository unitRepository;
+        public TrnReturnItemModel ReturnItemModel { get; set; }
+        private ICommand saveCommand;
+        private ICommand barcodeSelectionChangeCommand;
+        private ICommand itemSelectionChangeCommand;
+        private ICommand quantityTextChangedCommand;
+        public TrnReturnItemDetailViewModel(int id, int returnId, TrnReturnItemDetailView returnItemDetailView)
+        {
+            _id = id;
+            _returnId = returnId;
+            trnReturnItemDetailView = returnItemDetailView;
+            returnItemRepository = new TrnReturnItemRepository();
+            itemRepository = new MstItemRepository();
+            unitRepository = new MstUnitRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            ReturnItemModel = new TrnReturnItemModel();
+            if (_id != 0)
+            {
+                GetReturnItem(_id);
+            }
+            else
+            {
+                decimal price = 0;
+                decimal amount = 0;
+                decimal itemQuantity = 1;
+                ReturnItemModel.UnitId = 1;
+                ReturnItemModel.Price = string.Format("{0:0.00}", price);
+                ItemQuantity = string.Format("{0:0.00}", itemQuantity);
+                ReturnItemModel.Quantity = string.Format("{0:0.00}", itemQuantity);
+                ReturnItemModel.Amount = string.Format("{0:0.00}", amount);
+                ReturnItemModel.Particulars = "NA";
+            }
+            SetDropdown();
+            SetCurrent();
+        }
+        private string itemQuantity;
+        public string ItemQuantity
+        {
+            get
+            {
+                return itemQuantity;
+            }
+            set
+            {
+                itemQuantity = value;
+                OnPropertyChanged("ItemQuantity");
+                if(ItemQuantity != "")
+                {
+                    ReturnItemModel.Quantity = ItemQuantity;
+                    ComputeAmount();
+                }
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public ICommand BarcodeSelectionChangeCommand
+        {
+            get
+            {
+                if (barcodeSelectionChangeCommand == null)
+                    barcodeSelectionChangeCommand = new RelayCommand(param => SetAutoFields(), null);
+
+                return barcodeSelectionChangeCommand;
+            }
+        }
+        public ICommand ItemSelectionChangeCommand
+        {
+            get
+            {
+                if (itemSelectionChangeCommand == null)
+                    itemSelectionChangeCommand = new RelayCommand(param => SetAutoFields(), null);
+
+                return itemSelectionChangeCommand;
+            }
+        }
+        public ICommand QuantityTextChangedCommand
+        {
+            get
+            {
+                if (quantityTextChangedCommand == null)
+                    quantityTextChangedCommand = new RelayCommand(param => ComputeAmount(), null);
+
+                return quantityTextChangedCommand;
+            }
+        }
+        public void GetReturnItem(int id)
+        {
+            var edit = returnItemRepository.Get(id);
+            ReturnItemModel = new TrnReturnItemModel();
+            ReturnItemModel.Id = edit.Id;
+            ReturnItemModel.ReturnId = edit.ReturnId;
+            ReturnItemModel.ItemId = edit.ItemId;
+            ReturnItemModel.Barcode = edit.Barcode;
+            ReturnItemModel.Item = edit.Item;
+            ReturnItemModel.UnitId = edit.UnitId;
+            ReturnItemModel.Unit = edit.Unit;
+            ReturnItemModel.Quantity = edit.Quantity;
+            ReturnItemModel.Price = edit.Price;
+            ReturnItemModel.Amount = edit.Amount;
+            ReturnItemModel.Particulars = edit.Particulars;
+            ItemQuantity = edit.Quantity;
+        }
+        public void GetItemBarcodeList()
+        {
+            ReturnItemModel.ItemBarcodes = new ObservableCollection<MstArticleModel>();
+            itemRepository.GetAll().ForEach(data => ReturnItemModel.ItemBarcodes.Add(new MstArticleModel()
+            {
+                Id = data.Id,
+                ManualArticleCode = data.ManualArticleCode
+            }));
+        }
+        public void GetItemList()
+        {
+            ReturnItemModel.Items = new ObservableCollection<MstArticleModel>();
+            itemRepository.GetAll().ForEach(data => ReturnItemModel.Items.Add(new MstArticleModel()
+            {
+                Id = data.Id,
+                Article = data.Article
+            }));
+        }
+        public void GetUnitList()
+        {
+            ReturnItemModel.Units = new ObservableCollection<MstUnitModel>();
+            unitRepository.GetAll().ForEach(data => ReturnItemModel.Units.Add(new MstUnitModel()
+            {
+                Id = data.Id,
+                Unit = data.Unit
+            }));
+        }
+        public void SetDropdown()
+        {
+            GetItemBarcodeList();
+            GetItemList();
+            GetUnitList();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (ReturnItemModel.ItemId != 0
+                  && ReturnItemModel.Quantity != null)
+                {
+                    returnItemRepository.UpdateRecord(ReturnItemModel);
+
+                    trnReturnItemDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (ReturnItemModel.ItemId != 0
+                  && ReturnItemModel.Quantity != null)
+                {
+                    ReturnItemModel.ReturnId = _returnId;
+                    returnItemRepository.AddRecord(ReturnItemModel);
+
+                    trnReturnItemDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public void SetAutoFields()
+        {
+            var edit = itemRepository.Get(ReturnItemModel.ItemId);
+            ReturnItemModel.Price = edit.Price;
+            ReturnItemModel.UnitId = edit.UnitId;
+            ComputeAmount();
+        }
+        public void ComputeAmount()
+        {
+            decimal _amount;
+            _amount = Convert.ToDecimal(ReturnItemModel.Quantity) * Convert.ToDecimal(ReturnItemModel.Price);
+            ReturnItemModel.Amount = string.Format("{0:#,0.00}", _amount);
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

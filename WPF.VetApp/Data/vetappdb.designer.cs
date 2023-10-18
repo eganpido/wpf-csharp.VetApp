@@ -117,27 +117,12 @@ namespace WPF.VetApp.Data
     partial void InsertTrnInventory(TrnInventory instance);
     partial void UpdateTrnInventory(TrnInventory instance);
     partial void DeleteTrnInventory(TrnInventory instance);
-    partial void InsertTrnJournal(TrnJournal instance);
-    partial void UpdateTrnJournal(TrnJournal instance);
-    partial void DeleteTrnJournal(TrnJournal instance);
-    partial void InsertTrnJournalVoucher(TrnJournalVoucher instance);
-    partial void UpdateTrnJournalVoucher(TrnJournalVoucher instance);
-    partial void DeleteTrnJournalVoucher(TrnJournalVoucher instance);
-    partial void InsertTrnJournalVoucherLine(TrnJournalVoucherLine instance);
-    partial void UpdateTrnJournalVoucherLine(TrnJournalVoucherLine instance);
-    partial void DeleteTrnJournalVoucherLine(TrnJournalVoucherLine instance);
-    partial void InsertTrnPurchaseOrder(TrnPurchaseOrder instance);
-    partial void UpdateTrnPurchaseOrder(TrnPurchaseOrder instance);
-    partial void DeleteTrnPurchaseOrder(TrnPurchaseOrder instance);
-    partial void InsertTrnPurchaseOrderItem(TrnPurchaseOrderItem instance);
-    partial void UpdateTrnPurchaseOrderItem(TrnPurchaseOrderItem instance);
-    partial void DeleteTrnPurchaseOrderItem(TrnPurchaseOrderItem instance);
-    partial void InsertTrnReceivingReceipt(TrnReceivingReceipt instance);
-    partial void UpdateTrnReceivingReceipt(TrnReceivingReceipt instance);
-    partial void DeleteTrnReceivingReceipt(TrnReceivingReceipt instance);
-    partial void InsertTrnReceivingReceiptItem(TrnReceivingReceiptItem instance);
-    partial void UpdateTrnReceivingReceiptItem(TrnReceivingReceiptItem instance);
-    partial void DeleteTrnReceivingReceiptItem(TrnReceivingReceiptItem instance);
+    partial void InsertTrnReturn(TrnReturn instance);
+    partial void UpdateTrnReturn(TrnReturn instance);
+    partial void DeleteTrnReturn(TrnReturn instance);
+    partial void InsertTrnReturnItem(TrnReturnItem instance);
+    partial void UpdateTrnReturnItem(TrnReturnItem instance);
+    partial void DeleteTrnReturnItem(TrnReturnItem instance);
     partial void InsertTrnSalesInvoice(TrnSalesInvoice instance);
     partial void UpdateTrnSalesInvoice(TrnSalesInvoice instance);
     partial void DeleteTrnSalesInvoice(TrnSalesInvoice instance);
@@ -162,12 +147,6 @@ namespace WPF.VetApp.Data
     partial void InsertTrnStockOutItem(TrnStockOutItem instance);
     partial void UpdateTrnStockOutItem(TrnStockOutItem instance);
     partial void DeleteTrnStockOutItem(TrnStockOutItem instance);
-    partial void InsertTrnStockTransfer(TrnStockTransfer instance);
-    partial void UpdateTrnStockTransfer(TrnStockTransfer instance);
-    partial void DeleteTrnStockTransfer(TrnStockTransfer instance);
-    partial void InsertTrnStockTransferItem(TrnStockTransferItem instance);
-    partial void UpdateTrnStockTransferItem(TrnStockTransferItem instance);
-    partial void DeleteTrnStockTransferItem(TrnStockTransferItem instance);
     partial void InsertTrnVetRecord(TrnVetRecord instance);
     partial void UpdateTrnVetRecord(TrnVetRecord instance);
     partial void DeleteTrnVetRecord(TrnVetRecord instance);
@@ -438,59 +417,19 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		public System.Data.Linq.Table<TrnJournal> TrnJournals
+		public System.Data.Linq.Table<TrnReturn> TrnReturns
 		{
 			get
 			{
-				return this.GetTable<TrnJournal>();
+				return this.GetTable<TrnReturn>();
 			}
 		}
 		
-		public System.Data.Linq.Table<TrnJournalVoucher> TrnJournalVouchers
+		public System.Data.Linq.Table<TrnReturnItem> TrnReturnItems
 		{
 			get
 			{
-				return this.GetTable<TrnJournalVoucher>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnJournalVoucherLine> TrnJournalVoucherLines
-		{
-			get
-			{
-				return this.GetTable<TrnJournalVoucherLine>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnPurchaseOrder> TrnPurchaseOrders
-		{
-			get
-			{
-				return this.GetTable<TrnPurchaseOrder>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnPurchaseOrderItem> TrnPurchaseOrderItems
-		{
-			get
-			{
-				return this.GetTable<TrnPurchaseOrderItem>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnReceivingReceipt> TrnReceivingReceipts
-		{
-			get
-			{
-				return this.GetTable<TrnReceivingReceipt>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this.GetTable<TrnReceivingReceiptItem>();
+				return this.GetTable<TrnReturnItem>();
 			}
 		}
 		
@@ -555,22 +494,6 @@ namespace WPF.VetApp.Data
 			get
 			{
 				return this.GetTable<TrnStockOutItem>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnStockTransfer> TrnStockTransfers
-		{
-			get
-			{
-				return this.GetTable<TrnStockTransfer>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnStockTransferItem> TrnStockTransferItems
-		{
-			get
-			{
-				return this.GetTable<TrnStockTransferItem>();
 			}
 		}
 		
@@ -647,10 +570,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnDisbursementLine> _TrnDisbursementLines;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
-		private EntitySet<TrnJournalVoucherLine> _TrnJournalVoucherLines;
-		
 		private EntityRef<MstAccount> _MstAccount1;
 		
 		private EntityRef<MstAccountCashFlow> _MstAccountCashFlow;
@@ -704,8 +623,6 @@ namespace WPF.VetApp.Data
 			this._MstPayTypes = new EntitySet<MstPayType>(new Action<MstPayType>(this.attach_MstPayTypes), new Action<MstPayType>(this.detach_MstPayTypes));
 			this._MstTaxTypes = new EntitySet<MstTaxType>(new Action<MstTaxType>(this.attach_MstTaxTypes), new Action<MstTaxType>(this.detach_MstTaxTypes));
 			this._TrnDisbursementLines = new EntitySet<TrnDisbursementLine>(new Action<TrnDisbursementLine>(this.attach_TrnDisbursementLines), new Action<TrnDisbursementLine>(this.detach_TrnDisbursementLines));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnJournalVoucherLines = new EntitySet<TrnJournalVoucherLine>(new Action<TrnJournalVoucherLine>(this.attach_TrnJournalVoucherLines), new Action<TrnJournalVoucherLine>(this.detach_TrnJournalVoucherLines));
 			this._MstAccount1 = default(EntityRef<MstAccount>);
 			this._MstAccountCashFlow = default(EntityRef<MstAccountCashFlow>);
 			this._MstAccountType = default(EntityRef<MstAccountType>);
@@ -1145,32 +1062,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstAccount_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="AccountId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstAccount_TrnJournalVoucherLine", Storage="_TrnJournalVoucherLines", ThisKey="Id", OtherKey="AccountId")]
-		public EntitySet<TrnJournalVoucherLine> TrnJournalVoucherLines
-		{
-			get
-			{
-				return this._TrnJournalVoucherLines;
-			}
-			set
-			{
-				this._TrnJournalVoucherLines.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstAccount_MstAccount", Storage="_MstAccount1", ThisKey="Id", OtherKey="Id", IsForeignKey=true)]
 		public MstAccount MstAccount1
 		{
@@ -1524,30 +1415,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnDisbursementLines(TrnDisbursementLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstAccount = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstAccount = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstAccount = null;
-		}
-		
-		private void attach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstAccount = this;
-		}
-		
-		private void detach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstAccount = null;
@@ -3142,17 +3009,9 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnInventory> _TrnInventories;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
+		private EntitySet<TrnReturn> _TrnReturns;
 		
-		private EntitySet<TrnJournalVoucherLine> _TrnJournalVoucherLines;
-		
-		private EntitySet<TrnPurchaseOrder> _TrnPurchaseOrders;
-		
-		private EntitySet<TrnPurchaseOrderItem> _TrnPurchaseOrderItems;
-		
-		private EntitySet<TrnReceivingReceipt> _TrnReceivingReceipts;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems;
+		private EntitySet<TrnReturnItem> _TrnReturnItems;
 		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
@@ -3163,8 +3022,6 @@ namespace WPF.VetApp.Data
 		private EntitySet<TrnStockInItem> _TrnStockInItems;
 		
 		private EntitySet<TrnStockOutItem> _TrnStockOutItems;
-		
-		private EntitySet<TrnStockTransferItem> _TrnStockTransferItems;
 		
 		private EntitySet<TrnVetRecord> _TrnVetRecords;
 		
@@ -3292,18 +3149,13 @@ namespace WPF.VetApp.Data
 			this._TrnDisbursements1 = new EntitySet<TrnDisbursement>(new Action<TrnDisbursement>(this.attach_TrnDisbursements1), new Action<TrnDisbursement>(this.detach_TrnDisbursements1));
 			this._TrnDisbursementLines = new EntitySet<TrnDisbursementLine>(new Action<TrnDisbursementLine>(this.attach_TrnDisbursementLines), new Action<TrnDisbursementLine>(this.detach_TrnDisbursementLines));
 			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnJournalVoucherLines = new EntitySet<TrnJournalVoucherLine>(new Action<TrnJournalVoucherLine>(this.attach_TrnJournalVoucherLines), new Action<TrnJournalVoucherLine>(this.detach_TrnJournalVoucherLines));
-			this._TrnPurchaseOrders = new EntitySet<TrnPurchaseOrder>(new Action<TrnPurchaseOrder>(this.attach_TrnPurchaseOrders), new Action<TrnPurchaseOrder>(this.detach_TrnPurchaseOrders));
-			this._TrnPurchaseOrderItems = new EntitySet<TrnPurchaseOrderItem>(new Action<TrnPurchaseOrderItem>(this.attach_TrnPurchaseOrderItems), new Action<TrnPurchaseOrderItem>(this.detach_TrnPurchaseOrderItems));
-			this._TrnReceivingReceipts = new EntitySet<TrnReceivingReceipt>(new Action<TrnReceivingReceipt>(this.attach_TrnReceivingReceipts), new Action<TrnReceivingReceipt>(this.detach_TrnReceivingReceipts));
-			this._TrnReceivingReceiptItems = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems));
+			this._TrnReturns = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns), new Action<TrnReturn>(this.detach_TrnReturns));
+			this._TrnReturnItems = new EntitySet<TrnReturnItem>(new Action<TrnReturnItem>(this.attach_TrnReturnItems), new Action<TrnReturnItem>(this.detach_TrnReturnItems));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
 			this._TrnSalesInvoiceItems = new EntitySet<TrnSalesInvoiceItem>(new Action<TrnSalesInvoiceItem>(this.attach_TrnSalesInvoiceItems), new Action<TrnSalesInvoiceItem>(this.detach_TrnSalesInvoiceItems));
 			this._TrnStockCountItems = new EntitySet<TrnStockCountItem>(new Action<TrnStockCountItem>(this.attach_TrnStockCountItems), new Action<TrnStockCountItem>(this.detach_TrnStockCountItems));
 			this._TrnStockInItems = new EntitySet<TrnStockInItem>(new Action<TrnStockInItem>(this.attach_TrnStockInItems), new Action<TrnStockInItem>(this.detach_TrnStockInItems));
 			this._TrnStockOutItems = new EntitySet<TrnStockOutItem>(new Action<TrnStockOutItem>(this.attach_TrnStockOutItems), new Action<TrnStockOutItem>(this.detach_TrnStockOutItems));
-			this._TrnStockTransferItems = new EntitySet<TrnStockTransferItem>(new Action<TrnStockTransferItem>(this.attach_TrnStockTransferItems), new Action<TrnStockTransferItem>(this.detach_TrnStockTransferItems));
 			this._TrnVetRecords = new EntitySet<TrnVetRecord>(new Action<TrnVetRecord>(this.attach_TrnVetRecords), new Action<TrnVetRecord>(this.detach_TrnVetRecords));
 			this._TrnVetRecordPrescriptions = new EntitySet<TrnVetRecordPrescription>(new Action<TrnVetRecordPrescription>(this.attach_TrnVetRecordPrescriptions), new Action<TrnVetRecordPrescription>(this.detach_TrnVetRecordPrescriptions));
 			this._MstAccount = default(EntityRef<MstAccount>);
@@ -4269,81 +4121,29 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="ArticleId")]
-		public EntitySet<TrnJournal> TrnJournals
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReturn", Storage="_TrnReturns", ThisKey="Id", OtherKey="CustomerId")]
+		public EntitySet<TrnReturn> TrnReturns
 		{
 			get
 			{
-				return this._TrnJournals;
+				return this._TrnReturns;
 			}
 			set
 			{
-				this._TrnJournals.Assign(value);
+				this._TrnReturns.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnJournalVoucherLine", Storage="_TrnJournalVoucherLines", ThisKey="Id", OtherKey="ArticleId")]
-		public EntitySet<TrnJournalVoucherLine> TrnJournalVoucherLines
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReturnItem", Storage="_TrnReturnItems", ThisKey="Id", OtherKey="ItemId")]
+		public EntitySet<TrnReturnItem> TrnReturnItems
 		{
 			get
 			{
-				return this._TrnJournalVoucherLines;
+				return this._TrnReturnItems;
 			}
 			set
 			{
-				this._TrnJournalVoucherLines.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnPurchaseOrder", Storage="_TrnPurchaseOrders", ThisKey="Id", OtherKey="SupplierId")]
-		public EntitySet<TrnPurchaseOrder> TrnPurchaseOrders
-		{
-			get
-			{
-				return this._TrnPurchaseOrders;
-			}
-			set
-			{
-				this._TrnPurchaseOrders.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnPurchaseOrderItem", Storage="_TrnPurchaseOrderItems", ThisKey="Id", OtherKey="ItemId")]
-		public EntitySet<TrnPurchaseOrderItem> TrnPurchaseOrderItems
-		{
-			get
-			{
-				return this._TrnPurchaseOrderItems;
-			}
-			set
-			{
-				this._TrnPurchaseOrderItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReceivingReceipt", Storage="_TrnReceivingReceipts", ThisKey="Id", OtherKey="SupplierId")]
-		public EntitySet<TrnReceivingReceipt> TrnReceivingReceipts
-		{
-			get
-			{
-				return this._TrnReceivingReceipts;
-			}
-			set
-			{
-				this._TrnReceivingReceipts.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReceivingReceiptItem", Storage="_TrnReceivingReceiptItems", ThisKey="Id", OtherKey="ItemId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems.Assign(value);
+				this._TrnReturnItems.Assign(value);
 			}
 		}
 		
@@ -4409,19 +4209,6 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._TrnStockOutItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnStockTransferItem", Storage="_TrnStockTransferItems", ThisKey="Id", OtherKey="ItemId")]
-		public EntitySet<TrnStockTransferItem> TrnStockTransferItems
-		{
-			get
-			{
-				return this._TrnStockTransferItems;
-			}
-			set
-			{
-				this._TrnStockTransferItems.Assign(value);
 			}
 		}
 		
@@ -5067,73 +4854,25 @@ namespace WPF.VetApp.Data
 			entity.MstArticle = null;
 		}
 		
-		private void attach_TrnJournals(TrnJournal entity)
+		private void attach_TrnReturns(TrnReturn entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstArticle = this;
 		}
 		
-		private void detach_TrnJournals(TrnJournal entity)
+		private void detach_TrnReturns(TrnReturn entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstArticle = null;
 		}
 		
-		private void attach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
+		private void attach_TrnReturnItems(TrnReturnItem entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstArticle = this;
 		}
 		
-		private void detach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = null;
-		}
-		
-		private void attach_TrnPurchaseOrders(TrnPurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = this;
-		}
-		
-		private void detach_TrnPurchaseOrders(TrnPurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = null;
-		}
-		
-		private void attach_TrnPurchaseOrderItems(TrnPurchaseOrderItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = this;
-		}
-		
-		private void detach_TrnPurchaseOrderItems(TrnPurchaseOrderItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = null;
-		}
-		
-		private void attach_TrnReceivingReceipts(TrnReceivingReceipt entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = this;
-		}
-		
-		private void detach_TrnReceivingReceipts(TrnReceivingReceipt entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
+		private void detach_TrnReturnItems(TrnReturnItem entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstArticle = null;
@@ -5194,18 +4933,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnStockOutItems(TrnStockOutItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = null;
-		}
-		
-		private void attach_TrnStockTransferItems(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticle = this;
-		}
-		
-		private void detach_TrnStockTransferItems(TrnStockTransferItem entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstArticle = null;
@@ -6206,8 +5933,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnInventory> _TrnInventories;
 		
-		private EntitySet<TrnStockTransferItem> _TrnStockTransferItems;
-		
 		private EntityRef<MstArticle> _MstArticle;
 		
 		private EntityRef<MstBranch> _MstBranch;
@@ -6237,7 +5962,6 @@ namespace WPF.VetApp.Data
 		public MstArticleInventory()
 		{
 			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnStockTransferItems = new EntitySet<TrnStockTransferItem>(new Action<TrnStockTransferItem>(this.attach_TrnStockTransferItems), new Action<TrnStockTransferItem>(this.detach_TrnStockTransferItems));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
 			OnCreated();
@@ -6424,19 +6148,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticleInventory_TrnStockTransferItem", Storage="_TrnStockTransferItems", ThisKey="Id", OtherKey="ItemInventoryId")]
-		public EntitySet<TrnStockTransferItem> TrnStockTransferItems
-		{
-			get
-			{
-				return this._TrnStockTransferItems;
-			}
-			set
-			{
-				this._TrnStockTransferItems.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_MstArticleInventory", Storage="_MstArticle", ThisKey="ArticleId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public MstArticle MstArticle
 		{
@@ -6532,18 +6243,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticleInventory = null;
-		}
-		
-		private void attach_TrnStockTransferItems(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticleInventory = this;
-		}
-		
-		private void detach_TrnStockTransferItems(TrnStockTransferItem entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstArticleInventory = null;
@@ -7543,15 +7242,7 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnInventory> _TrnInventories;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
-		private EntitySet<TrnJournalVoucherLine> _TrnJournalVoucherLines;
-		
-		private EntitySet<TrnPurchaseOrder> _TrnPurchaseOrders;
-		
-		private EntitySet<TrnReceivingReceipt> _TrnReceivingReceipts;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems;
+		private EntitySet<TrnReturn> _TrnReturns;
 		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
@@ -7560,10 +7251,6 @@ namespace WPF.VetApp.Data
 		private EntitySet<TrnStockIn> _TrnStockIns;
 		
 		private EntitySet<TrnStockOut> _TrnStockOuts;
-		
-		private EntitySet<TrnStockTransfer> _TrnStockTransfers;
-		
-		private EntitySet<TrnStockTransfer> _TrnStockTransfers1;
 		
 		private EntitySet<TrnVetRecord> _TrnVetRecords;
 		
@@ -7604,17 +7291,11 @@ namespace WPF.VetApp.Data
 			this._TrnDisbursements = new EntitySet<TrnDisbursement>(new Action<TrnDisbursement>(this.attach_TrnDisbursements), new Action<TrnDisbursement>(this.detach_TrnDisbursements));
 			this._TrnDisbursementLines = new EntitySet<TrnDisbursementLine>(new Action<TrnDisbursementLine>(this.attach_TrnDisbursementLines), new Action<TrnDisbursementLine>(this.detach_TrnDisbursementLines));
 			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnJournalVoucherLines = new EntitySet<TrnJournalVoucherLine>(new Action<TrnJournalVoucherLine>(this.attach_TrnJournalVoucherLines), new Action<TrnJournalVoucherLine>(this.detach_TrnJournalVoucherLines));
-			this._TrnPurchaseOrders = new EntitySet<TrnPurchaseOrder>(new Action<TrnPurchaseOrder>(this.attach_TrnPurchaseOrders), new Action<TrnPurchaseOrder>(this.detach_TrnPurchaseOrders));
-			this._TrnReceivingReceipts = new EntitySet<TrnReceivingReceipt>(new Action<TrnReceivingReceipt>(this.attach_TrnReceivingReceipts), new Action<TrnReceivingReceipt>(this.detach_TrnReceivingReceipts));
-			this._TrnReceivingReceiptItems = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems));
+			this._TrnReturns = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns), new Action<TrnReturn>(this.detach_TrnReturns));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
 			this._TrnStockCounts = new EntitySet<TrnStockCount>(new Action<TrnStockCount>(this.attach_TrnStockCounts), new Action<TrnStockCount>(this.detach_TrnStockCounts));
 			this._TrnStockIns = new EntitySet<TrnStockIn>(new Action<TrnStockIn>(this.attach_TrnStockIns), new Action<TrnStockIn>(this.detach_TrnStockIns));
 			this._TrnStockOuts = new EntitySet<TrnStockOut>(new Action<TrnStockOut>(this.attach_TrnStockOuts), new Action<TrnStockOut>(this.detach_TrnStockOuts));
-			this._TrnStockTransfers = new EntitySet<TrnStockTransfer>(new Action<TrnStockTransfer>(this.attach_TrnStockTransfers), new Action<TrnStockTransfer>(this.detach_TrnStockTransfers));
-			this._TrnStockTransfers1 = new EntitySet<TrnStockTransfer>(new Action<TrnStockTransfer>(this.attach_TrnStockTransfers1), new Action<TrnStockTransfer>(this.detach_TrnStockTransfers1));
 			this._TrnVetRecords = new EntitySet<TrnVetRecord>(new Action<TrnVetRecord>(this.attach_TrnVetRecords), new Action<TrnVetRecord>(this.detach_TrnVetRecords));
 			this._MstCompany = default(EntityRef<MstCompany>);
 			OnCreated();
@@ -7909,68 +7590,16 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="BranchId")]
-		public EntitySet<TrnJournal> TrnJournals
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnReturn", Storage="_TrnReturns", ThisKey="Id", OtherKey="BranchId")]
+		public EntitySet<TrnReturn> TrnReturns
 		{
 			get
 			{
-				return this._TrnJournals;
+				return this._TrnReturns;
 			}
 			set
 			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnJournalVoucherLine", Storage="_TrnJournalVoucherLines", ThisKey="Id", OtherKey="BranchId")]
-		public EntitySet<TrnJournalVoucherLine> TrnJournalVoucherLines
-		{
-			get
-			{
-				return this._TrnJournalVoucherLines;
-			}
-			set
-			{
-				this._TrnJournalVoucherLines.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnPurchaseOrder", Storage="_TrnPurchaseOrders", ThisKey="Id", OtherKey="BranchId")]
-		public EntitySet<TrnPurchaseOrder> TrnPurchaseOrders
-		{
-			get
-			{
-				return this._TrnPurchaseOrders;
-			}
-			set
-			{
-				this._TrnPurchaseOrders.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnReceivingReceipt", Storage="_TrnReceivingReceipts", ThisKey="Id", OtherKey="BranchId")]
-		public EntitySet<TrnReceivingReceipt> TrnReceivingReceipts
-		{
-			get
-			{
-				return this._TrnReceivingReceipts;
-			}
-			set
-			{
-				this._TrnReceivingReceipts.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnReceivingReceiptItem", Storage="_TrnReceivingReceiptItems", ThisKey="Id", OtherKey="BranchId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems.Assign(value);
+				this._TrnReturns.Assign(value);
 			}
 		}
 		
@@ -8023,32 +7652,6 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._TrnStockOuts.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnStockTransfer", Storage="_TrnStockTransfers", ThisKey="Id", OtherKey="BranchId")]
-		public EntitySet<TrnStockTransfer> TrnStockTransfers
-		{
-			get
-			{
-				return this._TrnStockTransfers;
-			}
-			set
-			{
-				this._TrnStockTransfers.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnStockTransfer1", Storage="_TrnStockTransfers1", ThisKey="Id", OtherKey="ToBranchId")]
-		public EntitySet<TrnStockTransfer> TrnStockTransfers1
-		{
-			get
-			{
-				return this._TrnStockTransfers1;
-			}
-			set
-			{
-				this._TrnStockTransfers1.Assign(value);
 			}
 		}
 		
@@ -8179,61 +7782,13 @@ namespace WPF.VetApp.Data
 			entity.MstBranch = null;
 		}
 		
-		private void attach_TrnJournals(TrnJournal entity)
+		private void attach_TrnReturns(TrnReturn entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstBranch = this;
 		}
 		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = null;
-		}
-		
-		private void attach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = this;
-		}
-		
-		private void detach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = null;
-		}
-		
-		private void attach_TrnPurchaseOrders(TrnPurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = this;
-		}
-		
-		private void detach_TrnPurchaseOrders(TrnPurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = null;
-		}
-		
-		private void attach_TrnReceivingReceipts(TrnReceivingReceipt entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = this;
-		}
-		
-		private void detach_TrnReceivingReceipts(TrnReceivingReceipt entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
+		private void detach_TrnReturns(TrnReturn entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstBranch = null;
@@ -8285,30 +7840,6 @@ namespace WPF.VetApp.Data
 		{
 			this.SendPropertyChanging();
 			entity.MstBranch = null;
-		}
-		
-		private void attach_TrnStockTransfers(TrnStockTransfer entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = this;
-		}
-		
-		private void detach_TrnStockTransfers(TrnStockTransfer entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch = null;
-		}
-		
-		private void attach_TrnStockTransfers1(TrnStockTransfer entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch1 = this;
-		}
-		
-		private void detach_TrnStockTransfers1(TrnStockTransfer entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstBranch1 = null;
 		}
 		
 		private void attach_TrnVetRecords(TrnVetRecord entity)
@@ -9754,10 +9285,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<MstArticle> _MstArticles2;
 		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems1;
-		
 		private EntityRef<MstAccount> _MstAccount;
 		
 		private EntityRef<MstUser> _MstUser;
@@ -9795,8 +9322,6 @@ namespace WPF.VetApp.Data
 			this._MstArticles = new EntitySet<MstArticle>(new Action<MstArticle>(this.attach_MstArticles), new Action<MstArticle>(this.detach_MstArticles));
 			this._MstArticles1 = new EntitySet<MstArticle>(new Action<MstArticle>(this.attach_MstArticles1), new Action<MstArticle>(this.detach_MstArticles1));
 			this._MstArticles2 = new EntitySet<MstArticle>(new Action<MstArticle>(this.attach_MstArticles2), new Action<MstArticle>(this.detach_MstArticles2));
-			this._TrnReceivingReceiptItems = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems));
-			this._TrnReceivingReceiptItems1 = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems1), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems1));
 			this._MstAccount = default(EntityRef<MstAccount>);
 			this._MstUser = default(EntityRef<MstUser>);
 			this._MstUser1 = default(EntityRef<MstUser>);
@@ -10054,32 +9579,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTaxType_TrnReceivingReceiptItem", Storage="_TrnReceivingReceiptItems", ThisKey="Id", OtherKey="VATId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTaxType_TrnReceivingReceiptItem1", Storage="_TrnReceivingReceiptItems1", ThisKey="Id", OtherKey="WTAXId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems1
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems1;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems1.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstAccount_MstTaxType", Storage="_MstAccount", ThisKey="AccountId", OtherKey="Id", IsForeignKey=true)]
 		public MstAccount MstAccount
 		{
@@ -10237,30 +9736,6 @@ namespace WPF.VetApp.Data
 			this.SendPropertyChanging();
 			entity.MstTaxType2 = null;
 		}
-		
-		private void attach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTaxType = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTaxType = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems1(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTaxType1 = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems1(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTaxType1 = null;
-		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.MstTerm")]
@@ -10286,10 +9761,6 @@ namespace WPF.VetApp.Data
 		private System.DateTime _UpdatedDateTime;
 		
 		private EntitySet<MstArticle> _MstArticles;
-		
-		private EntitySet<TrnPurchaseOrder> _TrnPurchaseOrders;
-		
-		private EntitySet<TrnReceivingReceipt> _TrnReceivingReceipts;
 		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
@@ -10322,8 +9793,6 @@ namespace WPF.VetApp.Data
 		public MstTerm()
 		{
 			this._MstArticles = new EntitySet<MstArticle>(new Action<MstArticle>(this.attach_MstArticles), new Action<MstArticle>(this.detach_MstArticles));
-			this._TrnPurchaseOrders = new EntitySet<TrnPurchaseOrder>(new Action<TrnPurchaseOrder>(this.attach_TrnPurchaseOrders), new Action<TrnPurchaseOrder>(this.detach_TrnPurchaseOrders));
-			this._TrnReceivingReceipts = new EntitySet<TrnReceivingReceipt>(new Action<TrnReceivingReceipt>(this.attach_TrnReceivingReceipts), new Action<TrnReceivingReceipt>(this.detach_TrnReceivingReceipts));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
 			this._MstUser = default(EntityRef<MstUser>);
 			this._MstUser1 = default(EntityRef<MstUser>);
@@ -10511,32 +9980,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTerm_TrnPurchaseOrder", Storage="_TrnPurchaseOrders", ThisKey="Id", OtherKey="TermId")]
-		public EntitySet<TrnPurchaseOrder> TrnPurchaseOrders
-		{
-			get
-			{
-				return this._TrnPurchaseOrders;
-			}
-			set
-			{
-				this._TrnPurchaseOrders.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTerm_TrnReceivingReceipt", Storage="_TrnReceivingReceipts", ThisKey="Id", OtherKey="TermId")]
-		public EntitySet<TrnReceivingReceipt> TrnReceivingReceipts
-		{
-			get
-			{
-				return this._TrnReceivingReceipts;
-			}
-			set
-			{
-				this._TrnReceivingReceipts.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTerm_TrnSalesInvoice", Storage="_TrnSalesInvoices", ThisKey="Id", OtherKey="TermId")]
 		public EntitySet<TrnSalesInvoice> TrnSalesInvoices
 		{
@@ -10650,30 +10093,6 @@ namespace WPF.VetApp.Data
 			entity.MstTerm = null;
 		}
 		
-		private void attach_TrnPurchaseOrders(TrnPurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTerm = this;
-		}
-		
-		private void detach_TrnPurchaseOrders(TrnPurchaseOrder entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTerm = null;
-		}
-		
-		private void attach_TrnReceivingReceipts(TrnReceivingReceipt entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTerm = this;
-		}
-		
-		private void detach_TrnReceivingReceipts(TrnReceivingReceipt entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstTerm = null;
-		}
-		
 		private void attach_TrnSalesInvoices(TrnSalesInvoice entity)
 		{
 			this.SendPropertyChanging();
@@ -10711,21 +10130,13 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<MstArticleUnit> _MstArticleUnits;
 		
-		private EntitySet<TrnPurchaseOrderItem> _TrnPurchaseOrderItems;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems1;
+		private EntitySet<TrnReturnItem> _TrnReturnItems;
 		
 		private EntitySet<TrnSalesInvoiceItem> _TrnSalesInvoiceItems;
 		
 		private EntitySet<TrnStockInItem> _TrnStockInItems;
 		
 		private EntitySet<TrnStockOutItem> _TrnStockOutItems;
-		
-		private EntitySet<TrnStockTransferItem> _TrnStockTransferItems;
-		
-		private EntitySet<TrnStockTransferItem> _TrnStockTransferItems1;
 		
 		private EntityRef<MstUser> _MstUser;
 		
@@ -10755,14 +10166,10 @@ namespace WPF.VetApp.Data
 		{
 			this._MstArticles = new EntitySet<MstArticle>(new Action<MstArticle>(this.attach_MstArticles), new Action<MstArticle>(this.detach_MstArticles));
 			this._MstArticleUnits = new EntitySet<MstArticleUnit>(new Action<MstArticleUnit>(this.attach_MstArticleUnits), new Action<MstArticleUnit>(this.detach_MstArticleUnits));
-			this._TrnPurchaseOrderItems = new EntitySet<TrnPurchaseOrderItem>(new Action<TrnPurchaseOrderItem>(this.attach_TrnPurchaseOrderItems), new Action<TrnPurchaseOrderItem>(this.detach_TrnPurchaseOrderItems));
-			this._TrnReceivingReceiptItems = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems));
-			this._TrnReceivingReceiptItems1 = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems1), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems1));
+			this._TrnReturnItems = new EntitySet<TrnReturnItem>(new Action<TrnReturnItem>(this.attach_TrnReturnItems), new Action<TrnReturnItem>(this.detach_TrnReturnItems));
 			this._TrnSalesInvoiceItems = new EntitySet<TrnSalesInvoiceItem>(new Action<TrnSalesInvoiceItem>(this.attach_TrnSalesInvoiceItems), new Action<TrnSalesInvoiceItem>(this.detach_TrnSalesInvoiceItems));
 			this._TrnStockInItems = new EntitySet<TrnStockInItem>(new Action<TrnStockInItem>(this.attach_TrnStockInItems), new Action<TrnStockInItem>(this.detach_TrnStockInItems));
 			this._TrnStockOutItems = new EntitySet<TrnStockOutItem>(new Action<TrnStockOutItem>(this.attach_TrnStockOutItems), new Action<TrnStockOutItem>(this.detach_TrnStockOutItems));
-			this._TrnStockTransferItems = new EntitySet<TrnStockTransferItem>(new Action<TrnStockTransferItem>(this.attach_TrnStockTransferItems), new Action<TrnStockTransferItem>(this.detach_TrnStockTransferItems));
-			this._TrnStockTransferItems1 = new EntitySet<TrnStockTransferItem>(new Action<TrnStockTransferItem>(this.attach_TrnStockTransferItems1), new Action<TrnStockTransferItem>(this.detach_TrnStockTransferItems1));
 			this._MstUser = default(EntityRef<MstUser>);
 			this._MstUser1 = default(EntityRef<MstUser>);
 			OnCreated();
@@ -10942,42 +10349,16 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnPurchaseOrderItem", Storage="_TrnPurchaseOrderItems", ThisKey="Id", OtherKey="UnitId")]
-		public EntitySet<TrnPurchaseOrderItem> TrnPurchaseOrderItems
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnReturnItem", Storage="_TrnReturnItems", ThisKey="Id", OtherKey="UnitId")]
+		public EntitySet<TrnReturnItem> TrnReturnItems
 		{
 			get
 			{
-				return this._TrnPurchaseOrderItems;
+				return this._TrnReturnItems;
 			}
 			set
 			{
-				this._TrnPurchaseOrderItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnReceivingReceiptItem", Storage="_TrnReceivingReceiptItems", ThisKey="Id", OtherKey="UnitId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnReceivingReceiptItem1", Storage="_TrnReceivingReceiptItems1", ThisKey="Id", OtherKey="BaseUnitId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems1
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems1;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems1.Assign(value);
+				this._TrnReturnItems.Assign(value);
 			}
 		}
 		
@@ -11017,32 +10398,6 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._TrnStockOutItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnStockTransferItem", Storage="_TrnStockTransferItems", ThisKey="Id", OtherKey="UnitId")]
-		public EntitySet<TrnStockTransferItem> TrnStockTransferItems
-		{
-			get
-			{
-				return this._TrnStockTransferItems;
-			}
-			set
-			{
-				this._TrnStockTransferItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnStockTransferItem1", Storage="_TrnStockTransferItems1", ThisKey="Id", OtherKey="BaseUnitId")]
-		public EntitySet<TrnStockTransferItem> TrnStockTransferItems1
-		{
-			get
-			{
-				return this._TrnStockTransferItems1;
-			}
-			set
-			{
-				this._TrnStockTransferItems1.Assign(value);
 			}
 		}
 		
@@ -11158,40 +10513,16 @@ namespace WPF.VetApp.Data
 			entity.MstUnit = null;
 		}
 		
-		private void attach_TrnPurchaseOrderItems(TrnPurchaseOrderItem entity)
+		private void attach_TrnReturnItems(TrnReturnItem entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstUnit = this;
 		}
 		
-		private void detach_TrnPurchaseOrderItems(TrnPurchaseOrderItem entity)
+		private void detach_TrnReturnItems(TrnReturnItem entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstUnit = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems1(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit1 = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems1(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit1 = null;
 		}
 		
 		private void attach_TrnSalesInvoiceItems(TrnSalesInvoiceItem entity)
@@ -11228,30 +10559,6 @@ namespace WPF.VetApp.Data
 		{
 			this.SendPropertyChanging();
 			entity.MstUnit = null;
-		}
-		
-		private void attach_TrnStockTransferItems(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit = this;
-		}
-		
-		private void detach_TrnStockTransferItems(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit = null;
-		}
-		
-		private void attach_TrnStockTransferItems1(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit1 = this;
-		}
-		
-		private void detach_TrnStockTransferItems1(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUnit1 = null;
 		}
 	}
 	
@@ -11339,6 +10646,10 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnCollection> _TrnCollections1;
 		
+		private EntitySet<TrnReturn> _TrnReturns;
+		
+		private EntitySet<TrnReturn> _TrnReturns1;
+		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices1;
@@ -11415,6 +10726,8 @@ namespace WPF.VetApp.Data
 			this._SysAuditTrails = new EntitySet<SysAuditTrail>(new Action<SysAuditTrail>(this.attach_SysAuditTrails), new Action<SysAuditTrail>(this.detach_SysAuditTrails));
 			this._TrnCollections = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections), new Action<TrnCollection>(this.detach_TrnCollections));
 			this._TrnCollections1 = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections1), new Action<TrnCollection>(this.detach_TrnCollections1));
+			this._TrnReturns = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns), new Action<TrnReturn>(this.detach_TrnReturns));
+			this._TrnReturns1 = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns1), new Action<TrnReturn>(this.detach_TrnReturns1));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
 			this._TrnSalesInvoices1 = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices1), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices1));
 			this._TrnStockIns = new EntitySet<TrnStockIn>(new Action<TrnStockIn>(this.attach_TrnStockIns), new Action<TrnStockIn>(this.detach_TrnStockIns));
@@ -11998,6 +11311,32 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnReturn", Storage="_TrnReturns", ThisKey="Id", OtherKey="CreatedById")]
+		public EntitySet<TrnReturn> TrnReturns
+		{
+			get
+			{
+				return this._TrnReturns;
+			}
+			set
+			{
+				this._TrnReturns.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnReturn1", Storage="_TrnReturns1", ThisKey="Id", OtherKey="UpdatedById")]
+		public EntitySet<TrnReturn> TrnReturns1
+		{
+			get
+			{
+				return this._TrnReturns1;
+			}
+			set
+			{
+				this._TrnReturns1.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnSalesInvoice", Storage="_TrnSalesInvoices", ThisKey="Id", OtherKey="CreatedById")]
 		public EntitySet<TrnSalesInvoice> TrnSalesInvoices
 		{
@@ -12503,6 +11842,30 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnCollections1(TrnCollection entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser1 = null;
+		}
+		
+		private void attach_TrnReturns(TrnReturn entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser = this;
+		}
+		
+		private void detach_TrnReturns(TrnReturn entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser = null;
+		}
+		
+		private void attach_TrnReturns1(TrnReturn entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser1 = this;
+		}
+		
+		private void detach_TrnReturns1(TrnReturn entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstUser1 = null;
@@ -13388,8 +12751,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnCollectionLine> _TrnCollectionLines;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
 		private EntityRef<MstArticle> _MstArticle;
 		
 		private EntityRef<MstBranch> _MstBranch;
@@ -13439,7 +12800,6 @@ namespace WPF.VetApp.Data
 		public TrnCollection()
 		{
 			this._TrnCollectionLines = new EntitySet<TrnCollectionLine>(new Action<TrnCollectionLine>(this.attach_TrnCollectionLines), new Action<TrnCollectionLine>(this.detach_TrnCollectionLines));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
 			this._MstUser = default(EntityRef<MstUser>);
@@ -13781,19 +13141,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnCollection_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="ORId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnCollection", Storage="_MstArticle", ThisKey="CustomerId", OtherKey="Id", IsForeignKey=true)]
 		public MstArticle MstArticle
 		{
@@ -13991,18 +13338,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnCollectionLines(TrnCollectionLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnCollection = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnCollection = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
 		{
 			this.SendPropertyChanging();
 			entity.TrnCollection = null;
@@ -14375,8 +13710,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnDisbursementLine> _TrnDisbursementLines;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
 		private EntityRef<MstArticle> _MstArticle;
 		
 		private EntityRef<MstArticle> _MstArticle1;
@@ -14440,7 +13773,6 @@ namespace WPF.VetApp.Data
 		public TrnDisbursement()
 		{
 			this._TrnDisbursementLines = new EntitySet<TrnDisbursementLine>(new Action<TrnDisbursementLine>(this.attach_TrnDisbursementLines), new Action<TrnDisbursementLine>(this.detach_TrnDisbursementLines));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstArticle1 = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
@@ -14937,19 +14269,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnDisbursement_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="CVId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnDisbursement", Storage="_MstArticle", ThisKey="SupplierId", OtherKey="Id", IsForeignKey=true)]
 		public MstArticle MstArticle
 		{
@@ -15117,18 +14436,6 @@ namespace WPF.VetApp.Data
 			this.SendPropertyChanging();
 			entity.TrnDisbursement = null;
 		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnDisbursement = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnDisbursement = null;
-		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnDisbursementLine")]
@@ -15161,8 +14468,6 @@ namespace WPF.VetApp.Data
 		
 		private EntityRef<TrnDisbursement> _TrnDisbursement;
 		
-		private EntityRef<TrnReceivingReceipt> _TrnReceivingReceipt;
-		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -15191,7 +14496,6 @@ namespace WPF.VetApp.Data
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
 			this._TrnDisbursement = default(EntityRef<TrnDisbursement>);
-			this._TrnReceivingReceipt = default(EntityRef<TrnReceivingReceipt>);
 			OnCreated();
 		}
 		
@@ -15322,10 +14626,6 @@ namespace WPF.VetApp.Data
 			{
 				if ((this._RRId != value))
 				{
-					if (this._TrnReceivingReceipt.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
 					this.OnRRIdChanging(value);
 					this.SendPropertyChanging();
 					this._RRId = value;
@@ -15511,40 +14811,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnDisbursementLine", Storage="_TrnReceivingReceipt", ThisKey="RRId", OtherKey="Id", IsForeignKey=true)]
-		public TrnReceivingReceipt TrnReceivingReceipt
-		{
-			get
-			{
-				return this._TrnReceivingReceipt.Entity;
-			}
-			set
-			{
-				TrnReceivingReceipt previousValue = this._TrnReceivingReceipt.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnReceivingReceipt.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnReceivingReceipt.Entity = null;
-						previousValue.TrnDisbursementLines.Remove(this);
-					}
-					this._TrnReceivingReceipt.Entity = value;
-					if ((value != null))
-					{
-						value.TrnDisbursementLines.Add(this);
-						this._RRId = value.Id;
-					}
-					else
-					{
-						this._RRId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnReceivingReceipt");
-				}
-			}
-		}
-		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -15608,15 +14874,11 @@ namespace WPF.VetApp.Data
 		
 		private EntityRef<MstBranch> _MstBranch;
 		
-		private EntityRef<TrnReceivingReceipt> _TrnReceivingReceipt;
-		
 		private EntityRef<TrnSalesInvoice> _TrnSalesInvoice;
 		
 		private EntityRef<TrnStockIn> _TrnStockIn;
 		
 		private EntityRef<TrnStockOut> _TrnStockOut;
-		
-		private EntityRef<TrnStockTransfer> _TrnStockTransfer;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -15659,11 +14921,9 @@ namespace WPF.VetApp.Data
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstArticleInventory = default(EntityRef<MstArticleInventory>);
 			this._MstBranch = default(EntityRef<MstBranch>);
-			this._TrnReceivingReceipt = default(EntityRef<TrnReceivingReceipt>);
 			this._TrnSalesInvoice = default(EntityRef<TrnSalesInvoice>);
 			this._TrnStockIn = default(EntityRef<TrnStockIn>);
 			this._TrnStockOut = default(EntityRef<TrnStockOut>);
-			this._TrnStockTransfer = default(EntityRef<TrnStockTransfer>);
 			OnCreated();
 		}
 		
@@ -15790,10 +15050,6 @@ namespace WPF.VetApp.Data
 			{
 				if ((this._RRId != value))
 				{
-					if (this._TrnReceivingReceipt.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
 					this.OnRRIdChanging(value);
 					this.SendPropertyChanging();
 					this._RRId = value;
@@ -15886,10 +15142,6 @@ namespace WPF.VetApp.Data
 			{
 				if ((this._STId != value))
 				{
-					if (this._TrnStockTransfer.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
 					this.OnSTIdChanging(value);
 					this.SendPropertyChanging();
 					this._STId = value;
@@ -16101,40 +15353,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnInventory", Storage="_TrnReceivingReceipt", ThisKey="RRId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnReceivingReceipt TrnReceivingReceipt
-		{
-			get
-			{
-				return this._TrnReceivingReceipt.Entity;
-			}
-			set
-			{
-				TrnReceivingReceipt previousValue = this._TrnReceivingReceipt.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnReceivingReceipt.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnReceivingReceipt.Entity = null;
-						previousValue.TrnInventories.Remove(this);
-					}
-					this._TrnReceivingReceipt.Entity = value;
-					if ((value != null))
-					{
-						value.TrnInventories.Add(this);
-						this._RRId = value.Id;
-					}
-					else
-					{
-						this._RRId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnReceivingReceipt");
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnInventory", Storage="_TrnSalesInvoice", ThisKey="SIId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
 		public TrnSalesInvoice TrnSalesInvoice
 		{
@@ -16237,40 +15455,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockTransfer_TrnInventory", Storage="_TrnStockTransfer", ThisKey="STId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnStockTransfer TrnStockTransfer
-		{
-			get
-			{
-				return this._TrnStockTransfer.Entity;
-			}
-			set
-			{
-				TrnStockTransfer previousValue = this._TrnStockTransfer.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnStockTransfer.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnStockTransfer.Entity = null;
-						previousValue.TrnInventories.Remove(this);
-					}
-					this._TrnStockTransfer.Entity = value;
-					if ((value != null))
-					{
-						value.TrnInventories.Add(this);
-						this._STId = value.Id;
-					}
-					else
-					{
-						this._STId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnStockTransfer");
-				}
-			}
-		}
-		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -16292,75 +15476,49 @@ namespace WPF.VetApp.Data
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnJournal")]
-	public partial class TrnJournal : INotifyPropertyChanging, INotifyPropertyChanged
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnReturn")]
+	public partial class TrnReturn : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _Id;
 		
-		private System.DateTime _JournalDate;
+		private int _VRId;
 		
 		private int _BranchId;
 		
-		private int _AccountId;
+		private string _ReturnNumber;
 		
-		private int _ArticleId;
+		private System.DateTime _ReturnDate;
+		
+		private int _CustomerId;
 		
 		private string _Particulars;
 		
-		private decimal _DebitAmount;
+		private decimal _Amount;
 		
-		private decimal _CreditAmount;
+		private bool _IsLocked;
 		
-		private System.Nullable<int> _ORId;
+		private int _CreatedById;
 		
-		private System.Nullable<int> _CVId;
+		private System.DateTime _CreatedDateTime;
 		
-		private System.Nullable<int> _JVId;
+		private int _UpdatedById;
 		
-		private System.Nullable<int> _RRId;
+		private System.DateTime _UpdatedDateTime;
 		
-		private System.Nullable<int> _SIId;
-		
-		private System.Nullable<int> _INId;
-		
-		private System.Nullable<int> _OTId;
-		
-		private System.Nullable<int> _STId;
-		
-		private string _DocumentReference;
-		
-		private System.Nullable<int> _APRRId;
-		
-		private System.Nullable<int> _ARSIId;
-		
-		private EntityRef<MstAccount> _MstAccount;
+		private EntitySet<TrnReturnItem> _TrnReturnItems;
 		
 		private EntityRef<MstArticle> _MstArticle;
 		
 		private EntityRef<MstBranch> _MstBranch;
 		
-		private EntityRef<TrnCollection> _TrnCollection;
+		private EntityRef<MstUser> _MstUser;
 		
-		private EntityRef<TrnDisbursement> _TrnDisbursement;
+		private EntityRef<MstUser> _MstUser1;
 		
-		private EntityRef<TrnJournalVoucher> _TrnJournalVoucher;
-		
-		private EntityRef<TrnReceivingReceipt> _TrnReceivingReceipt;
-		
-		private EntityRef<TrnReceivingReceipt> _TrnReceivingReceipt1;
-		
-		private EntityRef<TrnSalesInvoice> _TrnSalesInvoice;
-		
-		private EntityRef<TrnSalesInvoice> _TrnSalesInvoice1;
-		
-		private EntityRef<TrnStockIn> _TrnStockIn;
-		
-		private EntityRef<TrnStockOut> _TrnStockOut;
-		
-		private EntityRef<TrnStockTransfer> _TrnStockTransfer;
+		private EntityRef<TrnVetRecord> _TrnVetRecord;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -16368,59 +15526,40 @@ namespace WPF.VetApp.Data
     partial void OnCreated();
     partial void OnIdChanging(int value);
     partial void OnIdChanged();
-    partial void OnJournalDateChanging(System.DateTime value);
-    partial void OnJournalDateChanged();
+    partial void OnVRIdChanging(int value);
+    partial void OnVRIdChanged();
     partial void OnBranchIdChanging(int value);
     partial void OnBranchIdChanged();
-    partial void OnAccountIdChanging(int value);
-    partial void OnAccountIdChanged();
-    partial void OnArticleIdChanging(int value);
-    partial void OnArticleIdChanged();
+    partial void OnReturnNumberChanging(string value);
+    partial void OnReturnNumberChanged();
+    partial void OnReturnDateChanging(System.DateTime value);
+    partial void OnReturnDateChanged();
+    partial void OnCustomerIdChanging(int value);
+    partial void OnCustomerIdChanged();
     partial void OnParticularsChanging(string value);
     partial void OnParticularsChanged();
-    partial void OnDebitAmountChanging(decimal value);
-    partial void OnDebitAmountChanged();
-    partial void OnCreditAmountChanging(decimal value);
-    partial void OnCreditAmountChanged();
-    partial void OnORIdChanging(System.Nullable<int> value);
-    partial void OnORIdChanged();
-    partial void OnCVIdChanging(System.Nullable<int> value);
-    partial void OnCVIdChanged();
-    partial void OnJVIdChanging(System.Nullable<int> value);
-    partial void OnJVIdChanged();
-    partial void OnRRIdChanging(System.Nullable<int> value);
-    partial void OnRRIdChanged();
-    partial void OnSIIdChanging(System.Nullable<int> value);
-    partial void OnSIIdChanged();
-    partial void OnINIdChanging(System.Nullable<int> value);
-    partial void OnINIdChanged();
-    partial void OnOTIdChanging(System.Nullable<int> value);
-    partial void OnOTIdChanged();
-    partial void OnSTIdChanging(System.Nullable<int> value);
-    partial void OnSTIdChanged();
-    partial void OnDocumentReferenceChanging(string value);
-    partial void OnDocumentReferenceChanged();
-    partial void OnAPRRIdChanging(System.Nullable<int> value);
-    partial void OnAPRRIdChanged();
-    partial void OnARSIIdChanging(System.Nullable<int> value);
-    partial void OnARSIIdChanged();
+    partial void OnAmountChanging(decimal value);
+    partial void OnAmountChanged();
+    partial void OnIsLockedChanging(bool value);
+    partial void OnIsLockedChanged();
+    partial void OnCreatedByIdChanging(int value);
+    partial void OnCreatedByIdChanged();
+    partial void OnCreatedDateTimeChanging(System.DateTime value);
+    partial void OnCreatedDateTimeChanged();
+    partial void OnUpdatedByIdChanging(int value);
+    partial void OnUpdatedByIdChanged();
+    partial void OnUpdatedDateTimeChanging(System.DateTime value);
+    partial void OnUpdatedDateTimeChanged();
     #endregion
 		
-		public TrnJournal()
+		public TrnReturn()
 		{
-			this._MstAccount = default(EntityRef<MstAccount>);
+			this._TrnReturnItems = new EntitySet<TrnReturnItem>(new Action<TrnReturnItem>(this.attach_TrnReturnItems), new Action<TrnReturnItem>(this.detach_TrnReturnItems));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
-			this._TrnCollection = default(EntityRef<TrnCollection>);
-			this._TrnDisbursement = default(EntityRef<TrnDisbursement>);
-			this._TrnJournalVoucher = default(EntityRef<TrnJournalVoucher>);
-			this._TrnReceivingReceipt = default(EntityRef<TrnReceivingReceipt>);
-			this._TrnReceivingReceipt1 = default(EntityRef<TrnReceivingReceipt>);
-			this._TrnSalesInvoice = default(EntityRef<TrnSalesInvoice>);
-			this._TrnSalesInvoice1 = default(EntityRef<TrnSalesInvoice>);
-			this._TrnStockIn = default(EntityRef<TrnStockIn>);
-			this._TrnStockOut = default(EntityRef<TrnStockOut>);
-			this._TrnStockTransfer = default(EntityRef<TrnStockTransfer>);
+			this._MstUser = default(EntityRef<MstUser>);
+			this._MstUser1 = default(EntityRef<MstUser>);
+			this._TrnVetRecord = default(EntityRef<TrnVetRecord>);
 			OnCreated();
 		}
 		
@@ -16444,22 +15583,26 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JournalDate", DbType="DateTime NOT NULL")]
-		public System.DateTime JournalDate
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VRId", DbType="Int NOT NULL")]
+		public int VRId
 		{
 			get
 			{
-				return this._JournalDate;
+				return this._VRId;
 			}
 			set
 			{
-				if ((this._JournalDate != value))
+				if ((this._VRId != value))
 				{
-					this.OnJournalDateChanging(value);
+					if (this._TrnVetRecord.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnVRIdChanging(value);
 					this.SendPropertyChanging();
-					this._JournalDate = value;
-					this.SendPropertyChanged("JournalDate");
-					this.OnJournalDateChanged();
+					this._VRId = value;
+					this.SendPropertyChanged("VRId");
+					this.OnVRIdChanged();
 				}
 			}
 		}
@@ -16488,50 +15631,66 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountId", DbType="Int NOT NULL")]
-		public int AccountId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReturnNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string ReturnNumber
 		{
 			get
 			{
-				return this._AccountId;
+				return this._ReturnNumber;
 			}
 			set
 			{
-				if ((this._AccountId != value))
+				if ((this._ReturnNumber != value))
 				{
-					if (this._MstAccount.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnAccountIdChanging(value);
+					this.OnReturnNumberChanging(value);
 					this.SendPropertyChanging();
-					this._AccountId = value;
-					this.SendPropertyChanged("AccountId");
-					this.OnAccountIdChanged();
+					this._ReturnNumber = value;
+					this.SendPropertyChanged("ReturnNumber");
+					this.OnReturnNumberChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArticleId", DbType="Int NOT NULL")]
-		public int ArticleId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReturnDate", DbType="DateTime NOT NULL")]
+		public System.DateTime ReturnDate
 		{
 			get
 			{
-				return this._ArticleId;
+				return this._ReturnDate;
 			}
 			set
 			{
-				if ((this._ArticleId != value))
+				if ((this._ReturnDate != value))
+				{
+					this.OnReturnDateChanging(value);
+					this.SendPropertyChanging();
+					this._ReturnDate = value;
+					this.SendPropertyChanged("ReturnDate");
+					this.OnReturnDateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerId", DbType="Int NOT NULL")]
+		public int CustomerId
+		{
+			get
+			{
+				return this._CustomerId;
+			}
+			set
+			{
+				if ((this._CustomerId != value))
 				{
 					if (this._MstArticle.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
-					this.OnArticleIdChanging(value);
+					this.OnCustomerIdChanging(value);
 					this.SendPropertyChanging();
-					this._ArticleId = value;
-					this.SendPropertyChanged("ArticleId");
-					this.OnArticleIdChanged();
+					this._CustomerId = value;
+					this.SendPropertyChanged("CustomerId");
+					this.OnCustomerIdChanged();
 				}
 			}
 		}
@@ -16556,1024 +15715,22 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DebitAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal DebitAmount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
+		public decimal Amount
 		{
 			get
 			{
-				return this._DebitAmount;
+				return this._Amount;
 			}
 			set
 			{
-				if ((this._DebitAmount != value))
+				if ((this._Amount != value))
 				{
-					this.OnDebitAmountChanging(value);
+					this.OnAmountChanging(value);
 					this.SendPropertyChanging();
-					this._DebitAmount = value;
-					this.SendPropertyChanged("DebitAmount");
-					this.OnDebitAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal CreditAmount
-		{
-			get
-			{
-				return this._CreditAmount;
-			}
-			set
-			{
-				if ((this._CreditAmount != value))
-				{
-					this.OnCreditAmountChanging(value);
-					this.SendPropertyChanging();
-					this._CreditAmount = value;
-					this.SendPropertyChanged("CreditAmount");
-					this.OnCreditAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ORId", DbType="Int")]
-		public System.Nullable<int> ORId
-		{
-			get
-			{
-				return this._ORId;
-			}
-			set
-			{
-				if ((this._ORId != value))
-				{
-					if (this._TrnCollection.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnORIdChanging(value);
-					this.SendPropertyChanging();
-					this._ORId = value;
-					this.SendPropertyChanged("ORId");
-					this.OnORIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CVId", DbType="Int")]
-		public System.Nullable<int> CVId
-		{
-			get
-			{
-				return this._CVId;
-			}
-			set
-			{
-				if ((this._CVId != value))
-				{
-					if (this._TrnDisbursement.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnCVIdChanging(value);
-					this.SendPropertyChanging();
-					this._CVId = value;
-					this.SendPropertyChanged("CVId");
-					this.OnCVIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JVId", DbType="Int")]
-		public System.Nullable<int> JVId
-		{
-			get
-			{
-				return this._JVId;
-			}
-			set
-			{
-				if ((this._JVId != value))
-				{
-					if (this._TrnJournalVoucher.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnJVIdChanging(value);
-					this.SendPropertyChanging();
-					this._JVId = value;
-					this.SendPropertyChanged("JVId");
-					this.OnJVIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RRId", DbType="Int")]
-		public System.Nullable<int> RRId
-		{
-			get
-			{
-				return this._RRId;
-			}
-			set
-			{
-				if ((this._RRId != value))
-				{
-					if (this._TrnReceivingReceipt.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnRRIdChanging(value);
-					this.SendPropertyChanging();
-					this._RRId = value;
-					this.SendPropertyChanged("RRId");
-					this.OnRRIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SIId", DbType="Int")]
-		public System.Nullable<int> SIId
-		{
-			get
-			{
-				return this._SIId;
-			}
-			set
-			{
-				if ((this._SIId != value))
-				{
-					if (this._TrnSalesInvoice.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnSIIdChanging(value);
-					this.SendPropertyChanging();
-					this._SIId = value;
-					this.SendPropertyChanged("SIId");
-					this.OnSIIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_INId", DbType="Int")]
-		public System.Nullable<int> INId
-		{
-			get
-			{
-				return this._INId;
-			}
-			set
-			{
-				if ((this._INId != value))
-				{
-					if (this._TrnStockIn.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnINIdChanging(value);
-					this.SendPropertyChanging();
-					this._INId = value;
-					this.SendPropertyChanged("INId");
-					this.OnINIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OTId", DbType="Int")]
-		public System.Nullable<int> OTId
-		{
-			get
-			{
-				return this._OTId;
-			}
-			set
-			{
-				if ((this._OTId != value))
-				{
-					if (this._TrnStockOut.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnOTIdChanging(value);
-					this.SendPropertyChanging();
-					this._OTId = value;
-					this.SendPropertyChanged("OTId");
-					this.OnOTIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_STId", DbType="Int")]
-		public System.Nullable<int> STId
-		{
-			get
-			{
-				return this._STId;
-			}
-			set
-			{
-				if ((this._STId != value))
-				{
-					if (this._TrnStockTransfer.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnSTIdChanging(value);
-					this.SendPropertyChanging();
-					this._STId = value;
-					this.SendPropertyChanged("STId");
-					this.OnSTIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DocumentReference", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string DocumentReference
-		{
-			get
-			{
-				return this._DocumentReference;
-			}
-			set
-			{
-				if ((this._DocumentReference != value))
-				{
-					this.OnDocumentReferenceChanging(value);
-					this.SendPropertyChanging();
-					this._DocumentReference = value;
-					this.SendPropertyChanged("DocumentReference");
-					this.OnDocumentReferenceChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_APRRId", DbType="Int")]
-		public System.Nullable<int> APRRId
-		{
-			get
-			{
-				return this._APRRId;
-			}
-			set
-			{
-				if ((this._APRRId != value))
-				{
-					if (this._TrnReceivingReceipt1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnAPRRIdChanging(value);
-					this.SendPropertyChanging();
-					this._APRRId = value;
-					this.SendPropertyChanged("APRRId");
-					this.OnAPRRIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ARSIId", DbType="Int")]
-		public System.Nullable<int> ARSIId
-		{
-			get
-			{
-				return this._ARSIId;
-			}
-			set
-			{
-				if ((this._ARSIId != value))
-				{
-					if (this._TrnSalesInvoice1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnARSIIdChanging(value);
-					this.SendPropertyChanging();
-					this._ARSIId = value;
-					this.SendPropertyChanged("ARSIId");
-					this.OnARSIIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstAccount_TrnJournal", Storage="_MstAccount", ThisKey="AccountId", OtherKey="Id", IsForeignKey=true)]
-		public MstAccount MstAccount
-		{
-			get
-			{
-				return this._MstAccount.Entity;
-			}
-			set
-			{
-				MstAccount previousValue = this._MstAccount.Entity;
-				if (((previousValue != value) 
-							|| (this._MstAccount.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstAccount.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._MstAccount.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._AccountId = value.Id;
-					}
-					else
-					{
-						this._AccountId = default(int);
-					}
-					this.SendPropertyChanged("MstAccount");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnJournal", Storage="_MstArticle", ThisKey="ArticleId", OtherKey="Id", IsForeignKey=true)]
-		public MstArticle MstArticle
-		{
-			get
-			{
-				return this._MstArticle.Entity;
-			}
-			set
-			{
-				MstArticle previousValue = this._MstArticle.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticle.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticle.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._MstArticle.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._ArticleId = value.Id;
-					}
-					else
-					{
-						this._ArticleId = default(int);
-					}
-					this.SendPropertyChanged("MstArticle");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnJournal", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
-		public MstBranch MstBranch
-		{
-			get
-			{
-				return this._MstBranch.Entity;
-			}
-			set
-			{
-				MstBranch previousValue = this._MstBranch.Entity;
-				if (((previousValue != value) 
-							|| (this._MstBranch.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstBranch.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._MstBranch.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._BranchId = value.Id;
-					}
-					else
-					{
-						this._BranchId = default(int);
-					}
-					this.SendPropertyChanged("MstBranch");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnCollection_TrnJournal", Storage="_TrnCollection", ThisKey="ORId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnCollection TrnCollection
-		{
-			get
-			{
-				return this._TrnCollection.Entity;
-			}
-			set
-			{
-				TrnCollection previousValue = this._TrnCollection.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnCollection.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnCollection.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnCollection.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._ORId = value.Id;
-					}
-					else
-					{
-						this._ORId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnCollection");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnDisbursement_TrnJournal", Storage="_TrnDisbursement", ThisKey="CVId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnDisbursement TrnDisbursement
-		{
-			get
-			{
-				return this._TrnDisbursement.Entity;
-			}
-			set
-			{
-				TrnDisbursement previousValue = this._TrnDisbursement.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnDisbursement.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnDisbursement.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnDisbursement.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._CVId = value.Id;
-					}
-					else
-					{
-						this._CVId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnDisbursement");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnJournalVoucher_TrnJournal", Storage="_TrnJournalVoucher", ThisKey="JVId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnJournalVoucher TrnJournalVoucher
-		{
-			get
-			{
-				return this._TrnJournalVoucher.Entity;
-			}
-			set
-			{
-				TrnJournalVoucher previousValue = this._TrnJournalVoucher.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnJournalVoucher.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnJournalVoucher.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnJournalVoucher.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._JVId = value.Id;
-					}
-					else
-					{
-						this._JVId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnJournalVoucher");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnJournal", Storage="_TrnReceivingReceipt", ThisKey="RRId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnReceivingReceipt TrnReceivingReceipt
-		{
-			get
-			{
-				return this._TrnReceivingReceipt.Entity;
-			}
-			set
-			{
-				TrnReceivingReceipt previousValue = this._TrnReceivingReceipt.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnReceivingReceipt.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnReceivingReceipt.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnReceivingReceipt.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._RRId = value.Id;
-					}
-					else
-					{
-						this._RRId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnReceivingReceipt");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnJournal1", Storage="_TrnReceivingReceipt1", ThisKey="APRRId", OtherKey="Id", IsForeignKey=true)]
-		public TrnReceivingReceipt TrnReceivingReceipt1
-		{
-			get
-			{
-				return this._TrnReceivingReceipt1.Entity;
-			}
-			set
-			{
-				TrnReceivingReceipt previousValue = this._TrnReceivingReceipt1.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnReceivingReceipt1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnReceivingReceipt1.Entity = null;
-						previousValue.TrnJournals1.Remove(this);
-					}
-					this._TrnReceivingReceipt1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals1.Add(this);
-						this._APRRId = value.Id;
-					}
-					else
-					{
-						this._APRRId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnReceivingReceipt1");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnJournal", Storage="_TrnSalesInvoice", ThisKey="SIId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnSalesInvoice TrnSalesInvoice
-		{
-			get
-			{
-				return this._TrnSalesInvoice.Entity;
-			}
-			set
-			{
-				TrnSalesInvoice previousValue = this._TrnSalesInvoice.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnSalesInvoice.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnSalesInvoice.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnSalesInvoice.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._SIId = value.Id;
-					}
-					else
-					{
-						this._SIId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnSalesInvoice");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnJournal1", Storage="_TrnSalesInvoice1", ThisKey="ARSIId", OtherKey="Id", IsForeignKey=true)]
-		public TrnSalesInvoice TrnSalesInvoice1
-		{
-			get
-			{
-				return this._TrnSalesInvoice1.Entity;
-			}
-			set
-			{
-				TrnSalesInvoice previousValue = this._TrnSalesInvoice1.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnSalesInvoice1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnSalesInvoice1.Entity = null;
-						previousValue.TrnJournals1.Remove(this);
-					}
-					this._TrnSalesInvoice1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals1.Add(this);
-						this._ARSIId = value.Id;
-					}
-					else
-					{
-						this._ARSIId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnSalesInvoice1");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockIn_TrnJournal", Storage="_TrnStockIn", ThisKey="INId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnStockIn TrnStockIn
-		{
-			get
-			{
-				return this._TrnStockIn.Entity;
-			}
-			set
-			{
-				TrnStockIn previousValue = this._TrnStockIn.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnStockIn.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnStockIn.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnStockIn.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._INId = value.Id;
-					}
-					else
-					{
-						this._INId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnStockIn");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockOut_TrnJournal", Storage="_TrnStockOut", ThisKey="OTId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnStockOut TrnStockOut
-		{
-			get
-			{
-				return this._TrnStockOut.Entity;
-			}
-			set
-			{
-				TrnStockOut previousValue = this._TrnStockOut.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnStockOut.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnStockOut.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnStockOut.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._OTId = value.Id;
-					}
-					else
-					{
-						this._OTId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnStockOut");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockTransfer_TrnJournal", Storage="_TrnStockTransfer", ThisKey="STId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
-		public TrnStockTransfer TrnStockTransfer
-		{
-			get
-			{
-				return this._TrnStockTransfer.Entity;
-			}
-			set
-			{
-				TrnStockTransfer previousValue = this._TrnStockTransfer.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnStockTransfer.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnStockTransfer.Entity = null;
-						previousValue.TrnJournals.Remove(this);
-					}
-					this._TrnStockTransfer.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournals.Add(this);
-						this._STId = value.Id;
-					}
-					else
-					{
-						this._STId = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("TrnStockTransfer");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnJournalVoucher")]
-	public partial class TrnJournalVoucher : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _BranchId;
-		
-		private string _JVNumber;
-		
-		private System.DateTime _JVDate;
-		
-		private string _Particulars;
-		
-		private string _ManualJVNumber;
-		
-		private int _PreparedById;
-		
-		private int _CheckedById;
-		
-		private int _ApprovedById;
-		
-		private bool _IsLocked;
-		
-		private int _CreatedById;
-		
-		private System.DateTime _CreatedDateTime;
-		
-		private int _UpdatedById;
-		
-		private System.DateTime _UpdatedDateTime;
-		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
-		private EntitySet<TrnJournalVoucherLine> _TrnJournalVoucherLines;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnBranchIdChanging(int value);
-    partial void OnBranchIdChanged();
-    partial void OnJVNumberChanging(string value);
-    partial void OnJVNumberChanged();
-    partial void OnJVDateChanging(System.DateTime value);
-    partial void OnJVDateChanged();
-    partial void OnParticularsChanging(string value);
-    partial void OnParticularsChanged();
-    partial void OnManualJVNumberChanging(string value);
-    partial void OnManualJVNumberChanged();
-    partial void OnPreparedByIdChanging(int value);
-    partial void OnPreparedByIdChanged();
-    partial void OnCheckedByIdChanging(int value);
-    partial void OnCheckedByIdChanged();
-    partial void OnApprovedByIdChanging(int value);
-    partial void OnApprovedByIdChanged();
-    partial void OnIsLockedChanging(bool value);
-    partial void OnIsLockedChanged();
-    partial void OnCreatedByIdChanging(int value);
-    partial void OnCreatedByIdChanged();
-    partial void OnCreatedDateTimeChanging(System.DateTime value);
-    partial void OnCreatedDateTimeChanged();
-    partial void OnUpdatedByIdChanging(int value);
-    partial void OnUpdatedByIdChanged();
-    partial void OnUpdatedDateTimeChanging(System.DateTime value);
-    partial void OnUpdatedDateTimeChanged();
-    #endregion
-		
-		public TrnJournalVoucher()
-		{
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnJournalVoucherLines = new EntitySet<TrnJournalVoucherLine>(new Action<TrnJournalVoucherLine>(this.attach_TrnJournalVoucherLines), new Action<TrnJournalVoucherLine>(this.detach_TrnJournalVoucherLines));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BranchId", DbType="Int NOT NULL")]
-		public int BranchId
-		{
-			get
-			{
-				return this._BranchId;
-			}
-			set
-			{
-				if ((this._BranchId != value))
-				{
-					this.OnBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._BranchId = value;
-					this.SendPropertyChanged("BranchId");
-					this.OnBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JVNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string JVNumber
-		{
-			get
-			{
-				return this._JVNumber;
-			}
-			set
-			{
-				if ((this._JVNumber != value))
-				{
-					this.OnJVNumberChanging(value);
-					this.SendPropertyChanging();
-					this._JVNumber = value;
-					this.SendPropertyChanged("JVNumber");
-					this.OnJVNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JVDate", DbType="DateTime NOT NULL")]
-		public System.DateTime JVDate
-		{
-			get
-			{
-				return this._JVDate;
-			}
-			set
-			{
-				if ((this._JVDate != value))
-				{
-					this.OnJVDateChanging(value);
-					this.SendPropertyChanging();
-					this._JVDate = value;
-					this.SendPropertyChanged("JVDate");
-					this.OnJVDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Particulars", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Particulars
-		{
-			get
-			{
-				return this._Particulars;
-			}
-			set
-			{
-				if ((this._Particulars != value))
-				{
-					this.OnParticularsChanging(value);
-					this.SendPropertyChanging();
-					this._Particulars = value;
-					this.SendPropertyChanged("Particulars");
-					this.OnParticularsChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManualJVNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string ManualJVNumber
-		{
-			get
-			{
-				return this._ManualJVNumber;
-			}
-			set
-			{
-				if ((this._ManualJVNumber != value))
-				{
-					this.OnManualJVNumberChanging(value);
-					this.SendPropertyChanging();
-					this._ManualJVNumber = value;
-					this.SendPropertyChanged("ManualJVNumber");
-					this.OnManualJVNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PreparedById", DbType="Int NOT NULL")]
-		public int PreparedById
-		{
-			get
-			{
-				return this._PreparedById;
-			}
-			set
-			{
-				if ((this._PreparedById != value))
-				{
-					this.OnPreparedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._PreparedById = value;
-					this.SendPropertyChanged("PreparedById");
-					this.OnPreparedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckedById", DbType="Int NOT NULL")]
-		public int CheckedById
-		{
-			get
-			{
-				return this._CheckedById;
-			}
-			set
-			{
-				if ((this._CheckedById != value))
-				{
-					this.OnCheckedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CheckedById = value;
-					this.SendPropertyChanged("CheckedById");
-					this.OnCheckedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedById", DbType="Int NOT NULL")]
-		public int ApprovedById
-		{
-			get
-			{
-				return this._ApprovedById;
-			}
-			set
-			{
-				if ((this._ApprovedById != value))
-				{
-					this.OnApprovedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._ApprovedById = value;
-					this.SendPropertyChanged("ApprovedById");
-					this.OnApprovedByIdChanged();
+					this._Amount = value;
+					this.SendPropertyChanged("Amount");
+					this.OnAmountChanged();
 				}
 			}
 		}
@@ -17609,6 +15766,10 @@ namespace WPF.VetApp.Data
 			{
 				if ((this._CreatedById != value))
 				{
+					if (this._MstUser.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnCreatedByIdChanging(value);
 					this.SendPropertyChanging();
 					this._CreatedById = value;
@@ -17649,6 +15810,10 @@ namespace WPF.VetApp.Data
 			{
 				if ((this._UpdatedById != value))
 				{
+					if (this._MstUser1.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUpdatedByIdChanging(value);
 					this.SendPropertyChanging();
 					this._UpdatedById = value;
@@ -17678,411 +15843,20 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnJournalVoucher_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="JVId")]
-		public EntitySet<TrnJournal> TrnJournals
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnReturnItem", Storage="_TrnReturnItems", ThisKey="Id", OtherKey="ReturnId")]
+		public EntitySet<TrnReturnItem> TrnReturnItems
 		{
 			get
 			{
-				return this._TrnJournals;
+				return this._TrnReturnItems;
 			}
 			set
 			{
-				this._TrnJournals.Assign(value);
+				this._TrnReturnItems.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnJournalVoucher_TrnJournalVoucherLine", Storage="_TrnJournalVoucherLines", ThisKey="Id", OtherKey="JVId")]
-		public EntitySet<TrnJournalVoucherLine> TrnJournalVoucherLines
-		{
-			get
-			{
-				return this._TrnJournalVoucherLines;
-			}
-			set
-			{
-				this._TrnJournalVoucherLines.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnJournalVoucher = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnJournalVoucher = null;
-		}
-		
-		private void attach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnJournalVoucher = this;
-		}
-		
-		private void detach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnJournalVoucher = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnJournalVoucherLine")]
-	public partial class TrnJournalVoucherLine : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _JVId;
-		
-		private int _BranchId;
-		
-		private int _AccountId;
-		
-		private int _ArticleId;
-		
-		private string _Particulars;
-		
-		private decimal _DebitAmount;
-		
-		private decimal _CreditAmount;
-		
-		private System.Nullable<int> _APRRId;
-		
-		private System.Nullable<int> _ARSIId;
-		
-		private EntityRef<MstAccount> _MstAccount;
-		
-		private EntityRef<MstArticle> _MstArticle;
-		
-		private EntityRef<MstBranch> _MstBranch;
-		
-		private EntityRef<TrnJournalVoucher> _TrnJournalVoucher;
-		
-		private EntityRef<TrnReceivingReceipt> _TrnReceivingReceipt;
-		
-		private EntityRef<TrnSalesInvoice> _TrnSalesInvoice;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnJVIdChanging(int value);
-    partial void OnJVIdChanged();
-    partial void OnBranchIdChanging(int value);
-    partial void OnBranchIdChanged();
-    partial void OnAccountIdChanging(int value);
-    partial void OnAccountIdChanged();
-    partial void OnArticleIdChanging(int value);
-    partial void OnArticleIdChanged();
-    partial void OnParticularsChanging(string value);
-    partial void OnParticularsChanged();
-    partial void OnDebitAmountChanging(decimal value);
-    partial void OnDebitAmountChanged();
-    partial void OnCreditAmountChanging(decimal value);
-    partial void OnCreditAmountChanged();
-    partial void OnAPRRIdChanging(System.Nullable<int> value);
-    partial void OnAPRRIdChanged();
-    partial void OnARSIIdChanging(System.Nullable<int> value);
-    partial void OnARSIIdChanged();
-    #endregion
-		
-		public TrnJournalVoucherLine()
-		{
-			this._MstAccount = default(EntityRef<MstAccount>);
-			this._MstArticle = default(EntityRef<MstArticle>);
-			this._MstBranch = default(EntityRef<MstBranch>);
-			this._TrnJournalVoucher = default(EntityRef<TrnJournalVoucher>);
-			this._TrnReceivingReceipt = default(EntityRef<TrnReceivingReceipt>);
-			this._TrnSalesInvoice = default(EntityRef<TrnSalesInvoice>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JVId", DbType="Int NOT NULL")]
-		public int JVId
-		{
-			get
-			{
-				return this._JVId;
-			}
-			set
-			{
-				if ((this._JVId != value))
-				{
-					if (this._TrnJournalVoucher.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnJVIdChanging(value);
-					this.SendPropertyChanging();
-					this._JVId = value;
-					this.SendPropertyChanged("JVId");
-					this.OnJVIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BranchId", DbType="Int NOT NULL")]
-		public int BranchId
-		{
-			get
-			{
-				return this._BranchId;
-			}
-			set
-			{
-				if ((this._BranchId != value))
-				{
-					if (this._MstBranch.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._BranchId = value;
-					this.SendPropertyChanged("BranchId");
-					this.OnBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountId", DbType="Int NOT NULL")]
-		public int AccountId
-		{
-			get
-			{
-				return this._AccountId;
-			}
-			set
-			{
-				if ((this._AccountId != value))
-				{
-					if (this._MstAccount.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnAccountIdChanging(value);
-					this.SendPropertyChanging();
-					this._AccountId = value;
-					this.SendPropertyChanged("AccountId");
-					this.OnAccountIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArticleId", DbType="Int NOT NULL")]
-		public int ArticleId
-		{
-			get
-			{
-				return this._ArticleId;
-			}
-			set
-			{
-				if ((this._ArticleId != value))
-				{
-					if (this._MstArticle.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnArticleIdChanging(value);
-					this.SendPropertyChanging();
-					this._ArticleId = value;
-					this.SendPropertyChanged("ArticleId");
-					this.OnArticleIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Particulars", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Particulars
-		{
-			get
-			{
-				return this._Particulars;
-			}
-			set
-			{
-				if ((this._Particulars != value))
-				{
-					this.OnParticularsChanging(value);
-					this.SendPropertyChanging();
-					this._Particulars = value;
-					this.SendPropertyChanged("Particulars");
-					this.OnParticularsChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DebitAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal DebitAmount
-		{
-			get
-			{
-				return this._DebitAmount;
-			}
-			set
-			{
-				if ((this._DebitAmount != value))
-				{
-					this.OnDebitAmountChanging(value);
-					this.SendPropertyChanging();
-					this._DebitAmount = value;
-					this.SendPropertyChanged("DebitAmount");
-					this.OnDebitAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal CreditAmount
-		{
-			get
-			{
-				return this._CreditAmount;
-			}
-			set
-			{
-				if ((this._CreditAmount != value))
-				{
-					this.OnCreditAmountChanging(value);
-					this.SendPropertyChanging();
-					this._CreditAmount = value;
-					this.SendPropertyChanged("CreditAmount");
-					this.OnCreditAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_APRRId", DbType="Int")]
-		public System.Nullable<int> APRRId
-		{
-			get
-			{
-				return this._APRRId;
-			}
-			set
-			{
-				if ((this._APRRId != value))
-				{
-					if (this._TrnReceivingReceipt.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnAPRRIdChanging(value);
-					this.SendPropertyChanging();
-					this._APRRId = value;
-					this.SendPropertyChanged("APRRId");
-					this.OnAPRRIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ARSIId", DbType="Int")]
-		public System.Nullable<int> ARSIId
-		{
-			get
-			{
-				return this._ARSIId;
-			}
-			set
-			{
-				if ((this._ARSIId != value))
-				{
-					if (this._TrnSalesInvoice.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnARSIIdChanging(value);
-					this.SendPropertyChanging();
-					this._ARSIId = value;
-					this.SendPropertyChanged("ARSIId");
-					this.OnARSIIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstAccount_TrnJournalVoucherLine", Storage="_MstAccount", ThisKey="AccountId", OtherKey="Id", IsForeignKey=true)]
-		public MstAccount MstAccount
-		{
-			get
-			{
-				return this._MstAccount.Entity;
-			}
-			set
-			{
-				MstAccount previousValue = this._MstAccount.Entity;
-				if (((previousValue != value) 
-							|| (this._MstAccount.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstAccount.Entity = null;
-						previousValue.TrnJournalVoucherLines.Remove(this);
-					}
-					this._MstAccount.Entity = value;
-					if ((value != null))
-					{
-						value.TrnJournalVoucherLines.Add(this);
-						this._AccountId = value.Id;
-					}
-					else
-					{
-						this._AccountId = default(int);
-					}
-					this.SendPropertyChanged("MstAccount");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnJournalVoucherLine", Storage="_MstArticle", ThisKey="ArticleId", OtherKey="Id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReturn", Storage="_MstArticle", ThisKey="CustomerId", OtherKey="Id", IsForeignKey=true)]
 		public MstArticle MstArticle
 		{
 			get
@@ -18099,24 +15873,24 @@ namespace WPF.VetApp.Data
 					if ((previousValue != null))
 					{
 						this._MstArticle.Entity = null;
-						previousValue.TrnJournalVoucherLines.Remove(this);
+						previousValue.TrnReturns.Remove(this);
 					}
 					this._MstArticle.Entity = value;
 					if ((value != null))
 					{
-						value.TrnJournalVoucherLines.Add(this);
-						this._ArticleId = value.Id;
+						value.TrnReturns.Add(this);
+						this._CustomerId = value.Id;
 					}
 					else
 					{
-						this._ArticleId = default(int);
+						this._CustomerId = default(int);
 					}
 					this.SendPropertyChanged("MstArticle");
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnJournalVoucherLine", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnReturn", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
 		public MstBranch MstBranch
 		{
 			get
@@ -18133,12 +15907,12 @@ namespace WPF.VetApp.Data
 					if ((previousValue != null))
 					{
 						this._MstBranch.Entity = null;
-						previousValue.TrnJournalVoucherLines.Remove(this);
+						previousValue.TrnReturns.Remove(this);
 					}
 					this._MstBranch.Entity = value;
 					if ((value != null))
 					{
-						value.TrnJournalVoucherLines.Add(this);
+						value.TrnReturns.Add(this);
 						this._BranchId = value.Id;
 					}
 					else
@@ -18150,777 +15924,104 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnJournalVoucher_TrnJournalVoucherLine", Storage="_TrnJournalVoucher", ThisKey="JVId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public TrnJournalVoucher TrnJournalVoucher
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnReturn", Storage="_MstUser", ThisKey="CreatedById", OtherKey="Id", IsForeignKey=true)]
+		public MstUser MstUser
 		{
 			get
 			{
-				return this._TrnJournalVoucher.Entity;
+				return this._MstUser.Entity;
 			}
 			set
 			{
-				TrnJournalVoucher previousValue = this._TrnJournalVoucher.Entity;
+				MstUser previousValue = this._MstUser.Entity;
 				if (((previousValue != value) 
-							|| (this._TrnJournalVoucher.HasLoadedOrAssignedValue == false)))
+							|| (this._MstUser.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._TrnJournalVoucher.Entity = null;
-						previousValue.TrnJournalVoucherLines.Remove(this);
+						this._MstUser.Entity = null;
+						previousValue.TrnReturns.Remove(this);
 					}
-					this._TrnJournalVoucher.Entity = value;
+					this._MstUser.Entity = value;
 					if ((value != null))
 					{
-						value.TrnJournalVoucherLines.Add(this);
-						this._JVId = value.Id;
+						value.TrnReturns.Add(this);
+						this._CreatedById = value.Id;
 					}
 					else
 					{
-						this._JVId = default(int);
+						this._CreatedById = default(int);
 					}
-					this.SendPropertyChanged("TrnJournalVoucher");
+					this.SendPropertyChanged("MstUser");
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnJournalVoucherLine", Storage="_TrnReceivingReceipt", ThisKey="APRRId", OtherKey="Id", IsForeignKey=true)]
-		public TrnReceivingReceipt TrnReceivingReceipt
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnReturn1", Storage="_MstUser1", ThisKey="UpdatedById", OtherKey="Id", IsForeignKey=true)]
+		public MstUser MstUser1
 		{
 			get
 			{
-				return this._TrnReceivingReceipt.Entity;
+				return this._MstUser1.Entity;
 			}
 			set
 			{
-				TrnReceivingReceipt previousValue = this._TrnReceivingReceipt.Entity;
+				MstUser previousValue = this._MstUser1.Entity;
 				if (((previousValue != value) 
-							|| (this._TrnReceivingReceipt.HasLoadedOrAssignedValue == false)))
+							|| (this._MstUser1.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._TrnReceivingReceipt.Entity = null;
-						previousValue.TrnJournalVoucherLines.Remove(this);
+						this._MstUser1.Entity = null;
+						previousValue.TrnReturns1.Remove(this);
 					}
-					this._TrnReceivingReceipt.Entity = value;
+					this._MstUser1.Entity = value;
 					if ((value != null))
 					{
-						value.TrnJournalVoucherLines.Add(this);
-						this._APRRId = value.Id;
+						value.TrnReturns1.Add(this);
+						this._UpdatedById = value.Id;
 					}
 					else
 					{
-						this._APRRId = default(Nullable<int>);
+						this._UpdatedById = default(int);
 					}
-					this.SendPropertyChanged("TrnReceivingReceipt");
+					this.SendPropertyChanged("MstUser1");
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnJournalVoucherLine", Storage="_TrnSalesInvoice", ThisKey="ARSIId", OtherKey="Id", IsForeignKey=true)]
-		public TrnSalesInvoice TrnSalesInvoice
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnReturn", Storage="_TrnVetRecord", ThisKey="VRId", OtherKey="Id", IsForeignKey=true)]
+		public TrnVetRecord TrnVetRecord
 		{
 			get
 			{
-				return this._TrnSalesInvoice.Entity;
+				return this._TrnVetRecord.Entity;
 			}
 			set
 			{
-				TrnSalesInvoice previousValue = this._TrnSalesInvoice.Entity;
+				TrnVetRecord previousValue = this._TrnVetRecord.Entity;
 				if (((previousValue != value) 
-							|| (this._TrnSalesInvoice.HasLoadedOrAssignedValue == false)))
+							|| (this._TrnVetRecord.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._TrnSalesInvoice.Entity = null;
-						previousValue.TrnJournalVoucherLines.Remove(this);
+						this._TrnVetRecord.Entity = null;
+						previousValue.TrnReturns.Remove(this);
 					}
-					this._TrnSalesInvoice.Entity = value;
+					this._TrnVetRecord.Entity = value;
 					if ((value != null))
 					{
-						value.TrnJournalVoucherLines.Add(this);
-						this._ARSIId = value.Id;
+						value.TrnReturns.Add(this);
+						this._VRId = value.Id;
 					}
 					else
 					{
-						this._ARSIId = default(Nullable<int>);
+						this._VRId = default(int);
 					}
-					this.SendPropertyChanged("TrnSalesInvoice");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnPurchaseOrder")]
-	public partial class TrnPurchaseOrder : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _BranchId;
-		
-		private string _PONumber;
-		
-		private System.DateTime _PODate;
-		
-		private int _SupplierId;
-		
-		private int _TermId;
-		
-		private string _ManualRequestNumber;
-		
-		private string _ManualPONumber;
-		
-		private System.DateTime _DateNeeded;
-		
-		private string _Remarks;
-		
-		private bool _IsClose;
-		
-		private int _RequestedById;
-		
-		private int _PreparedById;
-		
-		private int _CheckedById;
-		
-		private int _ApprovedById;
-		
-		private bool _IsLocked;
-		
-		private int _CreatedById;
-		
-		private System.DateTime _CreatedDateTime;
-		
-		private int _UpdatedById;
-		
-		private System.DateTime _UpdatedDateTime;
-		
-		private EntitySet<TrnPurchaseOrderItem> _TrnPurchaseOrderItems;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems;
-		
-		private EntityRef<MstArticle> _MstArticle;
-		
-		private EntityRef<MstBranch> _MstBranch;
-		
-		private EntityRef<MstTerm> _MstTerm;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnBranchIdChanging(int value);
-    partial void OnBranchIdChanged();
-    partial void OnPONumberChanging(string value);
-    partial void OnPONumberChanged();
-    partial void OnPODateChanging(System.DateTime value);
-    partial void OnPODateChanged();
-    partial void OnSupplierIdChanging(int value);
-    partial void OnSupplierIdChanged();
-    partial void OnTermIdChanging(int value);
-    partial void OnTermIdChanged();
-    partial void OnManualRequestNumberChanging(string value);
-    partial void OnManualRequestNumberChanged();
-    partial void OnManualPONumberChanging(string value);
-    partial void OnManualPONumberChanged();
-    partial void OnDateNeededChanging(System.DateTime value);
-    partial void OnDateNeededChanged();
-    partial void OnRemarksChanging(string value);
-    partial void OnRemarksChanged();
-    partial void OnIsCloseChanging(bool value);
-    partial void OnIsCloseChanged();
-    partial void OnRequestedByIdChanging(int value);
-    partial void OnRequestedByIdChanged();
-    partial void OnPreparedByIdChanging(int value);
-    partial void OnPreparedByIdChanged();
-    partial void OnCheckedByIdChanging(int value);
-    partial void OnCheckedByIdChanged();
-    partial void OnApprovedByIdChanging(int value);
-    partial void OnApprovedByIdChanged();
-    partial void OnIsLockedChanging(bool value);
-    partial void OnIsLockedChanged();
-    partial void OnCreatedByIdChanging(int value);
-    partial void OnCreatedByIdChanged();
-    partial void OnCreatedDateTimeChanging(System.DateTime value);
-    partial void OnCreatedDateTimeChanged();
-    partial void OnUpdatedByIdChanging(int value);
-    partial void OnUpdatedByIdChanged();
-    partial void OnUpdatedDateTimeChanging(System.DateTime value);
-    partial void OnUpdatedDateTimeChanged();
-    #endregion
-		
-		public TrnPurchaseOrder()
-		{
-			this._TrnPurchaseOrderItems = new EntitySet<TrnPurchaseOrderItem>(new Action<TrnPurchaseOrderItem>(this.attach_TrnPurchaseOrderItems), new Action<TrnPurchaseOrderItem>(this.detach_TrnPurchaseOrderItems));
-			this._TrnReceivingReceiptItems = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems));
-			this._MstArticle = default(EntityRef<MstArticle>);
-			this._MstBranch = default(EntityRef<MstBranch>);
-			this._MstTerm = default(EntityRef<MstTerm>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BranchId", DbType="Int NOT NULL")]
-		public int BranchId
-		{
-			get
-			{
-				return this._BranchId;
-			}
-			set
-			{
-				if ((this._BranchId != value))
-				{
-					if (this._MstBranch.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._BranchId = value;
-					this.SendPropertyChanged("BranchId");
-					this.OnBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PONumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string PONumber
-		{
-			get
-			{
-				return this._PONumber;
-			}
-			set
-			{
-				if ((this._PONumber != value))
-				{
-					this.OnPONumberChanging(value);
-					this.SendPropertyChanging();
-					this._PONumber = value;
-					this.SendPropertyChanged("PONumber");
-					this.OnPONumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PODate", DbType="DateTime NOT NULL")]
-		public System.DateTime PODate
-		{
-			get
-			{
-				return this._PODate;
-			}
-			set
-			{
-				if ((this._PODate != value))
-				{
-					this.OnPODateChanging(value);
-					this.SendPropertyChanging();
-					this._PODate = value;
-					this.SendPropertyChanged("PODate");
-					this.OnPODateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierId", DbType="Int NOT NULL")]
-		public int SupplierId
-		{
-			get
-			{
-				return this._SupplierId;
-			}
-			set
-			{
-				if ((this._SupplierId != value))
-				{
-					if (this._MstArticle.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnSupplierIdChanging(value);
-					this.SendPropertyChanging();
-					this._SupplierId = value;
-					this.SendPropertyChanged("SupplierId");
-					this.OnSupplierIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermId", DbType="Int NOT NULL")]
-		public int TermId
-		{
-			get
-			{
-				return this._TermId;
-			}
-			set
-			{
-				if ((this._TermId != value))
-				{
-					if (this._MstTerm.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnTermIdChanging(value);
-					this.SendPropertyChanging();
-					this._TermId = value;
-					this.SendPropertyChanged("TermId");
-					this.OnTermIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManualRequestNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string ManualRequestNumber
-		{
-			get
-			{
-				return this._ManualRequestNumber;
-			}
-			set
-			{
-				if ((this._ManualRequestNumber != value))
-				{
-					this.OnManualRequestNumberChanging(value);
-					this.SendPropertyChanging();
-					this._ManualRequestNumber = value;
-					this.SendPropertyChanged("ManualRequestNumber");
-					this.OnManualRequestNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManualPONumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string ManualPONumber
-		{
-			get
-			{
-				return this._ManualPONumber;
-			}
-			set
-			{
-				if ((this._ManualPONumber != value))
-				{
-					this.OnManualPONumberChanging(value);
-					this.SendPropertyChanging();
-					this._ManualPONumber = value;
-					this.SendPropertyChanged("ManualPONumber");
-					this.OnManualPONumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DateNeeded", DbType="DateTime NOT NULL")]
-		public System.DateTime DateNeeded
-		{
-			get
-			{
-				return this._DateNeeded;
-			}
-			set
-			{
-				if ((this._DateNeeded != value))
-				{
-					this.OnDateNeededChanging(value);
-					this.SendPropertyChanging();
-					this._DateNeeded = value;
-					this.SendPropertyChanged("DateNeeded");
-					this.OnDateNeededChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remarks", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Remarks
-		{
-			get
-			{
-				return this._Remarks;
-			}
-			set
-			{
-				if ((this._Remarks != value))
-				{
-					this.OnRemarksChanging(value);
-					this.SendPropertyChanging();
-					this._Remarks = value;
-					this.SendPropertyChanged("Remarks");
-					this.OnRemarksChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsClose", DbType="Bit NOT NULL")]
-		public bool IsClose
-		{
-			get
-			{
-				return this._IsClose;
-			}
-			set
-			{
-				if ((this._IsClose != value))
-				{
-					this.OnIsCloseChanging(value);
-					this.SendPropertyChanging();
-					this._IsClose = value;
-					this.SendPropertyChanged("IsClose");
-					this.OnIsCloseChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestedById", DbType="Int NOT NULL")]
-		public int RequestedById
-		{
-			get
-			{
-				return this._RequestedById;
-			}
-			set
-			{
-				if ((this._RequestedById != value))
-				{
-					this.OnRequestedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._RequestedById = value;
-					this.SendPropertyChanged("RequestedById");
-					this.OnRequestedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PreparedById", DbType="Int NOT NULL")]
-		public int PreparedById
-		{
-			get
-			{
-				return this._PreparedById;
-			}
-			set
-			{
-				if ((this._PreparedById != value))
-				{
-					this.OnPreparedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._PreparedById = value;
-					this.SendPropertyChanged("PreparedById");
-					this.OnPreparedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckedById", DbType="Int NOT NULL")]
-		public int CheckedById
-		{
-			get
-			{
-				return this._CheckedById;
-			}
-			set
-			{
-				if ((this._CheckedById != value))
-				{
-					this.OnCheckedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CheckedById = value;
-					this.SendPropertyChanged("CheckedById");
-					this.OnCheckedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedById", DbType="Int NOT NULL")]
-		public int ApprovedById
-		{
-			get
-			{
-				return this._ApprovedById;
-			}
-			set
-			{
-				if ((this._ApprovedById != value))
-				{
-					this.OnApprovedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._ApprovedById = value;
-					this.SendPropertyChanged("ApprovedById");
-					this.OnApprovedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsLocked", DbType="Bit NOT NULL")]
-		public bool IsLocked
-		{
-			get
-			{
-				return this._IsLocked;
-			}
-			set
-			{
-				if ((this._IsLocked != value))
-				{
-					this.OnIsLockedChanging(value);
-					this.SendPropertyChanging();
-					this._IsLocked = value;
-					this.SendPropertyChanged("IsLocked");
-					this.OnIsLockedChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedById", DbType="Int NOT NULL")]
-		public int CreatedById
-		{
-			get
-			{
-				return this._CreatedById;
-			}
-			set
-			{
-				if ((this._CreatedById != value))
-				{
-					this.OnCreatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedById = value;
-					this.SendPropertyChanged("CreatedById");
-					this.OnCreatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime CreatedDateTime
-		{
-			get
-			{
-				return this._CreatedDateTime;
-			}
-			set
-			{
-				if ((this._CreatedDateTime != value))
-				{
-					this.OnCreatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedDateTime = value;
-					this.SendPropertyChanged("CreatedDateTime");
-					this.OnCreatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedById", DbType="Int NOT NULL")]
-		public int UpdatedById
-		{
-			get
-			{
-				return this._UpdatedById;
-			}
-			set
-			{
-				if ((this._UpdatedById != value))
-				{
-					this.OnUpdatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedById = value;
-					this.SendPropertyChanged("UpdatedById");
-					this.OnUpdatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime UpdatedDateTime
-		{
-			get
-			{
-				return this._UpdatedDateTime;
-			}
-			set
-			{
-				if ((this._UpdatedDateTime != value))
-				{
-					this.OnUpdatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedDateTime = value;
-					this.SendPropertyChanged("UpdatedDateTime");
-					this.OnUpdatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnPurchaseOrder_TrnPurchaseOrderItem", Storage="_TrnPurchaseOrderItems", ThisKey="Id", OtherKey="POId")]
-		public EntitySet<TrnPurchaseOrderItem> TrnPurchaseOrderItems
-		{
-			get
-			{
-				return this._TrnPurchaseOrderItems;
-			}
-			set
-			{
-				this._TrnPurchaseOrderItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnPurchaseOrder_TrnReceivingReceiptItem", Storage="_TrnReceivingReceiptItems", ThisKey="Id", OtherKey="POId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnPurchaseOrder", Storage="_MstArticle", ThisKey="SupplierId", OtherKey="Id", IsForeignKey=true)]
-		public MstArticle MstArticle
-		{
-			get
-			{
-				return this._MstArticle.Entity;
-			}
-			set
-			{
-				MstArticle previousValue = this._MstArticle.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticle.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticle.Entity = null;
-						previousValue.TrnPurchaseOrders.Remove(this);
-					}
-					this._MstArticle.Entity = value;
-					if ((value != null))
-					{
-						value.TrnPurchaseOrders.Add(this);
-						this._SupplierId = value.Id;
-					}
-					else
-					{
-						this._SupplierId = default(int);
-					}
-					this.SendPropertyChanged("MstArticle");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnPurchaseOrder", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
-		public MstBranch MstBranch
-		{
-			get
-			{
-				return this._MstBranch.Entity;
-			}
-			set
-			{
-				MstBranch previousValue = this._MstBranch.Entity;
-				if (((previousValue != value) 
-							|| (this._MstBranch.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstBranch.Entity = null;
-						previousValue.TrnPurchaseOrders.Remove(this);
-					}
-					this._MstBranch.Entity = value;
-					if ((value != null))
-					{
-						value.TrnPurchaseOrders.Add(this);
-						this._BranchId = value.Id;
-					}
-					else
-					{
-						this._BranchId = default(int);
-					}
-					this.SendPropertyChanged("MstBranch");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTerm_TrnPurchaseOrder", Storage="_MstTerm", ThisKey="TermId", OtherKey="Id", IsForeignKey=true)]
-		public MstTerm MstTerm
-		{
-			get
-			{
-				return this._MstTerm.Entity;
-			}
-			set
-			{
-				MstTerm previousValue = this._MstTerm.Entity;
-				if (((previousValue != value) 
-							|| (this._MstTerm.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstTerm.Entity = null;
-						previousValue.TrnPurchaseOrders.Remove(this);
-					}
-					this._MstTerm.Entity = value;
-					if ((value != null))
-					{
-						value.TrnPurchaseOrders.Add(this);
-						this._TermId = value.Id;
-					}
-					else
-					{
-						this._TermId = default(int);
-					}
-					this.SendPropertyChanged("MstTerm");
+					this.SendPropertyChanged("TrnVetRecord");
 				}
 			}
 		}
@@ -18945,40 +16046,28 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		private void attach_TrnPurchaseOrderItems(TrnPurchaseOrderItem entity)
+		private void attach_TrnReturnItems(TrnReturnItem entity)
 		{
 			this.SendPropertyChanging();
-			entity.TrnPurchaseOrder = this;
+			entity.TrnReturn = this;
 		}
 		
-		private void detach_TrnPurchaseOrderItems(TrnPurchaseOrderItem entity)
+		private void detach_TrnReturnItems(TrnReturnItem entity)
 		{
 			this.SendPropertyChanging();
-			entity.TrnPurchaseOrder = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnPurchaseOrder = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnPurchaseOrder = null;
+			entity.TrnReturn = null;
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnPurchaseOrderItem")]
-	public partial class TrnPurchaseOrderItem : INotifyPropertyChanging, INotifyPropertyChanged
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnReturnItem")]
+	public partial class TrnReturnItem : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _Id;
 		
-		private int _POId;
+		private int _ReturnId;
 		
 		private int _ItemId;
 		
@@ -18988,7 +16077,7 @@ namespace WPF.VetApp.Data
 		
 		private decimal _Quantity;
 		
-		private decimal _Cost;
+		private decimal _Price;
 		
 		private decimal _Amount;
 		
@@ -18996,7 +16085,7 @@ namespace WPF.VetApp.Data
 		
 		private EntityRef<MstUnit> _MstUnit;
 		
-		private EntityRef<TrnPurchaseOrder> _TrnPurchaseOrder;
+		private EntityRef<TrnReturn> _TrnReturn;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -19004,8 +16093,8 @@ namespace WPF.VetApp.Data
     partial void OnCreated();
     partial void OnIdChanging(int value);
     partial void OnIdChanged();
-    partial void OnPOIdChanging(int value);
-    partial void OnPOIdChanged();
+    partial void OnReturnIdChanging(int value);
+    partial void OnReturnIdChanged();
     partial void OnItemIdChanging(int value);
     partial void OnItemIdChanged();
     partial void OnParticularsChanging(string value);
@@ -19014,17 +16103,17 @@ namespace WPF.VetApp.Data
     partial void OnUnitIdChanged();
     partial void OnQuantityChanging(decimal value);
     partial void OnQuantityChanged();
-    partial void OnCostChanging(decimal value);
-    partial void OnCostChanged();
+    partial void OnPriceChanging(decimal value);
+    partial void OnPriceChanged();
     partial void OnAmountChanging(decimal value);
     partial void OnAmountChanged();
     #endregion
 		
-		public TrnPurchaseOrderItem()
+		public TrnReturnItem()
 		{
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstUnit = default(EntityRef<MstUnit>);
-			this._TrnPurchaseOrder = default(EntityRef<TrnPurchaseOrder>);
+			this._TrnReturn = default(EntityRef<TrnReturn>);
 			OnCreated();
 		}
 		
@@ -19048,26 +16137,26 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_POId", DbType="Int NOT NULL")]
-		public int POId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReturnId", DbType="Int NOT NULL")]
+		public int ReturnId
 		{
 			get
 			{
-				return this._POId;
+				return this._ReturnId;
 			}
 			set
 			{
-				if ((this._POId != value))
+				if ((this._ReturnId != value))
 				{
-					if (this._TrnPurchaseOrder.HasLoadedOrAssignedValue)
+					if (this._TrnReturn.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
-					this.OnPOIdChanging(value);
+					this.OnReturnIdChanging(value);
 					this.SendPropertyChanging();
-					this._POId = value;
-					this.SendPropertyChanged("POId");
-					this.OnPOIdChanged();
+					this._ReturnId = value;
+					this.SendPropertyChanged("ReturnId");
+					this.OnReturnIdChanged();
 				}
 			}
 		}
@@ -19160,22 +16249,22 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Cost
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Decimal(18,5) NOT NULL")]
+		public decimal Price
 		{
 			get
 			{
-				return this._Cost;
+				return this._Price;
 			}
 			set
 			{
-				if ((this._Cost != value))
+				if ((this._Price != value))
 				{
-					this.OnCostChanging(value);
+					this.OnPriceChanging(value);
 					this.SendPropertyChanging();
-					this._Cost = value;
-					this.SendPropertyChanged("Cost");
-					this.OnCostChanged();
+					this._Price = value;
+					this.SendPropertyChanged("Price");
+					this.OnPriceChanged();
 				}
 			}
 		}
@@ -19200,7 +16289,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnPurchaseOrderItem", Storage="_MstArticle", ThisKey="ItemId", OtherKey="Id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReturnItem", Storage="_MstArticle", ThisKey="ItemId", OtherKey="Id", IsForeignKey=true)]
 		public MstArticle MstArticle
 		{
 			get
@@ -19217,12 +16306,12 @@ namespace WPF.VetApp.Data
 					if ((previousValue != null))
 					{
 						this._MstArticle.Entity = null;
-						previousValue.TrnPurchaseOrderItems.Remove(this);
+						previousValue.TrnReturnItems.Remove(this);
 					}
 					this._MstArticle.Entity = value;
 					if ((value != null))
 					{
-						value.TrnPurchaseOrderItems.Add(this);
+						value.TrnReturnItems.Add(this);
 						this._ItemId = value.Id;
 					}
 					else
@@ -19234,7 +16323,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnPurchaseOrderItem", Storage="_MstUnit", ThisKey="UnitId", OtherKey="Id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnReturnItem", Storage="_MstUnit", ThisKey="UnitId", OtherKey="Id", IsForeignKey=true)]
 		public MstUnit MstUnit
 		{
 			get
@@ -19251,12 +16340,12 @@ namespace WPF.VetApp.Data
 					if ((previousValue != null))
 					{
 						this._MstUnit.Entity = null;
-						previousValue.TrnPurchaseOrderItems.Remove(this);
+						previousValue.TrnReturnItems.Remove(this);
 					}
 					this._MstUnit.Entity = value;
 					if ((value != null))
 					{
-						value.TrnPurchaseOrderItems.Add(this);
+						value.TrnReturnItems.Add(this);
 						this._UnitId = value.Id;
 					}
 					else
@@ -19268,1739 +16357,36 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnPurchaseOrder_TrnPurchaseOrderItem", Storage="_TrnPurchaseOrder", ThisKey="POId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public TrnPurchaseOrder TrnPurchaseOrder
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnReturnItem", Storage="_TrnReturn", ThisKey="ReturnId", OtherKey="Id", IsForeignKey=true)]
+		public TrnReturn TrnReturn
 		{
 			get
 			{
-				return this._TrnPurchaseOrder.Entity;
+				return this._TrnReturn.Entity;
 			}
 			set
 			{
-				TrnPurchaseOrder previousValue = this._TrnPurchaseOrder.Entity;
+				TrnReturn previousValue = this._TrnReturn.Entity;
 				if (((previousValue != value) 
-							|| (this._TrnPurchaseOrder.HasLoadedOrAssignedValue == false)))
+							|| (this._TrnReturn.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._TrnPurchaseOrder.Entity = null;
-						previousValue.TrnPurchaseOrderItems.Remove(this);
+						this._TrnReturn.Entity = null;
+						previousValue.TrnReturnItems.Remove(this);
 					}
-					this._TrnPurchaseOrder.Entity = value;
+					this._TrnReturn.Entity = value;
 					if ((value != null))
 					{
-						value.TrnPurchaseOrderItems.Add(this);
-						this._POId = value.Id;
+						value.TrnReturnItems.Add(this);
+						this._ReturnId = value.Id;
 					}
 					else
 					{
-						this._POId = default(int);
+						this._ReturnId = default(int);
 					}
-					this.SendPropertyChanged("TrnPurchaseOrder");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnReceivingReceipt")]
-	public partial class TrnReceivingReceipt : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _BranchId;
-		
-		private string _RRNumber;
-		
-		private System.DateTime _RRDate;
-		
-		private int _SupplierId;
-		
-		private int _TermId;
-		
-		private string _DocumentReference;
-		
-		private string _ManualRRNumber;
-		
-		private string _Remarks;
-		
-		private decimal _Amount;
-		
-		private decimal _WTaxAmount;
-		
-		private decimal _PaidAmount;
-		
-		private decimal _AdjustmentAmount;
-		
-		private decimal _BalanceAmount;
-		
-		private int _ReceivedById;
-		
-		private int _PreparedById;
-		
-		private int _CheckedById;
-		
-		private int _ApprovedById;
-		
-		private bool _IsLocked;
-		
-		private int _CreatedById;
-		
-		private System.DateTime _CreatedDateTime;
-		
-		private int _UpdatedById;
-		
-		private System.DateTime _UpdatedDateTime;
-		
-		private EntitySet<TrnDisbursementLine> _TrnDisbursementLines;
-		
-		private EntitySet<TrnInventory> _TrnInventories;
-		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
-		private EntitySet<TrnJournal> _TrnJournals1;
-		
-		private EntitySet<TrnJournalVoucherLine> _TrnJournalVoucherLines;
-		
-		private EntitySet<TrnReceivingReceiptItem> _TrnReceivingReceiptItems;
-		
-		private EntityRef<MstArticle> _MstArticle;
-		
-		private EntityRef<MstBranch> _MstBranch;
-		
-		private EntityRef<MstTerm> _MstTerm;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnBranchIdChanging(int value);
-    partial void OnBranchIdChanged();
-    partial void OnRRNumberChanging(string value);
-    partial void OnRRNumberChanged();
-    partial void OnRRDateChanging(System.DateTime value);
-    partial void OnRRDateChanged();
-    partial void OnSupplierIdChanging(int value);
-    partial void OnSupplierIdChanged();
-    partial void OnTermIdChanging(int value);
-    partial void OnTermIdChanged();
-    partial void OnDocumentReferenceChanging(string value);
-    partial void OnDocumentReferenceChanged();
-    partial void OnManualRRNumberChanging(string value);
-    partial void OnManualRRNumberChanged();
-    partial void OnRemarksChanging(string value);
-    partial void OnRemarksChanged();
-    partial void OnAmountChanging(decimal value);
-    partial void OnAmountChanged();
-    partial void OnWTaxAmountChanging(decimal value);
-    partial void OnWTaxAmountChanged();
-    partial void OnPaidAmountChanging(decimal value);
-    partial void OnPaidAmountChanged();
-    partial void OnAdjustmentAmountChanging(decimal value);
-    partial void OnAdjustmentAmountChanged();
-    partial void OnBalanceAmountChanging(decimal value);
-    partial void OnBalanceAmountChanged();
-    partial void OnReceivedByIdChanging(int value);
-    partial void OnReceivedByIdChanged();
-    partial void OnPreparedByIdChanging(int value);
-    partial void OnPreparedByIdChanged();
-    partial void OnCheckedByIdChanging(int value);
-    partial void OnCheckedByIdChanged();
-    partial void OnApprovedByIdChanging(int value);
-    partial void OnApprovedByIdChanged();
-    partial void OnIsLockedChanging(bool value);
-    partial void OnIsLockedChanged();
-    partial void OnCreatedByIdChanging(int value);
-    partial void OnCreatedByIdChanged();
-    partial void OnCreatedDateTimeChanging(System.DateTime value);
-    partial void OnCreatedDateTimeChanged();
-    partial void OnUpdatedByIdChanging(int value);
-    partial void OnUpdatedByIdChanged();
-    partial void OnUpdatedDateTimeChanging(System.DateTime value);
-    partial void OnUpdatedDateTimeChanged();
-    #endregion
-		
-		public TrnReceivingReceipt()
-		{
-			this._TrnDisbursementLines = new EntitySet<TrnDisbursementLine>(new Action<TrnDisbursementLine>(this.attach_TrnDisbursementLines), new Action<TrnDisbursementLine>(this.detach_TrnDisbursementLines));
-			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnJournals1 = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals1), new Action<TrnJournal>(this.detach_TrnJournals1));
-			this._TrnJournalVoucherLines = new EntitySet<TrnJournalVoucherLine>(new Action<TrnJournalVoucherLine>(this.attach_TrnJournalVoucherLines), new Action<TrnJournalVoucherLine>(this.detach_TrnJournalVoucherLines));
-			this._TrnReceivingReceiptItems = new EntitySet<TrnReceivingReceiptItem>(new Action<TrnReceivingReceiptItem>(this.attach_TrnReceivingReceiptItems), new Action<TrnReceivingReceiptItem>(this.detach_TrnReceivingReceiptItems));
-			this._MstArticle = default(EntityRef<MstArticle>);
-			this._MstBranch = default(EntityRef<MstBranch>);
-			this._MstTerm = default(EntityRef<MstTerm>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BranchId", DbType="Int NOT NULL")]
-		public int BranchId
-		{
-			get
-			{
-				return this._BranchId;
-			}
-			set
-			{
-				if ((this._BranchId != value))
-				{
-					if (this._MstBranch.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._BranchId = value;
-					this.SendPropertyChanged("BranchId");
-					this.OnBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RRNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string RRNumber
-		{
-			get
-			{
-				return this._RRNumber;
-			}
-			set
-			{
-				if ((this._RRNumber != value))
-				{
-					this.OnRRNumberChanging(value);
-					this.SendPropertyChanging();
-					this._RRNumber = value;
-					this.SendPropertyChanged("RRNumber");
-					this.OnRRNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RRDate", DbType="DateTime NOT NULL")]
-		public System.DateTime RRDate
-		{
-			get
-			{
-				return this._RRDate;
-			}
-			set
-			{
-				if ((this._RRDate != value))
-				{
-					this.OnRRDateChanging(value);
-					this.SendPropertyChanging();
-					this._RRDate = value;
-					this.SendPropertyChanged("RRDate");
-					this.OnRRDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupplierId", DbType="Int NOT NULL")]
-		public int SupplierId
-		{
-			get
-			{
-				return this._SupplierId;
-			}
-			set
-			{
-				if ((this._SupplierId != value))
-				{
-					if (this._MstArticle.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnSupplierIdChanging(value);
-					this.SendPropertyChanging();
-					this._SupplierId = value;
-					this.SendPropertyChanged("SupplierId");
-					this.OnSupplierIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TermId", DbType="Int NOT NULL")]
-		public int TermId
-		{
-			get
-			{
-				return this._TermId;
-			}
-			set
-			{
-				if ((this._TermId != value))
-				{
-					if (this._MstTerm.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnTermIdChanging(value);
-					this.SendPropertyChanging();
-					this._TermId = value;
-					this.SendPropertyChanged("TermId");
-					this.OnTermIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DocumentReference", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string DocumentReference
-		{
-			get
-			{
-				return this._DocumentReference;
-			}
-			set
-			{
-				if ((this._DocumentReference != value))
-				{
-					this.OnDocumentReferenceChanging(value);
-					this.SendPropertyChanging();
-					this._DocumentReference = value;
-					this.SendPropertyChanged("DocumentReference");
-					this.OnDocumentReferenceChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManualRRNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string ManualRRNumber
-		{
-			get
-			{
-				return this._ManualRRNumber;
-			}
-			set
-			{
-				if ((this._ManualRRNumber != value))
-				{
-					this.OnManualRRNumberChanging(value);
-					this.SendPropertyChanging();
-					this._ManualRRNumber = value;
-					this.SendPropertyChanged("ManualRRNumber");
-					this.OnManualRRNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remarks", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Remarks
-		{
-			get
-			{
-				return this._Remarks;
-			}
-			set
-			{
-				if ((this._Remarks != value))
-				{
-					this.OnRemarksChanging(value);
-					this.SendPropertyChanging();
-					this._Remarks = value;
-					this.SendPropertyChanged("Remarks");
-					this.OnRemarksChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Amount
-		{
-			get
-			{
-				return this._Amount;
-			}
-			set
-			{
-				if ((this._Amount != value))
-				{
-					this.OnAmountChanging(value);
-					this.SendPropertyChanging();
-					this._Amount = value;
-					this.SendPropertyChanged("Amount");
-					this.OnAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WTaxAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal WTaxAmount
-		{
-			get
-			{
-				return this._WTaxAmount;
-			}
-			set
-			{
-				if ((this._WTaxAmount != value))
-				{
-					this.OnWTaxAmountChanging(value);
-					this.SendPropertyChanging();
-					this._WTaxAmount = value;
-					this.SendPropertyChanged("WTaxAmount");
-					this.OnWTaxAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PaidAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal PaidAmount
-		{
-			get
-			{
-				return this._PaidAmount;
-			}
-			set
-			{
-				if ((this._PaidAmount != value))
-				{
-					this.OnPaidAmountChanging(value);
-					this.SendPropertyChanging();
-					this._PaidAmount = value;
-					this.SendPropertyChanged("PaidAmount");
-					this.OnPaidAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdjustmentAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal AdjustmentAmount
-		{
-			get
-			{
-				return this._AdjustmentAmount;
-			}
-			set
-			{
-				if ((this._AdjustmentAmount != value))
-				{
-					this.OnAdjustmentAmountChanging(value);
-					this.SendPropertyChanging();
-					this._AdjustmentAmount = value;
-					this.SendPropertyChanged("AdjustmentAmount");
-					this.OnAdjustmentAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BalanceAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal BalanceAmount
-		{
-			get
-			{
-				return this._BalanceAmount;
-			}
-			set
-			{
-				if ((this._BalanceAmount != value))
-				{
-					this.OnBalanceAmountChanging(value);
-					this.SendPropertyChanging();
-					this._BalanceAmount = value;
-					this.SendPropertyChanged("BalanceAmount");
-					this.OnBalanceAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReceivedById", DbType="Int NOT NULL")]
-		public int ReceivedById
-		{
-			get
-			{
-				return this._ReceivedById;
-			}
-			set
-			{
-				if ((this._ReceivedById != value))
-				{
-					this.OnReceivedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._ReceivedById = value;
-					this.SendPropertyChanged("ReceivedById");
-					this.OnReceivedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PreparedById", DbType="Int NOT NULL")]
-		public int PreparedById
-		{
-			get
-			{
-				return this._PreparedById;
-			}
-			set
-			{
-				if ((this._PreparedById != value))
-				{
-					this.OnPreparedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._PreparedById = value;
-					this.SendPropertyChanged("PreparedById");
-					this.OnPreparedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckedById", DbType="Int NOT NULL")]
-		public int CheckedById
-		{
-			get
-			{
-				return this._CheckedById;
-			}
-			set
-			{
-				if ((this._CheckedById != value))
-				{
-					this.OnCheckedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CheckedById = value;
-					this.SendPropertyChanged("CheckedById");
-					this.OnCheckedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedById", DbType="Int NOT NULL")]
-		public int ApprovedById
-		{
-			get
-			{
-				return this._ApprovedById;
-			}
-			set
-			{
-				if ((this._ApprovedById != value))
-				{
-					this.OnApprovedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._ApprovedById = value;
-					this.SendPropertyChanged("ApprovedById");
-					this.OnApprovedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsLocked", DbType="Bit NOT NULL")]
-		public bool IsLocked
-		{
-			get
-			{
-				return this._IsLocked;
-			}
-			set
-			{
-				if ((this._IsLocked != value))
-				{
-					this.OnIsLockedChanging(value);
-					this.SendPropertyChanging();
-					this._IsLocked = value;
-					this.SendPropertyChanged("IsLocked");
-					this.OnIsLockedChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedById", DbType="Int NOT NULL")]
-		public int CreatedById
-		{
-			get
-			{
-				return this._CreatedById;
-			}
-			set
-			{
-				if ((this._CreatedById != value))
-				{
-					this.OnCreatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedById = value;
-					this.SendPropertyChanged("CreatedById");
-					this.OnCreatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime CreatedDateTime
-		{
-			get
-			{
-				return this._CreatedDateTime;
-			}
-			set
-			{
-				if ((this._CreatedDateTime != value))
-				{
-					this.OnCreatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedDateTime = value;
-					this.SendPropertyChanged("CreatedDateTime");
-					this.OnCreatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedById", DbType="Int NOT NULL")]
-		public int UpdatedById
-		{
-			get
-			{
-				return this._UpdatedById;
-			}
-			set
-			{
-				if ((this._UpdatedById != value))
-				{
-					this.OnUpdatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedById = value;
-					this.SendPropertyChanged("UpdatedById");
-					this.OnUpdatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime UpdatedDateTime
-		{
-			get
-			{
-				return this._UpdatedDateTime;
-			}
-			set
-			{
-				if ((this._UpdatedDateTime != value))
-				{
-					this.OnUpdatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedDateTime = value;
-					this.SendPropertyChanged("UpdatedDateTime");
-					this.OnUpdatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnDisbursementLine", Storage="_TrnDisbursementLines", ThisKey="Id", OtherKey="RRId")]
-		public EntitySet<TrnDisbursementLine> TrnDisbursementLines
-		{
-			get
-			{
-				return this._TrnDisbursementLines;
-			}
-			set
-			{
-				this._TrnDisbursementLines.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnInventory", Storage="_TrnInventories", ThisKey="Id", OtherKey="RRId")]
-		public EntitySet<TrnInventory> TrnInventories
-		{
-			get
-			{
-				return this._TrnInventories;
-			}
-			set
-			{
-				this._TrnInventories.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="RRId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnJournal1", Storage="_TrnJournals1", ThisKey="Id", OtherKey="APRRId")]
-		public EntitySet<TrnJournal> TrnJournals1
-		{
-			get
-			{
-				return this._TrnJournals1;
-			}
-			set
-			{
-				this._TrnJournals1.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnJournalVoucherLine", Storage="_TrnJournalVoucherLines", ThisKey="Id", OtherKey="APRRId")]
-		public EntitySet<TrnJournalVoucherLine> TrnJournalVoucherLines
-		{
-			get
-			{
-				return this._TrnJournalVoucherLines;
-			}
-			set
-			{
-				this._TrnJournalVoucherLines.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnReceivingReceiptItem", Storage="_TrnReceivingReceiptItems", ThisKey="Id", OtherKey="RRId")]
-		public EntitySet<TrnReceivingReceiptItem> TrnReceivingReceiptItems
-		{
-			get
-			{
-				return this._TrnReceivingReceiptItems;
-			}
-			set
-			{
-				this._TrnReceivingReceiptItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReceivingReceipt", Storage="_MstArticle", ThisKey="SupplierId", OtherKey="Id", IsForeignKey=true)]
-		public MstArticle MstArticle
-		{
-			get
-			{
-				return this._MstArticle.Entity;
-			}
-			set
-			{
-				MstArticle previousValue = this._MstArticle.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticle.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticle.Entity = null;
-						previousValue.TrnReceivingReceipts.Remove(this);
-					}
-					this._MstArticle.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceipts.Add(this);
-						this._SupplierId = value.Id;
-					}
-					else
-					{
-						this._SupplierId = default(int);
-					}
-					this.SendPropertyChanged("MstArticle");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnReceivingReceipt", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
-		public MstBranch MstBranch
-		{
-			get
-			{
-				return this._MstBranch.Entity;
-			}
-			set
-			{
-				MstBranch previousValue = this._MstBranch.Entity;
-				if (((previousValue != value) 
-							|| (this._MstBranch.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstBranch.Entity = null;
-						previousValue.TrnReceivingReceipts.Remove(this);
-					}
-					this._MstBranch.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceipts.Add(this);
-						this._BranchId = value.Id;
-					}
-					else
-					{
-						this._BranchId = default(int);
-					}
-					this.SendPropertyChanged("MstBranch");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTerm_TrnReceivingReceipt", Storage="_MstTerm", ThisKey="TermId", OtherKey="Id", IsForeignKey=true)]
-		public MstTerm MstTerm
-		{
-			get
-			{
-				return this._MstTerm.Entity;
-			}
-			set
-			{
-				MstTerm previousValue = this._MstTerm.Entity;
-				if (((previousValue != value) 
-							|| (this._MstTerm.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstTerm.Entity = null;
-						previousValue.TrnReceivingReceipts.Remove(this);
-					}
-					this._MstTerm.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceipts.Add(this);
-						this._TermId = value.Id;
-					}
-					else
-					{
-						this._TermId = default(int);
-					}
-					this.SendPropertyChanged("MstTerm");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_TrnDisbursementLines(TrnDisbursementLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = this;
-		}
-		
-		private void detach_TrnDisbursementLines(TrnDisbursementLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = null;
-		}
-		
-		private void attach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = this;
-		}
-		
-		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = null;
-		}
-		
-		private void attach_TrnJournals1(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt1 = this;
-		}
-		
-		private void detach_TrnJournals1(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt1 = null;
-		}
-		
-		private void attach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = this;
-		}
-		
-		private void detach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = null;
-		}
-		
-		private void attach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = this;
-		}
-		
-		private void detach_TrnReceivingReceiptItems(TrnReceivingReceiptItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnReceivingReceipt = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnReceivingReceiptItem")]
-	public partial class TrnReceivingReceiptItem : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _RRId;
-		
-		private int _POId;
-		
-		private int _ItemId;
-		
-		private string _Particulars;
-		
-		private int _UnitId;
-		
-		private decimal _Quantity;
-		
-		private decimal _Cost;
-		
-		private decimal _Amount;
-		
-		private int _VATId;
-		
-		private decimal _VATPercentage;
-		
-		private decimal _VATAmount;
-		
-		private int _WTAXId;
-		
-		private decimal _WTAXPercentage;
-		
-		private decimal _WTAXAmount;
-		
-		private int _BranchId;
-		
-		private int _BaseUnitId;
-		
-		private decimal _BaseQuantity;
-		
-		private decimal _BaseCost;
-		
-		private EntityRef<MstArticle> _MstArticle;
-		
-		private EntityRef<MstBranch> _MstBranch;
-		
-		private EntityRef<MstTaxType> _MstTaxType;
-		
-		private EntityRef<MstTaxType> _MstTaxType1;
-		
-		private EntityRef<MstUnit> _MstUnit;
-		
-		private EntityRef<MstUnit> _MstUnit1;
-		
-		private EntityRef<TrnPurchaseOrder> _TrnPurchaseOrder;
-		
-		private EntityRef<TrnReceivingReceipt> _TrnReceivingReceipt;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnRRIdChanging(int value);
-    partial void OnRRIdChanged();
-    partial void OnPOIdChanging(int value);
-    partial void OnPOIdChanged();
-    partial void OnItemIdChanging(int value);
-    partial void OnItemIdChanged();
-    partial void OnParticularsChanging(string value);
-    partial void OnParticularsChanged();
-    partial void OnUnitIdChanging(int value);
-    partial void OnUnitIdChanged();
-    partial void OnQuantityChanging(decimal value);
-    partial void OnQuantityChanged();
-    partial void OnCostChanging(decimal value);
-    partial void OnCostChanged();
-    partial void OnAmountChanging(decimal value);
-    partial void OnAmountChanged();
-    partial void OnVATIdChanging(int value);
-    partial void OnVATIdChanged();
-    partial void OnVATPercentageChanging(decimal value);
-    partial void OnVATPercentageChanged();
-    partial void OnVATAmountChanging(decimal value);
-    partial void OnVATAmountChanged();
-    partial void OnWTAXIdChanging(int value);
-    partial void OnWTAXIdChanged();
-    partial void OnWTAXPercentageChanging(decimal value);
-    partial void OnWTAXPercentageChanged();
-    partial void OnWTAXAmountChanging(decimal value);
-    partial void OnWTAXAmountChanged();
-    partial void OnBranchIdChanging(int value);
-    partial void OnBranchIdChanged();
-    partial void OnBaseUnitIdChanging(int value);
-    partial void OnBaseUnitIdChanged();
-    partial void OnBaseQuantityChanging(decimal value);
-    partial void OnBaseQuantityChanged();
-    partial void OnBaseCostChanging(decimal value);
-    partial void OnBaseCostChanged();
-    #endregion
-		
-		public TrnReceivingReceiptItem()
-		{
-			this._MstArticle = default(EntityRef<MstArticle>);
-			this._MstBranch = default(EntityRef<MstBranch>);
-			this._MstTaxType = default(EntityRef<MstTaxType>);
-			this._MstTaxType1 = default(EntityRef<MstTaxType>);
-			this._MstUnit = default(EntityRef<MstUnit>);
-			this._MstUnit1 = default(EntityRef<MstUnit>);
-			this._TrnPurchaseOrder = default(EntityRef<TrnPurchaseOrder>);
-			this._TrnReceivingReceipt = default(EntityRef<TrnReceivingReceipt>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RRId", DbType="Int NOT NULL")]
-		public int RRId
-		{
-			get
-			{
-				return this._RRId;
-			}
-			set
-			{
-				if ((this._RRId != value))
-				{
-					if (this._TrnReceivingReceipt.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnRRIdChanging(value);
-					this.SendPropertyChanging();
-					this._RRId = value;
-					this.SendPropertyChanged("RRId");
-					this.OnRRIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_POId", DbType="Int NOT NULL")]
-		public int POId
-		{
-			get
-			{
-				return this._POId;
-			}
-			set
-			{
-				if ((this._POId != value))
-				{
-					if (this._TrnPurchaseOrder.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnPOIdChanging(value);
-					this.SendPropertyChanging();
-					this._POId = value;
-					this.SendPropertyChanged("POId");
-					this.OnPOIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int NOT NULL")]
-		public int ItemId
-		{
-			get
-			{
-				return this._ItemId;
-			}
-			set
-			{
-				if ((this._ItemId != value))
-				{
-					if (this._MstArticle.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnItemIdChanging(value);
-					this.SendPropertyChanging();
-					this._ItemId = value;
-					this.SendPropertyChanged("ItemId");
-					this.OnItemIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Particulars", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Particulars
-		{
-			get
-			{
-				return this._Particulars;
-			}
-			set
-			{
-				if ((this._Particulars != value))
-				{
-					this.OnParticularsChanging(value);
-					this.SendPropertyChanging();
-					this._Particulars = value;
-					this.SendPropertyChanged("Particulars");
-					this.OnParticularsChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UnitId", DbType="Int NOT NULL")]
-		public int UnitId
-		{
-			get
-			{
-				return this._UnitId;
-			}
-			set
-			{
-				if ((this._UnitId != value))
-				{
-					if (this._MstUnit.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnUnitIdChanging(value);
-					this.SendPropertyChanging();
-					this._UnitId = value;
-					this.SendPropertyChanged("UnitId");
-					this.OnUnitIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Quantity", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Quantity
-		{
-			get
-			{
-				return this._Quantity;
-			}
-			set
-			{
-				if ((this._Quantity != value))
-				{
-					this.OnQuantityChanging(value);
-					this.SendPropertyChanging();
-					this._Quantity = value;
-					this.SendPropertyChanged("Quantity");
-					this.OnQuantityChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Cost
-		{
-			get
-			{
-				return this._Cost;
-			}
-			set
-			{
-				if ((this._Cost != value))
-				{
-					this.OnCostChanging(value);
-					this.SendPropertyChanging();
-					this._Cost = value;
-					this.SendPropertyChanged("Cost");
-					this.OnCostChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Amount
-		{
-			get
-			{
-				return this._Amount;
-			}
-			set
-			{
-				if ((this._Amount != value))
-				{
-					this.OnAmountChanging(value);
-					this.SendPropertyChanging();
-					this._Amount = value;
-					this.SendPropertyChanged("Amount");
-					this.OnAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VATId", DbType="Int NOT NULL")]
-		public int VATId
-		{
-			get
-			{
-				return this._VATId;
-			}
-			set
-			{
-				if ((this._VATId != value))
-				{
-					if (this._MstTaxType.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnVATIdChanging(value);
-					this.SendPropertyChanging();
-					this._VATId = value;
-					this.SendPropertyChanged("VATId");
-					this.OnVATIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VATPercentage", DbType="Decimal(18,5) NOT NULL")]
-		public decimal VATPercentage
-		{
-			get
-			{
-				return this._VATPercentage;
-			}
-			set
-			{
-				if ((this._VATPercentage != value))
-				{
-					this.OnVATPercentageChanging(value);
-					this.SendPropertyChanging();
-					this._VATPercentage = value;
-					this.SendPropertyChanged("VATPercentage");
-					this.OnVATPercentageChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VATAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal VATAmount
-		{
-			get
-			{
-				return this._VATAmount;
-			}
-			set
-			{
-				if ((this._VATAmount != value))
-				{
-					this.OnVATAmountChanging(value);
-					this.SendPropertyChanging();
-					this._VATAmount = value;
-					this.SendPropertyChanged("VATAmount");
-					this.OnVATAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WTAXId", DbType="Int NOT NULL")]
-		public int WTAXId
-		{
-			get
-			{
-				return this._WTAXId;
-			}
-			set
-			{
-				if ((this._WTAXId != value))
-				{
-					if (this._MstTaxType1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnWTAXIdChanging(value);
-					this.SendPropertyChanging();
-					this._WTAXId = value;
-					this.SendPropertyChanged("WTAXId");
-					this.OnWTAXIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WTAXPercentage", DbType="Decimal(18,5) NOT NULL")]
-		public decimal WTAXPercentage
-		{
-			get
-			{
-				return this._WTAXPercentage;
-			}
-			set
-			{
-				if ((this._WTAXPercentage != value))
-				{
-					this.OnWTAXPercentageChanging(value);
-					this.SendPropertyChanging();
-					this._WTAXPercentage = value;
-					this.SendPropertyChanged("WTAXPercentage");
-					this.OnWTAXPercentageChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WTAXAmount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal WTAXAmount
-		{
-			get
-			{
-				return this._WTAXAmount;
-			}
-			set
-			{
-				if ((this._WTAXAmount != value))
-				{
-					this.OnWTAXAmountChanging(value);
-					this.SendPropertyChanging();
-					this._WTAXAmount = value;
-					this.SendPropertyChanged("WTAXAmount");
-					this.OnWTAXAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BranchId", DbType="Int NOT NULL")]
-		public int BranchId
-		{
-			get
-			{
-				return this._BranchId;
-			}
-			set
-			{
-				if ((this._BranchId != value))
-				{
-					if (this._MstBranch.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._BranchId = value;
-					this.SendPropertyChanged("BranchId");
-					this.OnBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BaseUnitId", DbType="Int NOT NULL")]
-		public int BaseUnitId
-		{
-			get
-			{
-				return this._BaseUnitId;
-			}
-			set
-			{
-				if ((this._BaseUnitId != value))
-				{
-					if (this._MstUnit1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBaseUnitIdChanging(value);
-					this.SendPropertyChanging();
-					this._BaseUnitId = value;
-					this.SendPropertyChanged("BaseUnitId");
-					this.OnBaseUnitIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BaseQuantity", DbType="Decimal(18,5) NOT NULL")]
-		public decimal BaseQuantity
-		{
-			get
-			{
-				return this._BaseQuantity;
-			}
-			set
-			{
-				if ((this._BaseQuantity != value))
-				{
-					this.OnBaseQuantityChanging(value);
-					this.SendPropertyChanging();
-					this._BaseQuantity = value;
-					this.SendPropertyChanged("BaseQuantity");
-					this.OnBaseQuantityChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BaseCost", DbType="Decimal(18,5) NOT NULL")]
-		public decimal BaseCost
-		{
-			get
-			{
-				return this._BaseCost;
-			}
-			set
-			{
-				if ((this._BaseCost != value))
-				{
-					this.OnBaseCostChanging(value);
-					this.SendPropertyChanging();
-					this._BaseCost = value;
-					this.SendPropertyChanged("BaseCost");
-					this.OnBaseCostChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnReceivingReceiptItem", Storage="_MstArticle", ThisKey="ItemId", OtherKey="Id", IsForeignKey=true)]
-		public MstArticle MstArticle
-		{
-			get
-			{
-				return this._MstArticle.Entity;
-			}
-			set
-			{
-				MstArticle previousValue = this._MstArticle.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticle.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticle.Entity = null;
-						previousValue.TrnReceivingReceiptItems.Remove(this);
-					}
-					this._MstArticle.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems.Add(this);
-						this._ItemId = value.Id;
-					}
-					else
-					{
-						this._ItemId = default(int);
-					}
-					this.SendPropertyChanged("MstArticle");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnReceivingReceiptItem", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
-		public MstBranch MstBranch
-		{
-			get
-			{
-				return this._MstBranch.Entity;
-			}
-			set
-			{
-				MstBranch previousValue = this._MstBranch.Entity;
-				if (((previousValue != value) 
-							|| (this._MstBranch.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstBranch.Entity = null;
-						previousValue.TrnReceivingReceiptItems.Remove(this);
-					}
-					this._MstBranch.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems.Add(this);
-						this._BranchId = value.Id;
-					}
-					else
-					{
-						this._BranchId = default(int);
-					}
-					this.SendPropertyChanged("MstBranch");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTaxType_TrnReceivingReceiptItem", Storage="_MstTaxType", ThisKey="VATId", OtherKey="Id", IsForeignKey=true)]
-		public MstTaxType MstTaxType
-		{
-			get
-			{
-				return this._MstTaxType.Entity;
-			}
-			set
-			{
-				MstTaxType previousValue = this._MstTaxType.Entity;
-				if (((previousValue != value) 
-							|| (this._MstTaxType.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstTaxType.Entity = null;
-						previousValue.TrnReceivingReceiptItems.Remove(this);
-					}
-					this._MstTaxType.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems.Add(this);
-						this._VATId = value.Id;
-					}
-					else
-					{
-						this._VATId = default(int);
-					}
-					this.SendPropertyChanged("MstTaxType");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstTaxType_TrnReceivingReceiptItem1", Storage="_MstTaxType1", ThisKey="WTAXId", OtherKey="Id", IsForeignKey=true)]
-		public MstTaxType MstTaxType1
-		{
-			get
-			{
-				return this._MstTaxType1.Entity;
-			}
-			set
-			{
-				MstTaxType previousValue = this._MstTaxType1.Entity;
-				if (((previousValue != value) 
-							|| (this._MstTaxType1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstTaxType1.Entity = null;
-						previousValue.TrnReceivingReceiptItems1.Remove(this);
-					}
-					this._MstTaxType1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems1.Add(this);
-						this._WTAXId = value.Id;
-					}
-					else
-					{
-						this._WTAXId = default(int);
-					}
-					this.SendPropertyChanged("MstTaxType1");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnReceivingReceiptItem", Storage="_MstUnit", ThisKey="UnitId", OtherKey="Id", IsForeignKey=true)]
-		public MstUnit MstUnit
-		{
-			get
-			{
-				return this._MstUnit.Entity;
-			}
-			set
-			{
-				MstUnit previousValue = this._MstUnit.Entity;
-				if (((previousValue != value) 
-							|| (this._MstUnit.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstUnit.Entity = null;
-						previousValue.TrnReceivingReceiptItems.Remove(this);
-					}
-					this._MstUnit.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems.Add(this);
-						this._UnitId = value.Id;
-					}
-					else
-					{
-						this._UnitId = default(int);
-					}
-					this.SendPropertyChanged("MstUnit");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnReceivingReceiptItem1", Storage="_MstUnit1", ThisKey="BaseUnitId", OtherKey="Id", IsForeignKey=true)]
-		public MstUnit MstUnit1
-		{
-			get
-			{
-				return this._MstUnit1.Entity;
-			}
-			set
-			{
-				MstUnit previousValue = this._MstUnit1.Entity;
-				if (((previousValue != value) 
-							|| (this._MstUnit1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstUnit1.Entity = null;
-						previousValue.TrnReceivingReceiptItems1.Remove(this);
-					}
-					this._MstUnit1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems1.Add(this);
-						this._BaseUnitId = value.Id;
-					}
-					else
-					{
-						this._BaseUnitId = default(int);
-					}
-					this.SendPropertyChanged("MstUnit1");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnPurchaseOrder_TrnReceivingReceiptItem", Storage="_TrnPurchaseOrder", ThisKey="POId", OtherKey="Id", IsForeignKey=true)]
-		public TrnPurchaseOrder TrnPurchaseOrder
-		{
-			get
-			{
-				return this._TrnPurchaseOrder.Entity;
-			}
-			set
-			{
-				TrnPurchaseOrder previousValue = this._TrnPurchaseOrder.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnPurchaseOrder.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnPurchaseOrder.Entity = null;
-						previousValue.TrnReceivingReceiptItems.Remove(this);
-					}
-					this._TrnPurchaseOrder.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems.Add(this);
-						this._POId = value.Id;
-					}
-					else
-					{
-						this._POId = default(int);
-					}
-					this.SendPropertyChanged("TrnPurchaseOrder");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReceivingReceipt_TrnReceivingReceiptItem", Storage="_TrnReceivingReceipt", ThisKey="RRId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public TrnReceivingReceipt TrnReceivingReceipt
-		{
-			get
-			{
-				return this._TrnReceivingReceipt.Entity;
-			}
-			set
-			{
-				TrnReceivingReceipt previousValue = this._TrnReceivingReceipt.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnReceivingReceipt.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnReceivingReceipt.Entity = null;
-						previousValue.TrnReceivingReceiptItems.Remove(this);
-					}
-					this._TrnReceivingReceipt.Entity = value;
-					if ((value != null))
-					{
-						value.TrnReceivingReceiptItems.Add(this);
-						this._RRId = value.Id;
-					}
-					else
-					{
-						this._RRId = default(int);
-					}
-					this.SendPropertyChanged("TrnReceivingReceipt");
+					this.SendPropertyChanged("TrnReturn");
 				}
 			}
 		}
@@ -21066,12 +16452,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnInventory> _TrnInventories;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
-		private EntitySet<TrnJournal> _TrnJournals1;
-		
-		private EntitySet<TrnJournalVoucherLine> _TrnJournalVoucherLines;
-		
 		private EntitySet<TrnSalesInvoiceItem> _TrnSalesInvoiceItems;
 		
 		private EntityRef<MstArticle> _MstArticle;
@@ -21127,9 +16507,6 @@ namespace WPF.VetApp.Data
 		public TrnSalesInvoice()
 		{
 			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnJournals1 = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals1), new Action<TrnJournal>(this.detach_TrnJournals1));
-			this._TrnJournalVoucherLines = new EntitySet<TrnJournalVoucherLine>(new Action<TrnJournalVoucherLine>(this.attach_TrnJournalVoucherLines), new Action<TrnJournalVoucherLine>(this.detach_TrnJournalVoucherLines));
 			this._TrnSalesInvoiceItems = new EntitySet<TrnSalesInvoiceItem>(new Action<TrnSalesInvoiceItem>(this.attach_TrnSalesInvoiceItems), new Action<TrnSalesInvoiceItem>(this.detach_TrnSalesInvoiceItems));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
@@ -21497,45 +16874,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="SIId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnJournal1", Storage="_TrnJournals1", ThisKey="Id", OtherKey="ARSIId")]
-		public EntitySet<TrnJournal> TrnJournals1
-		{
-			get
-			{
-				return this._TrnJournals1;
-			}
-			set
-			{
-				this._TrnJournals1.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnJournalVoucherLine", Storage="_TrnJournalVoucherLines", ThisKey="Id", OtherKey="ARSIId")]
-		public EntitySet<TrnJournalVoucherLine> TrnJournalVoucherLines
-		{
-			get
-			{
-				return this._TrnJournalVoucherLines;
-			}
-			set
-			{
-				this._TrnJournalVoucherLines.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnSalesInvoice_TrnSalesInvoiceItem", Storage="_TrnSalesInvoiceItems", ThisKey="Id", OtherKey="SIId")]
 		public EntitySet<TrnSalesInvoiceItem> TrnSalesInvoiceItems
 		{
@@ -21780,42 +17118,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnSalesInvoice = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnSalesInvoice = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnSalesInvoice = null;
-		}
-		
-		private void attach_TrnJournals1(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnSalesInvoice1 = this;
-		}
-		
-		private void detach_TrnJournals1(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnSalesInvoice1 = null;
-		}
-		
-		private void attach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnSalesInvoice = this;
-		}
-		
-		private void detach_TrnJournalVoucherLines(TrnJournalVoucherLine entity)
 		{
 			this.SendPropertyChanging();
 			entity.TrnSalesInvoice = null;
@@ -22876,8 +18178,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnInventory> _TrnInventories;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
 		private EntitySet<TrnStockInItem> _TrnStockInItems;
 		
 		private EntityRef<MstBranch> _MstBranch;
@@ -22917,7 +18217,6 @@ namespace WPF.VetApp.Data
 		public TrnStockIn()
 		{
 			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
 			this._TrnStockInItems = new EntitySet<TrnStockInItem>(new Action<TrnStockInItem>(this.attach_TrnStockInItems), new Action<TrnStockInItem>(this.detach_TrnStockInItems));
 			this._MstBranch = default(EntityRef<MstBranch>);
 			this._MstUser = default(EntityRef<MstUser>);
@@ -23170,19 +18469,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockIn_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="INId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockIn_TrnStockInItem", Storage="_TrnStockInItems", ThisKey="Id", OtherKey="INId")]
 		public EntitySet<TrnStockInItem> TrnStockInItems
 		{
@@ -23325,18 +18611,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockIn = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockIn = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
 		{
 			this.SendPropertyChanging();
 			entity.TrnStockIn = null;
@@ -23714,8 +18988,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnInventory> _TrnInventories;
 		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
 		private EntitySet<TrnStockOutItem> _TrnStockOutItems;
 		
 		private EntityRef<MstBranch> _MstBranch;
@@ -23755,7 +19027,6 @@ namespace WPF.VetApp.Data
 		public TrnStockOut()
 		{
 			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
 			this._TrnStockOutItems = new EntitySet<TrnStockOutItem>(new Action<TrnStockOutItem>(this.attach_TrnStockOutItems), new Action<TrnStockOutItem>(this.detach_TrnStockOutItems));
 			this._MstBranch = default(EntityRef<MstBranch>);
 			this._MstUser = default(EntityRef<MstUser>);
@@ -24008,19 +19279,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockOut_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="OTId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockOut_TrnStockOutItem", Storage="_TrnStockOutItems", ThisKey="Id", OtherKey="OTId")]
 		public EntitySet<TrnStockOutItem> TrnStockOutItems
 		{
@@ -24163,18 +19421,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockOut = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockOut = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
 		{
 			this.SendPropertyChanging();
 			entity.TrnStockOut = null;
@@ -24522,1101 +19768,6 @@ namespace WPF.VetApp.Data
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnStockTransfer")]
-	public partial class TrnStockTransfer : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _BranchId;
-		
-		private string _STNumber;
-		
-		private System.DateTime _STDate;
-		
-		private int _ToBranchId;
-		
-		private string _Particulars;
-		
-		private string _ManualSTNumber;
-		
-		private int _PreparedById;
-		
-		private int _CheckedById;
-		
-		private int _ApprovedById;
-		
-		private bool _IsLocked;
-		
-		private int _CreatedById;
-		
-		private System.DateTime _CreatedDateTime;
-		
-		private int _UpdatedById;
-		
-		private System.DateTime _UpdatedDateTime;
-		
-		private EntitySet<TrnInventory> _TrnInventories;
-		
-		private EntitySet<TrnJournal> _TrnJournals;
-		
-		private EntitySet<TrnStockTransferItem> _TrnStockTransferItems;
-		
-		private EntityRef<MstBranch> _MstBranch;
-		
-		private EntityRef<MstBranch> _MstBranch1;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnBranchIdChanging(int value);
-    partial void OnBranchIdChanged();
-    partial void OnSTNumberChanging(string value);
-    partial void OnSTNumberChanged();
-    partial void OnSTDateChanging(System.DateTime value);
-    partial void OnSTDateChanged();
-    partial void OnToBranchIdChanging(int value);
-    partial void OnToBranchIdChanged();
-    partial void OnParticularsChanging(string value);
-    partial void OnParticularsChanged();
-    partial void OnManualSTNumberChanging(string value);
-    partial void OnManualSTNumberChanged();
-    partial void OnPreparedByIdChanging(int value);
-    partial void OnPreparedByIdChanged();
-    partial void OnCheckedByIdChanging(int value);
-    partial void OnCheckedByIdChanged();
-    partial void OnApprovedByIdChanging(int value);
-    partial void OnApprovedByIdChanged();
-    partial void OnIsLockedChanging(bool value);
-    partial void OnIsLockedChanged();
-    partial void OnCreatedByIdChanging(int value);
-    partial void OnCreatedByIdChanged();
-    partial void OnCreatedDateTimeChanging(System.DateTime value);
-    partial void OnCreatedDateTimeChanged();
-    partial void OnUpdatedByIdChanging(int value);
-    partial void OnUpdatedByIdChanged();
-    partial void OnUpdatedDateTimeChanging(System.DateTime value);
-    partial void OnUpdatedDateTimeChanged();
-    #endregion
-		
-		public TrnStockTransfer()
-		{
-			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
-			this._TrnJournals = new EntitySet<TrnJournal>(new Action<TrnJournal>(this.attach_TrnJournals), new Action<TrnJournal>(this.detach_TrnJournals));
-			this._TrnStockTransferItems = new EntitySet<TrnStockTransferItem>(new Action<TrnStockTransferItem>(this.attach_TrnStockTransferItems), new Action<TrnStockTransferItem>(this.detach_TrnStockTransferItems));
-			this._MstBranch = default(EntityRef<MstBranch>);
-			this._MstBranch1 = default(EntityRef<MstBranch>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BranchId", DbType="Int NOT NULL")]
-		public int BranchId
-		{
-			get
-			{
-				return this._BranchId;
-			}
-			set
-			{
-				if ((this._BranchId != value))
-				{
-					if (this._MstBranch.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._BranchId = value;
-					this.SendPropertyChanged("BranchId");
-					this.OnBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_STNumber", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string STNumber
-		{
-			get
-			{
-				return this._STNumber;
-			}
-			set
-			{
-				if ((this._STNumber != value))
-				{
-					this.OnSTNumberChanging(value);
-					this.SendPropertyChanging();
-					this._STNumber = value;
-					this.SendPropertyChanged("STNumber");
-					this.OnSTNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_STDate", DbType="DateTime NOT NULL")]
-		public System.DateTime STDate
-		{
-			get
-			{
-				return this._STDate;
-			}
-			set
-			{
-				if ((this._STDate != value))
-				{
-					this.OnSTDateChanging(value);
-					this.SendPropertyChanging();
-					this._STDate = value;
-					this.SendPropertyChanged("STDate");
-					this.OnSTDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToBranchId", DbType="Int NOT NULL")]
-		public int ToBranchId
-		{
-			get
-			{
-				return this._ToBranchId;
-			}
-			set
-			{
-				if ((this._ToBranchId != value))
-				{
-					if (this._MstBranch1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnToBranchIdChanging(value);
-					this.SendPropertyChanging();
-					this._ToBranchId = value;
-					this.SendPropertyChanged("ToBranchId");
-					this.OnToBranchIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Particulars", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Particulars
-		{
-			get
-			{
-				return this._Particulars;
-			}
-			set
-			{
-				if ((this._Particulars != value))
-				{
-					this.OnParticularsChanging(value);
-					this.SendPropertyChanging();
-					this._Particulars = value;
-					this.SendPropertyChanged("Particulars");
-					this.OnParticularsChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ManualSTNumber", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string ManualSTNumber
-		{
-			get
-			{
-				return this._ManualSTNumber;
-			}
-			set
-			{
-				if ((this._ManualSTNumber != value))
-				{
-					this.OnManualSTNumberChanging(value);
-					this.SendPropertyChanging();
-					this._ManualSTNumber = value;
-					this.SendPropertyChanged("ManualSTNumber");
-					this.OnManualSTNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PreparedById", DbType="Int NOT NULL")]
-		public int PreparedById
-		{
-			get
-			{
-				return this._PreparedById;
-			}
-			set
-			{
-				if ((this._PreparedById != value))
-				{
-					this.OnPreparedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._PreparedById = value;
-					this.SendPropertyChanged("PreparedById");
-					this.OnPreparedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckedById", DbType="Int NOT NULL")]
-		public int CheckedById
-		{
-			get
-			{
-				return this._CheckedById;
-			}
-			set
-			{
-				if ((this._CheckedById != value))
-				{
-					this.OnCheckedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CheckedById = value;
-					this.SendPropertyChanged("CheckedById");
-					this.OnCheckedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedById", DbType="Int NOT NULL")]
-		public int ApprovedById
-		{
-			get
-			{
-				return this._ApprovedById;
-			}
-			set
-			{
-				if ((this._ApprovedById != value))
-				{
-					this.OnApprovedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._ApprovedById = value;
-					this.SendPropertyChanged("ApprovedById");
-					this.OnApprovedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsLocked", DbType="Bit NOT NULL")]
-		public bool IsLocked
-		{
-			get
-			{
-				return this._IsLocked;
-			}
-			set
-			{
-				if ((this._IsLocked != value))
-				{
-					this.OnIsLockedChanging(value);
-					this.SendPropertyChanging();
-					this._IsLocked = value;
-					this.SendPropertyChanged("IsLocked");
-					this.OnIsLockedChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedById", DbType="Int NOT NULL")]
-		public int CreatedById
-		{
-			get
-			{
-				return this._CreatedById;
-			}
-			set
-			{
-				if ((this._CreatedById != value))
-				{
-					this.OnCreatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedById = value;
-					this.SendPropertyChanged("CreatedById");
-					this.OnCreatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime CreatedDateTime
-		{
-			get
-			{
-				return this._CreatedDateTime;
-			}
-			set
-			{
-				if ((this._CreatedDateTime != value))
-				{
-					this.OnCreatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedDateTime = value;
-					this.SendPropertyChanged("CreatedDateTime");
-					this.OnCreatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedById", DbType="Int NOT NULL")]
-		public int UpdatedById
-		{
-			get
-			{
-				return this._UpdatedById;
-			}
-			set
-			{
-				if ((this._UpdatedById != value))
-				{
-					this.OnUpdatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedById = value;
-					this.SendPropertyChanged("UpdatedById");
-					this.OnUpdatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime UpdatedDateTime
-		{
-			get
-			{
-				return this._UpdatedDateTime;
-			}
-			set
-			{
-				if ((this._UpdatedDateTime != value))
-				{
-					this.OnUpdatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedDateTime = value;
-					this.SendPropertyChanged("UpdatedDateTime");
-					this.OnUpdatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockTransfer_TrnInventory", Storage="_TrnInventories", ThisKey="Id", OtherKey="STId")]
-		public EntitySet<TrnInventory> TrnInventories
-		{
-			get
-			{
-				return this._TrnInventories;
-			}
-			set
-			{
-				this._TrnInventories.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockTransfer_TrnJournal", Storage="_TrnJournals", ThisKey="Id", OtherKey="STId")]
-		public EntitySet<TrnJournal> TrnJournals
-		{
-			get
-			{
-				return this._TrnJournals;
-			}
-			set
-			{
-				this._TrnJournals.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockTransfer_TrnStockTransferItem", Storage="_TrnStockTransferItems", ThisKey="Id", OtherKey="STId")]
-		public EntitySet<TrnStockTransferItem> TrnStockTransferItems
-		{
-			get
-			{
-				return this._TrnStockTransferItems;
-			}
-			set
-			{
-				this._TrnStockTransferItems.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnStockTransfer", Storage="_MstBranch", ThisKey="BranchId", OtherKey="Id", IsForeignKey=true)]
-		public MstBranch MstBranch
-		{
-			get
-			{
-				return this._MstBranch.Entity;
-			}
-			set
-			{
-				MstBranch previousValue = this._MstBranch.Entity;
-				if (((previousValue != value) 
-							|| (this._MstBranch.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstBranch.Entity = null;
-						previousValue.TrnStockTransfers.Remove(this);
-					}
-					this._MstBranch.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransfers.Add(this);
-						this._BranchId = value.Id;
-					}
-					else
-					{
-						this._BranchId = default(int);
-					}
-					this.SendPropertyChanged("MstBranch");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstBranch_TrnStockTransfer1", Storage="_MstBranch1", ThisKey="ToBranchId", OtherKey="Id", IsForeignKey=true)]
-		public MstBranch MstBranch1
-		{
-			get
-			{
-				return this._MstBranch1.Entity;
-			}
-			set
-			{
-				MstBranch previousValue = this._MstBranch1.Entity;
-				if (((previousValue != value) 
-							|| (this._MstBranch1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstBranch1.Entity = null;
-						previousValue.TrnStockTransfers1.Remove(this);
-					}
-					this._MstBranch1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransfers1.Add(this);
-						this._ToBranchId = value.Id;
-					}
-					else
-					{
-						this._ToBranchId = default(int);
-					}
-					this.SendPropertyChanged("MstBranch1");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockTransfer = this;
-		}
-		
-		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockTransfer = null;
-		}
-		
-		private void attach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockTransfer = this;
-		}
-		
-		private void detach_TrnJournals(TrnJournal entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockTransfer = null;
-		}
-		
-		private void attach_TrnStockTransferItems(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockTransfer = this;
-		}
-		
-		private void detach_TrnStockTransferItems(TrnStockTransferItem entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnStockTransfer = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnStockTransferItem")]
-	public partial class TrnStockTransferItem : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _STId;
-		
-		private int _ItemId;
-		
-		private int _ItemInventoryId;
-		
-		private string _Particulars;
-		
-		private int _UnitId;
-		
-		private decimal _Quantity;
-		
-		private decimal _Cost;
-		
-		private decimal _Amount;
-		
-		private int _BaseUnitId;
-		
-		private decimal _BaseQuantity;
-		
-		private decimal _BaseCost;
-		
-		private EntityRef<MstArticle> _MstArticle;
-		
-		private EntityRef<MstArticleInventory> _MstArticleInventory;
-		
-		private EntityRef<MstUnit> _MstUnit;
-		
-		private EntityRef<MstUnit> _MstUnit1;
-		
-		private EntityRef<TrnStockTransfer> _TrnStockTransfer;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnSTIdChanging(int value);
-    partial void OnSTIdChanged();
-    partial void OnItemIdChanging(int value);
-    partial void OnItemIdChanged();
-    partial void OnItemInventoryIdChanging(int value);
-    partial void OnItemInventoryIdChanged();
-    partial void OnParticularsChanging(string value);
-    partial void OnParticularsChanged();
-    partial void OnUnitIdChanging(int value);
-    partial void OnUnitIdChanged();
-    partial void OnQuantityChanging(decimal value);
-    partial void OnQuantityChanged();
-    partial void OnCostChanging(decimal value);
-    partial void OnCostChanged();
-    partial void OnAmountChanging(decimal value);
-    partial void OnAmountChanged();
-    partial void OnBaseUnitIdChanging(int value);
-    partial void OnBaseUnitIdChanged();
-    partial void OnBaseQuantityChanging(decimal value);
-    partial void OnBaseQuantityChanged();
-    partial void OnBaseCostChanging(decimal value);
-    partial void OnBaseCostChanged();
-    #endregion
-		
-		public TrnStockTransferItem()
-		{
-			this._MstArticle = default(EntityRef<MstArticle>);
-			this._MstArticleInventory = default(EntityRef<MstArticleInventory>);
-			this._MstUnit = default(EntityRef<MstUnit>);
-			this._MstUnit1 = default(EntityRef<MstUnit>);
-			this._TrnStockTransfer = default(EntityRef<TrnStockTransfer>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_STId", DbType="Int NOT NULL")]
-		public int STId
-		{
-			get
-			{
-				return this._STId;
-			}
-			set
-			{
-				if ((this._STId != value))
-				{
-					if (this._TrnStockTransfer.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnSTIdChanging(value);
-					this.SendPropertyChanging();
-					this._STId = value;
-					this.SendPropertyChanged("STId");
-					this.OnSTIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int NOT NULL")]
-		public int ItemId
-		{
-			get
-			{
-				return this._ItemId;
-			}
-			set
-			{
-				if ((this._ItemId != value))
-				{
-					if (this._MstArticle.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnItemIdChanging(value);
-					this.SendPropertyChanging();
-					this._ItemId = value;
-					this.SendPropertyChanged("ItemId");
-					this.OnItemIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemInventoryId", DbType="Int NOT NULL")]
-		public int ItemInventoryId
-		{
-			get
-			{
-				return this._ItemInventoryId;
-			}
-			set
-			{
-				if ((this._ItemInventoryId != value))
-				{
-					if (this._MstArticleInventory.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnItemInventoryIdChanging(value);
-					this.SendPropertyChanging();
-					this._ItemInventoryId = value;
-					this.SendPropertyChanged("ItemInventoryId");
-					this.OnItemInventoryIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Particulars", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Particulars
-		{
-			get
-			{
-				return this._Particulars;
-			}
-			set
-			{
-				if ((this._Particulars != value))
-				{
-					this.OnParticularsChanging(value);
-					this.SendPropertyChanging();
-					this._Particulars = value;
-					this.SendPropertyChanged("Particulars");
-					this.OnParticularsChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UnitId", DbType="Int NOT NULL")]
-		public int UnitId
-		{
-			get
-			{
-				return this._UnitId;
-			}
-			set
-			{
-				if ((this._UnitId != value))
-				{
-					if (this._MstUnit.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnUnitIdChanging(value);
-					this.SendPropertyChanging();
-					this._UnitId = value;
-					this.SendPropertyChanged("UnitId");
-					this.OnUnitIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Quantity", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Quantity
-		{
-			get
-			{
-				return this._Quantity;
-			}
-			set
-			{
-				if ((this._Quantity != value))
-				{
-					this.OnQuantityChanging(value);
-					this.SendPropertyChanging();
-					this._Quantity = value;
-					this.SendPropertyChanged("Quantity");
-					this.OnQuantityChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Cost
-		{
-			get
-			{
-				return this._Cost;
-			}
-			set
-			{
-				if ((this._Cost != value))
-				{
-					this.OnCostChanging(value);
-					this.SendPropertyChanging();
-					this._Cost = value;
-					this.SendPropertyChanged("Cost");
-					this.OnCostChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Amount
-		{
-			get
-			{
-				return this._Amount;
-			}
-			set
-			{
-				if ((this._Amount != value))
-				{
-					this.OnAmountChanging(value);
-					this.SendPropertyChanging();
-					this._Amount = value;
-					this.SendPropertyChanged("Amount");
-					this.OnAmountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BaseUnitId", DbType="Int NOT NULL")]
-		public int BaseUnitId
-		{
-			get
-			{
-				return this._BaseUnitId;
-			}
-			set
-			{
-				if ((this._BaseUnitId != value))
-				{
-					if (this._MstUnit1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnBaseUnitIdChanging(value);
-					this.SendPropertyChanging();
-					this._BaseUnitId = value;
-					this.SendPropertyChanged("BaseUnitId");
-					this.OnBaseUnitIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BaseQuantity", DbType="Decimal(18,5) NOT NULL")]
-		public decimal BaseQuantity
-		{
-			get
-			{
-				return this._BaseQuantity;
-			}
-			set
-			{
-				if ((this._BaseQuantity != value))
-				{
-					this.OnBaseQuantityChanging(value);
-					this.SendPropertyChanging();
-					this._BaseQuantity = value;
-					this.SendPropertyChanged("BaseQuantity");
-					this.OnBaseQuantityChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BaseCost", DbType="Decimal(18,5) NOT NULL")]
-		public decimal BaseCost
-		{
-			get
-			{
-				return this._BaseCost;
-			}
-			set
-			{
-				if ((this._BaseCost != value))
-				{
-					this.OnBaseCostChanging(value);
-					this.SendPropertyChanging();
-					this._BaseCost = value;
-					this.SendPropertyChanged("BaseCost");
-					this.OnBaseCostChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnStockTransferItem", Storage="_MstArticle", ThisKey="ItemId", OtherKey="Id", IsForeignKey=true)]
-		public MstArticle MstArticle
-		{
-			get
-			{
-				return this._MstArticle.Entity;
-			}
-			set
-			{
-				MstArticle previousValue = this._MstArticle.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticle.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticle.Entity = null;
-						previousValue.TrnStockTransferItems.Remove(this);
-					}
-					this._MstArticle.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransferItems.Add(this);
-						this._ItemId = value.Id;
-					}
-					else
-					{
-						this._ItemId = default(int);
-					}
-					this.SendPropertyChanged("MstArticle");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticleInventory_TrnStockTransferItem", Storage="_MstArticleInventory", ThisKey="ItemInventoryId", OtherKey="Id", IsForeignKey=true)]
-		public MstArticleInventory MstArticleInventory
-		{
-			get
-			{
-				return this._MstArticleInventory.Entity;
-			}
-			set
-			{
-				MstArticleInventory previousValue = this._MstArticleInventory.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticleInventory.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticleInventory.Entity = null;
-						previousValue.TrnStockTransferItems.Remove(this);
-					}
-					this._MstArticleInventory.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransferItems.Add(this);
-						this._ItemInventoryId = value.Id;
-					}
-					else
-					{
-						this._ItemInventoryId = default(int);
-					}
-					this.SendPropertyChanged("MstArticleInventory");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnStockTransferItem", Storage="_MstUnit", ThisKey="UnitId", OtherKey="Id", IsForeignKey=true)]
-		public MstUnit MstUnit
-		{
-			get
-			{
-				return this._MstUnit.Entity;
-			}
-			set
-			{
-				MstUnit previousValue = this._MstUnit.Entity;
-				if (((previousValue != value) 
-							|| (this._MstUnit.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstUnit.Entity = null;
-						previousValue.TrnStockTransferItems.Remove(this);
-					}
-					this._MstUnit.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransferItems.Add(this);
-						this._UnitId = value.Id;
-					}
-					else
-					{
-						this._UnitId = default(int);
-					}
-					this.SendPropertyChanged("MstUnit");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUnit_TrnStockTransferItem1", Storage="_MstUnit1", ThisKey="BaseUnitId", OtherKey="Id", IsForeignKey=true)]
-		public MstUnit MstUnit1
-		{
-			get
-			{
-				return this._MstUnit1.Entity;
-			}
-			set
-			{
-				MstUnit previousValue = this._MstUnit1.Entity;
-				if (((previousValue != value) 
-							|| (this._MstUnit1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstUnit1.Entity = null;
-						previousValue.TrnStockTransferItems1.Remove(this);
-					}
-					this._MstUnit1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransferItems1.Add(this);
-						this._BaseUnitId = value.Id;
-					}
-					else
-					{
-						this._BaseUnitId = default(int);
-					}
-					this.SendPropertyChanged("MstUnit1");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnStockTransfer_TrnStockTransferItem", Storage="_TrnStockTransfer", ThisKey="STId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public TrnStockTransfer TrnStockTransfer
-		{
-			get
-			{
-				return this._TrnStockTransfer.Entity;
-			}
-			set
-			{
-				TrnStockTransfer previousValue = this._TrnStockTransfer.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnStockTransfer.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnStockTransfer.Entity = null;
-						previousValue.TrnStockTransferItems.Remove(this);
-					}
-					this._TrnStockTransfer.Entity = value;
-					if ((value != null))
-					{
-						value.TrnStockTransferItems.Add(this);
-						this._STId = value.Id;
-					}
-					else
-					{
-						this._STId = default(int);
-					}
-					this.SendPropertyChanged("TrnStockTransfer");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnVetRecord")]
 	public partial class TrnVetRecord : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -25663,13 +19814,15 @@ namespace WPF.VetApp.Data
 		
 		private decimal _PaidAmount;
 		
-		private decimal _AdjustmentAmount;
+		private decimal _ReturnAmount;
 		
 		private decimal _BalanceAmount;
 		
 		private EntitySet<TrnVetRecordService> _TrnVetRecordServices;
 		
 		private EntitySet<TrnCollection> _TrnCollections;
+		
+		private EntitySet<TrnReturn> _TrnReturns;
 		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
@@ -25731,8 +19884,8 @@ namespace WPF.VetApp.Data
     partial void OnBilledAmountChanged();
     partial void OnPaidAmountChanging(decimal value);
     partial void OnPaidAmountChanged();
-    partial void OnAdjustmentAmountChanging(decimal value);
-    partial void OnAdjustmentAmountChanged();
+    partial void OnReturnAmountChanging(decimal value);
+    partial void OnReturnAmountChanged();
     partial void OnBalanceAmountChanging(decimal value);
     partial void OnBalanceAmountChanged();
     #endregion
@@ -25741,6 +19894,7 @@ namespace WPF.VetApp.Data
 		{
 			this._TrnVetRecordServices = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices));
 			this._TrnCollections = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections), new Action<TrnCollection>(this.detach_TrnCollections));
+			this._TrnReturns = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns), new Action<TrnReturn>(this.detach_TrnReturns));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
 			this._TrnVetRecordPrescriptions = new EntitySet<TrnVetRecordPrescription>(new Action<TrnVetRecordPrescription>(this.attach_TrnVetRecordPrescriptions), new Action<TrnVetRecordPrescription>(this.detach_TrnVetRecordPrescriptions));
 			this._MstArticle = default(EntityRef<MstArticle>);
@@ -26176,22 +20330,22 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdjustmentAmount", DbType="Decimal(18,2) NOT NULL")]
-		public decimal AdjustmentAmount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReturnAmount", DbType="Decimal(18,2) NOT NULL")]
+		public decimal ReturnAmount
 		{
 			get
 			{
-				return this._AdjustmentAmount;
+				return this._ReturnAmount;
 			}
 			set
 			{
-				if ((this._AdjustmentAmount != value))
+				if ((this._ReturnAmount != value))
 				{
-					this.OnAdjustmentAmountChanging(value);
+					this.OnReturnAmountChanging(value);
 					this.SendPropertyChanging();
-					this._AdjustmentAmount = value;
-					this.SendPropertyChanged("AdjustmentAmount");
-					this.OnAdjustmentAmountChanged();
+					this._ReturnAmount = value;
+					this.SendPropertyChanged("ReturnAmount");
+					this.OnReturnAmountChanged();
 				}
 			}
 		}
@@ -26239,6 +20393,19 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._TrnCollections.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnReturn", Storage="_TrnReturns", ThisKey="Id", OtherKey="VRId")]
+		public EntitySet<TrnReturn> TrnReturns
+		{
+			get
+			{
+				return this._TrnReturns;
+			}
+			set
+			{
+				this._TrnReturns.Assign(value);
 			}
 		}
 		
@@ -26511,6 +20678,18 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnCollections(TrnCollection entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnVetRecord = null;
+		}
+		
+		private void attach_TrnReturns(TrnReturn entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnVetRecord = this;
+		}
+		
+		private void detach_TrnReturns(TrnReturn entity)
 		{
 			this.SendPropertyChanging();
 			entity.TrnVetRecord = null;

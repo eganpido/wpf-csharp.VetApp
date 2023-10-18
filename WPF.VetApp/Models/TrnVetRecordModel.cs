@@ -37,7 +37,7 @@ namespace WPF.VetApp.Models
 		private DateTime updateDateTime;
 		private string billedAmount;
 		private string paidAmount;
-		private string adjustmentAmount;
+		private string returnAmount;
 		private string balanceAmount;
 		private TrnVetRecordModel selectedVetRecord;
 
@@ -353,16 +353,16 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("PaidAmount");
 			}
 		}
-		public string AdjustmentAmount
+		public string ReturnAmount
 		{
 			get
 			{
-				return adjustmentAmount;
+				return returnAmount;
 			}
 			set
 			{
-				adjustmentAmount = value;
-				OnPropertyChanged("AdjustmentAmount");
+				returnAmount = value;
+				OnPropertyChanged("ReturnAmount");
 			}
 		}
 		public string BalanceAmount

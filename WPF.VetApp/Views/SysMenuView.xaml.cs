@@ -80,5 +80,10 @@ namespace WPF.VetApp.Views
         {
             SetActiveUserControl(stockOutView);
         }
+
+        private void menuItemCompany_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

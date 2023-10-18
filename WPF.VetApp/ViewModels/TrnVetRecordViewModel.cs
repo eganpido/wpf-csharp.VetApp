@@ -29,6 +29,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand viewServiceCommand;
 		private ICommand viewBillingCommand;
 		private ICommand viewPaymentCommand;
+		private ICommand viewReturnCommand;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
 		{
@@ -184,6 +185,16 @@ namespace WPF.VetApp.ViewModels
 				return viewPaymentCommand;
 			}
 		}
+		public ICommand ViewReturnCommand
+		{
+			get
+			{
+				if (viewReturnCommand == null)
+					viewReturnCommand = new RelayCommand(param => ViewReturnList(), null);
+
+				return viewReturnCommand;
+			}
+		}
 		public void GetVetRecordList(string filter, string startDate, string endDate)
 		{
 			VetRecordModel.VetRecords = new ObservableCollection<TrnVetRecordModel>();
@@ -205,7 +216,7 @@ namespace WPF.VetApp.ViewModels
 					UpdatedDateTime = data.UpdatedDateTime,
 					BilledAmount = data.BilledAmount,
 					PaidAmount = data.PaidAmount,
-					AdjustmentAmount = data.AdjustmentAmount,
+					ReturnAmount = data.ReturnAmount,
 					BalanceAmount = data.BalanceAmount
 				}));
 			}
@@ -227,7 +238,7 @@ namespace WPF.VetApp.ViewModels
 					UpdatedDateTime = data.UpdatedDateTime,
 					BilledAmount = data.BilledAmount,
 					PaidAmount = data.PaidAmount,
-					AdjustmentAmount = data.AdjustmentAmount,
+					ReturnAmount = data.ReturnAmount,
 					BalanceAmount = data.BalanceAmount
 				}));
 			}
@@ -265,7 +276,7 @@ namespace WPF.VetApp.ViewModels
 			VetRecordModel.SelectedVetRecord.UpdatedDateTime = selected.UpdatedDateTime;
 			VetRecordModel.SelectedVetRecord.BilledAmount = selected.BilledAmount;
 			VetRecordModel.SelectedVetRecord.PaidAmount = selected.PaidAmount;
-			VetRecordModel.SelectedVetRecord.AdjustmentAmount = selected.AdjustmentAmount;
+			VetRecordModel.SelectedVetRecord.ReturnAmount = selected.ReturnAmount;
 			VetRecordModel.SelectedVetRecord.BalanceAmount = selected.BalanceAmount;
 		}
 		private void ViewSelectedVetRecord(int id)
@@ -342,6 +353,18 @@ namespace WPF.VetApp.ViewModels
 					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
 				};
 				trnCollectionListView.Show();
+			}
+		}
+		private void ViewReturnList()
+		{
+			if (VetRecordModel.SelectedVetRecord != null)
+			{
+				TrnReturnListView trnReturnListView = new TrnReturnListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
+				trnReturnListView.Closed += (ss, ee) =>
+				{
+					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
+				};
+				trnReturnListView.Show();
 			}
 		}
 	}
