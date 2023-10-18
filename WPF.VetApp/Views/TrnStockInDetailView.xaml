@@ -82,7 +82,7 @@
                                 Width="200"
                                 Height="30"
                                 Margin="0 2 0 0">
-                        <DatePicker x:Name="txtBillingDate"
+                        <DatePicker x:Name="txtINDate"
                                         Style="{StaticResource DatePickerStyle}"
                                         SelectedDate="{Binding StockInModel.INDate, Mode=TwoWay}"
                                         IsEnabled="{Binding Path=EnableInputs}"/>
@@ -194,7 +194,7 @@
                                             IsReadOnly="True"
                                             Width="80"
                                             Binding="{Binding Path=Unit}"/>
-                        <DataGridTextColumn Header="Price"
+                        <DataGridTextColumn Header="Cost"
                                             IsReadOnly="True"
                                             Width="100"
                                             Binding="{Binding Path=Cost}"/>

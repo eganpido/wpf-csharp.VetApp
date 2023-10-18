@@ -42,7 +42,9 @@ namespace WPF.VetApp.DataAccess
 		public List<TrnStockInModel> GetAll(string startDate, string endDate)
 		{
 			var records = from d in db.TrnStockIns
-						 select new TrnStockInModel
+						  where d.INDate >= Convert.ToDateTime(startDate)
+						  && d.INDate <= Convert.ToDateTime(endDate)
+						  select new TrnStockInModel
 						 {
 							 Id = d.Id,
 							 BranchId = d.BranchId,
@@ -64,6 +66,8 @@ namespace WPF.VetApp.DataAccess
 		public List<TrnStockInModel> GetAllFilter(string filter, string startDate, string endDate)
 		{
 			var records = from d in db.TrnStockIns
+						  where d.INDate >= Convert.ToDateTime(startDate)
+					      && d.INDate <= Convert.ToDateTime(endDate)
 						  select new TrnStockInModel
 						  {
 							  Id = d.Id,

@@ -1,0 +1,396 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnStockOutDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool canAddItem;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        private TrnStockOutRepository stockOutRepository;
+        private TrnStockOutItemRepository stockOutItemRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public TrnStockOutModel StockOutModel { get; set; }
+        public TrnStockOutItemModel StockOutItemModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        private ICommand addItemCommand;
+        private ICommand editItemCommand;
+        private ICommand deleteCommand;
+        private ICommand selectionChangedCommand;
+        public TrnStockOutDetailViewModel(int id)
+        {
+            _id = id;
+            stockOutRepository = new TrnStockOutRepository();
+            stockOutItemRepository = new TrnStockOutItemRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            StockOutModel = new TrnStockOutModel();
+            StockOutItemModel = new TrnStockOutItemModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            if (_id != 0)
+            {
+                GetStockOut(_id);
+                GetStockOutItemList(_id);
+            }
+            else
+            {
+                StockOutModel.BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+                StockOutModel.OTNumber = stockOutRepository.StockOutNumber();
+                StockOutModel.OTDate = DateTime.Now.ToShortDateString();
+                StockOutModel.ManualOTNumber = "NA";
+                StockOutModel.Particulars = "NA";
+            }
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool CanAddItem
+        {
+            get
+            {
+                return canAddItem;
+            }
+            set
+            {
+                canAddItem = value;
+                OnPropertyChanged("CanAddItem");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public ICommand AddItemCommand
+        {
+            get
+            {
+                if (addItemCommand == null)
+                    addItemCommand = new RelayCommand(param => ViewAddItem(), null);
+
+                return addItemCommand;
+            }
+        }
+        public ICommand SelectionChangedCommand
+        {
+            get
+            {
+                if (selectionChangedCommand == null)
+                    selectionChangedCommand = new RelayCommand(param => GetSelectedItem((int)param), null);
+
+                return selectionChangedCommand;
+            }
+        }
+        public ICommand EditItemCommand
+        {
+            get
+            {
+                if (editItemCommand == null)
+                    editItemCommand = new RelayCommand(param => ViewSelectedItem((int)param), null);
+
+                return editItemCommand;
+            }
+        }
+        public ICommand DeleteCommand
+        {
+            get
+            {
+                if (deleteCommand == null)
+                    deleteCommand = new RelayCommand(param => DeleteSelectedItem((int)param), null);
+
+                return deleteCommand;
+            }
+        }
+        public void GetStockOut(int id)
+        {
+            var edit = stockOutRepository.Get(id);
+            StockOutModel = new TrnStockOutModel();
+            StockOutModel.Id = edit.Id;
+            StockOutModel.BranchId = edit.BranchId;
+            StockOutModel.BranchName = edit.BranchName;
+            StockOutModel.OTNumber = edit.OTNumber;
+            StockOutModel.OTDate = edit.OTDate;
+            StockOutModel.ManualOTNumber = edit.ManualOTNumber;
+            StockOutModel.Particulars = edit.Particulars;
+            StockOutModel.IsLocked = edit.IsLocked;
+            StockOutModel.CreatedById = edit.CreatedById;
+            StockOutModel.CreatedByUsername = edit.CreatedByUsername;
+            StockOutModel.CreatedDateTime = edit.CreatedDateTime;
+            StockOutModel.UpdatedById = edit.UpdatedById;
+            StockOutModel.UpdatedByUsername = edit.UpdatedByUsername;
+            StockOutModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void LockControls()
+        {
+            if (StockOutModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                CanAddItem = false;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                CanAddItem = true;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            StockOutModel.IsLocked = false;
+            StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            StockOutModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            stockOutRepository.UpdateIsLocked(StockOutModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (StockOutModel.OTDate != ""
+              && StockOutModel.ManualOTNumber != ""
+              && StockOutModel.Particulars != "")
+            {
+                if (StockOutModel.Id == 0)
+                {
+                    StockOutModel.Id = _id;
+                }
+                StockOutModel.IsLocked = true;
+                StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                StockOutModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                stockOutRepository.UpdateRecord(StockOutModel);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddItem()
+        {
+            int newId;
+            if (_id == 0)
+            {
+                if (StockOutModel.OTDate != ""
+                  && StockOutModel.ManualOTNumber != ""
+                  && StockOutModel.Particulars != "")
+                {
+                    StockOutModel.IsLocked = false;
+                    StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockOutModel.CreatedDateTime = DateTime.Now;
+                    StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockOutModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    newId = stockOutRepository.AddRecord(StockOutModel);
+
+                    TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(0, newId);
+                    trnStockOutItemDetailView.Closed += (ss, ee) =>
+                    {
+                        _id = newId;
+                        GetStockOutItemList(_id);
+                    };
+                    trnStockOutItemDetailView.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(0, _id);
+                trnStockOutItemDetailView.Closed += (ss, ee) =>
+                {
+                    GetStockOutItemList(_id);
+                };
+                trnStockOutItemDetailView.Show();
+            }
+        }
+        public void GetStockOutItemList(int inId)
+        {
+            StockOutItemModel.StockOutItems = new ObservableCollection<TrnStockOutItemModel>();
+            stockOutItemRepository.GetAll(inId).ForEach(data => StockOutItemModel.StockOutItems.Add(new TrnStockOutItemModel()
+            {
+                Id = data.Id,
+                OTId = data.OTId,
+                ItemId = data.ItemId,
+                Barcode = data.Barcode,
+                Item = data.Item,
+                UnitId = data.UnitId,
+                Unit = data.Unit,
+                Quantity = data.Quantity,
+                Cost = data.Cost,
+                Amount = data.Amount
+            }));
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + StockOutModel.CreatedByUsername + "  " + StockOutModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + StockOutModel.UpdatedByUsername + "  " + StockOutModel.UpdatedDateTime;
+        }
+        public void GetSelectedItem(int id)
+        {
+            var selected = stockOutItemRepository.Get(id);
+            StockOutItemModel.SelectedStockOutItem = new TrnStockOutItemModel();
+            StockOutItemModel.SelectedStockOutItem.Id = selected.Id;
+            StockOutItemModel.SelectedStockOutItem.OTId = selected.OTId;
+            StockOutItemModel.SelectedStockOutItem.ItemId = selected.ItemId;
+            StockOutItemModel.SelectedStockOutItem.UnitId = selected.UnitId;
+            StockOutItemModel.SelectedStockOutItem.Quantity = selected.Quantity;
+            StockOutItemModel.SelectedStockOutItem.Cost = selected.Cost;
+            StockOutItemModel.SelectedStockOutItem.Amount = selected.Amount;
+        }
+        private void ViewSelectedItem(int id)
+        {
+            TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(id, StockOutItemModel.SelectedStockOutItem.OTId);
+            trnStockOutItemDetailView.Closed += (ss, ee) =>
+            {
+                GetStockOutItemList(_id);
+                StockOutItemModel.SelectedStockOutItem = null;
+            };
+            trnStockOutItemDetailView.Show();
+        }
+        private void DeleteSelectedItem(int id)
+        {
+            if (YesNoDialog("Delete record?", "Delete"))
+            {
+                stockOutItemRepository.DeleteRecord(id);
+                GetStockOutItemList(_id);
+                StockOutItemModel.SelectedStockOutItem = null;
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

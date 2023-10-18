@@ -41,7 +41,7 @@ namespace WPF.VetApp.Views
 
         private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
         {
-            dgStockInItemList.SelectedItem = null;
+
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)

@@ -153,6 +153,8 @@
     <Compile Include="ViewModels\SysMenuViewModel.cs" />
     <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
     <Compile Include="ViewModels\TrnCollectionDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnStockOutItemDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnStockOutDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnStockInItemDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnStockInDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnSalesInvoiceDetailViewModel.cs" />
@@ -160,6 +162,7 @@
     <Compile Include="ViewModels\TrnSalesInvoiceItemDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnCollectionViewModel.cs" />
     <Compile Include="ViewModels\TrnSalesInvoiceViewModel.cs" />
+    <Compile Include="ViewModels\TrnStockOutViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
@@ -249,6 +252,15 @@
     </Compile>
     <Compile Include="Views\TrnStockInListView.xaml.cs">
       <DependentUpon>TrnStockInListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnStockOutDetailView.xaml.cs">
+      <DependentUpon>TrnStockOutDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnStockOutItemDetailView.xaml.cs">
+      <DependentUpon>TrnStockOutItemDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnStockOutListView.xaml.cs">
+      <DependentUpon>TrnStockOutListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\TrnVetRecordDetailView.xaml.cs">
       <DependentUpon>TrnVetRecordDetailView.xaml</DependentUpon>
@@ -401,6 +413,18 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\TrnStockInListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnStockOutDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnStockOutItemDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnStockOutListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

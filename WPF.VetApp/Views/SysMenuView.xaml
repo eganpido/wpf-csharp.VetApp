@@ -137,7 +137,9 @@
 
                         <!--#region Stock Out Sub Menu Button-->
                         <MenuItem Header="Stock - Out"
-                              Template="{StaticResource Item_Template}">
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemStockOut"
+                                  Click="menuItemStockOut_Click">
                             <MenuItem.Icon>
                                 <Image Source="/Images/StockOutSubMenu.png" />
                             </MenuItem.Icon>
@@ -257,6 +259,7 @@
             <local:SysSystemTablesView x:Name="systemTablesView"/>
             <local:TrnVetRecordListView x:Name="vetRecordView"/>
             <local:TrnStockInListView x:Name="stockInView"/>
+            <local:TrnStockOutListView x:Name="stockOutView"/>
         </Grid>
         <!--#endregion-->
         

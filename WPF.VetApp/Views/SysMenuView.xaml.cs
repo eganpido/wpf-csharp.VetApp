@@ -32,6 +32,7 @@ namespace WPF.VetApp.Views
             systemTablesView.Visibility = Visibility.Collapsed;
             vetRecordView.Visibility = Visibility.Collapsed;
             stockInView.Visibility = Visibility.Collapsed;
+            stockOutView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -73,6 +74,11 @@ namespace WPF.VetApp.Views
         private void menuItemStockIn_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(stockInView);
+        }
+
+        private void menuItemStockOut_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(stockOutView);
         }
     }
 }
