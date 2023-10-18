@@ -453,7 +453,7 @@
                         <TextBlock  Grid.Row="20"
                                     Text="{Binding Path=VetRecordModel.SelectedVetRecord.ReturnAmount, Mode=OneWay}"
                                     FontSize="13"
-                                    x:Name="txtAdjustmentAmount"
+                                    x:Name="txtReturnAmount"
                                     VerticalAlignment="Center"/>
                         <TextBlock  Grid.Row="21"
                                     Text="{Binding Path=VetRecordModel.SelectedVetRecord.BalanceAmount, Mode=OneWay}"

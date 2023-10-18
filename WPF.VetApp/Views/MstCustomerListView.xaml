@@ -385,25 +385,33 @@
                                                 Binding="{Binding IsLocked}"/>
                             <DataGridTemplateColumn Header=""
                                                 IsReadOnly="True"
-                                                Width="70">
+                                                Width="120">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
+                                            <Button x:Name="btnAddVetRecord"
+                                                    Cursor="Hand"
+                                                    Style="{StaticResource ButtonAddVetDGStyle}"
+                                                    Grid.Column="0"
+                                                    Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.AddVetRecordCommand}"
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnAddVetRecord_Click"/>
                                             <Button x:Name="btnEditPet"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonEditDGStyle}"
-                                                    Grid.Column="0"
+                                                    Grid.Column="1"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditPetCommand}"
                                                     CommandParameter="{Binding Path=Id}"
                                                     Click="btnEditPet_Click"/>
                                             <Button x:Name="btnDeletePet"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonDeleteDGStyle}"
-                                                    Grid.Column="1"
+                                                    Grid.Column="2"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeletePetCommand}"
                                                     CommandParameter="{Binding Path=Id}"
                                                     Click="btnDeletePet_Click"/>

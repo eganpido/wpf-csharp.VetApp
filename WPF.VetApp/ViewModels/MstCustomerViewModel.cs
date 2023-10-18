@@ -23,6 +23,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand deleteCommand;
 		private ICommand editPetCommand;
 		private ICommand addPetCommand;
+		private ICommand addVetRecordCommand;
 		private ICommand deletePetCommand;
 		private MstCustomerRepository _repository;
 		private MstCustomerPetRepository petrepository;
@@ -135,6 +136,16 @@ namespace WPF.VetApp.ViewModels
 				return addPetCommand;
 			}
 		}
+		public ICommand AddVetRecordCommand
+		{
+			get
+			{
+				if (addVetRecordCommand == null)
+					addVetRecordCommand = new RelayCommand(param => ViewAddVetRecordArticle(), null);
+
+				return addVetRecordCommand;
+			}
+		}
 		private void ViewSelectedArticle(int id)
 		{
 			MstCustomerDetailView mstCustomerDetailView = new MstCustomerDetailView(id);
@@ -193,6 +204,11 @@ namespace WPF.VetApp.ViewModels
 				ArticlePetModel.SelectedArticlePet = null;
 			};
 			mstCustomerPetDetailView.Show();
+		}
+		private void ViewAddVetRecordArticle()
+		{
+			MstCustomerPetVetRecordListView mstCustomerPetVetRecordListView = new MstCustomerPetVetRecordListView(ArticleModel.SelectedArticle.Id, ArticlePetModel.SelectedArticlePet.Id);
+			mstCustomerPetVetRecordListView.Show();
 		}
 		private void DeleteSelectedPetArticle(int petId)
 		{
