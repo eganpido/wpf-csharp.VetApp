@@ -32,6 +32,7 @@ namespace WPF.VetApp.DataAccess
 							 UnitId = d.UnitId,
 							 Unit = d.MstUnit.Unit,
 							 Quantity = string.Format("{0:#,0.00}", d.Quantity),
+							 Cost = string.Format("{0:#,0.00}", d.Cost),
 							 Price = string.Format("{0:#,0.00}", d.Price),
 							 Amount = string.Format("{0:#,0.00}", d.Amount)
 						 };
@@ -52,6 +53,7 @@ namespace WPF.VetApp.DataAccess
 							  UnitId = d.UnitId,
 							  Unit = d.MstUnit.Unit,
 							  Quantity = string.Format("{0:#,0.00}", d.Quantity),
+							  Cost = string.Format("{0:#,0.00}", d.Cost),
 							  Price = string.Format("{0:#,0.00}", d.Price),
 							  Amount = string.Format("{0:#,0.00}", d.Amount)
 						  };
@@ -59,7 +61,6 @@ namespace WPF.VetApp.DataAccess
 		}
 		public void AddRecord(TrnSalesInvoiceItemModel record)
 		{
-			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
 			{
 				TrnSalesInvoiceItem newRecord = new TrnSalesInvoiceItem()
@@ -70,6 +71,7 @@ namespace WPF.VetApp.DataAccess
 					Particulars = record.Particulars,
 					UnitId = record.UnitId,
 					Quantity = Convert.ToDecimal(record.Quantity),
+					Cost = Convert.ToDecimal(record.Cost),
 					Price = Convert.ToDecimal(record.Price),
 					Amount = Convert.ToDecimal(record.Amount),
 				};
@@ -86,6 +88,7 @@ namespace WPF.VetApp.DataAccess
 				record.Particulars = data.Particulars;
 				record.UnitId = data.UnitId;
 				record.Quantity = Convert.ToDecimal(data.Quantity);
+				record.Cost = Convert.ToDecimal(data.Cost);
 				record.Price = Convert.ToDecimal(data.Price);
 				record.Amount = Convert.ToDecimal(data.Amount);
 				db.SubmitChanges();

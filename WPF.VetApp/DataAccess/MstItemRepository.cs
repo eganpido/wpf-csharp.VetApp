@@ -70,7 +70,7 @@ namespace WPF.VetApp.DataAccess
 							 CreatedDateTime = d.CreatedDateTime,
 							 UpdatedById = d.UpdatedById,
 							 UpdatedByUsername = d.MstUser1.UserName,
-							 UpdatedDateTime = d.UpdatedDateTime
+							 UpdatedDateTime = d.UpdatedDateTime,
 						 };
 			return record.Single();
 		}
@@ -130,7 +130,6 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
 							  UpdatedDateTime = d.UpdatedDateTime,
-							  OnhandQty = d.OnhandQty
 						  };
 
 			return records.Where(d => d.Article.ToUpper().Contains(filter.ToUpper()) || d.ManualArticleCode.ToUpper().Contains(filter.ToUpper())).ToList();
@@ -191,7 +190,6 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
 							  UpdatedDateTime = d.UpdatedDateTime,
-							  OnhandQty = d.OnhandQty
 						  };
 
 			return records.ToList();
@@ -258,7 +256,6 @@ namespace WPF.VetApp.DataAccess
 					CreatedDateTime = DateTime.Now,
 					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					UpdatedDateTime = DateTime.Now,
-					OnhandQty = 0
 				};
 				db.MstArticles.InsertOnSubmit(newRecord);
 				db.SubmitChanges();

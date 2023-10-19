@@ -329,8 +329,9 @@
                                    FontSize="13"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="12"
-                                   Text="{Binding Path=ArticleModel.SelectedArticle.OnhandQty, Mode=OneWay}"
-                                   FontSize="13"
+                                   Text="{Binding Path=OnhandQty, Mode=OneWay}"
+                                   FontSize="14"
+                                   FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="13"
                                    Text="{Binding Path=ArticleModel.SelectedArticle.CreatedByUsername, Mode=OneWay}"

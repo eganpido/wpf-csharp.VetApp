@@ -72,6 +72,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Business\Inventory.cs" />
     <Compile Include="Business\Receivables.cs" />
     <Compile Include="Controls\BindablePasswordBox.xaml.cs">
       <DependentUpon>BindablePasswordBox.xaml</DependentUpon>
@@ -92,7 +93,9 @@
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\SysCurrentRepository.cs" />
     <Compile Include="DataAccess\TrnCollectionLineRepository.cs" />
+    <Compile Include="DataAccess\MstArticleInventoryRepository.cs" />
     <Compile Include="DataAccess\TrnReturnItemRepository.cs" />
+    <Compile Include="DataAccess\TrnInventoryRepository.cs" />
     <Compile Include="DataAccess\TrnStockOutItemRepository.cs" />
     <Compile Include="DataAccess\TrnStockInItemRepository.cs" />
     <Compile Include="DataAccess\TrnSalesInvoiceItemRepository.cs" />
@@ -116,6 +119,7 @@
     <Compile Include="Models\MstAccountTypeModel.cs" />
     <Compile Include="Models\MstArticleCategoryModel.cs" />
     <Compile Include="Models\MstArticleGroupModel.cs" />
+    <Compile Include="Models\MstArticleInventoryModel.cs" />
     <Compile Include="Models\MstArticleModel.cs" />
     <Compile Include="Models\MstArticlePetModel.cs" />
     <Compile Include="Models\MstBranchModel.cs" />
@@ -128,6 +132,7 @@
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
     <Compile Include="Models\TrnCollectionLineModel.cs" />
+    <Compile Include="Models\TrnInventoryModel.cs" />
     <Compile Include="Models\TrnReturnItemModel.cs" />
     <Compile Include="Models\TrnStockOutItemModel.cs" />
     <Compile Include="Models\TrnStockInItemModel.cs" />

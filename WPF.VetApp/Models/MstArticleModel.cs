@@ -63,7 +63,6 @@ namespace WPF.VetApp.Models
 		private int _updatedbyid;
 		private string updatedbyusername;
 		private DateTime _updateddatetime;
-		private decimal onhandQty;
 		private MstArticleModel _selectedarticle;
 		public int Id
 		{
@@ -663,18 +662,6 @@ namespace WPF.VetApp.Models
 			{
 				_updateddatetime = value;
 				OnPropertyChanged("UpdatedDateTime");
-			}
-		}
-		public decimal OnhandQty
-		{
-			get
-			{
-				return onhandQty;
-			}
-			set
-			{
-				onhandQty = value;
-				OnPropertyChanged("OnhandQty");
 			}
 		}
 		public MstArticleModel SelectedArticle

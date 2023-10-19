@@ -44,10 +44,12 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
+                decimal cost = 0;
                 decimal price = 0;
                 decimal amount = 0;
                 decimal itemQuantity = 1;
                 InvoiceItemModel.UnitId = 1;
+                InvoiceItemModel.Cost = string.Format("{0:0.00}", cost);
                 InvoiceItemModel.Price = string.Format("{0:0.00}", price);
                 ItemQuantity = string.Format("{0:0.00}", itemQuantity);
                 InvoiceItemModel.Quantity = string.Format("{0:0.00}", itemQuantity);
@@ -224,6 +226,7 @@ namespace WPF.VetApp.ViewModels
         public void SetAutoFields()
         {
             var edit = itemRepository.Get(InvoiceItemModel.ItemId);
+            InvoiceItemModel.Cost = edit.Cost;
             InvoiceItemModel.Price = edit.Price;
             InvoiceItemModel.UnitId = edit.UnitId;
             ComputeAmount();

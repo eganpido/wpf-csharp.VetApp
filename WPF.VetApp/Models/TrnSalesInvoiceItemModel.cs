@@ -20,6 +20,7 @@ namespace WPF.VetApp.Models
 		private int unitId;
 		private string unit;
 		private string quantity;
+		private string cost;
 		private string price;
 		private string amount;
 		private TrnSalesInvoiceItemModel selectedInvoiceItemRecord;
@@ -130,6 +131,18 @@ namespace WPF.VetApp.Models
 			{
 				quantity = value;
 				OnPropertyChanged("Quantity");
+			}
+		}
+		public string Cost
+		{
+			get
+			{
+				return cost;
+			}
+			set
+			{
+				cost = value;
+				OnPropertyChanged("Cost");
 			}
 		}
 		public string Price

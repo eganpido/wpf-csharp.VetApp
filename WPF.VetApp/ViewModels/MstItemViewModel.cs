@@ -15,10 +15,12 @@ namespace WPF.VetApp.ViewModels
     public class MstItemViewModel: ViewModelBase
     {
         private MstItemRepository itemRepository;
+        private MstArticleInventoryRepository articleInventoryRepository;
         private SysCurrentRepository sysCurrentRepository;
         private string currentUser;
         private string currentBranch;
 		private string textfilter;
+		private string onhandQty;
 		private ICommand selectionChangedCommand;
         private ICommand editCommand;
         private ICommand addCommand;
@@ -27,6 +29,7 @@ namespace WPF.VetApp.ViewModels
 		public MstItemViewModel()
 		{
 			itemRepository = new MstItemRepository();
+			articleInventoryRepository = new MstArticleInventoryRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			ArticleModel = new MstArticleModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
@@ -68,6 +71,18 @@ namespace WPF.VetApp.ViewModels
 				textfilter = value;
 				OnPropertyChanged("TextFilter");
 				GetItemList(TextFilter);
+			}
+		}
+		public string OnhandQty
+		{
+			get
+			{
+				return onhandQty;
+			}
+			set
+			{
+				onhandQty = value;
+				OnPropertyChanged("OnhandQty");
 			}
 		}
 		public ICommand SelectionChangedCommand
@@ -259,6 +274,9 @@ namespace WPF.VetApp.ViewModels
 			ArticleModel.SelectedArticle.UpdatedById = selected.UpdatedById;
 			ArticleModel.SelectedArticle.UpdatedByUsername = selected.UpdatedByUsername;
 			ArticleModel.SelectedArticle.UpdatedDateTime = selected.UpdatedDateTime;
+
+			int branchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+			OnhandQty = string.Format("{0:#,0.00}", articleInventoryRepository.GetOnhandQty(branchId, ArticleModel.SelectedArticle.Id));
 		}
 		private void ViewSelectedArticle(int id)
 		{

@@ -33,9 +33,6 @@ namespace WPF.VetApp.Data
     partial void InsertMstAccount(MstAccount instance);
     partial void UpdateMstAccount(MstAccount instance);
     partial void DeleteMstAccount(MstAccount instance);
-    partial void InsertTrnVetRecordService(TrnVetRecordService instance);
-    partial void UpdateTrnVetRecordService(TrnVetRecordService instance);
-    partial void DeleteTrnVetRecordService(TrnVetRecordService instance);
     partial void InsertMstAccountCashFlow(MstAccountCashFlow instance);
     partial void UpdateMstAccountCashFlow(MstAccountCashFlow instance);
     partial void DeleteMstAccountCashFlow(MstAccountCashFlow instance);
@@ -153,6 +150,9 @@ namespace WPF.VetApp.Data
     partial void InsertTrnVetRecordPrescription(TrnVetRecordPrescription instance);
     partial void UpdateTrnVetRecordPrescription(TrnVetRecordPrescription instance);
     partial void DeleteTrnVetRecordPrescription(TrnVetRecordPrescription instance);
+    partial void InsertTrnVetRecordService(TrnVetRecordService instance);
+    partial void UpdateTrnVetRecordService(TrnVetRecordService instance);
+    partial void DeleteTrnVetRecordService(TrnVetRecordService instance);
     #endregion
 		
 		public vetappdbDataContext() : 
@@ -190,14 +190,6 @@ namespace WPF.VetApp.Data
 			get
 			{
 				return this.GetTable<MstAccount>();
-			}
-		}
-		
-		public System.Data.Linq.Table<TrnVetRecordService> TrnVetRecordServices
-		{
-			get
-			{
-				return this.GetTable<TrnVetRecordService>();
 			}
 		}
 		
@@ -510,6 +502,14 @@ namespace WPF.VetApp.Data
 			get
 			{
 				return this.GetTable<TrnVetRecordPrescription>();
+			}
+		}
+		
+		public System.Data.Linq.Table<TrnVetRecordService> TrnVetRecordServices
+		{
+			get
+			{
+				return this.GetTable<TrnVetRecordService>();
 			}
 		}
 	}
@@ -1418,383 +1418,6 @@ namespace WPF.VetApp.Data
 		{
 			this.SendPropertyChanging();
 			entity.MstAccount = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnVetRecordService")]
-	public partial class TrnVetRecordService : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private int _VRId;
-		
-		private System.DateTime _ServiceDate;
-		
-		private string _Activity;
-		
-		private System.DateTime _ScheduleDate;
-		
-		private int _CreatedById;
-		
-		private System.DateTime _CreatedDateTime;
-		
-		private int _UpdatedById;
-		
-		private System.DateTime _UpdatedDateTime;
-		
-		private EntityRef<MstUser> _MstUser;
-		
-		private EntityRef<MstUser> _MstUser1;
-		
-		private EntityRef<TrnVetRecord> _TrnVetRecord;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnVRIdChanging(int value);
-    partial void OnVRIdChanged();
-    partial void OnServiceDateChanging(System.DateTime value);
-    partial void OnServiceDateChanged();
-    partial void OnActivityChanging(string value);
-    partial void OnActivityChanged();
-    partial void OnScheduleDateChanging(System.DateTime value);
-    partial void OnScheduleDateChanged();
-    partial void OnCreatedByIdChanging(int value);
-    partial void OnCreatedByIdChanged();
-    partial void OnCreatedDateTimeChanging(System.DateTime value);
-    partial void OnCreatedDateTimeChanged();
-    partial void OnUpdatedByIdChanging(int value);
-    partial void OnUpdatedByIdChanged();
-    partial void OnUpdatedDateTimeChanging(System.DateTime value);
-    partial void OnUpdatedDateTimeChanged();
-    #endregion
-		
-		public TrnVetRecordService()
-		{
-			this._MstUser = default(EntityRef<MstUser>);
-			this._MstUser1 = default(EntityRef<MstUser>);
-			this._TrnVetRecord = default(EntityRef<TrnVetRecord>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VRId", DbType="Int NOT NULL")]
-		public int VRId
-		{
-			get
-			{
-				return this._VRId;
-			}
-			set
-			{
-				if ((this._VRId != value))
-				{
-					if (this._TrnVetRecord.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnVRIdChanging(value);
-					this.SendPropertyChanging();
-					this._VRId = value;
-					this.SendPropertyChanged("VRId");
-					this.OnVRIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ServiceDate", DbType="DateTime NOT NULL")]
-		public System.DateTime ServiceDate
-		{
-			get
-			{
-				return this._ServiceDate;
-			}
-			set
-			{
-				if ((this._ServiceDate != value))
-				{
-					this.OnServiceDateChanging(value);
-					this.SendPropertyChanging();
-					this._ServiceDate = value;
-					this.SendPropertyChanged("ServiceDate");
-					this.OnServiceDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Activity", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
-		public string Activity
-		{
-			get
-			{
-				return this._Activity;
-			}
-			set
-			{
-				if ((this._Activity != value))
-				{
-					this.OnActivityChanging(value);
-					this.SendPropertyChanging();
-					this._Activity = value;
-					this.SendPropertyChanged("Activity");
-					this.OnActivityChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ScheduleDate", DbType="DateTime NOT NULL")]
-		public System.DateTime ScheduleDate
-		{
-			get
-			{
-				return this._ScheduleDate;
-			}
-			set
-			{
-				if ((this._ScheduleDate != value))
-				{
-					this.OnScheduleDateChanging(value);
-					this.SendPropertyChanging();
-					this._ScheduleDate = value;
-					this.SendPropertyChanged("ScheduleDate");
-					this.OnScheduleDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedById", DbType="Int NOT NULL")]
-		public int CreatedById
-		{
-			get
-			{
-				return this._CreatedById;
-			}
-			set
-			{
-				if ((this._CreatedById != value))
-				{
-					if (this._MstUser.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnCreatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedById = value;
-					this.SendPropertyChanged("CreatedById");
-					this.OnCreatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime CreatedDateTime
-		{
-			get
-			{
-				return this._CreatedDateTime;
-			}
-			set
-			{
-				if ((this._CreatedDateTime != value))
-				{
-					this.OnCreatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedDateTime = value;
-					this.SendPropertyChanged("CreatedDateTime");
-					this.OnCreatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedById", DbType="Int NOT NULL")]
-		public int UpdatedById
-		{
-			get
-			{
-				return this._UpdatedById;
-			}
-			set
-			{
-				if ((this._UpdatedById != value))
-				{
-					if (this._MstUser1.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnUpdatedByIdChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedById = value;
-					this.SendPropertyChanged("UpdatedById");
-					this.OnUpdatedByIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedDateTime", DbType="DateTime NOT NULL")]
-		public System.DateTime UpdatedDateTime
-		{
-			get
-			{
-				return this._UpdatedDateTime;
-			}
-			set
-			{
-				if ((this._UpdatedDateTime != value))
-				{
-					this.OnUpdatedDateTimeChanging(value);
-					this.SendPropertyChanging();
-					this._UpdatedDateTime = value;
-					this.SendPropertyChanged("UpdatedDateTime");
-					this.OnUpdatedDateTimeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService", Storage="_MstUser", ThisKey="CreatedById", OtherKey="Id", IsForeignKey=true)]
-		public MstUser MstUser
-		{
-			get
-			{
-				return this._MstUser.Entity;
-			}
-			set
-			{
-				MstUser previousValue = this._MstUser.Entity;
-				if (((previousValue != value) 
-							|| (this._MstUser.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstUser.Entity = null;
-						previousValue.TrnVetRecordServices.Remove(this);
-					}
-					this._MstUser.Entity = value;
-					if ((value != null))
-					{
-						value.TrnVetRecordServices.Add(this);
-						this._CreatedById = value.Id;
-					}
-					else
-					{
-						this._CreatedById = default(int);
-					}
-					this.SendPropertyChanged("MstUser");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService1", Storage="_MstUser1", ThisKey="UpdatedById", OtherKey="Id", IsForeignKey=true)]
-		public MstUser MstUser1
-		{
-			get
-			{
-				return this._MstUser1.Entity;
-			}
-			set
-			{
-				MstUser previousValue = this._MstUser1.Entity;
-				if (((previousValue != value) 
-							|| (this._MstUser1.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstUser1.Entity = null;
-						previousValue.TrnVetRecordServices1.Remove(this);
-					}
-					this._MstUser1.Entity = value;
-					if ((value != null))
-					{
-						value.TrnVetRecordServices1.Add(this);
-						this._UpdatedById = value.Id;
-					}
-					else
-					{
-						this._UpdatedById = default(int);
-					}
-					this.SendPropertyChanged("MstUser1");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordService", Storage="_TrnVetRecord", ThisKey="VRId", OtherKey="Id", IsForeignKey=true)]
-		public TrnVetRecord TrnVetRecord
-		{
-			get
-			{
-				return this._TrnVetRecord.Entity;
-			}
-			set
-			{
-				TrnVetRecord previousValue = this._TrnVetRecord.Entity;
-				if (((previousValue != value) 
-							|| (this._TrnVetRecord.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._TrnVetRecord.Entity = null;
-						previousValue.TrnVetRecordServices.Remove(this);
-					}
-					this._TrnVetRecord.Entity = value;
-					if ((value != null))
-					{
-						value.TrnVetRecordServices.Add(this);
-						this._VRId = value.Id;
-					}
-					else
-					{
-						this._VRId = default(int);
-					}
-					this.SendPropertyChanged("TrnVetRecord");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
 		}
 	}
 	
@@ -2987,8 +2610,6 @@ namespace WPF.VetApp.Data
 		
 		private System.DateTime _UpdatedDateTime;
 		
-		private decimal _OnhandQty;
-		
 		private EntitySet<MstArticleComponent> _MstArticleComponents;
 		
 		private EntitySet<MstArticleComponent> _MstArticleComponents1;
@@ -3133,8 +2754,6 @@ namespace WPF.VetApp.Data
     partial void OnUpdatedByIdChanged();
     partial void OnUpdatedDateTimeChanging(System.DateTime value);
     partial void OnUpdatedDateTimeChanged();
-    partial void OnOnhandQtyChanging(decimal value);
-    partial void OnOnhandQtyChanged();
     #endregion
 		
 		public MstArticle()
@@ -3539,7 +3158,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Decimal(18,5) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Decimal(18,2) NOT NULL")]
 		public decimal Price
 		{
 			get
@@ -3559,7 +3178,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,5) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,2) NOT NULL")]
 		public decimal Cost
 		{
 			get
@@ -3971,26 +3590,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OnhandQty", DbType="Decimal(18,5) NOT NULL")]
-		public decimal OnhandQty
-		{
-			get
-			{
-				return this._OnhandQty;
-			}
-			set
-			{
-				if ((this._OnhandQty != value))
-				{
-					this.OnOnhandQtyChanging(value);
-					this.SendPropertyChanging();
-					this._OnhandQty = value;
-					this.SendPropertyChanged("OnhandQty");
-					this.OnOnhandQtyChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_MstArticleComponent", Storage="_MstArticleComponents", ThisKey="Id", OtherKey="ArticleId")]
 		public EntitySet<MstArticleComponent> MstArticleComponents
 		{
@@ -4017,7 +3616,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_MstArticleInventory", Storage="_MstArticleInventories", ThisKey="Id", OtherKey="ArticleId")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_MstArticleInventory", Storage="_MstArticleInventories", ThisKey="Id", OtherKey="ItemId")]
 		public EntitySet<MstArticleInventory> MstArticleInventories
 		{
 			get
@@ -4108,7 +3707,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnInventory", Storage="_TrnInventories", ThisKey="Id", OtherKey="ArticleId")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnInventory", Storage="_TrnInventories", ThisKey="Id", OtherKey="ItemId")]
 		public EntitySet<TrnInventory> TrnInventories
 		{
 			get
@@ -5919,19 +5518,11 @@ namespace WPF.VetApp.Data
 		
 		private int _BranchId;
 		
-		private int _ArticleId;
-		
-		private string _InventoryCode;
+		private int _ItemId;
 		
 		private decimal _Quantity;
 		
-		private decimal _Cost;
-		
 		private decimal _Amount;
-		
-		private string _Particulars;
-		
-		private EntitySet<TrnInventory> _TrnInventories;
 		
 		private EntityRef<MstArticle> _MstArticle;
 		
@@ -5945,23 +5536,16 @@ namespace WPF.VetApp.Data
     partial void OnIdChanged();
     partial void OnBranchIdChanging(int value);
     partial void OnBranchIdChanged();
-    partial void OnArticleIdChanging(int value);
-    partial void OnArticleIdChanged();
-    partial void OnInventoryCodeChanging(string value);
-    partial void OnInventoryCodeChanged();
+    partial void OnItemIdChanging(int value);
+    partial void OnItemIdChanged();
     partial void OnQuantityChanging(decimal value);
     partial void OnQuantityChanged();
-    partial void OnCostChanging(decimal value);
-    partial void OnCostChanged();
     partial void OnAmountChanging(decimal value);
     partial void OnAmountChanged();
-    partial void OnParticularsChanging(string value);
-    partial void OnParticularsChanged();
     #endregion
 		
 		public MstArticleInventory()
 		{
-			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
 			OnCreated();
@@ -6011,46 +5595,26 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArticleId", DbType="Int NOT NULL")]
-		public int ArticleId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int NOT NULL")]
+		public int ItemId
 		{
 			get
 			{
-				return this._ArticleId;
+				return this._ItemId;
 			}
 			set
 			{
-				if ((this._ArticleId != value))
+				if ((this._ItemId != value))
 				{
 					if (this._MstArticle.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
-					this.OnArticleIdChanging(value);
+					this.OnItemIdChanging(value);
 					this.SendPropertyChanging();
-					this._ArticleId = value;
-					this.SendPropertyChanged("ArticleId");
-					this.OnArticleIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InventoryCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string InventoryCode
-		{
-			get
-			{
-				return this._InventoryCode;
-			}
-			set
-			{
-				if ((this._InventoryCode != value))
-				{
-					this.OnInventoryCodeChanging(value);
-					this.SendPropertyChanging();
-					this._InventoryCode = value;
-					this.SendPropertyChanged("InventoryCode");
-					this.OnInventoryCodeChanged();
+					this._ItemId = value;
+					this.SendPropertyChanged("ItemId");
+					this.OnItemIdChanged();
 				}
 			}
 		}
@@ -6075,26 +5639,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Cost
-		{
-			get
-			{
-				return this._Cost;
-			}
-			set
-			{
-				if ((this._Cost != value))
-				{
-					this.OnCostChanging(value);
-					this.SendPropertyChanging();
-					this._Cost = value;
-					this.SendPropertyChanged("Cost");
-					this.OnCostChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
 		public decimal Amount
 		{
@@ -6115,40 +5659,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Particulars", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string Particulars
-		{
-			get
-			{
-				return this._Particulars;
-			}
-			set
-			{
-				if ((this._Particulars != value))
-				{
-					this.OnParticularsChanging(value);
-					this.SendPropertyChanging();
-					this._Particulars = value;
-					this.SendPropertyChanged("Particulars");
-					this.OnParticularsChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticleInventory_TrnInventory", Storage="_TrnInventories", ThisKey="Id", OtherKey="ArticleInventoryId")]
-		public EntitySet<TrnInventory> TrnInventories
-		{
-			get
-			{
-				return this._TrnInventories;
-			}
-			set
-			{
-				this._TrnInventories.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_MstArticleInventory", Storage="_MstArticle", ThisKey="ArticleId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_MstArticleInventory", Storage="_MstArticle", ThisKey="ItemId", OtherKey="Id", IsForeignKey=true)]
 		public MstArticle MstArticle
 		{
 			get
@@ -6171,11 +5682,11 @@ namespace WPF.VetApp.Data
 					if ((value != null))
 					{
 						value.MstArticleInventories.Add(this);
-						this._ArticleId = value.Id;
+						this._ItemId = value.Id;
 					}
 					else
 					{
-						this._ArticleId = default(int);
+						this._ItemId = default(int);
 					}
 					this.SendPropertyChanged("MstArticle");
 				}
@@ -6234,18 +5745,6 @@ namespace WPF.VetApp.Data
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
-		}
-		
-		private void attach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticleInventory = this;
-		}
-		
-		private void detach_TrnInventories(TrnInventory entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstArticleInventory = null;
 		}
 	}
 	
@@ -10590,10 +10089,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<MstAccount> _MstAccounts1;
 		
-		private EntitySet<TrnVetRecordService> _TrnVetRecordServices;
-		
-		private EntitySet<TrnVetRecordService> _TrnVetRecordServices1;
-		
 		private EntitySet<MstAccountCashFlow> _MstAccountCashFlows;
 		
 		private EntitySet<MstAccountCashFlow> _MstAccountCashFlows1;
@@ -10670,6 +10165,10 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnVetRecordPrescription> _TrnVetRecordPrescriptions1;
 		
+		private EntitySet<TrnVetRecordService> _TrnVetRecordServices;
+		
+		private EntitySet<TrnVetRecordService> _TrnVetRecordServices1;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -10698,8 +10197,6 @@ namespace WPF.VetApp.Data
 		{
 			this._MstAccounts = new EntitySet<MstAccount>(new Action<MstAccount>(this.attach_MstAccounts), new Action<MstAccount>(this.detach_MstAccounts));
 			this._MstAccounts1 = new EntitySet<MstAccount>(new Action<MstAccount>(this.attach_MstAccounts1), new Action<MstAccount>(this.detach_MstAccounts1));
-			this._TrnVetRecordServices = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices));
-			this._TrnVetRecordServices1 = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices1), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices1));
 			this._MstAccountCashFlows = new EntitySet<MstAccountCashFlow>(new Action<MstAccountCashFlow>(this.attach_MstAccountCashFlows), new Action<MstAccountCashFlow>(this.detach_MstAccountCashFlows));
 			this._MstAccountCashFlows1 = new EntitySet<MstAccountCashFlow>(new Action<MstAccountCashFlow>(this.attach_MstAccountCashFlows1), new Action<MstAccountCashFlow>(this.detach_MstAccountCashFlows1));
 			this._MstAccountCategories = new EntitySet<MstAccountCategory>(new Action<MstAccountCategory>(this.attach_MstAccountCategories), new Action<MstAccountCategory>(this.detach_MstAccountCategories));
@@ -10738,6 +10235,8 @@ namespace WPF.VetApp.Data
 			this._TrnVetRecords1 = new EntitySet<TrnVetRecord>(new Action<TrnVetRecord>(this.attach_TrnVetRecords1), new Action<TrnVetRecord>(this.detach_TrnVetRecords1));
 			this._TrnVetRecordPrescriptions = new EntitySet<TrnVetRecordPrescription>(new Action<TrnVetRecordPrescription>(this.attach_TrnVetRecordPrescriptions), new Action<TrnVetRecordPrescription>(this.detach_TrnVetRecordPrescriptions));
 			this._TrnVetRecordPrescriptions1 = new EntitySet<TrnVetRecordPrescription>(new Action<TrnVetRecordPrescription>(this.attach_TrnVetRecordPrescriptions1), new Action<TrnVetRecordPrescription>(this.detach_TrnVetRecordPrescriptions1));
+			this._TrnVetRecordServices = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices));
+			this._TrnVetRecordServices1 = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices1), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices1));
 			OnCreated();
 		}
 		
@@ -10944,32 +10443,6 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._MstAccounts1.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService", Storage="_TrnVetRecordServices", ThisKey="Id", OtherKey="CreatedById")]
-		public EntitySet<TrnVetRecordService> TrnVetRecordServices
-		{
-			get
-			{
-				return this._TrnVetRecordServices;
-			}
-			set
-			{
-				this._TrnVetRecordServices.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService1", Storage="_TrnVetRecordServices1", ThisKey="Id", OtherKey="UpdatedById")]
-		public EntitySet<TrnVetRecordService> TrnVetRecordServices1
-		{
-			get
-			{
-				return this._TrnVetRecordServices1;
-			}
-			set
-			{
-				this._TrnVetRecordServices1.Assign(value);
 			}
 		}
 		
@@ -11467,6 +10940,32 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService", Storage="_TrnVetRecordServices", ThisKey="Id", OtherKey="CreatedById")]
+		public EntitySet<TrnVetRecordService> TrnVetRecordServices
+		{
+			get
+			{
+				return this._TrnVetRecordServices;
+			}
+			set
+			{
+				this._TrnVetRecordServices.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService1", Storage="_TrnVetRecordServices1", ThisKey="Id", OtherKey="UpdatedById")]
+		public EntitySet<TrnVetRecordService> TrnVetRecordServices1
+		{
+			get
+			{
+				return this._TrnVetRecordServices1;
+			}
+			set
+			{
+				this._TrnVetRecordServices1.Assign(value);
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -11506,30 +11005,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_MstAccounts1(MstAccount entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUser1 = null;
-		}
-		
-		private void attach_TrnVetRecordServices(TrnVetRecordService entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUser = this;
-		}
-		
-		private void detach_TrnVetRecordServices(TrnVetRecordService entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUser = null;
-		}
-		
-		private void attach_TrnVetRecordServices1(TrnVetRecordService entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUser1 = this;
-		}
-		
-		private void detach_TrnVetRecordServices1(TrnVetRecordService entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstUser1 = null;
@@ -11986,6 +11461,30 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnVetRecordPrescriptions1(TrnVetRecordPrescription entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser1 = null;
+		}
+		
+		private void attach_TrnVetRecordServices(TrnVetRecordService entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser = this;
+		}
+		
+		private void detach_TrnVetRecordServices(TrnVetRecordService entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser = null;
+		}
+		
+		private void attach_TrnVetRecordServices1(TrnVetRecordService entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUser1 = this;
+		}
+		
+		private void detach_TrnVetRecordServices1(TrnVetRecordService entity)
 		{
 			this.SendPropertyChanging();
 			entity.MstUser1 = null;
@@ -14844,11 +14343,7 @@ namespace WPF.VetApp.Data
 		
 		private System.DateTime _InventoryDate;
 		
-		private int _ArticleId;
-		
-		private int _ArticleInventoryId;
-		
-		private System.Nullable<int> _RRId;
+		private int _ItemId;
 		
 		private System.Nullable<int> _SIId;
 		
@@ -14856,7 +14351,7 @@ namespace WPF.VetApp.Data
 		
 		private System.Nullable<int> _OTId;
 		
-		private System.Nullable<int> _STId;
+		private System.Nullable<int> _ReturnId;
 		
 		private decimal _QuantityIn;
 		
@@ -14870,9 +14365,9 @@ namespace WPF.VetApp.Data
 		
 		private EntityRef<MstArticle> _MstArticle;
 		
-		private EntityRef<MstArticleInventory> _MstArticleInventory;
-		
 		private EntityRef<MstBranch> _MstBranch;
+		
+		private EntityRef<TrnReturn> _TrnReturn;
 		
 		private EntityRef<TrnSalesInvoice> _TrnSalesInvoice;
 		
@@ -14890,20 +14385,16 @@ namespace WPF.VetApp.Data
     partial void OnBranchIdChanged();
     partial void OnInventoryDateChanging(System.DateTime value);
     partial void OnInventoryDateChanged();
-    partial void OnArticleIdChanging(int value);
-    partial void OnArticleIdChanged();
-    partial void OnArticleInventoryIdChanging(int value);
-    partial void OnArticleInventoryIdChanged();
-    partial void OnRRIdChanging(System.Nullable<int> value);
-    partial void OnRRIdChanged();
+    partial void OnItemIdChanging(int value);
+    partial void OnItemIdChanged();
     partial void OnSIIdChanging(System.Nullable<int> value);
     partial void OnSIIdChanged();
     partial void OnINIdChanging(System.Nullable<int> value);
     partial void OnINIdChanged();
     partial void OnOTIdChanging(System.Nullable<int> value);
     partial void OnOTIdChanged();
-    partial void OnSTIdChanging(System.Nullable<int> value);
-    partial void OnSTIdChanged();
+    partial void OnReturnIdChanging(System.Nullable<int> value);
+    partial void OnReturnIdChanged();
     partial void OnQuantityInChanging(decimal value);
     partial void OnQuantityInChanged();
     partial void OnQuantityOutChanging(decimal value);
@@ -14919,8 +14410,8 @@ namespace WPF.VetApp.Data
 		public TrnInventory()
 		{
 			this._MstArticle = default(EntityRef<MstArticle>);
-			this._MstArticleInventory = default(EntityRef<MstArticleInventory>);
 			this._MstBranch = default(EntityRef<MstBranch>);
+			this._TrnReturn = default(EntityRef<TrnReturn>);
 			this._TrnSalesInvoice = default(EntityRef<TrnSalesInvoice>);
 			this._TrnStockIn = default(EntityRef<TrnStockIn>);
 			this._TrnStockOut = default(EntityRef<TrnStockOut>);
@@ -14991,70 +14482,26 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArticleId", DbType="Int NOT NULL")]
-		public int ArticleId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ItemId", DbType="Int NOT NULL")]
+		public int ItemId
 		{
 			get
 			{
-				return this._ArticleId;
+				return this._ItemId;
 			}
 			set
 			{
-				if ((this._ArticleId != value))
+				if ((this._ItemId != value))
 				{
 					if (this._MstArticle.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
-					this.OnArticleIdChanging(value);
+					this.OnItemIdChanging(value);
 					this.SendPropertyChanging();
-					this._ArticleId = value;
-					this.SendPropertyChanged("ArticleId");
-					this.OnArticleIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArticleInventoryId", DbType="Int NOT NULL")]
-		public int ArticleInventoryId
-		{
-			get
-			{
-				return this._ArticleInventoryId;
-			}
-			set
-			{
-				if ((this._ArticleInventoryId != value))
-				{
-					if (this._MstArticleInventory.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnArticleInventoryIdChanging(value);
-					this.SendPropertyChanging();
-					this._ArticleInventoryId = value;
-					this.SendPropertyChanged("ArticleInventoryId");
-					this.OnArticleInventoryIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RRId", DbType="Int")]
-		public System.Nullable<int> RRId
-		{
-			get
-			{
-				return this._RRId;
-			}
-			set
-			{
-				if ((this._RRId != value))
-				{
-					this.OnRRIdChanging(value);
-					this.SendPropertyChanging();
-					this._RRId = value;
-					this.SendPropertyChanged("RRId");
-					this.OnRRIdChanged();
+					this._ItemId = value;
+					this.SendPropertyChanged("ItemId");
+					this.OnItemIdChanged();
 				}
 			}
 		}
@@ -15131,22 +14578,26 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_STId", DbType="Int")]
-		public System.Nullable<int> STId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReturnId", DbType="Int")]
+		public System.Nullable<int> ReturnId
 		{
 			get
 			{
-				return this._STId;
+				return this._ReturnId;
 			}
 			set
 			{
-				if ((this._STId != value))
+				if ((this._ReturnId != value))
 				{
-					this.OnSTIdChanging(value);
+					if (this._TrnReturn.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnReturnIdChanging(value);
 					this.SendPropertyChanging();
-					this._STId = value;
-					this.SendPropertyChanged("STId");
-					this.OnSTIdChanged();
+					this._ReturnId = value;
+					this.SendPropertyChanged("ReturnId");
+					this.OnReturnIdChanged();
 				}
 			}
 		}
@@ -15251,7 +14702,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnInventory", Storage="_MstArticle", ThisKey="ArticleId", OtherKey="Id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticle_TrnInventory", Storage="_MstArticle", ThisKey="ItemId", OtherKey="Id", IsForeignKey=true)]
 		public MstArticle MstArticle
 		{
 			get
@@ -15274,47 +14725,13 @@ namespace WPF.VetApp.Data
 					if ((value != null))
 					{
 						value.TrnInventories.Add(this);
-						this._ArticleId = value.Id;
+						this._ItemId = value.Id;
 					}
 					else
 					{
-						this._ArticleId = default(int);
+						this._ItemId = default(int);
 					}
 					this.SendPropertyChanged("MstArticle");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstArticleInventory_TrnInventory", Storage="_MstArticleInventory", ThisKey="ArticleInventoryId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public MstArticleInventory MstArticleInventory
-		{
-			get
-			{
-				return this._MstArticleInventory.Entity;
-			}
-			set
-			{
-				MstArticleInventory previousValue = this._MstArticleInventory.Entity;
-				if (((previousValue != value) 
-							|| (this._MstArticleInventory.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._MstArticleInventory.Entity = null;
-						previousValue.TrnInventories.Remove(this);
-					}
-					this._MstArticleInventory.Entity = value;
-					if ((value != null))
-					{
-						value.TrnInventories.Add(this);
-						this._ArticleInventoryId = value.Id;
-					}
-					else
-					{
-						this._ArticleInventoryId = default(int);
-					}
-					this.SendPropertyChanged("MstArticleInventory");
 				}
 			}
 		}
@@ -15349,6 +14766,40 @@ namespace WPF.VetApp.Data
 						this._BranchId = default(int);
 					}
 					this.SendPropertyChanged("MstBranch");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnInventory", Storage="_TrnReturn", ThisKey="ReturnId", OtherKey="Id", IsForeignKey=true, DeleteRule="CASCADE")]
+		public TrnReturn TrnReturn
+		{
+			get
+			{
+				return this._TrnReturn.Entity;
+			}
+			set
+			{
+				TrnReturn previousValue = this._TrnReturn.Entity;
+				if (((previousValue != value) 
+							|| (this._TrnReturn.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._TrnReturn.Entity = null;
+						previousValue.TrnInventories.Remove(this);
+					}
+					this._TrnReturn.Entity = value;
+					if ((value != null))
+					{
+						value.TrnInventories.Add(this);
+						this._ReturnId = value.Id;
+					}
+					else
+					{
+						this._ReturnId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("TrnReturn");
 				}
 			}
 		}
@@ -15508,6 +14959,8 @@ namespace WPF.VetApp.Data
 		
 		private System.DateTime _UpdatedDateTime;
 		
+		private EntitySet<TrnInventory> _TrnInventories;
+		
 		private EntitySet<TrnReturnItem> _TrnReturnItems;
 		
 		private EntityRef<MstArticle> _MstArticle;
@@ -15554,6 +15007,7 @@ namespace WPF.VetApp.Data
 		
 		public TrnReturn()
 		{
+			this._TrnInventories = new EntitySet<TrnInventory>(new Action<TrnInventory>(this.attach_TrnInventories), new Action<TrnInventory>(this.detach_TrnInventories));
 			this._TrnReturnItems = new EntitySet<TrnReturnItem>(new Action<TrnReturnItem>(this.attach_TrnReturnItems), new Action<TrnReturnItem>(this.detach_TrnReturnItems));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstBranch = default(EntityRef<MstBranch>);
@@ -15843,6 +15297,19 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnInventory", Storage="_TrnInventories", ThisKey="Id", OtherKey="ReturnId")]
+		public EntitySet<TrnInventory> TrnInventories
+		{
+			get
+			{
+				return this._TrnInventories;
+			}
+			set
+			{
+				this._TrnInventories.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnReturnItem", Storage="_TrnReturnItems", ThisKey="Id", OtherKey="ReturnId")]
 		public EntitySet<TrnReturnItem> TrnReturnItems
 		{
@@ -16044,6 +15511,18 @@ namespace WPF.VetApp.Data
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_TrnInventories(TrnInventory entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnReturn = this;
+		}
+		
+		private void detach_TrnInventories(TrnInventory entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnReturn = null;
 		}
 		
 		private void attach_TrnReturnItems(TrnReturnItem entity)
@@ -17154,6 +16633,8 @@ namespace WPF.VetApp.Data
 		
 		private decimal _Quantity;
 		
+		private decimal _Cost;
+		
 		private decimal _Price;
 		
 		private decimal _Amount;
@@ -17180,6 +16661,8 @@ namespace WPF.VetApp.Data
     partial void OnUnitIdChanged();
     partial void OnQuantityChanging(decimal value);
     partial void OnQuantityChanged();
+    partial void OnCostChanging(decimal value);
+    partial void OnCostChanged();
     partial void OnPriceChanging(decimal value);
     partial void OnPriceChanged();
     partial void OnAmountChanging(decimal value);
@@ -17306,7 +16789,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Quantity", DbType="Decimal(18,5) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Quantity", DbType="Decimal(18,2) NOT NULL")]
 		public decimal Quantity
 		{
 			get
@@ -17326,7 +16809,27 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Decimal(18,5) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Cost", DbType="Decimal(18,2) NOT NULL")]
+		public decimal Cost
+		{
+			get
+			{
+				return this._Cost;
+			}
+			set
+			{
+				if ((this._Cost != value))
+				{
+					this.OnCostChanging(value);
+					this.SendPropertyChanging();
+					this._Cost = value;
+					this.SendPropertyChanged("Cost");
+					this.OnCostChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Decimal(18,2) NOT NULL")]
 		public decimal Price
 		{
 			get
@@ -17346,7 +16849,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,2) NOT NULL")]
 		public decimal Amount
 		{
 			get
@@ -19818,8 +19321,6 @@ namespace WPF.VetApp.Data
 		
 		private decimal _BalanceAmount;
 		
-		private EntitySet<TrnVetRecordService> _TrnVetRecordServices;
-		
 		private EntitySet<TrnCollection> _TrnCollections;
 		
 		private EntitySet<TrnReturn> _TrnReturns;
@@ -19827,6 +19328,8 @@ namespace WPF.VetApp.Data
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
 		private EntitySet<TrnVetRecordPrescription> _TrnVetRecordPrescriptions;
+		
+		private EntitySet<TrnVetRecordService> _TrnVetRecordServices;
 		
 		private EntityRef<MstArticle> _MstArticle;
 		
@@ -19892,11 +19395,11 @@ namespace WPF.VetApp.Data
 		
 		public TrnVetRecord()
 		{
-			this._TrnVetRecordServices = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices));
 			this._TrnCollections = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections), new Action<TrnCollection>(this.detach_TrnCollections));
 			this._TrnReturns = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns), new Action<TrnReturn>(this.detach_TrnReturns));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
 			this._TrnVetRecordPrescriptions = new EntitySet<TrnVetRecordPrescription>(new Action<TrnVetRecordPrescription>(this.attach_TrnVetRecordPrescriptions), new Action<TrnVetRecordPrescription>(this.detach_TrnVetRecordPrescriptions));
+			this._TrnVetRecordServices = new EntitySet<TrnVetRecordService>(new Action<TrnVetRecordService>(this.attach_TrnVetRecordServices), new Action<TrnVetRecordService>(this.detach_TrnVetRecordServices));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstArticlePet = default(EntityRef<MstArticlePet>);
 			this._MstBranch = default(EntityRef<MstBranch>);
@@ -20370,19 +19873,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordService", Storage="_TrnVetRecordServices", ThisKey="Id", OtherKey="VRId")]
-		public EntitySet<TrnVetRecordService> TrnVetRecordServices
-		{
-			get
-			{
-				return this._TrnVetRecordServices;
-			}
-			set
-			{
-				this._TrnVetRecordServices.Assign(value);
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnCollection", Storage="_TrnCollections", ThisKey="Id", OtherKey="VRId")]
 		public EntitySet<TrnCollection> TrnCollections
 		{
@@ -20432,6 +19922,19 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._TrnVetRecordPrescriptions.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordService", Storage="_TrnVetRecordServices", ThisKey="Id", OtherKey="VRId")]
+		public EntitySet<TrnVetRecordService> TrnVetRecordServices
+		{
+			get
+			{
+				return this._TrnVetRecordServices;
+			}
+			set
+			{
+				this._TrnVetRecordServices.Assign(value);
 			}
 		}
 		
@@ -20659,18 +20162,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		private void attach_TrnVetRecordServices(TrnVetRecordService entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnVetRecord = this;
-		}
-		
-		private void detach_TrnVetRecordServices(TrnVetRecordService entity)
-		{
-			this.SendPropertyChanging();
-			entity.TrnVetRecord = null;
-		}
-		
 		private void attach_TrnCollections(TrnCollection entity)
 		{
 			this.SendPropertyChanging();
@@ -20714,6 +20205,18 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_TrnVetRecordPrescriptions(TrnVetRecordPrescription entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnVetRecord = null;
+		}
+		
+		private void attach_TrnVetRecordServices(TrnVetRecordService entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnVetRecord = this;
+		}
+		
+		private void detach_TrnVetRecordServices(TrnVetRecordService entity)
 		{
 			this.SendPropertyChanging();
 			entity.TrnVetRecord = null;
@@ -21137,6 +20640,383 @@ namespace WPF.VetApp.Data
 						this._ItemId = default(int);
 					}
 					this.SendPropertyChanged("MstArticle");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnVetRecordService")]
+	public partial class TrnVetRecordService : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _Id;
+		
+		private int _VRId;
+		
+		private System.DateTime _ServiceDate;
+		
+		private string _Activity;
+		
+		private System.DateTime _ScheduleDate;
+		
+		private int _CreatedById;
+		
+		private System.DateTime _CreatedDateTime;
+		
+		private int _UpdatedById;
+		
+		private System.DateTime _UpdatedDateTime;
+		
+		private EntityRef<TrnVetRecord> _TrnVetRecord;
+		
+		private EntityRef<MstUser> _MstUser;
+		
+		private EntityRef<MstUser> _MstUser1;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIdChanging(int value);
+    partial void OnIdChanged();
+    partial void OnVRIdChanging(int value);
+    partial void OnVRIdChanged();
+    partial void OnServiceDateChanging(System.DateTime value);
+    partial void OnServiceDateChanged();
+    partial void OnActivityChanging(string value);
+    partial void OnActivityChanged();
+    partial void OnScheduleDateChanging(System.DateTime value);
+    partial void OnScheduleDateChanged();
+    partial void OnCreatedByIdChanging(int value);
+    partial void OnCreatedByIdChanged();
+    partial void OnCreatedDateTimeChanging(System.DateTime value);
+    partial void OnCreatedDateTimeChanged();
+    partial void OnUpdatedByIdChanging(int value);
+    partial void OnUpdatedByIdChanged();
+    partial void OnUpdatedDateTimeChanging(System.DateTime value);
+    partial void OnUpdatedDateTimeChanged();
+    #endregion
+		
+		public TrnVetRecordService()
+		{
+			this._TrnVetRecord = default(EntityRef<TrnVetRecord>);
+			this._MstUser = default(EntityRef<MstUser>);
+			this._MstUser1 = default(EntityRef<MstUser>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int Id
+		{
+			get
+			{
+				return this._Id;
+			}
+			set
+			{
+				if ((this._Id != value))
+				{
+					this.OnIdChanging(value);
+					this.SendPropertyChanging();
+					this._Id = value;
+					this.SendPropertyChanged("Id");
+					this.OnIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VRId", DbType="Int NOT NULL")]
+		public int VRId
+		{
+			get
+			{
+				return this._VRId;
+			}
+			set
+			{
+				if ((this._VRId != value))
+				{
+					if (this._TrnVetRecord.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnVRIdChanging(value);
+					this.SendPropertyChanging();
+					this._VRId = value;
+					this.SendPropertyChanged("VRId");
+					this.OnVRIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ServiceDate", DbType="DateTime NOT NULL")]
+		public System.DateTime ServiceDate
+		{
+			get
+			{
+				return this._ServiceDate;
+			}
+			set
+			{
+				if ((this._ServiceDate != value))
+				{
+					this.OnServiceDateChanging(value);
+					this.SendPropertyChanging();
+					this._ServiceDate = value;
+					this.SendPropertyChanged("ServiceDate");
+					this.OnServiceDateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Activity", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string Activity
+		{
+			get
+			{
+				return this._Activity;
+			}
+			set
+			{
+				if ((this._Activity != value))
+				{
+					this.OnActivityChanging(value);
+					this.SendPropertyChanging();
+					this._Activity = value;
+					this.SendPropertyChanged("Activity");
+					this.OnActivityChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ScheduleDate", DbType="DateTime NOT NULL")]
+		public System.DateTime ScheduleDate
+		{
+			get
+			{
+				return this._ScheduleDate;
+			}
+			set
+			{
+				if ((this._ScheduleDate != value))
+				{
+					this.OnScheduleDateChanging(value);
+					this.SendPropertyChanging();
+					this._ScheduleDate = value;
+					this.SendPropertyChanged("ScheduleDate");
+					this.OnScheduleDateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedById", DbType="Int NOT NULL")]
+		public int CreatedById
+		{
+			get
+			{
+				return this._CreatedById;
+			}
+			set
+			{
+				if ((this._CreatedById != value))
+				{
+					if (this._MstUser.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnCreatedByIdChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedById = value;
+					this.SendPropertyChanged("CreatedById");
+					this.OnCreatedByIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedDateTime", DbType="DateTime NOT NULL")]
+		public System.DateTime CreatedDateTime
+		{
+			get
+			{
+				return this._CreatedDateTime;
+			}
+			set
+			{
+				if ((this._CreatedDateTime != value))
+				{
+					this.OnCreatedDateTimeChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedDateTime = value;
+					this.SendPropertyChanged("CreatedDateTime");
+					this.OnCreatedDateTimeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedById", DbType="Int NOT NULL")]
+		public int UpdatedById
+		{
+			get
+			{
+				return this._UpdatedById;
+			}
+			set
+			{
+				if ((this._UpdatedById != value))
+				{
+					if (this._MstUser1.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnUpdatedByIdChanging(value);
+					this.SendPropertyChanging();
+					this._UpdatedById = value;
+					this.SendPropertyChanged("UpdatedById");
+					this.OnUpdatedByIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedDateTime", DbType="DateTime NOT NULL")]
+		public System.DateTime UpdatedDateTime
+		{
+			get
+			{
+				return this._UpdatedDateTime;
+			}
+			set
+			{
+				if ((this._UpdatedDateTime != value))
+				{
+					this.OnUpdatedDateTimeChanging(value);
+					this.SendPropertyChanging();
+					this._UpdatedDateTime = value;
+					this.SendPropertyChanged("UpdatedDateTime");
+					this.OnUpdatedDateTimeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordService", Storage="_TrnVetRecord", ThisKey="VRId", OtherKey="Id", IsForeignKey=true)]
+		public TrnVetRecord TrnVetRecord
+		{
+			get
+			{
+				return this._TrnVetRecord.Entity;
+			}
+			set
+			{
+				TrnVetRecord previousValue = this._TrnVetRecord.Entity;
+				if (((previousValue != value) 
+							|| (this._TrnVetRecord.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._TrnVetRecord.Entity = null;
+						previousValue.TrnVetRecordServices.Remove(this);
+					}
+					this._TrnVetRecord.Entity = value;
+					if ((value != null))
+					{
+						value.TrnVetRecordServices.Add(this);
+						this._VRId = value.Id;
+					}
+					else
+					{
+						this._VRId = default(int);
+					}
+					this.SendPropertyChanged("TrnVetRecord");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService", Storage="_MstUser", ThisKey="CreatedById", OtherKey="Id", IsForeignKey=true)]
+		public MstUser MstUser
+		{
+			get
+			{
+				return this._MstUser.Entity;
+			}
+			set
+			{
+				MstUser previousValue = this._MstUser.Entity;
+				if (((previousValue != value) 
+							|| (this._MstUser.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._MstUser.Entity = null;
+						previousValue.TrnVetRecordServices.Remove(this);
+					}
+					this._MstUser.Entity = value;
+					if ((value != null))
+					{
+						value.TrnVetRecordServices.Add(this);
+						this._CreatedById = value.Id;
+					}
+					else
+					{
+						this._CreatedById = default(int);
+					}
+					this.SendPropertyChanged("MstUser");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_TrnVetRecordService1", Storage="_MstUser1", ThisKey="UpdatedById", OtherKey="Id", IsForeignKey=true)]
+		public MstUser MstUser1
+		{
+			get
+			{
+				return this._MstUser1.Entity;
+			}
+			set
+			{
+				MstUser previousValue = this._MstUser1.Entity;
+				if (((previousValue != value) 
+							|| (this._MstUser1.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._MstUser1.Entity = null;
+						previousValue.TrnVetRecordServices1.Remove(this);
+					}
+					this._MstUser1.Entity = value;
+					if ((value != null))
+					{
+						value.TrnVetRecordServices1.Add(this);
+						this._UpdatedById = value.Id;
+					}
+					else
+					{
+						this._UpdatedById = default(int);
+					}
+					this.SendPropertyChanged("MstUser1");
 				}
 			}
 		}

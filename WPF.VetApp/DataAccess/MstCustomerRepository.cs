@@ -233,7 +233,6 @@ namespace WPF.VetApp.DataAccess
                     CreatedDateTime = DateTime.Now,
                     UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
                     UpdatedDateTime = DateTime.Now,
-					OnhandQty = 0
 				};
                 db.MstArticles.InsertOnSubmit(newRecord);
                 db.SubmitChanges();

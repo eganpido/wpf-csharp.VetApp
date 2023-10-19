@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -289,6 +290,12 @@ namespace WPF.VetApp.ViewModels
             UpdatedBy = SetUpdatedBy();
             returnRepository.UpdateIsLocked(ReturnModel.Id);
             LockControls();
+
+            if (ReturnModel.Id != 0)
+            {
+                Inventory inventory = new Inventory();
+                inventory.DeleteInventoryReturn(ReturnModel.Id);
+            }
         }
         private void Lock()
         {
@@ -308,6 +315,12 @@ namespace WPF.VetApp.ViewModels
                 UpdatedBy = SetUpdatedBy();
                 returnRepository.UpdateRecord(ReturnModel);
                 LockControls();
+
+                if (ReturnModel.Id != 0)
+                {
+                    Inventory inventory = new Inventory();
+                    inventory.InsertInventoryReturn(ReturnModel.Id);
+                }
             }
             else
             {

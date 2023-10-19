@@ -220,7 +220,7 @@
                                                 Cursor="Hand"
                                                 Grid.Column="0"
                                                 Style="{StaticResource ButtonEditDGStyle}"
-                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditInvoiceItemCommand}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditItemCommand}"
                                                 CommandParameter="{Binding Path=Id}"
                                                 Click="btnEditItem_Click"/>
                                         <Button x:Name="btnDelete"
