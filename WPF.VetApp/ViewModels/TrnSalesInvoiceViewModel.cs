@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -19,17 +20,20 @@ namespace WPF.VetApp.ViewModels
 		private int _customerId;
 		private string companyName;
 		private string programVersion;
+		private TrnSalesInvoiceListView trnSalesInvoiceListView;
 		private TrnSalesInvoiceRepository salesInvoiceRepository;
 		private SysCurrentRepository sysCurrentRepository;
 		private ICommand selectionChangedCommand;
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		private ICommand printCommand;
 		public TrnSalesInvoiceModel InvoiceModel { get; set; }
-		public TrnSalesInvoiceViewModel(int vrId, int customerId)
+		public TrnSalesInvoiceViewModel(int vrId, int customerId, TrnSalesInvoiceListView salesInvoiceListView)
 		{
 			_vrId = vrId;
 			_customerId = customerId;
+			trnSalesInvoiceListView = salesInvoiceListView;
 			salesInvoiceRepository = new TrnSalesInvoiceRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			InvoiceModel = new TrnSalesInvoiceModel();
@@ -112,6 +116,16 @@ namespace WPF.VetApp.ViewModels
 					addCommand = new RelayCommand(param => ViewAddInvoice(), null);
 
 				return addCommand;
+			}
+		}
+		public ICommand PrintCommand
+		{
+			get
+			{
+				if (printCommand == null)
+					printCommand = new RelayCommand(param => Print(), null);
+
+				return printCommand;
 			}
 		}
 		public void GetSalesInvoiceList(string filter)
@@ -234,6 +248,12 @@ namespace WPF.VetApp.ViewModels
 		{
 			CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
 			ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
+		}
+		private void Print()
+		{
+			TrnSalesDetailReport trnSalesDetailReport = new TrnSalesDetailReport();
+			trnSalesDetailReport.Owner = trnSalesInvoiceListView;
+			trnSalesDetailReport.ShowDialog();
 		}
 	}
 }

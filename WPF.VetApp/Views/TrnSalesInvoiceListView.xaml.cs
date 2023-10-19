@@ -20,7 +20,7 @@ namespace WPF.VetApp.Views
         public TrnSalesInvoiceListView(int vrId, int customerId)
         {
             InitializeComponent();
-            DataContext = new TrnSalesInvoiceViewModel(vrId, customerId);
+            DataContext = new TrnSalesInvoiceViewModel(vrId, customerId, this);
         }
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
         {
@@ -44,6 +44,11 @@ namespace WPF.VetApp.Views
             dgSalesInvoiceList.SelectedItem = null;
         }
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
+        {
+            dgSalesInvoiceList.SelectedItem = null;
+        }
+
+        private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
             dgSalesInvoiceList.SelectedItem = null;
         }

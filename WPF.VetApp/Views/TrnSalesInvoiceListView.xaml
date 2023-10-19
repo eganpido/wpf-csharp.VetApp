@@ -115,18 +115,27 @@
                                             Binding="{Binding Path=IsLocked}"/>
                             <DataGridTemplateColumn Header=""
                                                 IsReadOnly="True"
-                                                Width="70">
+                                                Width="110">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="30"/>
+                                                <ColumnDefinition Width="30"/>
                                             </Grid.ColumnDefinitions>
-                                            <Button x:Name="btnEdit"
+                                            <Button x:Name="btnPrint"
                                                 Content="Select"
                                                 Cursor="Hand"
                                                 Grid.Column="0"
+                                                Style="{StaticResource ButtonPrintDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.PrintCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnPrint_Click"/>
+                                            <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="1"
                                                 Style="{StaticResource ButtonEditDGStyle}"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
                                                 CommandParameter="{Binding Path=Id}"
@@ -134,7 +143,7 @@
                                             <Button x:Name="btnDelete"
                                                 Cursor="Hand"
                                                 Style="{StaticResource ButtonDeleteDGStyle}"
-                                                Grid.Column="1"
+                                                Grid.Column="2"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
                                                 CommandParameter="{Binding Path=Id}"
                                                 Click="btnDelete_Click"/>
