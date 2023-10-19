@@ -49,7 +49,7 @@ namespace WPF.VetApp.ViewModels
 			sysCurrentRepository = new SysCurrentRepository();
 			VetRecordModel = new TrnVetRecordModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-			startDateFilter = DateTime.Now.ToShortDateString();
+			startDateFilter = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToShortDateString();
 			endDateFilter = DateTime.Now.ToShortDateString();
 			GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
 			SetCurrent();
@@ -340,13 +340,13 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedVetRecord(int id)
 		{
-			TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(id);
-			trnVetRecordDetailView.Closed += (ss, ee) =>
+			MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(id, _customerId, _petId);
+			customerPetVetRecordDetailView.Closed += (ss, ee) =>
 			{
 				GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
 				VetRecordModel.SelectedVetRecord = null;
 			};
-			trnVetRecordDetailView.Show();
+			customerPetVetRecordDetailView.Show();
 		}
 		private void DeleteSelectedVetRecord(int id)
 		{
@@ -366,13 +366,13 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewAddVetRecord()
 		{
-			TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(0);
-			trnVetRecordDetailView.Closed += (ss, ee) =>
+			MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(0, _customerId, _petId);
+			customerPetVetRecordDetailView.Closed += (ss, ee) =>
 			{
 				GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
 				VetRecordModel.SelectedVetRecord = null;
 			};
-			trnVetRecordDetailView.Show();
+			customerPetVetRecordDetailView.Show();
 		}
 		private void ViewPrescriptionList()
 		{

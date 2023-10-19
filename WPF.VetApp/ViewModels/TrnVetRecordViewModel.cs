@@ -37,7 +37,7 @@ namespace WPF.VetApp.ViewModels
 			sysCurrentRepository = new SysCurrentRepository();
 			VetRecordModel = new TrnVetRecordModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-			startDateFilter = DateTime.Now.ToShortDateString();
+			startDateFilter = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToShortDateString();
 			endDateFilter = DateTime.Now.ToShortDateString();
 			GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
 			SetCurrent();

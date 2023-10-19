@@ -131,7 +131,7 @@ namespace WPF.VetApp.DataAccess
 							  ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
 							  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
 						  };
-			return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Customer.ToUpper().Contains(filter.ToUpper()) || d.PetName.ToUpper().Contains(filter.ToUpper())).ToList();
+			return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Note.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
 		public void AddRecord(TrnVetRecordModel record)
 		{

@@ -171,6 +171,7 @@
     <Compile Include="ViewModels\TrnCollectionViewModel.cs" />
     <Compile Include="ViewModels\TrnSalesInvoiceViewModel.cs" />
     <Compile Include="ViewModels\TrnStockOutViewModel.cs" />
+    <Compile Include="ViewModels\MstCustomerPetVetRecordDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
@@ -215,6 +216,9 @@
     </Compile>
     <Compile Include="Views\MstCustomerPetDetailView.xaml.cs">
       <DependentUpon>MstCustomerPetDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstCustomerPetVetRecordDetailView.xaml.cs">
+      <DependentUpon>MstCustomerPetVetRecordDetailView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstCustomerPetVetRecordListView.xaml.cs">
       <DependentUpon>MstCustomerPetVetRecordListView.xaml</DependentUpon>
@@ -378,6 +382,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstCustomerPetDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstCustomerPetVetRecordDetailView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

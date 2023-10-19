@@ -32,7 +32,7 @@ namespace WPF.VetApp.ViewModels
 			sysCurrentRepository = new SysCurrentRepository();
 			StockInModel = new TrnStockInModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-			startDateFilter = DateTime.Now.ToShortDateString();
+			startDateFilter = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToShortDateString();
 			endDateFilter = DateTime.Now.ToShortDateString();
 			GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
 			SetCurrent();
