@@ -15,7 +15,7 @@ namespace WPF.VetApp.DataAccess
 		private vetappdbDataContext db = null;
 		public TrnStockInItemRepository()
 		{
-			db = new vetappdbDataContext();
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
 		public TrnStockInItemModel Get(int id)
 		{

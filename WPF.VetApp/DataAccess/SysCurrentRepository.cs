@@ -15,7 +15,7 @@ namespace WPF.VetApp.DataAccess
         private vetappdbDataContext db = null;
         public SysCurrentRepository()
         {
-            db = new vetappdbDataContext();
+            db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
         }
         public string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), @"Settings/SysCurrent.json");
 

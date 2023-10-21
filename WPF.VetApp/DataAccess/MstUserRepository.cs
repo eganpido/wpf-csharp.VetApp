@@ -13,8 +13,8 @@ namespace WPF.VetApp.DataAccess
         private vetappdbDataContext db = null;
         public MstUserRepository()
         {
-            db = new vetappdbDataContext();
-        }
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
+		}
 		public MstUserModel GetUser(string username, string password)
 		{
 			var user = from d in db.MstUsers

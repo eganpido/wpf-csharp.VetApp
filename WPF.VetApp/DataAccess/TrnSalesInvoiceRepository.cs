@@ -14,7 +14,7 @@ namespace WPF.VetApp.DataAccess
 		private vetappdbDataContext db = null;
 		public TrnSalesInvoiceRepository()
 		{
-			db = new vetappdbDataContext();
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
 		public TrnSalesInvoiceModel Get(int id)
 		{

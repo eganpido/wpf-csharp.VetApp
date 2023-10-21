@@ -13,7 +13,7 @@ namespace WPF.VetApp.DataAccess
 		private vetappdbDataContext db = null;
 		public MstPayTypeRepository()
 		{
-			db = new vetappdbDataContext();
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
 		public MstPayTypeModel Get(int id)
 		{

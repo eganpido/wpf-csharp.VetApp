@@ -13,8 +13,8 @@ namespace WPF.VetApp.DataAccess
         private vetappdbDataContext db = null;
         public MstItemRepository()
         {
-            db = new vetappdbDataContext();
-        }
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
+		}
 		public MstArticleModel Get(int id)
 		{
 			var record = from d in db.MstArticles

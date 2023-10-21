@@ -13,7 +13,7 @@ namespace WPF.VetApp.DataAccess
         private vetappdbDataContext db = null;
         public MstCustomerPetRepository()
         {
-            db = new vetappdbDataContext();
+            db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
         }
         public MstArticlePetModel Get(int id)
         {

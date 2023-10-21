@@ -121,6 +121,7 @@
     <Compile Include="DataAccess\MstUnitRepository.cs" />
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\RepSalesDetailPrintOutRepository.cs" />
+    <Compile Include="DataAccess\SysConnectionStringRepository.cs" />
     <Compile Include="DataAccess\SysCurrentRepository.cs" />
     <Compile Include="DataAccess\TrnCollectionLineRepository.cs" />
     <Compile Include="DataAccess\MstArticleInventoryRepository.cs" />
@@ -163,6 +164,7 @@
     <Compile Include="Models\RepSalesDetailPrintOutCollectionModel.cs" />
     <Compile Include="Models\RepSalesDetailPrintOutReturnModel.cs" />
     <Compile Include="Models\RepSalesDetailPrintOutSalesInvoiceModel.cs" />
+    <Compile Include="Models\SysConnectionStringModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
     <Compile Include="Models\TrnCollectionLineModel.cs" />
     <Compile Include="Models\TrnInventoryModel.cs" />
@@ -577,6 +579,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Settings\SysConnectionString.json" />
     <None Include="Settings\SysCurrent.json" />
   </ItemGroup>
   <ItemGroup>

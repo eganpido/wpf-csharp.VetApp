@@ -13,7 +13,7 @@ namespace WPF.VetApp.DataAccess
 		private vetappdbDataContext db = null;
 		public MstAccountCashFlowRepository()
 		{
-			db = new vetappdbDataContext();
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
 		public MstAccountCashFlowModel Get(int id)
 		{

@@ -1,0 +1,6 @@
+{
+  "DataSource": "localhost",
+  "InitialCatalog": "vetappdb",
+  "UserId": "sa",
+  "Password": "easyfis"
+}

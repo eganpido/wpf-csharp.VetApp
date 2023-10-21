@@ -13,7 +13,7 @@ namespace WPF.VetApp.DataAccess
 		private vetappdbDataContext db = null;
 		public MstAccountCategoryRepository()
 		{
-			db = new vetappdbDataContext();
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
 		public MstAccountCategoryModel Get(int id)
 		{

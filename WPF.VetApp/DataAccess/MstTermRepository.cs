@@ -13,7 +13,7 @@ namespace WPF.VetApp.DataAccess
 		private vetappdbDataContext db = null;
 		public MstTermRepository()
 		{
-			db = new vetappdbDataContext();
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
 		public MstTermModel Get(int id)
 		{

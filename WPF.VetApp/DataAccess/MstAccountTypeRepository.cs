@@ -13,8 +13,8 @@ namespace WPF.VetApp.DataAccess
         private vetappdbDataContext db = null;
         public MstAccountTypeRepository()
         {
-            db = new vetappdbDataContext();
-        }
+			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
+		}
 		public MstAccountTypeModel Get(int id)
 		{
 			var record = from d in db.MstAccountTypes

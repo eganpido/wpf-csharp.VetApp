@@ -13,7 +13,7 @@ namespace WPF.VetApp.DataAccess
         private vetappdbDataContext db = null;
         public RepSalesDetailPrintOutRepository()
         {
-            db = new vetappdbDataContext();
+            db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
         }
         public List<RepSalesDetailPrintOutSalesInvoiceModel> GetAllSalesInvoiceLocked(int vrId)
         {
