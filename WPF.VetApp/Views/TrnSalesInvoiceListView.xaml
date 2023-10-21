@@ -115,7 +115,7 @@
                                             Binding="{Binding Path=IsLocked}"/>
                             <DataGridTemplateColumn Header=""
                                                 IsReadOnly="True"
-                                                Width="110">
+                                                Width="70">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid>
@@ -124,14 +124,6 @@
                                                 <ColumnDefinition Width="30"/>
                                                 <ColumnDefinition Width="30"/>
                                             </Grid.ColumnDefinitions>
-                                            <Button x:Name="btnPrint"
-                                                Content="Select"
-                                                Cursor="Hand"
-                                                Grid.Column="0"
-                                                Style="{StaticResource ButtonPrintDGStyle}"
-                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.PrintCommand}"
-                                                CommandParameter="{Binding Path=Id}"
-                                                Click="btnPrint_Click"/>
                                             <Button x:Name="btnEdit"
                                                 Content="Select"
                                                 Cursor="Hand"

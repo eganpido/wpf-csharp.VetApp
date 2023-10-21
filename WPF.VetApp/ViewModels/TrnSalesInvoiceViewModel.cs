@@ -27,7 +27,6 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
-		private ICommand printCommand;
 		public TrnSalesInvoiceModel InvoiceModel { get; set; }
 		public TrnSalesInvoiceViewModel(int vrId, int customerId, TrnSalesInvoiceListView salesInvoiceListView)
 		{
@@ -116,16 +115,6 @@ namespace WPF.VetApp.ViewModels
 					addCommand = new RelayCommand(param => ViewAddInvoice(), null);
 
 				return addCommand;
-			}
-		}
-		public ICommand PrintCommand
-		{
-			get
-			{
-				if (printCommand == null)
-					printCommand = new RelayCommand(param => Print(), null);
-
-				return printCommand;
 			}
 		}
 		public void GetSalesInvoiceList(string filter)
@@ -248,12 +237,6 @@ namespace WPF.VetApp.ViewModels
 		{
 			CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
 			ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
-		}
-		private void Print()
-		{
-			TrnSalesDetailReport trnSalesDetailReport = new TrnSalesDetailReport();
-			trnSalesDetailReport.Owner = trnSalesInvoiceListView;
-			trnSalesDetailReport.ShowDialog();
 		}
 	}
 }

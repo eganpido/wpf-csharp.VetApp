@@ -28,6 +28,8 @@ namespace WPF.VetApp.DataAccess
 							 VetRecordDate = d.VetRecordDate.ToShortDateString(),
 							 CustomerId = d.CustomerId,
 							 Customer = d.MstArticle.Article,
+							 Address = d.MstArticle.Address,
+							 ContactNumber = d.MstArticle.ContactNumber,
 							 PetId = d.PetId,
 							 PetName = d.MstArticlePet.PetName,
 							 Weight = string.Format("{0:#,0.00}", d.Weight),
