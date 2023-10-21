@@ -160,6 +160,8 @@
     <Compile Include="Models\MstTermModel.cs" />
     <Compile Include="Models\MstUnitModel.cs" />
     <Compile Include="Models\MstUserModel.cs" />
+    <Compile Include="Models\RepSalesDetailPrintOutCollectionModel.cs" />
+    <Compile Include="Models\RepSalesDetailPrintOutReturnModel.cs" />
     <Compile Include="Models\RepSalesDetailPrintOutSalesInvoiceModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
     <Compile Include="Models\TrnCollectionLineModel.cs" />
