@@ -114,6 +114,7 @@
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
     <Compile Include="DataAccess\MstCustomerRepository.cs" />
     <Compile Include="DataAccess\MstDoctorRepository.cs" />
+    <Compile Include="DataAccess\MstOtherArticleRepository.cs" />
     <Compile Include="DataAccess\MstItemRepository.cs" />
     <Compile Include="DataAccess\MstPayTypeRepository.cs" />
     <Compile Include="DataAccess\MstTaxTypeRepository.cs" />
@@ -127,6 +128,7 @@
     <Compile Include="DataAccess\MstArticleInventoryRepository.cs" />
     <Compile Include="DataAccess\TrnReturnItemRepository.cs" />
     <Compile Include="DataAccess\TrnInventoryRepository.cs" />
+    <Compile Include="DataAccess\TrnDisbursementRepository.cs" />
     <Compile Include="DataAccess\TrnStockOutItemRepository.cs" />
     <Compile Include="DataAccess\TrnStockInItemRepository.cs" />
     <Compile Include="DataAccess\TrnSalesInvoiceItemRepository.cs" />
@@ -155,6 +157,7 @@
     <Compile Include="Models\MstArticlePetModel.cs" />
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstDoctorModel.cs" />
+    <Compile Include="Models\MstDisbursementTypeModel.cs" />
     <Compile Include="Models\MstGenderModel.cs" />
     <Compile Include="Models\MstPayTypeModel.cs" />
     <Compile Include="Models\MstTaxTypeModel.cs" />
@@ -167,6 +170,7 @@
     <Compile Include="Models\SysConnectionStringModel.cs" />
     <Compile Include="Models\SysCurrentModel.cs" />
     <Compile Include="Models\TrnCollectionLineModel.cs" />
+    <Compile Include="Models\TrnDisbursementModel.cs" />
     <Compile Include="Models\TrnInventoryModel.cs" />
     <Compile Include="Models\TrnReturnItemModel.cs" />
     <Compile Include="Models\TrnStockOutItemModel.cs" />
@@ -204,9 +208,11 @@
     <Compile Include="ViewModels\SysMenuViewModel.cs" />
     <Compile Include="ViewModels\SysSystemTablesViewModel.cs" />
     <Compile Include="ViewModels\TrnCollectionDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnDisbursementDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnReturnViewModel.cs" />
     <Compile Include="ViewModels\TrnReturnDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnReturnItemDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnDisbursementViewModel.cs" />
     <Compile Include="ViewModels\TrnStockOutItemDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnStockOutDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnStockInItemDetailViewModel.cs" />
@@ -296,6 +302,12 @@
     </Compile>
     <Compile Include="Views\TrnCollectionListView.xaml.cs">
       <DependentUpon>TrnCollectionListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnDisbursementDetailView.xaml.cs">
+      <DependentUpon>TrnDisbursementDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnDisbursementListView.xaml.cs">
+      <DependentUpon>TrnDisbursementListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\TrnReturnDetailView.xaml.cs">
       <DependentUpon>TrnReturnDetailView.xaml</DependentUpon>
@@ -468,6 +480,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\TrnCollectionListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnDisbursementDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnDisbursementListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -669,7 +689,9 @@
   <ItemGroup>
     <Resource Include="Images\CADImage.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Images\CashInOutSubMenu.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

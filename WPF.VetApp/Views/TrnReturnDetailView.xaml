@@ -94,13 +94,13 @@
                             Grid.ColumnSpan="2">
                     <TextBlock Text="Particualrs"
                                    FontFamily="Segoe UI"/>
-                    <TextBox x:Name="txtParticularss"
+                    <TextBox x:Name="txtParticulars"
                             Style="{StaticResource TextboxMultilineDefaultStyle}"
                             Width="420"
                             Height="90"
                             Text="{Binding Path=ReturnModel.Particulars, Mode=TwoWay}"
                             IsEnabled="{Binding Path=EnableInputs}"
-                            GotFocus="txtParticularss_GotFocus"/>
+                            GotFocus="txtParticulars_GotFocus"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                             Margin="10 10 10 10"

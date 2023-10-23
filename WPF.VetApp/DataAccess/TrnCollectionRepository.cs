@@ -199,7 +199,9 @@ namespace WPF.VetApp.DataAccess
 		public string CollectionNumber()
 		{
 			String code = "0000000001";
-			var lastCode = from d in db.TrnCollections.OrderByDescending(d => d.Id) select d;
+			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
+			int currentBranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+			var lastCode = from d in db.TrnCollections.OrderByDescending(d => d.Id) where d.BranchId == currentBranchId select d;
 			if (lastCode.Any())
 			{
 				Int32 newCode = Convert.ToInt32(lastCode.FirstOrDefault().ORNumber) + 1;

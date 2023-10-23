@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand viewBillingCommand;
 		private ICommand viewPaymentCommand;
 		private ICommand viewReturnCommand;
+		private ICommand printCommand;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public MstCustomerPetVetRecordViewModel(int customerId, int petId)
 		{
@@ -203,6 +205,16 @@ namespace WPF.VetApp.ViewModels
 					addCommand = new RelayCommand(param => ViewAddVetRecord(), null);
 
 				return addCommand;
+			}
+		}
+		public ICommand PrintCommand
+		{
+			get
+			{
+				if (printCommand == null)
+					printCommand = new RelayCommand(param => Print(), null);
+
+				return printCommand;
 			}
 		}
 		public ICommand ViewPrescriptionCommand
@@ -425,6 +437,10 @@ namespace WPF.VetApp.ViewModels
 				};
 				trnReturnListView.Show();
 			}
+		}
+		private void Print()
+		{
+			new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
 		}
 	}
 }

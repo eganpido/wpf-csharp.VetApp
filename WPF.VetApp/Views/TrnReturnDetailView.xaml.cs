@@ -42,11 +42,6 @@ namespace WPF.VetApp.Views
             Close();
         }
 
-        private void txtParticularss_GotFocus(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
             dgReturnItemList.SelectedItem = null;
@@ -70,6 +65,11 @@ namespace WPF.VetApp.Views
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             dgReturnItemList.SelectedItem = null;
+        }
+
+        private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

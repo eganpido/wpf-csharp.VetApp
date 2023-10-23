@@ -171,7 +171,9 @@ namespace WPF.VetApp.DataAccess
 		public string StockInNumber()
 		{
 			String code = "0000000001";
-			var lastCode = from d in db.TrnStockIns.OrderByDescending(d => d.Id) select d;
+			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
+			int currentBranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+			var lastCode = from d in db.TrnStockIns.OrderByDescending(d => d.Id) where d.BranchId == currentBranchId select d;
 			if (lastCode.Any())
 			{
 				Int32 newCode = Convert.ToInt32(lastCode.FirstOrDefault().INNumber) + 1;

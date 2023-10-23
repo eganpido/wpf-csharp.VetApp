@@ -134,6 +134,17 @@
                         </MenuItem>
                         <!--#endregion-->
 
+                        <!--#region Cash - In / Out Sub Menu Button-->
+                        <MenuItem Header="Cash - In / Out"
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemCashInOut"
+                                  Click="menuItemCashInOut_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/CashInOutSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+
                         <!--#region Stock In Sub Menu Button-->
                         <MenuItem Header="Stock - In"
                                   Template="{StaticResource Item_Template}"
@@ -268,6 +279,7 @@
             <local:MstItemListView x:Name="itemView"/>
             <local:SysSystemTablesView x:Name="systemTablesView"/>
             <local:TrnVetRecordListView x:Name="vetRecordView"/>
+            <local:TrnDisbursementListView x:Name="disbursementView"/>
             <local:TrnStockInListView x:Name="stockInView"/>
             <local:TrnStockOutListView x:Name="stockOutView"/>
         </Grid>

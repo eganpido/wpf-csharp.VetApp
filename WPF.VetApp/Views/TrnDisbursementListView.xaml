@@ -1,0 +1,379 @@
+﻿<UserControl x:Class="WPF.VetApp.Views.TrnDisbursementListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:local="clr-namespace:WPF.VetApp.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1200">
+    <Border Background="WhiteSmoke">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="750"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--#region  Title-->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Cash - In / Out List"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region Date Filters-->
+            <StackPanel Orientation="Vertical"
+                                Margin="10 50 10 10">
+                <TextBlock Text="Start Date"
+                                   FontFamily="Segoe UI"/>
+                <Border CornerRadius="5"
+                        BorderBrush="#36454F"
+                        BorderThickness="1"
+                        Background="Transparent"
+                        Width="130"
+                        Height="35"
+                        HorizontalAlignment="Left"
+                        Margin="0 5 0 0">
+                    <DatePicker x:Name="txtStartDate"
+                                Style="{StaticResource DatePickerStyle}"
+                                SelectedDate="{Binding StartDateFilter, UpdateSourceTrigger=PropertyChanged}"
+                                GotFocus="txtStartDate_GotFocus"/>
+                </Border>
+            </StackPanel>
+            <StackPanel Orientation="Vertical"
+                                Margin="145 50 10 10">
+                <TextBlock Text="End Date"
+                                   FontFamily="Segoe UI"/>
+                <Border CornerRadius="5"
+                        BorderBrush="#36454F"
+                        BorderThickness="1"
+                        Background="Transparent"
+                        Width="130"
+                        Height="35"
+                        HorizontalAlignment="Left"
+                        Margin="0 5 0 0">
+                    <DatePicker x:Name="txtEndDate"
+                                Style="{StaticResource DatePickerStyle}"
+                                SelectedDate="{Binding EndDateFilter, UpdateSourceTrigger=PropertyChanged}"
+                                GotFocus="txtEndDate_GotFocus"/>
+                </Border>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region  Search Bar-->
+            <StackPanel Grid.Column="0">
+                <TextBox x:Name="txtSearch"
+                         Style="{StaticResource SearchBarStyle}"
+                         Margin="5 70 5 0"
+                         Height="35"
+                         Width="465"
+                         HorizontalAlignment="Right"
+                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                         GotFocus="txtSearch_GotFocus"/>
+            </StackPanel>
+            <StackPanel Grid.Column="0">
+                <Image Style="{StaticResource IconSearchStyle}"
+                       Margin="285 75 5 5"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region Datagrid Cash-In/Out List-->
+            <Grid x:Name="dgDisbursementListContainer" Grid.Column="0">
+                <DataGrid Style="{StaticResource DatagridStyle}"
+                          Margin="5,110,5,64.6" x:Name="dgDisbursementList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding DisbursementModel.Disbursements}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Binding="{Binding Path=Id}"
+                                            Visibility="Hidden"/>
+                        <DataGridTextColumn Header="Remittance No."
+                                            IsReadOnly="True"
+                                            Width="120"
+                                            Binding="{Binding Path=DisbursementNumber}"/>
+                        <DataGridTextColumn Header="Date"
+                                            IsReadOnly="True"
+                                            Width="120"
+                                            Binding="{Binding Path=DisbursementDate}"/>
+                        <DataGridTextColumn Header="Article"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=Article}"/>
+                        <DataGridTextColumn Header="Amount"
+                                            IsReadOnly="True"
+                                            Width="110"
+                                            Binding="{Binding Path=Amount}"/>
+                        <DataGridCheckBoxColumn Header="Saved"
+                                            IsReadOnly="True"
+                                            Width="50"
+                                            Binding="{Binding Path=IsLocked}"/>
+                        <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="110">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition Width="30"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="btnPrint"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonPrintDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.PrintCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnPrint_Click"/>
+                                        <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="1"
+                                                Style="{StaticResource ButtonEditDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnEdit_Click"/>
+                                        <Button x:Name="btnDelete"
+                                                Cursor="Hand"
+                                                Style="{StaticResource ButtonDeleteDGStyle}"
+                                                Grid.Column="2"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click= "btnDelete_Click"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </DataGrid>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Add Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Add Remittance"
+                            Width="170"
+                            Height="40"
+                            Margin="0 0 0 15"
+                            x:Name="btnAdd"
+                            Command="{Binding AddCommand}"
+                            Click="btnAdd_Click"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region Disbursement Details-->
+            <Grid Grid.Column="1" Margin ="10 60 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="60"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!--#region Labels-->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0"
+                                   Text="Remiitance No. : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="Remittance Date : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="Article : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="Pay Type : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="Remittance Type : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="Particulars : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Top"
+                                   Grid.RowSpan="2"/>
+                        <TextBlock Grid.Row="7"
+                                   Text="Amount : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Top"
+                                   Grid.RowSpan="2"/>
+                        <TextBlock Grid.Row="8"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="9"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="10"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="11"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <!--#endregion-->
+
+                    <!--#region  Data-->
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock  Grid.Row="0"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.DisbursementNumber, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtDisbursementNumber"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="1"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.DisbursementDate, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtDisbursementDate"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="2"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.Article, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtArticle"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="3"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.PayType, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtPayType"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="4"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.DisbursementType, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtDisbursementType"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="5"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.Remarks, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtParticulars"
+                                    VerticalAlignment="Center"
+                                    Height="60"
+                                    Grid.RowSpan="2"/>
+                        <TextBlock  Grid.Row="7"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.Amount, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtAmount"
+                                    VerticalAlignment="Center"
+                                    Height="60"
+                                    Grid.RowSpan="2"/>
+                        <TextBlock  Grid.Row="8"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.CreatedByUsername, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtCreatedBy"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="9"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.CreatedDateTime, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtCreatedDateTime"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="10"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.UpdatedByUsername, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtUpdatedBy"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="11"
+                                    Text="{Binding Path=StockOutModel.SelectedDisbursement.UpdatedDateTime, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtUpdatedDateTime"
+                                    VerticalAlignment="Center"/>
+                    </Grid>
+                    <!--#endregion-->
+                </Grid>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region  Current User and Branch-->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Top">
+                <Image Source="/Images/CurrentUser.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentUser}"
+                           x:Name="txtCurrentUser"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                            Margin="5 10 10 10"/>
+                <Image Source="/Images/CurrentBranch.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentBranch}"
+                           x:Name="txtCurrentBranch"
+                           FontWeight="DemiBold"
+                           Padding="10 10 15 10"
+                           Margin="5 10 10 10"/>
+            </StackPanel>
+            <!--#endregion-->
+
+        </Grid>
+    </Border>
+</UserControl>

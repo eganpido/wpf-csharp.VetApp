@@ -33,6 +33,7 @@ namespace WPF.VetApp.Views
             vetRecordView.Visibility = Visibility.Collapsed;
             stockInView.Visibility = Visibility.Collapsed;
             stockOutView.Visibility = Visibility.Collapsed;
+            disbursementView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -84,6 +85,11 @@ namespace WPF.VetApp.Views
         private void menuItemCompany_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void menuItemCashInOut_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(disbursementView);
         }
     }
 }
