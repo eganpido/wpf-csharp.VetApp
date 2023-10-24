@@ -111,6 +111,7 @@
     <Compile Include="DataAccess\MstAccountRepository.cs" />
     <Compile Include="DataAccess\MstAccountTypeRepository.cs" />
     <Compile Include="DataAccess\MstArticleGroupRepository.cs" />
+    <Compile Include="DataAccess\MstBranchRepository.cs" />
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
     <Compile Include="DataAccess\MstCustomerRepository.cs" />
     <Compile Include="DataAccess\MstDoctorRepository.cs" />
@@ -119,6 +120,7 @@
     <Compile Include="DataAccess\MstPayTypeRepository.cs" />
     <Compile Include="DataAccess\MstTaxTypeRepository.cs" />
     <Compile Include="DataAccess\MstTermRepository.cs" />
+    <Compile Include="DataAccess\MstCompanyRepository.cs" />
     <Compile Include="DataAccess\MstUnitRepository.cs" />
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\RepSalesDetailPrintOutRepository.cs" />
@@ -155,6 +157,7 @@
     <Compile Include="Models\MstArticleInventoryModel.cs" />
     <Compile Include="Models\MstArticleModel.cs" />
     <Compile Include="Models\MstArticlePetModel.cs" />
+    <Compile Include="Models\MstCompanyModel.cs" />
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstDoctorModel.cs" />
     <Compile Include="Models\MstDisbursementTypeModel.cs" />
@@ -198,8 +201,11 @@
     <Compile Include="ViewModels\MstAccountTypeDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountTypeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountViewModel.cs" />
+    <Compile Include="ViewModels\MstBranchDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstCompanyDetailViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerDetailViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerPetDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstCompanyViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerViewModel.cs" />
     <Compile Include="ViewModels\MstItemDetailViewModel.cs" />
     <Compile Include="ViewModels\MstItemViewModel.cs" />
@@ -259,6 +265,15 @@
     </Compile>
     <Compile Include="Views\MstAccountTypeListView.xaml.cs">
       <DependentUpon>MstAccountTypeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstBranchDetailView.xaml.cs">
+      <DependentUpon>MstBranchDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstCompanyDetailView.xaml.cs">
+      <DependentUpon>MstCompanyDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstCompanyListView.xaml.cs">
+      <DependentUpon>MstCompanyListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstCustomerDetailView.xaml.cs">
       <DependentUpon>MstCustomerDetailView.xaml</DependentUpon>
@@ -428,6 +443,18 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstAccountTypeListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstBranchDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstCompanyDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstCompanyListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

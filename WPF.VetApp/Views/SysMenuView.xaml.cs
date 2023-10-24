@@ -34,6 +34,7 @@ namespace WPF.VetApp.Views
             stockInView.Visibility = Visibility.Collapsed;
             stockOutView.Visibility = Visibility.Collapsed;
             disbursementView.Visibility = Visibility.Collapsed;
+            companyView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -84,7 +85,7 @@ namespace WPF.VetApp.Views
 
         private void menuItemCompany_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(companyView);
         }
 
         private void menuItemCashInOut_Click(object sender, RoutedEventArgs e)

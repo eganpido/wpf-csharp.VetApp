@@ -284,6 +284,8 @@
       <Association Name="MstBranch_TrnStockOut" Member="TrnStockOuts" ThisKey="Id" OtherKey="BranchId" Type="TrnStockOut" />
       <Association Name="MstBranch_TrnVetRecord" Member="TrnVetRecords" ThisKey="Id" OtherKey="BranchId" Type="TrnVetRecord" />
       <Association Name="MstCompany_MstBranch" Member="MstCompany" ThisKey="CompanyId" OtherKey="Id" Type="MstCompany" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="MstUser_MstBranch" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+      <Association Name="MstUser_MstBranch1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.MstCompany" Member="MstCompanies">
@@ -299,6 +301,8 @@
       <Column Name="UpdatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Association Name="MstCompany_MstBranch" Member="MstBranches" ThisKey="Id" OtherKey="CompanyId" Type="MstBranch" />
+      <Association Name="MstUser_MstCompany" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+      <Association Name="MstUser_MstCompany1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.MstDiscount" Member="MstDiscounts">
@@ -431,6 +435,10 @@
       <Association Name="MstUser_MstArticleGroup1" Member="MstArticleGroups1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticleGroup" />
       <Association Name="MstUser_MstArticlePet" Member="MstArticlePets" ThisKey="Id" OtherKey="CreatedById" Type="MstArticlePet" />
       <Association Name="MstUser_MstArticlePet1" Member="MstArticlePets1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticlePet" />
+      <Association Name="MstUser_MstBranch" Member="MstBranches" ThisKey="Id" OtherKey="CreatedById" Type="MstBranch" />
+      <Association Name="MstUser_MstBranch1" Member="MstBranches1" ThisKey="Id" OtherKey="UpdatedById" Type="MstBranch" />
+      <Association Name="MstUser_MstCompany" Member="MstCompanies" ThisKey="Id" OtherKey="CreatedById" Type="MstCompany" />
+      <Association Name="MstUser_MstCompany1" Member="MstCompanies1" ThisKey="Id" OtherKey="UpdatedById" Type="MstCompany" />
       <Association Name="MstUser_MstDoctor" Member="MstDoctors" ThisKey="Id" OtherKey="CreatedById" Type="MstDoctor" />
       <Association Name="MstUser_MstDoctor1" Member="MstDoctors1" ThisKey="Id" OtherKey="UpdatedById" Type="MstDoctor" />
       <Association Name="MstUser_MstPayType" Member="MstPayTypes" ThisKey="Id" OtherKey="CreatedById" Type="MstPayType" />

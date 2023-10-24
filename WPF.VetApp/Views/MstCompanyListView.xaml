@@ -1,0 +1,401 @@
+﻿<UserControl x:Class="WPF.VetApp.Views.MstCompanyListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WPF.VetApp.Views"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Name="companyListView">
+    <Border Background="WhiteSmoke">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="600"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!--#region Title-->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Company List"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region  Search Bar-->
+            <StackPanel Grid.Column="0">
+                <TextBox x:Name="txtSearch"
+                         Style="{StaticResource SearchBarStyle}"
+                         Margin="5 45 5 0"
+                         Height="35"
+                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                         GotFocus="txtSearch_GotFocus"/>
+            </StackPanel>
+            <StackPanel Grid.Column="0">
+                <Image Style="{StaticResource IconSearchStyle}"
+                       Margin="10 50 5 5"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region Datagrid Company List-->
+            <Grid x:Name="dgCompanyListContainer" Grid.Column="0">
+                <DataGrid Style="{StaticResource DatagridStyle}"
+                          Margin="5,85,5,64.6" x:Name="dgCompanyList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding CompanyModel.Companies}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Binding="{Binding Path=Id}"
+                                            Visibility="Hidden"/>
+                        <DataGridTextColumn Header="Company"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=Company}"/>
+                        <DataGridTextColumn Header="Address"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=Address}"/>
+                        <DataGridTextColumn Header="Contact No."
+                                            IsReadOnly="True"
+                                            Width="120"
+                                            Binding="{Binding Path=ContactNumber}"/>
+                        <DataGridCheckBoxColumn Header="Saved"
+                                            IsReadOnly="True"
+                                            Width="50"
+                                            Binding="{Binding Path=IsLocked}"/>
+                        <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="30"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonEditDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnEdit_Click"/>
+                                        <Button x:Name="btnDelete"
+                                                Cursor="Hand"
+                                                Style="{StaticResource ButtonDeleteDGStyle}"
+                                                Grid.Column="1"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnDelete_Click"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </DataGrid>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Button Add Customer-->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="60"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="right">
+                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Add Company"
+                            Width="120"
+                            Height="40"
+                            Margin="0 0 10 5"
+                            x:Name="btnAdd"
+                            Command="{Binding AddCommand}"
+                            Click="btnAdd_Click"/>
+                </StackPanel>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region  Current User and Branch-->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Top">
+                <Image Source="/Images/CurrentUser.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentUser}"
+                           x:Name="txtCurrentUser"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                            Margin="5 10 10 10"/>
+                <Image Source="/Images/CurrentBranch.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentBranch}"
+                           x:Name="txtCurrentBranch"
+                           FontWeight="DemiBold"
+                           Padding="10 10 15 10"
+                           Margin="5 10 10 10"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <Grid Grid.Column="1" Margin="0 70 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="250"/>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!--#region Customer Details-->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0"
+                                   Text="Company : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="Address : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="Contact Number : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="Tax Number : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="6"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="7"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Grid Grid.Column="1" Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock  Grid.Row="0"
+                                    Text="{Binding Path=CompanyModel.SelectedCompany.Company, Mode=OneWay}"
+                                    FontSize="13"
+                                    x:Name="txtManualArticleCode"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.Address, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.ContactNumber, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.TaxNumber, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.CreatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.CreatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="6"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.UpdatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="7"
+                                   Text="{Binding Path=CompanyModel.SelectedCompany.UpdatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region Branch Title-->
+                <Grid Grid.Row="1">
+                    <TextBlock Text="Branches"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Foreground="#046767"
+                               Margin="5"/>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region Search Branch Bar-->
+                <StackPanel Grid.Row="2">
+                    <TextBox x:Name="txtSearchBranch"
+                         Style="{StaticResource SearchBarStyle}"
+                         Height="35"
+                         Text="{Binding TextBranchFilter, UpdateSourceTrigger=PropertyChanged}"
+                         GotFocus="txtSearchBranch_GotFocus"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2">
+                    <Image Style="{StaticResource IconSearchStyle}"
+                           Margin="5"/>
+                </StackPanel>
+                <!--#endregion-->
+                
+                <!--#region Datagrid Branch List-->
+                <Grid x:Name="dgBranchListContainer" Grid.Row="3">
+                    <DataGrid Style="{StaticResource DatagridStyle}" 
+                          x:Name="dgBranchList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding BranchModel.Branches}" Margin="0,0,0,65.8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Id}"
+                                            Visibility="Hidden"/>
+                            <DataGridTextColumn Header="CompanyId"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding CompanyId}"
+                                            Visibility="Hidden"/>
+                            <DataGridTextColumn Header="Code"
+                                            IsReadOnly="True"
+                                            Width="90"
+                                            Binding="{Binding BranchCode}"/>
+                            <DataGridTextColumn Header="Branch"
+                                            IsReadOnly="True"
+                                            Width="120"
+                                            Binding="{Binding Branch}"/>
+                            <DataGridTextColumn Header="Address"
+                                                IsReadOnly="True"
+                                                Width="*"
+                                                Binding="{Binding Address}"/>
+                            <DataGridTextColumn Header="Contact No."
+                                                IsReadOnly="True"
+                                                Width="90"
+                                                Binding="{Binding ContactNumber}"/>
+                            <DataGridCheckBoxColumn Header="Saved"
+                                                IsReadOnly="True"
+                                                Width="50"
+                                                Binding="{Binding IsLocked}"/>
+                            <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="30"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="btnEditBranch"
+                                                    Cursor="Hand"
+                                                    Style="{StaticResource ButtonEditDGStyle}"
+                                                    Grid.Column="0"
+                                                    Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditBranchCommand}"
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnEditBranch_Click"/>
+                                            <Button x:Name="btnDeleteBranch"
+                                                    Cursor="Hand"
+                                                    Style="{StaticResource ButtonDeleteDGStyle}"
+                                                    Grid.Column="1"
+                                                    Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteBranchCommand}"
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnDeleteBranch_Click"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.BranchSelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </DataGrid>
+                </Grid>
+                <!--#endregion-->
+
+                <!--#region Add Pet Button-->
+                <Grid Grid.Column="1" Grid.Row="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="60"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="right">
+                        <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Add Branch"
+                            Width="120"
+                            Height="40"
+                            Margin="0,-10,15,-10"
+                            x:Name="btnAddBranch"
+                            Command="{Binding AddBranchCommand}"
+                            Click="btnAddBranch_Click"/>
+                    </StackPanel>
+                </Grid>
+                <!--#endregion-->
+                
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

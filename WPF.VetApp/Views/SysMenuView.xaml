@@ -282,6 +282,7 @@
             <local:TrnDisbursementListView x:Name="disbursementView"/>
             <local:TrnStockInListView x:Name="stockInView"/>
             <local:TrnStockOutListView x:Name="stockOutView"/>
+            <local:MstCompanyListView x:Name="companyView"/>
         </Grid>
         <!--#endregion-->
         

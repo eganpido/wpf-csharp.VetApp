@@ -202,16 +202,16 @@
                              FontSize="14"
                              HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             Padding="0 0 5 0"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
+                <StackPanel Orientation="Horizontal"
                             Margin="350 80 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 1,000"
-                               FontFamily="Segoe UI"/>
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount1000"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount1000, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -219,15 +219,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 1,000"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="350 140 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 500"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 120 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount500"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount500, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -235,15 +239,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 500"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="350 200 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 200"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 160 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount200"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount200, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -251,15 +259,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 200"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="350 260 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 100"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 200 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount100"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount100, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -267,15 +279,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 100"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="350 320 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 50"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 240 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount50"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount50, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -283,15 +299,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 50"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="350 380 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 20"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 280 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount20"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount20, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -299,15 +319,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 20"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="350 440 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 10"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 320 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount10"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount10, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -315,15 +339,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 10"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="470 80 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 5"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 360 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount5"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount5, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -331,15 +359,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 5"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="470 140 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  ₱ 1"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 400 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount1"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount1, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -347,15 +379,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  ₱ 1"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="470 200 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  25 ¢"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="350 440 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount025"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount025, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -363,15 +399,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  25 ¢"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="470 260 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  10 ¢"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="490 80 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount010"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount010, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -379,15 +419,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  10 ¢"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="470 320 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  5 ¢"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="490 120 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount005"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount005, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -395,15 +439,19 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  5 ¢"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Margin="470 380 10 10"
-                            Grid.Column="1">
-                    <TextBlock Text="X  1 ¢"
-                               FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal"
+                            Margin="490 160 10 10"
+                            Grid.Column="1"
+                            VerticalAlignment="Top">
                     <TextBox x:Name="txtAmount001"
                              Style="{StaticResource TextboxDefaultStyle}"
-                             Width="100"
+                             Width="50"
                              Height="30"
                              Text="{Binding Path=Amount001, Mode=TwoWay}"
                              FontWeight="Regular"
@@ -411,6 +459,11 @@
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"/>
+                    <TextBlock Text="x  1 ¢"
+                               FontFamily="Segoe UI"
+                               FontSize="14"
+                               FontWeight="DemiBold"
+                               Padding="10 9 5 5"/>
                 </StackPanel>
             </Grid>
             <!--#endregion-->

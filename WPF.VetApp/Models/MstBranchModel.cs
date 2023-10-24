@@ -19,8 +19,10 @@ namespace WPF.VetApp.Models
 		private string contactNumber;
 		private bool isLocked;
 		private int createdById;
+		private string createdByUsername;
 		private DateTime createdDateTime;
 		private int updatedById;
+		private string updatedByUsername;
 		private DateTime updateDateTime;
 
 		public int Id
@@ -119,6 +121,18 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("CreatedById");
 			}
 		}
+		public string CreatedByUsername
+		{
+			get
+			{
+				return createdByUsername;
+			}
+			set
+			{
+				createdByUsername = value;
+				OnPropertyChanged("CreatedByUsername");
+			}
+		}
 		public DateTime CreatedDateTime
 		{
 			get
@@ -143,6 +157,18 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedById");
 			}
 		}
+		public string UpdatedByUsername
+		{
+			get
+			{
+				return updatedByUsername;
+			}
+			set
+			{
+				updatedByUsername = value;
+				OnPropertyChanged("UpdatedByUsername");
+			}
+		}
 		public DateTime UpdatedDateTime
 		{
 			get
@@ -153,6 +179,19 @@ namespace WPF.VetApp.Models
 			{
 				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
+			}
+		}
+		private MstBranchModel selectedBranch;
+		public MstBranchModel SelectedBranch
+		{
+			get
+			{
+				return selectedBranch;
+			}
+			set
+			{
+				selectedBranch = value;
+				OnPropertyChanged("SelectedBranch");
 			}
 		}
 		private ObservableCollection<MstBranchModel> branches;
