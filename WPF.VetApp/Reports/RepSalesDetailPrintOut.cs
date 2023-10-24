@@ -62,6 +62,7 @@ namespace WPF.VetApp.Reports
                 item.SetWidths(new float[] { 20f, 70f, 30f });
                 item.WidthPercentage = 100;
 
+                document.Open();
                 var dateGroups = from d in salesDetails
                                  group d by new
                                  {
@@ -74,7 +75,6 @@ namespace WPF.VetApp.Reports
                                  };
                 if (dateGroups.Any())
                 {
-                    document.Open();
                     decimal totalAmount = 0;
                     foreach (var date in dateGroups)
                     {
@@ -203,12 +203,16 @@ namespace WPF.VetApp.Reports
                         payment.AddCell(new PdfPCell(new Phrase("Total Payment :", fontHelvetica10Bold)) { Colspan = 2, Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
                         payment.AddCell(new PdfPCell(new Phrase(totalPaymentAmount.ToString("#,##0.00"), fontHelvetica11Bold)) { Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
 
-                        payment.AddCell(new PdfPCell(new Phrase(" ", fontHelvetica10Bold)) { Colspan = 3, Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
-
-                        payment.AddCell(new PdfPCell(new Phrase("Balance Amount :", fontHelvetica11Bold)) { Colspan = 2, Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
-                        payment.AddCell(new PdfPCell(new Phrase(vetRecord.BalanceAmount, fontHelvetica12Bold)) { Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
                         document.Add(payment);
                     }
+                    PdfPTable balance = new PdfPTable(3);
+                    balance.SetWidths(new float[] { 20f, 70f, 30f });
+                    balance.WidthPercentage = 100;
+
+                    balance.AddCell(new PdfPCell(new Phrase(" ", fontHelvetica10Bold)) { Colspan = 3, Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
+                    balance.AddCell(new PdfPCell(new Phrase("Balance Amount :", fontHelvetica11Bold)) { Colspan = 2, Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
+                    balance.AddCell(new PdfPCell(new Phrase(vetRecord.BalanceAmount, fontHelvetica12Bold)) { Border = 0, PaddingLeft = 3f, PaddingRight = 3f, HorizontalAlignment = 2 });
+                    document.Add(balance);
 
                     document.Close();
 

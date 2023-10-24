@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -25,6 +26,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		private ICommand printCommand;
 		public TrnDisbursementModel DisbursementModel { get; set; }
 		public TrnDisbursementViewModel()
 		{
@@ -140,6 +142,16 @@ namespace WPF.VetApp.ViewModels
 				return addCommand;
 			}
 		}
+		public ICommand PrintCommand
+		{
+			get
+			{
+				if (printCommand == null)
+					printCommand = new RelayCommand(param => Print(), null);
+
+				return printCommand;
+			}
+		}
 		public void GetDisbursementList(string filter, string startDate, string endDate)
 		{
 			DisbursementModel.Disbursements = new ObservableCollection<TrnDisbursementModel>();
@@ -250,6 +262,10 @@ namespace WPF.VetApp.ViewModels
 				DisbursementModel.SelectedDisbursement = null;
 			};
 			trnDisbursementDetailView.Show();
+		}
+		private void Print()
+		{
+			new RepDisbursementDetailPrintOut(DisbursementModel.SelectedDisbursement.Id);
 		}
 	}
 }

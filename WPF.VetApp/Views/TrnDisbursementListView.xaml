@@ -340,7 +340,7 @@
                                     x:Name="txtUpdatedBy"
                                     VerticalAlignment="Center"/>
                         <TextBlock  Grid.Row="11"
-                                    Text="{Binding Path=StockOutModel.SelectedDisbursement.UpdatedDateTime, Mode=OneWay}"
+                                    Text="{Binding Path=DisbursementModel.SelectedDisbursement.UpdatedDateTime, Mode=OneWay}"
                                     FontSize="13"
                                     x:Name="txtUpdatedDateTime"
                                     VerticalAlignment="Center"/>
