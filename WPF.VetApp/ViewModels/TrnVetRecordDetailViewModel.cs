@@ -300,14 +300,22 @@ namespace WPF.VetApp.ViewModels
                   && VetRecordModel.DoctorNotes != ""
                   && VetRecordModel.Diagnosis != "")
                 {
-                    VetRecordModel.IsLocked = true;
-                    VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    VetRecordModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    vetRecordRepository.UpdateRecord(VetRecordModel);
-                    LockControls();
+                    bool itemIsLocked = vetRecordRepository.CheckCustomerIsLocked(VetRecordModel.CustomerId);
+                    if (itemIsLocked)
+                    {
+                        VetRecordModel.IsLocked = true;
+                        VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        VetRecordModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        vetRecordRepository.UpdateRecord(VetRecordModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
@@ -326,17 +334,25 @@ namespace WPF.VetApp.ViewModels
                   && VetRecordModel.DoctorNotes != ""
                   && VetRecordModel.Diagnosis != "")
                 {
-                    VetRecordModel.IsLocked = true;
-                    VetRecordModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    VetRecordModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    VetRecordModel.CreatedDateTime = DateTime.Now;
-                    VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    VetRecordModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    vetRecordRepository.AddRecord(VetRecordModel);
-                    LockControls();
+                    bool itemIsLocked = vetRecordRepository.CheckCustomerIsLocked(VetRecordModel.CustomerId);
+                    if (itemIsLocked)
+                    {
+                        VetRecordModel.IsLocked = true;
+                        VetRecordModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        VetRecordModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        VetRecordModel.CreatedDateTime = DateTime.Now;
+                        VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        VetRecordModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        vetRecordRepository.AddRecord(VetRecordModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {

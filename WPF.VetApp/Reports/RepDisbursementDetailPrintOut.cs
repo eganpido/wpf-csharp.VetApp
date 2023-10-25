@@ -48,7 +48,7 @@ namespace WPF.VetApp.Reports
                 Encoding utf32 = Encoding.UTF32;
                 var fileName = "CashInOutDetailPrintOut" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
 
-                var pgSize = new iTextSharp.text.Rectangle(300, 13999);
+                var pgSize = new iTextSharp.text.Rectangle(255, 13999);
                 Document document = new Document(pgSize);
                 document.SetMargins(0f, 0f, 0f, 0f);
 
@@ -184,7 +184,7 @@ namespace WPF.VetApp.Reports
                 document.Add(detail1);
 
                 PdfPTable footer = new PdfPTable(2);
-                footer.SetWidths(new float[] { 25f, 100f });
+                footer.SetWidths(new float[] { 30f, 100f });
                 footer.WidthPercentage = 100;
                 footer.AddCell(new PdfPCell(new Phrase("Printed :", fontHelvetica10Bold)) { Border = 0, HorizontalAlignment = 0, PaddingLeft = 10f, PaddingTop = 5f, PaddingBottom = 5f });
                 footer.AddCell(new PdfPCell(new Phrase(DateTime.Now.ToLongDateString() + " " + DateTime.Now.ToShortTimeString(), fontHelvetica10Italic)) { Border = 0, HorizontalAlignment = 0, PaddingLeft = 0f, PaddingTop = 5f, PaddingBottom = 5f });

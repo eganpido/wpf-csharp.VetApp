@@ -151,5 +151,10 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.ToList();
 		}
+		public bool CheckItemIsLocked(int itemId)
+		{
+			var item = (from d in db.MstArticles where d.Id == itemId select d).Single();
+			return item.IsLocked;
+		}
 	}
 }

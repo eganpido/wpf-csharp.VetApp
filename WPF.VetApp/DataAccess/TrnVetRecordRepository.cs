@@ -240,5 +240,10 @@ namespace WPF.VetApp.DataAccess
             }
             return code;
         }
+        public bool CheckCustomerIsLocked(int customerId)
+        {
+            var customer = (from d in db.MstArticles where d.Id == customerId select d).Single();
+            return customer.IsLocked;
+        }
     }
 }

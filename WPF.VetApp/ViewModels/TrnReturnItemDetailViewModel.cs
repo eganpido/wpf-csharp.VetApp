@@ -198,9 +198,17 @@ namespace WPF.VetApp.ViewModels
                 if (ReturnItemModel.ItemId != 0
                   && ReturnItemModel.Quantity != null)
                 {
-                    returnItemRepository.UpdateRecord(ReturnItemModel);
+                    bool itemIsLocked = returnItemRepository.CheckItemIsLocked(ReturnItemModel.ItemId);
+                    if (itemIsLocked)
+                    {
+                        returnItemRepository.UpdateRecord(ReturnItemModel);
 
-                    trnReturnItemDetailView.Close();
+                        trnReturnItemDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
@@ -212,10 +220,18 @@ namespace WPF.VetApp.ViewModels
                 if (ReturnItemModel.ItemId != 0
                   && ReturnItemModel.Quantity != null)
                 {
-                    ReturnItemModel.ReturnId = _returnId;
-                    returnItemRepository.AddRecord(ReturnItemModel);
+                    bool itemIsLocked = returnItemRepository.CheckItemIsLocked(ReturnItemModel.ItemId);
+                    if (itemIsLocked)
+                    {
+                        ReturnItemModel.ReturnId = _returnId;
+                        returnItemRepository.AddRecord(ReturnItemModel);
 
-                    trnReturnItemDetailView.Close();
+                        trnReturnItemDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
