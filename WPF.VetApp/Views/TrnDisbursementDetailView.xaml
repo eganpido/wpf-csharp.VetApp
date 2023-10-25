@@ -12,7 +12,7 @@
         WindowStartupLocation="CenterScreen"
         MouseDown="Window_MouseDown"
         Loaded="Window_Loaded">
-    <Border CornerRadius="8"
+    <Border CornerRadius="10"
             Background="WhiteSmoke"
             BorderBrush="#046767"
             BorderThickness="1">
@@ -27,7 +27,7 @@
             <!--#region Header Title and Close Button-->
             <Border Grid.Row="0" 
                     Background="#046767"
-                    CornerRadius="8 8 0 0">
+                    CornerRadius="10 10 0 0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -507,7 +507,7 @@
             <!--#region Footer-->
             <Border Grid.Row="3"
                     Background="#046767"
-                    CornerRadius="0 0 8 8">
+                    CornerRadius="0 0 10 10">
                 <Grid>
                     <TextBlock Grid.Column="0"
                        Grid.Row="2"

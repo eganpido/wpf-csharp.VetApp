@@ -13,7 +13,7 @@
         WindowStartupLocation="CenterScreen"
         MouseDown="Window_MouseDown"
         Loaded="Window_Loaded">
-    <Border CornerRadius="5"
+    <Border CornerRadius="10"
             Background="WhiteSmoke"
             BorderBrush="#046767"
             BorderThickness="1">
@@ -26,12 +26,15 @@
             </Grid.RowDefinitions>
 
             <!--#region Header Title and Close Button-->
-            <Grid Grid.Row="0" Background="#046767">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Row="0"
+            <Border Grid.Row="0"
+                    Background="#046767"
+                    CornerRadius="10 10 0 0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0"
                        Grid.Column="0"
                        Text="Invoice Item Detail"
                        FontSize="18"
@@ -39,13 +42,14 @@
                        Foreground="WhiteSmoke"
                        HorizontalAlignment="Left"
                        Padding="15"/>
-                <Button Grid.Row="0"
+                    <Button Grid.Row="0"
                         Grid.Column="1"
                         Style="{StaticResource ButtonExitStyle}"
                         x:Name="btnClose"
                         Click="btnClose_Click"
                         Margin="15"/>
-            </Grid>
+                </Grid>
+            </Border>
             <!--#endregion-->
             
             <!--#region Detail-->
@@ -218,9 +222,11 @@
             <!--#endregion-->
 
             <!--#region Footer-->
-            <Grid Grid.Row="3"
-                  Background="#046767">
-                <TextBlock Grid.Column="0"
+            <Border Grid.Row="3"
+                    Background="#046767"
+                    CornerRadius="0 0 10 10">
+                <Grid>
+                    <TextBlock Grid.Column="0"
                        Grid.Row="2"
                        Text="{Binding Path=CompanyName}"
                        Foreground="WhiteSmoke"
@@ -230,7 +236,7 @@
                        HorizontalAlignment="Left"
                        Margin="10,0,0,25"
                        FontWeight="DemiBold"/>
-                <TextBlock Grid.Column="0" 
+                    <TextBlock Grid.Column="0" 
                        Grid.Row="2"
                        Text="{Binding Path=ProgramVersion}"
                        Foreground="WhiteSmoke"
@@ -240,7 +246,8 @@
                        HorizontalAlignment="Left"
                        Margin="10,0,0,15"
                        FontWeight="Light"/>
-            </Grid>
+                </Grid>
+            </Border>
             <!--#endregion-->
             
         </Grid>
