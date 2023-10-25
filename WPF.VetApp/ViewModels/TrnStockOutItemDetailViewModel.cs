@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -48,10 +49,10 @@ namespace WPF.VetApp.ViewModels
                 decimal amount = 0;
                 decimal itemQuantity = 1;
                 StockOutItemModel.UnitId = 1;
-                StockOutItemModel.Cost = string.Format("{0:0.00}", cost);
-                ItemQuantity = string.Format("{0:0.00}", itemQuantity);
-                StockOutItemModel.Quantity = string.Format("{0:0.00}", itemQuantity);
-                StockOutItemModel.Amount = string.Format("{0:0.00}", amount);
+                StockOutItemModel.Cost = string.Format("{0:#,0.00}", cost);
+                ItemQuantity = string.Format("{0:#,0.00}", itemQuantity);
+                StockOutItemModel.Quantity = string.Format("{0:#,0.00}", itemQuantity);
+                StockOutItemModel.Amount = string.Format("{0:#,0.00}", amount);
             }
             SetDropdown();
             SetCurrent();
@@ -71,6 +72,10 @@ namespace WPF.VetApp.ViewModels
                 {
                     StockOutItemModel.Quantity = ItemQuantity;
                     ComputeAmount();
+                }
+                else
+                {
+                    StockOutItemModel.Quantity = ItemQuantity;
                 }
             }
         }
@@ -192,11 +197,27 @@ namespace WPF.VetApp.ViewModels
             if (_id != 0)
             {
                 if (StockOutItemModel.ItemId != 0
-                  && StockOutItemModel.Quantity != null)
+                  && StockOutItemModel.Quantity != "")
                 {
-                    stockOutItemRepository.UpdateRecord(StockOutItemModel);
+                    if(Convert.ToDecimal(StockOutItemModel.Quantity) > 0)
+                    {
+                        Inventory inventory = new Inventory();
+                        bool isValid = inventory.CheckInventory(StockOutItemModel.ItemId, Convert.ToDecimal(StockOutItemModel.Quantity));
+                        if (isValid)
+                        {
+                            stockOutItemRepository.UpdateRecord(StockOutItemModel);
 
-                    trnStockOutItemDetailView.Close();
+                            trnStockOutItemDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
@@ -206,12 +227,28 @@ namespace WPF.VetApp.ViewModels
             else
             {
                 if (StockOutItemModel.ItemId != 0
-                  && StockOutItemModel.Quantity != null)
+                  && StockOutItemModel.Quantity != "")
                 {
-                    StockOutItemModel.OTId = _inId;
-                    stockOutItemRepository.AddRecord(StockOutItemModel);
+                    if (Convert.ToDecimal(StockOutItemModel.Quantity) > 0)
+                    {
+                        Inventory inventory = new Inventory();
+                        bool isValid = inventory.CheckInventory(StockOutItemModel.ItemId, Convert.ToDecimal(StockOutItemModel.Quantity));
+                        if (isValid)
+                        {
+                            StockOutItemModel.OTId = _inId;
+                            stockOutItemRepository.AddRecord(StockOutItemModel);
 
-                    trnStockOutItemDetailView.Close();
+                            trnStockOutItemDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {

@@ -143,9 +143,9 @@
                             x:Name="cbUnit"
                             ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
                             Opacity="0.6" 
-                            IsEditable="False" 
                             BorderBrush="Transparent"
-                            BorderThickness="0">
+                            BorderThickness="0"
+                            IsEnabled="False">
                     </ComboBox>
                 </Border>
             </StackPanel>
@@ -177,7 +177,8 @@
                              IsEnabled="True"
                              FontWeight="Regular"
                              HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center">
+                             VerticalContentAlignment="Center"
+                             GotFocus="txtQuantity_GotFocus">
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Vertical"

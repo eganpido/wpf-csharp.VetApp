@@ -203,7 +203,8 @@
                              HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"
                              IsEnabled="{Binding Path=EnableInputs}"
-                             Padding="0 0 5 0"/>
+                             Padding="0 0 5 0"
+                             GotFocus="txtAmount_GotFocus"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal"
                             Margin="350 80 10 10"
@@ -218,7 +219,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount1000_GotFocus"/>
                     <TextBlock Text="x  ₱ 1,000"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -238,7 +240,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount500_GotFocus"/>
                     <TextBlock Text="x  ₱ 500"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -258,7 +261,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount200_GotFocus"/>
                     <TextBlock Text="x  ₱ 200"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -278,7 +282,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount100_GotFocus"/>
                     <TextBlock Text="x  ₱ 100"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -298,7 +303,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount50_GotFocus"/>
                     <TextBlock Text="x  ₱ 50"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -318,7 +324,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount20_GotFocus"/>
                     <TextBlock Text="x  ₱ 20"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -338,7 +345,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount10_GotFocus"/>
                     <TextBlock Text="x  ₱ 10"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -358,7 +366,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount5_GotFocus"/>
                     <TextBlock Text="x  ₱ 5"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -378,7 +387,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount1_GotFocus"/>
                     <TextBlock Text="x  ₱ 1"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -398,7 +408,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount025_GotFocus"/>
                     <TextBlock Text="x  25 ¢"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -418,7 +429,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount010_GotFocus"/>
                     <TextBlock Text="x  10 ¢"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -438,7 +450,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount005_GotFocus"/>
                     <TextBlock Text="x  5 ¢"
                                FontFamily="Segoe UI"
                                FontSize="14"
@@ -458,7 +471,8 @@
                              FontSize="14"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             IsEnabled="{Binding Path=EnableInputs}"/>
+                             IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAmount001_GotFocus"/>
                     <TextBlock Text="x  1 ¢"
                                FontFamily="Segoe UI"
                                FontSize="14"

@@ -67,7 +67,7 @@ namespace WPF.VetApp.ViewModels
                 InvoiceModel.DocumentReference = "NA";
                 InvoiceModel.ManualSINumber = "NA";
                 InvoiceModel.Remarks = "NA";
-                InvoiceModel.Amount = string.Format("{0:0.00}", amount);
+                InvoiceModel.Amount = string.Format("{0:#,0.00}", amount);
             }
             SetDropdown();
             LockControls();

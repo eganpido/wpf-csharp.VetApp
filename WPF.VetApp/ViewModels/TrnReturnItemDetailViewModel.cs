@@ -15,6 +15,7 @@ namespace WPF.VetApp.ViewModels
     public class TrnReturnItemDetailViewModel : ViewModelBase
     {
         public int _id;
+        public int _vrId;
         public int _returnId;
         private string companyName;
         private string programVersion;
@@ -28,9 +29,10 @@ namespace WPF.VetApp.ViewModels
         private ICommand barcodeSelectionChangeCommand;
         private ICommand itemSelectionChangeCommand;
         private ICommand quantityTextChangedCommand;
-        public TrnReturnItemDetailViewModel(int id, int returnId, TrnReturnItemDetailView returnItemDetailView)
+        public TrnReturnItemDetailViewModel(int id, int returnId, TrnReturnItemDetailView returnItemDetailView,int vrId)
         {
             _id = id;
+            _vrId = vrId;
             _returnId = returnId;
             trnReturnItemDetailView = returnItemDetailView;
             returnItemRepository = new TrnReturnItemRepository();
@@ -48,10 +50,10 @@ namespace WPF.VetApp.ViewModels
                 decimal amount = 0;
                 decimal itemQuantity = 1;
                 ReturnItemModel.UnitId = 1;
-                ReturnItemModel.Price = string.Format("{0:0.00}", price);
-                ItemQuantity = string.Format("{0:0.00}", itemQuantity);
-                ReturnItemModel.Quantity = string.Format("{0:0.00}", itemQuantity);
-                ReturnItemModel.Amount = string.Format("{0:0.00}", amount);
+                ReturnItemModel.Price = string.Format("{0:#,0.00}", price);
+                ItemQuantity = string.Format("{0:#,0.00}", itemQuantity);
+                ReturnItemModel.Quantity = string.Format("{0:#,0.00}", itemQuantity);
+                ReturnItemModel.Amount = string.Format("{0:#,0.00}", amount);
                 ReturnItemModel.Particulars = "NA";
             }
             SetDropdown();
@@ -159,7 +161,7 @@ namespace WPF.VetApp.ViewModels
         public void GetItemBarcodeList()
         {
             ReturnItemModel.ItemBarcodes = new ObservableCollection<MstArticleModel>();
-            itemRepository.GetAll().ForEach(data => ReturnItemModel.ItemBarcodes.Add(new MstArticleModel()
+            returnItemRepository.GetItemBarcodeList(_vrId).ForEach(data => ReturnItemModel.ItemBarcodes.Add(new MstArticleModel()
             {
                 Id = data.Id,
                 ManualArticleCode = data.ManualArticleCode
@@ -168,7 +170,7 @@ namespace WPF.VetApp.ViewModels
         public void GetItemList()
         {
             ReturnItemModel.Items = new ObservableCollection<MstArticleModel>();
-            itemRepository.GetAll().ForEach(data => ReturnItemModel.Items.Add(new MstArticleModel()
+            returnItemRepository.GetItemList(_vrId).ForEach(data => ReturnItemModel.Items.Add(new MstArticleModel()
             {
                 Id = data.Id,
                 Article = data.Article

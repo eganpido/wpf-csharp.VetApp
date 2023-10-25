@@ -251,5 +251,32 @@ namespace WPF.VetApp.Business
                 db.SubmitChanges();
             }
         }
+        public bool CheckInventory(int itemId, decimal quantity)
+        {
+            SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
+            int branchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
+            var itemInventory = from d in db.MstArticleInventories
+                                where d.ItemId == itemId
+                                && d.BranchId == branchId
+                                select d;
+            if (itemInventory.Any())
+            {
+                decimal onhandQty = itemInventory.Single().Quantity;
+                decimal deductedOnhandQty = 0;
+                deductedOnhandQty =  onhandQty - quantity;
+                if (deductedOnhandQty >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }

@@ -34,7 +34,7 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(cbPayType);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
@@ -44,7 +44,17 @@ namespace WPF.VetApp.Views
 
         private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
         {
+            txtParticulars.SelectAll();
+        }
 
+        private void txtCheckBank_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtCheckBank.SelectAll();
+        }
+
+        private void txtAmount_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount.SelectAll();
         }
     }
 }

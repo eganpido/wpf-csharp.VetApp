@@ -10,7 +10,8 @@
         WindowStyle="None"
         Background="{x:Null}"
         WindowStartupLocation="CenterScreen"
-        MouseDown="Window_MouseDown">
+        MouseDown="Window_MouseDown"
+        Loaded="Window_Loaded">
     <Border CornerRadius="5"
             Background="WhiteSmoke"
             BorderBrush="#046767"
@@ -60,7 +61,8 @@
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=AccountCashFlowModel.AccountCashFlowCode, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAccountCashFlowCode_GotFocus"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                                 Margin="10 70 10 10">
@@ -71,7 +73,8 @@
                                  Width="350"
                                  Height="30"
                                  Text="{Binding Path=AccountCashFlowModel.AccountCashFlow, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                             GotFocus="txtAccountCashFlow_GotFocus"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                             Height="50"

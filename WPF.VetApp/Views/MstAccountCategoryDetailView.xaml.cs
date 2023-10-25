@@ -37,5 +37,20 @@ namespace WPF.VetApp.Views
             if (e.LeftButton == MouseButtonState.Pressed)
                 DragMove();
         }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            Keyboard.Focus(txtAccountCategoryCode);
+        }
+
+        private void txtAccountCategoryCode_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAccountCategoryCode.SelectAll();
+        }
+
+        private void txtAccountCategory_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAccountCategory.SelectAll();
+        }
     }
 }

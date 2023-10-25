@@ -28,7 +28,7 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(txtORDate);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
@@ -44,7 +44,7 @@ namespace WPF.VetApp.Views
 
         private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtParticulars.SelectAll();
         }
 
         private void btnEditLine_Click(object sender, RoutedEventArgs e)

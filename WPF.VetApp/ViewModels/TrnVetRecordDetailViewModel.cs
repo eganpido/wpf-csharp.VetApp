@@ -49,8 +49,8 @@ namespace WPF.VetApp.ViewModels
                 decimal temperature = 0;
                 VetRecordModel.VetRecordNumber = vetRecordRepository.VetRecordNumber();
                 VetRecordModel.VetRecordDate = DateTime.Now.ToShortDateString();
-                VetRecordModel.Weight = string.Format("{0:0.00}", weight);
-                VetRecordModel.Temperature = string.Format("{0:0.00}", temperature);
+                VetRecordModel.Weight = string.Format("{0:0}", weight);
+                VetRecordModel.Temperature = string.Format("{0:0}", temperature);
                 VetRecordModel.Note = "NA";
                 VetRecordModel.DoctorNotes = "NA";
                 VetRecordModel.Diagnosis = "NA";

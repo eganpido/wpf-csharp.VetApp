@@ -75,7 +75,8 @@
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ManualArticleCode, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtManualArticleCode_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 130 10 10">
@@ -86,7 +87,8 @@
                                  Width="350"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.Article, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtName_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 190 10 10">
@@ -97,7 +99,8 @@
                                  Width="350"
                                  Height="80"
                                  Text="{Binding Path=ArticleModel.Address, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtAddress_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 300 10 10">
@@ -108,7 +111,8 @@
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ContactNumber, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtContactNumber_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 360 10 10">
@@ -119,7 +123,8 @@
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ContactPerson, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtContactPerson_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 420 10 10">
@@ -130,7 +135,8 @@
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.TaxNumber, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtTaxNumber_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="380 10 10 10"
@@ -203,7 +209,8 @@
                                  Width="350"
                                  Height="80"
                                  Text="{Binding Path=ArticleModel.Particulars, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtParticulars_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                             Height="50"

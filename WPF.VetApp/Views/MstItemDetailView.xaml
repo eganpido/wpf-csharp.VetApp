@@ -73,7 +73,8 @@
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ManualArticleCode, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"/>
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtManualArticleCode_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 130 10 10">

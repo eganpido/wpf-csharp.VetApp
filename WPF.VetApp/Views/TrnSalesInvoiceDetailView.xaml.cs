@@ -25,7 +25,7 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(txtBillingDate);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
@@ -36,7 +36,7 @@ namespace WPF.VetApp.Views
 
         private void txtRemarks_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtRemarks.SelectAll();
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)

@@ -49,11 +49,11 @@ namespace WPF.VetApp.ViewModels
                 decimal amount = 0;
                 decimal itemQuantity = 1;
                 InvoiceItemModel.UnitId = 1;
-                InvoiceItemModel.Cost = string.Format("{0:0.00}", cost);
-                InvoiceItemModel.Price = string.Format("{0:0.00}", price);
-                ItemQuantity = string.Format("{0:0.00}", itemQuantity);
-                InvoiceItemModel.Quantity = string.Format("{0:0.00}", itemQuantity);
-                InvoiceItemModel.Amount = string.Format("{0:0.00}", amount);
+                InvoiceItemModel.Cost = string.Format("{0:#,0.00}", cost);
+                InvoiceItemModel.Price = string.Format("{0:#,0.00}", price);
+                ItemQuantity = string.Format("{0:#,0.00}", itemQuantity);
+                InvoiceItemModel.Quantity = string.Format("{0:#,0.00}", itemQuantity);
+                InvoiceItemModel.Amount = string.Format("{0:#,0.00}", amount);
                 InvoiceItemModel.Particulars = "NA";
             }
             SetDropdown();

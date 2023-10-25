@@ -34,12 +34,17 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(cbItem);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void txtQuantity_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtQuantity.SelectAll();
         }
     }
 }

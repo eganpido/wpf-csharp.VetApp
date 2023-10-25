@@ -20,10 +20,10 @@ namespace WPF.VetApp.Views
     /// </summary>
     public partial class TrnReturnItemDetailView : Window
     {
-        public TrnReturnItemDetailView(int id, int returnId)
+        public TrnReturnItemDetailView(int id, int returnId, int vrId)
         {
             InitializeComponent();
-            DataContext = new TrnReturnItemDetailViewModel(id, returnId, this);
+            DataContext = new TrnReturnItemDetailViewModel(id, returnId, this, vrId);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
@@ -34,12 +34,17 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(cbItem);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
             Close();
+        }
+
+        private void txtQuantity_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtQuantity.SelectAll();
         }
     }
 }

@@ -31,7 +31,7 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(txtINDate);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)
@@ -41,7 +41,7 @@ namespace WPF.VetApp.Views
 
         private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtParticulars.SelectAll();
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
@@ -67,6 +67,11 @@ namespace WPF.VetApp.Views
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             dgStockInItemList.SelectedItem = null;
+        }
+
+        private void txtManualINNumber_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtManualINNumber.SelectAll();
         }
     }
 }

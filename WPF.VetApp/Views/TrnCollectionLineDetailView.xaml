@@ -128,7 +128,8 @@
                              IsEnabled="True"
                              FontWeight="Regular"
                              HorizontalContentAlignment="Left"
-                             VerticalContentAlignment="Center">
+                             VerticalContentAlignment="Center"
+                             GotFocus="txtCheckBank_GotFocus">
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Vertical"
@@ -144,7 +145,8 @@
                              IsEnabled="True"
                              FontWeight="DemiBold"
                              HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center">
+                             VerticalContentAlignment="Center"
+                             GotFocus="txtAmount_GotFocus">
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Vertical"

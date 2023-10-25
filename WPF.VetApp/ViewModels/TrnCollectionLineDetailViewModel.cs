@@ -41,7 +41,7 @@ namespace WPF.VetApp.ViewModels
             {
                 decimal amount = 0;
                 CollectionLineModel.PayTypeId = 1;
-                CollectionLineModel.Amount = string.Format("{0:0.00}", amount);
+                CollectionLineModel.Amount = string.Format("{0:#,0.00}", amount);
                 CollectionLineModel.Particulars = "NA";
                 CollectionLineModel.CheckNumber = "NA";
                 CollectionLineModel.CheckDate = DateTime.Now.ToShortDateString();

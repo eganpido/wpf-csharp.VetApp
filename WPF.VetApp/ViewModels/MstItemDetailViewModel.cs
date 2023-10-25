@@ -51,8 +51,8 @@ namespace WPF.VetApp.ViewModels
                 ArticleModel.Article = "NA";
                 ArticleModel.IsInventory = false;
                 ArticleModel.Particulars = "NA";
-                ArticleModel.Cost = string.Format("{0:0.00}", cost);
-                ArticleModel.Price = string.Format("{0:0.00}", price);
+                ArticleModel.Cost = string.Format("{0:#,0.00}", cost);
+                ArticleModel.Price = string.Format("{0:#,0.00}", price);
             }
             SetDropdown();
             LockControls();

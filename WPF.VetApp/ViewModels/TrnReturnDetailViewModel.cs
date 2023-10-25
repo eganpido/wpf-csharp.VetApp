@@ -64,7 +64,7 @@ namespace WPF.VetApp.ViewModels
                 ReturnModel.ReturnDate = DateTime.Now.ToShortDateString();
                 ReturnModel.CustomerId = _customerId;
                 ReturnModel.Particulars = "NA";
-                ReturnModel.Amount = string.Format("{0:0.00}", amount);
+                ReturnModel.Amount = string.Format("{0:#,0.00}", amount);
             }
             SetDropdown();
             LockControls();
@@ -347,7 +347,7 @@ namespace WPF.VetApp.ViewModels
                     UpdatedBy = SetUpdatedBy();
                     newId = returnRepository.AddRecord(ReturnModel);
 
-                    TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, newId);
+                    TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, newId, _vrId);
                     trnReturnItemDetailView.Closed += (ss, ee) =>
                     {
                         _id = newId;
@@ -363,7 +363,7 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, _id);
+                TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, _id, _vrId);
                 trnReturnItemDetailView.Closed += (ss, ee) =>
                 {
                     GetReturnItemList(_id);
@@ -413,7 +413,7 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelectedItem(int id)
         {
-            TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(id, ReturnItemModel.SelectedReturnItem.ReturnId);
+            TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(id, ReturnItemModel.SelectedReturnItem.ReturnId, _vrId);
             trnReturnItemDetailView.Closed += (ss, ee) =>
             {
                 GetReturnItemList(_id);

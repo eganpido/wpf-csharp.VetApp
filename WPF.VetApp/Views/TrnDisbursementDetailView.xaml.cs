@@ -34,7 +34,7 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(txtRemittanceDate);
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
@@ -49,7 +49,77 @@ namespace WPF.VetApp.Views
 
         private void txtRemarks_GotFocus(object sender, RoutedEventArgs e)
         {
+            txtRemarks.SelectAll();
+        }
 
+        private void txtAmount_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount.SelectAll();
+        }
+
+        private void txtAmount1000_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount1000.SelectAll();
+        }
+
+        private void txtAmount500_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount500.SelectAll();
+        }
+
+        private void txtAmount200_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount200.SelectAll();
+        }
+
+        private void txtAmount100_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount100.SelectAll();
+        }
+
+        private void txtAmount50_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount50.SelectAll();
+        }
+
+        private void txtAmount20_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount20.SelectAll();
+        }
+
+        private void txtAmount10_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount10.SelectAll();
+        }
+
+        private void txtAmount5_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount5.SelectAll();
+        }
+
+        private void txtAmount1_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount1.SelectAll();
+        }
+
+        private void txtAmount025_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount025.SelectAll();
+        }
+
+        private void txtAmount010_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount010.SelectAll();
+        }
+
+        private void txtAmount005_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount005.SelectAll();
+        }
+
+        private void txtAmount001_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAmount001.SelectAll();
         }
     }
 }

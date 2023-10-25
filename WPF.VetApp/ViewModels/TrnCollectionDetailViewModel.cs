@@ -56,7 +56,7 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                decimal balanceAmount = 0;
+                decimal balanceAmount = collectionRepository.BalanceAmount(_vrId);
                 decimal amount = 0;
                 CollectionModel.BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
                 CollectionModel.VRId = _vrId;
@@ -65,8 +65,8 @@ namespace WPF.VetApp.ViewModels
                 CollectionModel.CustomerId = _customerId;
                 CollectionModel.Particulars = "NA";
                 CollectionModel.ManualORNumber = collectionRepository.CollectionNumber();
-                CollectionModel.BalanceAmount = string.Format("{0:0.00}", balanceAmount);
-                CollectionModel.Amount = string.Format("{0:0.00}", amount);
+                CollectionModel.BalanceAmount = string.Format("{0:#,0.00}", balanceAmount);
+                CollectionModel.Amount = string.Format("{0:#,0.00}", amount);
             }
             SetDropdown();
             LockControls();

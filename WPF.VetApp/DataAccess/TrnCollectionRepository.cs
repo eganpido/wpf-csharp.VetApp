@@ -209,5 +209,20 @@ namespace WPF.VetApp.DataAccess
 			}
 			return code;
 		}
+		public decimal BalanceAmount(int vrId)
+        {
+			var vetRecord = (from d in db.TrnVetRecords where d.Id == vrId select d).Single();
+			decimal balance = 0;
+			if(vetRecord != null)
+            {
+				balance = vetRecord.BalanceAmount;
+            }
+            else
+            {
+				balance = 0;
+            }
+
+			return balance;
+        }
 	}
 }

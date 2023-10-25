@@ -28,7 +28,7 @@ namespace WPF.VetApp.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-
+            Keyboard.Focus(txtReturnDate);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
@@ -69,7 +69,7 @@ namespace WPF.VetApp.Views
 
         private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtParticulars.SelectAll();
         }
     }
 }

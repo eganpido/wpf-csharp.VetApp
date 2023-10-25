@@ -37,5 +37,20 @@ namespace WPF.VetApp.Views
         {
             Close();
         }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            Keyboard.Focus(txtAccountCode);
+        }
+
+        private void txtAccountCode_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAccountCode.SelectAll();
+        }
+
+        private void txtAccount_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAccount.SelectAll();
+        }
     }
 }

@@ -68,5 +68,10 @@ namespace WPF.VetApp.Views
             txtManualArticleCode.Focusable = true;
             Keyboard.Focus(txtManualArticleCode);
         }
+
+        private void txtManualArticleCode_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtManualArticleCode.SelectAll();
+        }
     }
 }

@@ -44,8 +44,8 @@ namespace WPF.VetApp.ViewModels
             {
                 decimal quantity = 1;
                 decimal price = 0;
-                PrescriptionModel.Quantity = string.Format("{0:0.00}", quantity);
-                PrescriptionModel.Price = string.Format("{0:0.00}", price);
+                PrescriptionModel.Quantity = string.Format("{0:#,0.00}", quantity);
+                PrescriptionModel.Price = string.Format("{0:#,0.00}", price);
                 PrescriptionModel.Remarks = "NA";
             }
             SetDropdown();

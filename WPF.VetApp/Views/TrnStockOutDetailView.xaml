@@ -111,7 +111,8 @@
                             Style="{StaticResource TextboxDefaultStyle}"
                             Width="200"
                             Height="30"
-                            Text="{Binding Path=StockOutModel.ManualOTNumber, Mode=TwoWay}"/>
+                            Text="{Binding Path=StockOutModel.ManualOTNumber, Mode=TwoWay}"
+                            GotFocus="txtManualOTNumber_GotFocus"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                             Height="50"

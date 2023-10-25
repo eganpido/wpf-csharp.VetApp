@@ -36,5 +36,30 @@ namespace WPF.VetApp.Views
         {
             Close();
         }
+
+        private void txtCompany_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtCompany.SelectAll();
+        }
+
+        private void txtAddress_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtAddress.SelectAll();
+        }
+
+        private void txtContactNumber_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtContactNumber.SelectAll();
+        }
+
+        private void txtTaxNumber_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtTaxNumber.SelectAll();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            Keyboard.Focus(txtCompany);
+        }
     }
 }

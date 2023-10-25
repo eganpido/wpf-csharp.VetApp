@@ -48,10 +48,10 @@ namespace WPF.VetApp.ViewModels
                 decimal amount = 0;
                 decimal itemQuantity = 1;
                 StockInItemModel.UnitId = 1;
-                StockInItemModel.Cost = string.Format("{0:0.00}", cost);
-                ItemQuantity = string.Format("{0:0.00}", itemQuantity);
-                StockInItemModel.Quantity = string.Format("{0:0.00}", itemQuantity);
-                StockInItemModel.Amount = string.Format("{0:0.00}", amount);
+                StockInItemModel.Cost = string.Format("{0:#,0.00}", cost);
+                ItemQuantity = string.Format("{0:#,0.00}", itemQuantity);
+                StockInItemModel.Quantity = string.Format("{0:#,0.00}", itemQuantity);
+                StockInItemModel.Amount = string.Format("{0:#,0.00}", amount);
             }
             SetDropdown();
             SetCurrent();

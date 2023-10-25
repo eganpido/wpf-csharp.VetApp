@@ -117,5 +117,39 @@ namespace WPF.VetApp.DataAccess
 			}
 			return string.Format("{0:#,0.00}", amount);
 		}
+		public List<MstArticleModel> GetItemList(int vrId)
+        {
+			var records = from d in db.TrnSalesInvoiceItems
+						  where d.TrnSalesInvoice.VRId == vrId
+						  group d by new
+                          {
+							  d.ItemId,
+							  d.MstArticle.Article
+                          }
+						  into g
+						  select new MstArticleModel
+						  {
+							  Id = g.Key.ItemId,
+							  Article = g.Key.Article
+						  };
+			return records.ToList();
+		}
+		public List<MstArticleModel> GetItemBarcodeList(int vrId)
+		{
+			var records = from d in db.TrnSalesInvoiceItems
+						  where d.TrnSalesInvoice.VRId == vrId
+						  group d by new
+						  {
+							  d.ItemId,
+							  d.MstArticle.ManualArticleCode
+						  }
+						  into g
+						  select new MstArticleModel
+						  {
+							  Id = g.Key.ItemId,
+							  ManualArticleCode = g.Key.ManualArticleCode
+						  };
+			return records.ToList();
+		}
 	}
 }
