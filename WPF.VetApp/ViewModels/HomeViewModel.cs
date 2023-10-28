@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -26,6 +27,7 @@ namespace WPF.VetApp.ViewModels
             serviceRepository = new TrnVetRecordServiceRepository();
             sysCurrentRepository = new SysCurrentRepository();
             ServiceModel = new TrnVetRecordServiceModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             GetServiceList(_filterDate, TextFilter);
             SetCurrent();
         }
@@ -144,6 +146,9 @@ namespace WPF.VetApp.ViewModels
             ServiceModel.SelectedVetRecordService.UpdatedById = selected.UpdatedById;
             ServiceModel.SelectedVetRecordService.UpdatedByUsername = selected.UpdatedByUsername;
             ServiceModel.SelectedVetRecordService.UpdatedDateTime = selected.UpdatedDateTime;
+
+            HomeActivityDetailView homeActivityDetailView = new HomeActivityDetailView(id);
+            homeActivityDetailView.Show();
         }
     }
 }

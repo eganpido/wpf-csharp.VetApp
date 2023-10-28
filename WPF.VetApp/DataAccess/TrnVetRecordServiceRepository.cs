@@ -22,7 +22,12 @@ namespace WPF.VetApp.DataAccess
 						 select new TrnVetRecordServiceModel
 						 {
 							 Id = d.Id,
+							 VRId = d.VRId,
+							 VetRecordNumber = d.TrnVetRecord.VetRecordNumber,
 							 ServiceDate = d.ServiceDate.ToShortDateString(),
+							 Customer = d.TrnVetRecord.MstArticle.Article,
+							 ContactNumber = d.TrnVetRecord.MstArticle.ContactNumber,
+							 PetName = d.TrnVetRecord.MstArticlePet.PetName,
 							 Activity = d.Activity,
 							 ScheduleDate = d.ScheduleDate.ToShortDateString(),
 							 CreatedById = d.CreatedById,

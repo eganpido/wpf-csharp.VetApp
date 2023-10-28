@@ -246,6 +246,7 @@
     <Compile Include="ViewModels\TrnStockOutViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerPetVetRecordDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailViewModel.cs" />
+    <Compile Include="ViewModels\HomeActivityDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceViewModel.cs" />
@@ -254,6 +255,9 @@
     <Compile Include="ViewModels\MstCustomerPetVetRecordViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordViewModel.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
+    <Compile Include="Views\HomeActivityDetailView.xaml.cs">
+      <DependentUpon>HomeActivityDetailView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\HomeView.xaml.cs">
       <DependentUpon>HomeView.xaml</DependentUpon>
     </Compile>
@@ -432,6 +436,10 @@
     <Page Include="Styles\TextboxStyles.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\HomeActivityDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\HomeView.xaml">
       <SubType>Designer</SubType>
