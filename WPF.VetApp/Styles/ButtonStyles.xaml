@@ -198,6 +198,34 @@
     </Style>
     <!--#endregion-->
 
+    <!--#region Datagrid Notify Button-->
+    <ImageBrush x:Key="notifylight" ImageSource="/Images/NotifyLight.png"/>
+    <ImageBrush x:Key="notifydark" ImageSource="/Images/NotifyDark.png"/>
+    <Style x:Key="ButtonNotifyDGStyle" TargetType="{x:Type Button}">
+        <Setter Property="Height" Value="25"/>
+        <Setter Property="Width" Value="25" />
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            BorderThickness="0"
+                            Background="{StaticResource notifydark}"/>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource notifylight}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource notifylight}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!--#endregion-->
+
     <!--#region Datagrid Delete Button-->
     <ImageBrush x:Key="deletelight" ImageSource="/Images/DeleteLight.png"/>
     <ImageBrush x:Key="deletedark" ImageSource="/Images/DeleteDark.png"/>
@@ -315,4 +343,5 @@
         </Setter>
     </Style>
     <!--#endregion-->
+
 </ResourceDictionary>

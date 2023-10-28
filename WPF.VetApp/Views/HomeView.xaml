@@ -3,10 +3,297 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:local="clr-namespace:WPF.VetApp.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Border Background="WhiteSmoke">
-        <TextBlock Text="HOME NI FUCK YOU" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+             d:DesignHeight="608" d:DesignWidth="1031"
+             Loaded="UserControl_Loaded">
+    <Border Background="#E5E4E2"
+            Padding="5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+            
+            <!--#region Title-->
+            <StackPanel Grid.Row="0">
+                <TextBlock Text="Home"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region  Current User and Branch-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Top">
+                <Image Source="/Images/CurrentUser.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentUser}"
+                           x:Name="txtCurrentUser"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Margin="5 10 10 10"/>
+                <Image Source="/Images/CurrentBranch.png"
+                       Width="30"
+                       Height="30"
+                       Margin="10 10 0 10"/>
+                <TextBlock Text="{Binding Path=CurrentBranch}"
+                           x:Name="txtCurrentBranch"
+                           FontWeight="DemiBold"
+                           Padding="10 10 15 10"
+                           Margin="5 10 10 10"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="670"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!--#region Month Year-->
+                <StackPanel Margin="210 -30 0 0"
+                        Orientation="Horizontal">
+                    <Image Source="/Images/Calendar.png"
+                           Width="60"/>
+                    <TextBlock Text="MONTH"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           FontFamily="Segoe UI"
+                           Padding="10"
+                           Foreground="#581845"
+                           x:Name="txtMonth"
+                           VerticalAlignment="Center"/>
+                    <TextBlock Text="YEAR"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           FontFamily="Segoe UI"
+                           Padding="10"
+                           Foreground="#581845"
+                           Margin="-5 0 0 0"
+                           x:Name="txtYear"
+                           VerticalAlignment="Center"/>
+                </StackPanel>
+                <!--#endregion-->
+
+                <!--#region Activity Schedule-->
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0"
+                        Margin="0 50 0 0"
+                        Orientation="Horizontal">
+                        <TextBlock Text="Activity Schedule"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"
+                           VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock  Grid.Column="1"
+                                FontSize="16"
+                                FontWeight="DemiBold"
+                                FontFamily="Segoe UI"
+                                FontStyle="Italic"
+                                Foreground="Black"
+                                x:Name="txtSchedule"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Margin="0 50 10 0"/>
+                </Grid>
+            </Grid>
+            
+            <!--#region Days Title-->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="670"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal"
+                            Grid.Column="0">
+                    <TextBlock Text="Sunday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="24 5 5 5"/>
+                    <TextBlock Text="Monday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="40 5 5 5"/>
+                    <TextBlock Text="Tuesday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="35 5 5 5"/>
+                    <TextBlock Text="Wednesday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="30 5 5 5"/>
+                    <TextBlock Text="Thursday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="27 5 5 5"/>
+                    <TextBlock Text="Friday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="41 5 5 5"/>
+                    <TextBlock Text="Saturday"
+                               FontSize="14"
+                               FontFamily="Segoe UI"
+                               FontWeight="DemiBold"
+                               Padding="38 5 5 5"/>
+                </StackPanel>
+                <Grid Grid.Column="1">
+                    <!--#region  Search Bar-->
+                    <StackPanel>
+                        <TextBox x:Name="txtSearch"
+                         Style="{StaticResource SearchBarStyle}"
+                         Margin="5 0 5 0"
+                         Height="35"
+                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                         GotFocus="txtSearch_GotFocus"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="0">
+                        <Image Style="{StaticResource IconSearchStyle}"
+                       Margin="10 5 5 5"/>
+                    </StackPanel>
+                    <!--#endregion-->
+                </Grid>
+            </Grid>
+            <!--#endregion-->
+            
+            <!--#region Days-->
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="668"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <WrapPanel Orientation="Horizontal" 
+                           FlowDirection="LeftToRight"
+                           x:Name="wrapDaysContainer">
+                </WrapPanel>
+
+                <!--#region Datagrid Activity List-->
+                <Grid x:Name="dgScheduleListContainer" 
+                  Grid.Column="1">
+                    <DataGrid Style="{StaticResource DatagridStyle}"
+                          Margin="0" x:Name="dgScheduleList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding ServiceModel.VetRecordServices}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Binding="{Binding Path=Id}"
+                                            Visibility="Hidden"/>
+                            <DataGridTextColumn Header="Owner"
+                                            IsReadOnly="True"
+                                            Width="110"
+                                            Binding="{Binding Path=Customer}"/>
+                            <DataGridTextColumn Header="Contact No."
+                                            IsReadOnly="True"
+                                            Width="100"
+                                            Binding="{Binding Path=ContactNumber}"/>
+                            <DataGridTextColumn Header="Patient"
+                                            IsReadOnly="True"
+                                            Width="110"
+                                            Binding="{Binding Path=PetName}"/>
+                            <DataGridTextColumn Header="Activity"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=Activity}"/>
+                            <DataGridTextColumn Header="Prepared By"
+                                            IsReadOnly="True"
+                                            Width="110"
+                                            Binding="{Binding Path=CreatedByUsername}"/>
+                            <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="50">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="btnNotify"
+                                                Content="Notify"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonNotifyDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.NotifyCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnNotify_Click"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </DataGrid>
+                </Grid>
+                <!--#endregion-->
+                
+            </Grid>
+            <!--#endregion-->
+
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="780"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!--#region Previous and Next-->
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="    Previous"
+                            Width="110"
+                            Height="40"
+                            x:Name="btnPrevious"
+                            Click="btnPrevious_Click"/>
+                </StackPanel>
+                <Image Source="/Images/Previous.png"
+                       Width="30"
+                       Height="30"
+                       HorizontalAlignment="Left"
+                       Margin="6 0 0 0"/>
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0 0 110 0">
+                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Next     "
+                            Width="110"
+                            Height="40"
+                            x:Name="btnNext"
+                            Click="btnNext_Click"/>
+                </StackPanel>
+                <Image Source="/Images/Next.png"
+                       Width="30"
+                       Height="30"
+                       HorizontalAlignment="Right"
+                       Margin="0 0 120 0"/>
+                <!--#endregion-->
+            </Grid>
+        </Grid>
     </Border>
 </UserControl>

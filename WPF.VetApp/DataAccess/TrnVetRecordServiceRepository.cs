@@ -96,5 +96,53 @@ namespace WPF.VetApp.DataAccess
 				db.SubmitChanges();
 			}
 		}
+		public List<TrnVetRecordServiceModel> GetAllByDate(DateTime filterDate)
+		{
+			var records = from d in db.TrnVetRecordServices
+						  where d.ScheduleDate == filterDate
+						  select new TrnVetRecordServiceModel
+						  {
+							  Id = d.Id,
+							  VRId = d.VRId,
+							  VetRecordNumber = d.TrnVetRecord.VetRecordNumber,
+							  Customer = d.TrnVetRecord.MstArticle.Article,
+							  ContactNumber = d.TrnVetRecord.MstArticle.ContactNumber,
+							  PetName = d.TrnVetRecord.MstArticlePet.PetName,
+							  ServiceDate = d.ServiceDate.ToShortDateString(),
+							  Activity = d.Activity,
+							  ScheduleDate = d.ScheduleDate.ToShortDateString(),
+							  CreatedById = d.CreatedById,
+							  CreatedByUsername = d.MstUser.UserName,
+							  CreatedDateTime = d.CreatedDateTime,
+							  UpdatedById = d.UpdatedById,
+							  UpdatedByUsername = d.MstUser1.UserName,
+							  UpdatedDateTime = d.UpdatedDateTime
+						  };
+			return records.ToList();
+		}
+		public List<TrnVetRecordServiceModel> GetAllByDateFilter(DateTime filterDate, string filter)
+		{
+			var records = from d in db.TrnVetRecordServices
+						  where d.ScheduleDate == filterDate
+						  select new TrnVetRecordServiceModel
+						  {
+							  Id = d.Id,
+							  VRId = d.VRId,
+							  VetRecordNumber = d.TrnVetRecord.VetRecordNumber,
+							  Customer = d.TrnVetRecord.MstArticle.Article,
+							  ContactNumber = d.TrnVetRecord.MstArticle.ContactNumber,
+							  PetName = d.TrnVetRecord.MstArticlePet.PetName,
+							  ServiceDate = d.ServiceDate.ToShortDateString(),
+							  Activity = d.Activity,
+							  ScheduleDate = d.ScheduleDate.ToShortDateString(),
+							  CreatedById = d.CreatedById,
+							  CreatedByUsername = d.MstUser.UserName,
+							  CreatedDateTime = d.CreatedDateTime,
+							  UpdatedById = d.UpdatedById,
+							  UpdatedByUsername = d.MstUser1.UserName,
+							  UpdatedDateTime = d.UpdatedDateTime
+						  };
+			return records.Where(d => d.Customer.ToUpper().Contains(filter.ToUpper()) || d.PetName.ToUpper().Contains(filter.ToUpper()) || d.Activity.ToUpper().Contains(filter.ToUpper()) || d.CreatedByUsername.ToUpper().Contains(filter.ToUpper())).ToList();
+		}
 	}
 }

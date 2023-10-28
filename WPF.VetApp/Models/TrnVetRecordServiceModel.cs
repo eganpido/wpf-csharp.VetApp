@@ -13,6 +13,10 @@ namespace WPF.VetApp.Models
     {
 		private int id;
 		private int vrId;
+		private string vetRecordNumber;
+		private string customer;
+		private string contactNumber;
+		private string petName;
 		private string serviceDate;
 		private string activity;
 		private string scheduleDate;
@@ -46,6 +50,54 @@ namespace WPF.VetApp.Models
 			{
 				vrId = value;
 				OnPropertyChanged("VRId");
+			}
+		}
+		public string VetRecordNumber
+		{
+			get
+			{
+				return vetRecordNumber;
+			}
+			set
+			{
+				vetRecordNumber = value;
+				OnPropertyChanged("VetRecordNumber");
+			}
+		}
+		public string Customer
+		{
+			get
+			{
+				return customer;
+			}
+			set
+			{
+				customer = value;
+				OnPropertyChanged("Customer");
+			}
+		}
+		public string ContactNumber
+		{
+			get
+			{
+				return contactNumber;
+			}
+			set
+			{
+				contactNumber = value;
+				OnPropertyChanged("ContactNumber");
+			}
+		}
+		public string PetName
+		{
+			get
+			{
+				return petName;
+			}
+			set
+			{
+				petName = value;
+				OnPropertyChanged("PetName");
 			}
 		}
 		public string ServiceDate

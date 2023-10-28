@@ -92,6 +92,8 @@
     <Reference Include="System.Xaml">
       <RequiredTargetFramework>4.0</RequiredTargetFramework>
     </Reference>
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -105,6 +107,12 @@
     <Compile Include="Business\Receivables.cs" />
     <Compile Include="Controls\BindablePasswordBox.xaml.cs">
       <DependentUpon>BindablePasswordBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\BlankDaysControl.xaml.cs">
+      <DependentUpon>BlankDaysControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\DaysControl.xaml.cs">
+      <DependentUpon>DaysControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="DataAccess\MstAccountCashFlowRepository.cs" />
     <Compile Include="DataAccess\MstAccountCategoryRepository.cs" />
@@ -199,6 +207,7 @@
     <Compile Include="Reports\RepSalesDetailPrintOut.Designer.cs">
       <DependentUpon>RepSalesDetailPrintOut.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewModels\HomeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCategoryDetailViewModel.cs" />
@@ -385,6 +394,14 @@
       <DependentUpon>TrnVetRecordServiceListView.xaml</DependentUpon>
     </Compile>
     <Page Include="Controls\BindablePasswordBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\BlankDaysControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\DaysControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -727,6 +744,20 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\VetRecordSubMenu.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Next.png" />
+    <Resource Include="Images\Previous.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Paw.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\NotifyDark.png" />
+    <Resource Include="Images\NotifyLight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Calendar.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

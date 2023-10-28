@@ -58,6 +58,7 @@ namespace WPF.VetApp.Views
         private void homeItemMenu_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(homeView);
+            homeView.displayDays();
         }
 
         private void menuItemItem_Click(object sender, RoutedEventArgs e)
