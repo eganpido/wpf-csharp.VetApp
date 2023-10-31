@@ -23,7 +23,7 @@
             </Grid.RowDefinitions>
 
             <!--#region Header Title and Close Button-->
-            <Grid Grid.Row="0" Background="#046767">
+            <Grid Grid.Row="0" Background="#17709a">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
@@ -221,44 +221,16 @@
 
                 <!--#region Add Button-->
                 <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Right"
+                            HorizontalAlignment="Left"
                             VerticalAlignment="Bottom">
                     <Button Style="{StaticResource ButtonDefaultStyle}"
                             Content="Add Vet Record"
                             Width="170"
                             Height="40"
-                            Margin="0 0 0 12"
+                            Margin="10 0 0 10"
                             x:Name="btnAdd"
                             Command="{Binding AddCommand}"
                             Click="btnAdd_Click"/>
-                </StackPanel>
-                <!--#endregion-->
-
-                <!--#region View Prescription Button-->
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="left"
-                            VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
-                                Content="Prescription"
-                                Width="100"
-                                Height="40"
-                                Margin="15 0 0 12"
-                                x:Name="btnPrescription"
-                                Command="{Binding ViewPrescriptionCommand}"/>
-                </StackPanel>
-                <!--#endregion-->
-
-                <!--#region View Service Button-->
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
-                                Content="Services"
-                                Width="80"
-                                Height="40"
-                                Margin="125 0 0 12"
-                                x:Name="btnService"
-                                Command="{Binding ViewServiceCommand}"/>
                 </StackPanel>
                 <!--#endregion-->
 
@@ -505,10 +477,10 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
                             <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Billing"
+                            Content="Charges"
                             Width="90"
                             Height="40"
-                            Margin="0 0 210 15"
+                            Margin="0 0 210 10"
                             x:Name="btnBiling"
                             Command="{Binding ViewBillingCommand}"/>
                         </StackPanel>
@@ -519,10 +491,10 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
                             <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Payment"
+                            Content="Payments"
                             Width="90"
                             Height="40"
-                            Margin="0 0 112 15"
+                            Margin="0 0 112 10"
                             x:Name="btnPayment"
                             Command="{Binding ViewPaymentCommand}"/>
                         </StackPanel>
@@ -533,10 +505,10 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
                             <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Return"
+                            Content="Returns"
                             Width="90"
                             Height="40"
-                            Margin="0 0 15 15"
+                            Margin="0 0 15 10"
                             x:Name="btnReturn"
                             Command="{Binding ViewReturnCommand}"/>
                         </StackPanel>
@@ -549,7 +521,7 @@
             
             <!--#region Footer-->
             <Grid Grid.Row="2"
-                  Background="#046767">
+                  Background="#17709a">
                 <TextBlock Grid.Column="0"
                        Text="{Binding Path=CompanyName}"
                        Foreground="WhiteSmoke"

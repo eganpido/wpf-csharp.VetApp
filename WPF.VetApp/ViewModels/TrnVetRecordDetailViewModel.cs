@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -30,6 +31,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand editCommand;
         private ICommand saveCommand;
         private ICommand customerSelectectionChangeCommand;
+        private ICommand viewPrescriptionCommand;
+        private ICommand viewServiceCommand;
         public TrnVetRecordDetailViewModel(int id)
         {
             _id = id;
@@ -172,6 +175,26 @@ namespace WPF.VetApp.ViewModels
                     customerSelectectionChangeCommand = new RelayCommand(param => GetPetList(), null);
 
                 return customerSelectectionChangeCommand;
+            }
+        }
+        public ICommand ViewPrescriptionCommand
+        {
+            get
+            {
+                if (viewPrescriptionCommand == null)
+                    viewPrescriptionCommand = new RelayCommand(param => ViewPrescriptionList(), null);
+
+                return viewPrescriptionCommand;
+            }
+        }
+        public ICommand ViewServiceCommand
+        {
+            get
+            {
+                if (viewServiceCommand == null)
+                    viewServiceCommand = new RelayCommand(param => ViewServiceList(), null);
+
+                return viewServiceCommand;
             }
         }
         private ObservableCollection<MstArticleModel> customers;
@@ -372,6 +395,22 @@ namespace WPF.VetApp.ViewModels
         {
             CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
             ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+        private void ViewPrescriptionList()
+        {
+            if (VetRecordModel.Id != 0)
+            {
+                TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.Id);
+                trnVetRecordPrescriptionListView.Show();
+            }
+        }
+        private void ViewServiceList()
+        {
+            if (VetRecordModel.Id != 0)
+            {
+                TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.Id);
+                trnVetRecordServiceListView.Show();
+            }
         }
     }
 }

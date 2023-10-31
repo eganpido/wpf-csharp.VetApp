@@ -26,8 +26,6 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
-		private ICommand viewPrescriptionCommand;
-		private ICommand viewServiceCommand;
 		private ICommand viewBillingCommand;
 		private ICommand viewPaymentCommand;
 		private ICommand viewReturnCommand;
@@ -155,26 +153,6 @@ namespace WPF.VetApp.ViewModels
 					printCommand = new RelayCommand(param => Print(), null);
 
 				return printCommand;
-			}
-		}
-		public ICommand ViewPrescriptionCommand
-		{
-			get
-			{
-				if (viewPrescriptionCommand == null)
-					viewPrescriptionCommand = new RelayCommand(param => ViewPrescriptionList(), null);
-
-				return viewPrescriptionCommand;
-			}
-		}
-		public ICommand ViewServiceCommand
-		{
-			get
-			{
-				if (viewServiceCommand == null)
-					viewServiceCommand = new RelayCommand(param => ViewServiceList(), null);
-
-				return viewServiceCommand;
 			}
 		}
 		public ICommand ViewBillingCommand
@@ -326,22 +304,6 @@ namespace WPF.VetApp.ViewModels
 				VetRecordModel.SelectedVetRecord = null;
 			};
 			trnVetRecordDetailView.Show();
-		}
-		private void ViewPrescriptionList()
-		{
-			if (VetRecordModel.SelectedVetRecord != null)
-            {
-				TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.SelectedVetRecord.Id);
-				trnVetRecordPrescriptionListView.Show();
-			}
-		}
-		private void ViewServiceList()
-		{
-			if (VetRecordModel.SelectedVetRecord != null)
-            {
-				TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.SelectedVetRecord.Id);
-				trnVetRecordServiceListView.Show();
-			}
 		}
 		private void ViewBillingList()
 		{

@@ -27,7 +27,7 @@
             
             <!--#region Header Title and Close Button-->
             <Border Grid.Row="0"
-                    Background="#046767"
+                    Background="#17709a"
                     CornerRadius="10 10 0 0">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -36,7 +36,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Row="0"
                        Grid.Column="0"
-                       Text="Billing Detail"
+                       Text="Charge Detail"
                        FontSize="18"
                        FontWeight="DemiBold"
                        Foreground="WhiteSmoke"
@@ -64,7 +64,7 @@
                 <StackPanel Orientation="Vertical"
                             Margin="10 10 10 10"
                             Grid.Column="0">
-                    <TextBlock Text="Billing No."
+                    <TextBlock Text="Charge No."
                                FontFamily="Segoe UI"/>
                     <TextBox x:Name="txtBillingNo"
                             Style="{StaticResource TextboxDefaultStyle}"
@@ -289,7 +289,7 @@
             
             <!--#region Footer-->
             <Border Grid.Row="4"
-                    Background="#046767"
+                    Background="#17709a"
                     CornerRadius="0 0 10 10">
                 <Grid>
                     <TextBlock Grid.Column="0"

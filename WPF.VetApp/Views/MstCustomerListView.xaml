@@ -50,7 +50,8 @@
                           ScrollViewer.CanContentScroll="True"
                           ScrollViewer.VerticalScrollBarVisibility="Auto"
                           ScrollViewer.HorizontalScrollBarVisibility="Hidden"
-                          ItemsSource="{Binding ArticleModel.ArticleRecords}">
+                          ItemsSource="{Binding ArticleModel.ArticleRecords}"
+                          GotFocus="dgCustomerList_GotFocus">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Id"
                                             IsReadOnly="True"

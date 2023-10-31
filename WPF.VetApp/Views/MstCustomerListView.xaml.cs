@@ -63,5 +63,10 @@ namespace WPF.VetApp.Views
         {
             dgPetList.SelectedItem = null;
         }
+
+        private void dgCustomerList_GotFocus(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
     }
 }

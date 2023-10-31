@@ -19,7 +19,7 @@
         
         <!--#region Menu Container-->
         <Grid Grid.Column="0">
-            <StackPanel Background="#008080"
+            <StackPanel Background="#17709a"
                     Width="200"
                     Orientation="Vertical"
                     HorizontalAlignment="Left">

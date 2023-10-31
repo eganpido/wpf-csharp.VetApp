@@ -60,12 +60,12 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="BorderBrush" TargetName="border" Value="#008080"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="#17709a"/>
                             <Setter Property="Foreground" Value="Black" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="true">
                             <Setter Property="Foreground" Value="Black" />
-                            <Setter Property="BorderBrush" TargetName="border" Value="#008080"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="#17709a"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
                             <Setter Property="Foreground" Value="Black" />

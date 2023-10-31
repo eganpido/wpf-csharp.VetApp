@@ -32,7 +32,7 @@
 
     <!--#region Button Print-->
     <Style TargetType="{x:Type Button}" x:Key="ButtonPrintStyle">
-        <Setter Property="Background" Value="#2E8B57"/>
+        <Setter Property="Background" Value="#17709a"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontFamily" Value="Segoe UI" />
@@ -49,12 +49,12 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#009E60" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
 
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="#009E60" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -66,7 +66,7 @@
 
     <!--#region Button Default-->
     <Style TargetType="{x:Type Button}" x:Key="ButtonDefaultStyle">
-        <Setter Property="Background" Value="#008080" />
+        <Setter Property="Background" Value="#17709a" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontFamily" Value="./#Segoe UI" />
@@ -83,12 +83,12 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#40B5AD" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
 
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="#40B5AD" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
                     </ControlTemplate.Triggers>

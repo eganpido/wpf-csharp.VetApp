@@ -16,7 +16,7 @@ namespace WPF.VetApp.Models
 		private string petName;
 		private string species;
 		private string breed;
-		private string dateOfBirth;
+		private DateTime? dateOfBirth;
 		private string gender;
 		private bool isLocked;
 		private int createdById;
@@ -87,7 +87,7 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Breed");
 			}
 		}
-		public string DateOfBirth
+		public DateTime? DateOfBirth
 		{
 			get
 			{

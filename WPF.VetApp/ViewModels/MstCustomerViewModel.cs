@@ -396,6 +396,7 @@ namespace WPF.VetApp.ViewModels
 			ArticleModel.SelectedArticle.UpdatedByUsername = selected.UpdatedByUsername;
 			ArticleModel.SelectedArticle.UpdatedDateTime = selected.UpdatedDateTime;
 
+			ArticlePetModel.SelectedArticlePet = null;
 			GetPetList(id);
 		}
 		public void GetSelectedPetArticle(int id)

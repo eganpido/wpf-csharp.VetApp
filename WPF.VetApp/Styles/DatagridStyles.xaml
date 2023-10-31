@@ -15,7 +15,7 @@
                     <Setter Property="HorizontalContentAlignment"  Value="Center"/>
                     <Setter Property="FontWeight"  Value="DemiBold"/>
                     <Setter Property="Foreground"  Value="WhiteSmoke"/>
-                    <Setter Property="Background" Value="#008080"/>
+                    <Setter Property="Background" Value="#17709a"/>
                     <Setter Property="BorderBrush" Value="WhiteSmoke"/>
                     <Setter Property="BorderThickness" Value="1"/>
                 </Style>

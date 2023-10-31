@@ -208,7 +208,6 @@ namespace WPF.VetApp.ViewModels
 				if (ArticlePetModel.PetName != null
 				  && ArticlePetModel.Species != null
 				  && ArticlePetModel.Breed != null
-				  && ArticlePetModel.DateOfBirth != null
 				  && ArticlePetModel.Gender != null)
                 {
 					ArticlePetModel.IsLocked = true;
@@ -230,7 +229,6 @@ namespace WPF.VetApp.ViewModels
 				if (ArticlePetModel.PetName != null
 				  && ArticlePetModel.Species != null
 				  && ArticlePetModel.Breed != null
-				  && ArticlePetModel.DateOfBirth != null
 				  && ArticlePetModel.Gender != null)
                 {
 					ArticlePetModel.CustomerId = _customerId;

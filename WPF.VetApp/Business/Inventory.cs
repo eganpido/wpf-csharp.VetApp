@@ -25,6 +25,7 @@ namespace WPF.VetApp.Business
             var invoiceItems = from d in db.TrnSalesInvoiceItems
                                where d.SIId == siId
                                && d.TrnSalesInvoice.IsLocked == true
+                               && d.MstArticle.IsInventory == true
                                select d;
             if (invoiceItems.Any())
             {
@@ -55,6 +56,7 @@ namespace WPF.VetApp.Business
             var stockInItems = from d in db.TrnStockInItems
                                where d.INId == inId
                                && d.TrnStockIn.IsLocked == true
+                               && d.MstArticle.IsInventory == true
                                select d;
             if (stockInItems.Any())
             {
@@ -85,6 +87,7 @@ namespace WPF.VetApp.Business
             var stockOutItems = from d in db.TrnStockOutItems
                                 where d.OTId == otId
                                 && d.TrnStockOut.IsLocked == true
+                                && d.MstArticle.IsInventory == true
                                 select d;
             if (stockOutItems.Any())
             {
@@ -115,6 +118,7 @@ namespace WPF.VetApp.Business
             var returnItems = from d in db.TrnReturnItems
                               where d.ReturnId == returnId
                               && d.TrnReturn.IsLocked == true
+                              && d.MstArticle.IsInventory == true
                               select d;
             if (returnItems.Any())
             {
@@ -231,6 +235,20 @@ namespace WPF.VetApp.Business
                     InsertArticleInventory(branchId, itemId);
                 }
             }
+            else
+            {
+                var item = from d in db.MstArticleInventories
+                           where d.ItemId == itemId
+                           && d.BranchId == branchId
+                           select d;
+                if (item.Any())
+                {
+                    var record = item.Single();
+                    record.Quantity = 0;
+                    record.Amount = 0;
+                    db.SubmitChanges();
+                }
+            }
         }
         public void InsertArticleInventory(int branchId, int itemId)
         {
@@ -254,19 +272,27 @@ namespace WPF.VetApp.Business
         public bool CheckInventory(int itemId, decimal quantity)
         {
             SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
+            var item = (from d in db.MstArticles where d.Id == itemId select d).Single();
             int branchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
-            var itemInventory = from d in db.MstArticleInventories
-                                where d.ItemId == itemId
-                                && d.BranchId == branchId
-                                select d;
-            if (itemInventory.Any())
+            if(item.IsInventory == true)
             {
-                decimal onhandQty = itemInventory.Single().Quantity;
-                decimal deductedOnhandQty = 0;
-                deductedOnhandQty =  onhandQty - quantity;
-                if (deductedOnhandQty >= 0)
+                var itemInventory = from d in db.MstArticleInventories
+                                    where d.ItemId == itemId
+                                    && d.BranchId == branchId
+                                    select d;
+                if (itemInventory.Any())
                 {
-                    return true;
+                    decimal onhandQty = itemInventory.Single().Quantity;
+                    decimal deductedOnhandQty = 0;
+                    deductedOnhandQty = onhandQty - quantity;
+                    if (deductedOnhandQty >= 0)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
                 else
                 {
@@ -275,7 +301,7 @@ namespace WPF.VetApp.Business
             }
             else
             {
-                return false;
+                return true;
             }
         }
     }

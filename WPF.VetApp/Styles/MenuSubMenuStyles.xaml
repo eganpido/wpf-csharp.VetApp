@@ -7,7 +7,7 @@
                      TargetType="{x:Type MenuItem}">
 
         <Border x:Name="border"
-                Background="#008080"
+                Background="#17709a"
                 Height="50"
                 Width="200">
 
@@ -66,8 +66,8 @@
                        VerticalOffset="0">
 
                     <Border x:Name="SubMenuBorder"
-                            Background="#008080"
-                            BorderBrush="#008080"
+                            Background="#17709a"
+                            BorderBrush="#17709a"
                             BorderThickness="0">
 
                         <ScrollViewer x:Name="SubMenuScrollViewer"
@@ -133,7 +133,7 @@
                      TargetType="{x:Type MenuItem}">
 
         <Border x:Name="border"
-                Background="#008080"
+                Background="#17709a"
                 Height="50"
                 Width="200">
             <Grid>
@@ -211,7 +211,7 @@
                      TargetType="{x:Type MenuItem}">
 
         <Border x:Name="border"
-                Background="#008080"
+                Background="#17709a"
                 Height="50"
                 Width="280"
                >
