@@ -44,13 +44,23 @@
             
             <!--#region System Table Tabs-->
             <Border CornerRadius="5"
-                    BorderBrush="#046767"
+                    BorderBrush="#17709a"
                     BorderThickness="1"
                     Margin="10 60 15 15">
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Top"
                             Height="Auto">
+                    <Button x:Name="btnArticleType"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Article Type"
+                            Margin="5 5 2 5"
+                            Click="btnArticleType_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
                     <Button x:Name="btnArticleGroup"
                             Style="{StaticResource ButtonTabStyle}"
                             Width="110"
@@ -62,13 +72,13 @@
                             FontSize="13"
                             FontWeight="DemiBold"
                             />
-                    <Button x:Name="btnArticleType"
+                    <Button x:Name="btnCategory"
                             Style="{StaticResource ButtonTabStyle}"
                             Width="110"
                             Height="40"
-                            Content="Article Type"
+                            Content="Category"
                             Margin="0 5 2 5"
-                            Click="btnArticleType_Click"
+                            Click="btnCategory_Click"
                             FontFamily="Segoe UI"
                             FontSize="13"
                             FontWeight="DemiBold"/>
@@ -119,10 +129,9 @@
             <!--#region Tab Contents-->
             <Grid Background="Transparent"
                   Margin="15 120 20 20">
-                <!--<local:MstAccountListView x:Name="accountView"/>
-                <local:MstAccountTypeListView x:Name="accountTypeView"/>
-                <local:MstAccountCashFlowListView x:Name="accountCashFlowView"/>
-                <local:MstAccountCategoryListView x:Name="accountCategoryView"/>-->
+                <local:MstArticleTypeListView x:Name="articleTypeListView"/>
+                <local:MstArticleGroupListView x:Name="articleGroupListView"/>
+                <local:MstArticleCategoryListView x:Name="categoryListView"/>
             </Grid>
             <!--#endregion-->
             

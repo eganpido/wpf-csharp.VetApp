@@ -25,66 +25,66 @@ namespace WPF.VetApp.Views
         {
             InitializeComponent();
             DataContext = new SysSystemTablesViewModel();
-            //SetActiveUserControl(accountView);
-            //SetBackGroundColor(accountView);
+            SetActiveUserControl(articleTypeListView);
+            SetBackGroundColor(articleTypeListView);
         }
         public void SetActiveUserControl(UserControl control)
         {
-            //accountView.Visibility = Visibility.Collapsed;
-            //accountTypeView.Visibility = Visibility.Collapsed;
-            //accountCashFlowView.Visibility = Visibility.Collapsed;
+            articleTypeListView.Visibility = Visibility.Collapsed;
+            articleGroupListView.Visibility = Visibility.Collapsed;
+            categoryListView.Visibility = Visibility.Collapsed;
             //accountCategoryView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
         public void SetBackGroundColor(UserControl control)
         {
-            if(control.Name == "accountView")
+            if(control.Name == "articleTypeListView")
             {
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    //btnAccount.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    //btnAccount.Height = 36;
+                    btnArticleType.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnArticleType.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                //btnAccount.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                //btnAccount.Height = 40;
+                btnArticleType.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnArticleType.Height = 40;
             }
 
-            if (control.Name == "accountTypeView")
+            if (control.Name == "articleGroupListView")
             {
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    //btnAccountType.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    //btnAccountType.Height = 36;
+                    btnArticleGroup.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnArticleGroup.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                //btnAccountType.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                //btnAccountType.Height = 40;
+                btnArticleGroup.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnArticleGroup.Height = 40;
             }
 
-            if (control.Name == "accountCashFlowView")
+            if (control.Name == "categoryListView")
             {
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    //btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    //btnAccountCashFlow.Height = 36;
+                    btnCategory.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnCategory.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                //btnAccountCashFlow.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                //btnAccountCashFlow.Height = 40;
+                btnCategory.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnCategory.Height = 40;
             }
 
             if (control.Name == "accountCategoryView")
@@ -135,12 +135,14 @@ namespace WPF.VetApp.Views
 
         private void btnArticleGroup_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(articleGroupListView);
+            SetBackGroundColor(articleGroupListView);
         }
 
         private void btnArticleType_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(articleTypeListView);
+            SetBackGroundColor(articleTypeListView);
         }
 
         private void btnPayType_Click(object sender, RoutedEventArgs e)
@@ -161,6 +163,12 @@ namespace WPF.VetApp.Views
         private void btnTerm_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void btnCategory_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(categoryListView);
+            SetBackGroundColor(categoryListView);
         }
     }
 }

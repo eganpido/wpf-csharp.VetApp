@@ -100,7 +100,7 @@
 
     <!--#region Tab Buttons-->
     <Style TargetType="{x:Type Button}" x:Key="ButtonTabStyle">
-        <Setter Property="Background" Value="#C41E3A" />
+        <Setter Property="Background" Value="#17709a" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="FontFamily" Value="./#Segoe UI" />
@@ -117,16 +117,16 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#FAA0A0" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
 
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="#FAA0A0" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="Background" Value="#FAA0A0" />
+                            <Setter Property="Background" Value="#049CE4" />
                             <Setter Property="Foreground" Value="White" />
                         </Trigger>
                     </ControlTemplate.Triggers>

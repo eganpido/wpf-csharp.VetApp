@@ -25,6 +25,7 @@ namespace WPF.VetApp.ViewModels
         private MstArticleGroupRepository articleGroupRepository;
         private MstUnitRepository unitRepository;
         private MstTaxTypeRepository taxRepository;
+        private MstArticleCategoryRepository categoryRepository;
         private SysCurrentRepository sysCurrentRepository;
         public MstArticleModel ArticleModel { get; set; }
         private ICommand editCommand;
@@ -36,6 +37,7 @@ namespace WPF.VetApp.ViewModels
             articleGroupRepository = new MstArticleGroupRepository();
             unitRepository = new MstUnitRepository();
             taxRepository = new MstTaxTypeRepository();
+            categoryRepository = new MstArticleCategoryRepository();
             sysCurrentRepository = new SysCurrentRepository();
             ArticleModel = new MstArticleModel();
             if (_id != 0)
@@ -249,7 +251,7 @@ namespace WPF.VetApp.ViewModels
         public void GetCategoryList()
         {
             ArticleModel.Categories = new ObservableCollection<MstArticleCategoryModel>();
-            itemRepository.GetCategories().ForEach(data => ArticleModel.Categories.Add(new MstArticleCategoryModel()
+            categoryRepository.GetAll().ForEach(data => ArticleModel.Categories.Add(new MstArticleCategoryModel()
             {
                 Category = data.Category
             }));

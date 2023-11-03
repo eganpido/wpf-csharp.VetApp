@@ -1,0 +1,296 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstArticleGroupDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        private MstArticleGroupRepository articleGroupRepository;
+        private MstArticleTypeRepository articleTypeRepository;
+        private MstAccountRepository accountRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstArticleGroupModel ArticleGroupModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        public MstArticleGroupDetailViewModel(int id)
+        {
+            _id = id;
+            articleGroupRepository = new MstArticleGroupRepository();
+            articleTypeRepository = new MstArticleTypeRepository();
+            accountRepository = new MstAccountRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            ArticleGroupModel = new MstArticleGroupModel();
+            if (_id != 0)
+            {
+                GetArticleGroup(_id);
+            }
+            SetDropdown();
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetArticleGroup(int id)
+        {
+            var edit = articleGroupRepository.Get(id);
+            ArticleGroupModel = new MstArticleGroupModel();
+            ArticleGroupModel.Id = edit.Id;
+            ArticleGroupModel.ArticleGroup = edit.ArticleGroup;
+            ArticleGroupModel.ArticleTypeId = edit.ArticleTypeId;
+            ArticleGroupModel.ArticleType = edit.ArticleType;
+            ArticleGroupModel.AccountId = edit.AccountId;
+            ArticleGroupModel.Account = edit.Account;
+            ArticleGroupModel.SalesAccountId = edit.SalesAccountId;
+            ArticleGroupModel.SalesAccount = edit.SalesAccount;
+            ArticleGroupModel.CostAccountId = edit.CostAccountId;
+            ArticleGroupModel.CostAccount = edit.CostAccount;
+            ArticleGroupModel.AssetAccountId = edit.AssetAccountId;
+            ArticleGroupModel.AssetAccount = edit.AssetAccount;
+            ArticleGroupModel.ExpenseAccountId = edit.ExpenseAccountId;
+            ArticleGroupModel.ExpenseAccount = edit.ExpenseAccount;
+            ArticleGroupModel.IsLocked = edit.IsLocked;
+            ArticleGroupModel.CreatedById = edit.CreatedById;
+            ArticleGroupModel.CreatedByUsername = edit.CreatedByUsername;
+            ArticleGroupModel.CreatedDateTime = edit.CreatedDateTime;
+            ArticleGroupModel.UpdatedById = edit.UpdatedById;
+            ArticleGroupModel.UpdatedByUsername = edit.UpdatedByUsername;
+            ArticleGroupModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void GetArticleTypeList()
+        {
+            ArticleGroupModel.ArticleTypes = new ObservableCollection<MstArticleTypeModel>();
+            articleTypeRepository.GetAll().ForEach(data => ArticleGroupModel.ArticleTypes.Add(new MstArticleTypeModel()
+            {
+                Id = data.Id,
+                ArticleType = data.ArticleType
+            }));
+        }
+        public void GetAccountList()
+        {
+            ArticleGroupModel.Accounts = new ObservableCollection<MstAccountModel>();
+            accountRepository.GetAll().ForEach(data => ArticleGroupModel.Accounts.Add(new MstAccountModel()
+            {
+                Id = data.Id,
+                Account = data.Account
+            }));
+        }
+        public void SetDropdown()
+        {
+            GetArticleTypeList();
+            GetAccountList();
+        }
+        public void LockControls()
+        {
+            if (ArticleGroupModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            ArticleGroupModel.IsLocked = false;
+            ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            ArticleGroupModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            articleGroupRepository.UpdateIsLocked(ArticleGroupModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (ArticleGroupModel.ArticleGroup != null
+                  && ArticleGroupModel.ArticleTypeId != 0
+                  && ArticleGroupModel.AccountId != 0
+                  && ArticleGroupModel.SalesAccountId != 0
+                  && ArticleGroupModel.CostAccountId != 0
+                  && ArticleGroupModel.AssetAccountId != 0
+                  && ArticleGroupModel.ExpenseAccountId != 0)
+                {
+                    ArticleGroupModel.IsLocked = true;
+                    ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ArticleGroupModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    articleGroupRepository.UpdateRecord(ArticleGroupModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (ArticleGroupModel.ArticleGroup != null
+                    && ArticleGroupModel.ArticleTypeId != 0
+                    && ArticleGroupModel.AccountId != 0
+                    && ArticleGroupModel.SalesAccountId != 0
+                    && ArticleGroupModel.CostAccountId != 0
+                    && ArticleGroupModel.AssetAccountId != 0
+                    && ArticleGroupModel.ExpenseAccountId != 0)
+                {
+                    ArticleGroupModel.IsLocked = true;
+                    ArticleGroupModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ArticleGroupModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ArticleGroupModel.CreatedDateTime = DateTime.Now;
+                    ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ArticleGroupModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    articleGroupRepository.AddRecord(ArticleGroupModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + ArticleGroupModel.CreatedByUsername + "  " + ArticleGroupModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + ArticleGroupModel.UpdatedByUsername + "  " + ArticleGroupModel.UpdatedDateTime;
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
+        }
+    }
+}

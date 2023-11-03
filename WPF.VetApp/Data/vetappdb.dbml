@@ -139,6 +139,7 @@
       <Association Name="MstArticle_MstArticleComponent" Member="MstArticleComponents" ThisKey="Id" OtherKey="ArticleId" Type="MstArticleComponent" />
       <Association Name="MstArticle_MstArticleComponent1" Member="MstArticleComponents1" ThisKey="Id" OtherKey="ComponentArticleId" Type="MstArticleComponent" />
       <Association Name="MstArticle_MstArticleInventory" Member="MstArticleInventories" ThisKey="Id" OtherKey="ItemId" Type="MstArticleInventory" />
+      <Association Name="MstArticle_MstArticlePet" Member="MstArticlePets" ThisKey="Id" OtherKey="CustomerId" Type="MstArticlePet" />
       <Association Name="MstArticle_MstArticleUnit" Member="MstArticleUnits" ThisKey="Id" OtherKey="ArticleId" Type="MstArticleUnit" />
       <Association Name="MstArticle_TrnCollection" Member="TrnCollections" ThisKey="Id" OtherKey="CustomerId" Type="TrnCollection" />
       <Association Name="MstArticle_TrnDisbursement" Member="TrnDisbursements" ThisKey="Id" OtherKey="ArticleId" Type="TrnDisbursement" />
@@ -152,7 +153,6 @@
       <Association Name="MstArticle_TrnStockOutItem" Member="TrnStockOutItems" ThisKey="Id" OtherKey="ItemId" Type="TrnStockOutItem" />
       <Association Name="MstArticle_TrnVetRecord" Member="TrnVetRecords" ThisKey="Id" OtherKey="CustomerId" Type="TrnVetRecord" />
       <Association Name="MstArticle_TrnVetRecordPrescription" Member="TrnVetRecordPrescriptions" ThisKey="Id" OtherKey="ItemId" Type="TrnVetRecordPrescription" />
-      <Association Name="MstArticle_MstArticlePet" Member="MstArticlePets" ThisKey="Id" OtherKey="CustomerId" Type="MstArticlePet" />
       <Association Name="MstAccount_MstArticle" Member="MstAccount" ThisKey="AccountId" OtherKey="Id" Type="MstAccount" IsForeignKey="true" />
       <Association Name="MstAccount_MstArticle1" Member="MstAccount1" ThisKey="SalesAccountId" OtherKey="Id" Type="MstAccount" IsForeignKey="true" />
       <Association Name="MstAccount_MstArticle2" Member="MstAccount2" ThisKey="CostAccountId" OtherKey="Id" Type="MstAccount" IsForeignKey="true" />
@@ -167,6 +167,19 @@
       <Association Name="MstUnit_MstArticle" Member="MstUnit" ThisKey="UnitId" OtherKey="Id" Type="MstUnit" IsForeignKey="true" />
       <Association Name="MstUser_MstArticle" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
       <Association Name="MstUser_MstArticle1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MstArticleCategory" Member="MstArticleCategories">
+    <Type Name="MstArticleCategory">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Category" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="IsLocked" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="MstUser_MstArticleCategory" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+      <Association Name="MstUser_MstArticleCategory1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.MstArticleComponent" Member="MstArticleComponents">
@@ -217,6 +230,26 @@
       <Association Name="MstBranch_MstArticleInventory" Member="MstBranch" ThisKey="BranchId" OtherKey="Id" Type="MstBranch" IsForeignKey="true" />
     </Type>
   </Table>
+  <Table Name="dbo.MstArticlePet" Member="MstArticlePets">
+    <Type Name="MstArticlePet">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PetName" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Species" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Breed" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="DateOfBirth" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Gender" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IsLocked" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="MstArticlePet_TrnVetRecord" Member="TrnVetRecords" ThisKey="Id" OtherKey="PetId" Type="TrnVetRecord" />
+      <Association Name="MstArticle_MstArticlePet" Member="MstArticle" ThisKey="CustomerId" OtherKey="Id" Type="MstArticle" IsForeignKey="true" />
+      <Association Name="MstUser_MstArticlePet" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+      <Association Name="MstUser_MstArticlePet1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+    </Type>
+  </Table>
   <Table Name="dbo.MstArticleType" Member="MstArticleTypes">
     <Type Name="MstArticleType">
       <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -228,6 +261,8 @@
       <Column Name="UpdatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Association Name="MstArticleType_MstArticle" Member="MstArticles" ThisKey="Id" OtherKey="ArticleTypeId" Type="MstArticle" />
       <Association Name="MstArticleType_MstArticleGroup" Member="MstArticleGroups" ThisKey="Id" OtherKey="ArticleTypeId" Type="MstArticleGroup" />
+      <Association Name="MstUser_MstArticleType" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+      <Association Name="MstUser_MstArticleType1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.MstArticleUnit" Member="MstArticleUnits">
@@ -411,8 +446,14 @@
       <Association Name="MstUser_MstAccountType1" Member="MstAccountTypes1" ThisKey="Id" OtherKey="UpdatedById" Type="MstAccountType" />
       <Association Name="MstUser_MstArticle" Member="MstArticles" ThisKey="Id" OtherKey="CreatedById" Type="MstArticle" />
       <Association Name="MstUser_MstArticle1" Member="MstArticles1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticle" />
+      <Association Name="MstUser_MstArticleCategory" Member="MstArticleCategories" ThisKey="Id" OtherKey="CreatedById" Type="MstArticleCategory" />
+      <Association Name="MstUser_MstArticleCategory1" Member="MstArticleCategories1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticleCategory" />
       <Association Name="MstUser_MstArticleGroup" Member="MstArticleGroups" ThisKey="Id" OtherKey="CreatedById" Type="MstArticleGroup" />
       <Association Name="MstUser_MstArticleGroup1" Member="MstArticleGroups1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticleGroup" />
+      <Association Name="MstUser_MstArticlePet" Member="MstArticlePets" ThisKey="Id" OtherKey="CreatedById" Type="MstArticlePet" />
+      <Association Name="MstUser_MstArticlePet1" Member="MstArticlePets1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticlePet" />
+      <Association Name="MstUser_MstArticleType" Member="MstArticleTypes" ThisKey="Id" OtherKey="CreatedById" Type="MstArticleType" />
+      <Association Name="MstUser_MstArticleType1" Member="MstArticleTypes1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticleType" />
       <Association Name="MstUser_MstBranch" Member="MstBranches" ThisKey="Id" OtherKey="CreatedById" Type="MstBranch" />
       <Association Name="MstUser_MstBranch1" Member="MstBranches1" ThisKey="Id" OtherKey="UpdatedById" Type="MstBranch" />
       <Association Name="MstUser_MstCompany" Member="MstCompanies" ThisKey="Id" OtherKey="CreatedById" Type="MstCompany" />
@@ -445,8 +486,6 @@
       <Association Name="MstUser_TrnVetRecord1" Member="TrnVetRecords1" ThisKey="Id" OtherKey="UpdatedById" Type="TrnVetRecord" />
       <Association Name="MstUser_TrnVetRecordPrescription" Member="TrnVetRecordPrescriptions" ThisKey="Id" OtherKey="CreatedById" Type="TrnVetRecordPrescription" />
       <Association Name="MstUser_TrnVetRecordPrescription1" Member="TrnVetRecordPrescriptions1" ThisKey="Id" OtherKey="UpdatedById" Type="TrnVetRecordPrescription" />
-      <Association Name="MstUser_MstArticlePet" Member="MstArticlePets" ThisKey="Id" OtherKey="CreatedById" Type="MstArticlePet" />
-      <Association Name="MstUser_MstArticlePet1" Member="MstArticlePets1" ThisKey="Id" OtherKey="UpdatedById" Type="MstArticlePet" />
     </Type>
   </Table>
   <Table Name="dbo.MstUserForm" Member="MstUserForms">
@@ -793,11 +832,11 @@
       <Association Name="TrnVetRecord_TrnSalesInvoice" Member="TrnSalesInvoices" ThisKey="Id" OtherKey="VRId" Type="TrnSalesInvoice" />
       <Association Name="TrnVetRecord_TrnVetRecordPrescription" Member="TrnVetRecordPrescriptions" ThisKey="Id" OtherKey="VRId" Type="TrnVetRecordPrescription" />
       <Association Name="MstArticle_TrnVetRecord" Member="MstArticle" ThisKey="CustomerId" OtherKey="Id" Type="MstArticle" IsForeignKey="true" />
+      <Association Name="MstArticlePet_TrnVetRecord" Member="MstArticlePet" ThisKey="PetId" OtherKey="Id" Type="MstArticlePet" IsForeignKey="true" />
       <Association Name="MstBranch_TrnVetRecord" Member="MstBranch" ThisKey="BranchId" OtherKey="Id" Type="MstBranch" IsForeignKey="true" />
       <Association Name="MstDoctor_TrnVetRecord" Member="MstDoctor" ThisKey="DoctorId" OtherKey="Id" Type="MstDoctor" IsForeignKey="true" />
       <Association Name="MstUser_TrnVetRecord" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
       <Association Name="MstUser_TrnVetRecord1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
-      <Association Name="MstArticlePet_TrnVetRecord" Member="MstArticlePet" ThisKey="PetId" OtherKey="Id" Type="MstArticlePet" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.TrnVetRecordPrescription" Member="TrnVetRecordPrescriptions">
@@ -816,26 +855,6 @@
       <Association Name="MstUser_TrnVetRecordPrescription1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
       <Association Name="TrnVetRecord_TrnVetRecordPrescription" Member="TrnVetRecord" ThisKey="VRId" OtherKey="Id" Type="TrnVetRecord" IsForeignKey="true" />
       <Association Name="MstArticle_TrnVetRecordPrescription" Member="MstArticle" ThisKey="ItemId" OtherKey="Id" Type="MstArticle" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.MstArticlePet" Member="MstArticlePets">
-    <Type Name="MstArticlePet">
-      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="CustomerId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="PetName" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
-      <Column Name="Species" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
-      <Column Name="Breed" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
-      <Column Name="DateOfBirth" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="Gender" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="IsLocked" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="UpdatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="UpdatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Association Name="MstArticlePet_TrnVetRecord" Member="TrnVetRecords" ThisKey="Id" OtherKey="PetId" Type="TrnVetRecord" />
-      <Association Name="MstArticle_MstArticlePet" Member="MstArticle" ThisKey="CustomerId" OtherKey="Id" Type="MstArticle" IsForeignKey="true" />
-      <Association Name="MstUser_MstArticlePet" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
-      <Association Name="MstUser_MstArticlePet1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
     </Type>
   </Table>
 </Database>

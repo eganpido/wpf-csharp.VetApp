@@ -285,6 +285,45 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
+		private MstArticleGroupModel selectedArticleGroup;
+		public MstArticleGroupModel SelectedArticleGroup
+		{
+			get
+			{
+				return selectedArticleGroup;
+			}
+			set
+			{
+				selectedArticleGroup = value;
+				OnPropertyChanged("SelectedArticleGroup");
+			}
+		}
+		private ObservableCollection<MstArticleTypeModel> articleTypes;
+		public ObservableCollection<MstArticleTypeModel> ArticleTypes
+		{
+			get
+			{
+				return articleTypes;
+			}
+			set
+			{
+				articleTypes = value;
+				OnPropertyChanged("ArticleTypes");
+			}
+		}
+		private ObservableCollection<MstAccountModel> accounts;
+		public ObservableCollection<MstAccountModel> Accounts
+		{
+			get
+			{
+				return accounts;
+			}
+			set
+			{
+				accounts = value;
+				OnPropertyChanged("Accounts");
+			}
+		}
 		private ObservableCollection<MstArticleGroupModel> articleGroups;
 		public ObservableCollection<MstArticleGroupModel> ArticleGroups
 		{

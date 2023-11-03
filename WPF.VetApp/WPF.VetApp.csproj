@@ -115,9 +115,11 @@
       <DependentUpon>DaysControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="DataAccess\MstAccountCashFlowRepository.cs" />
+    <Compile Include="DataAccess\MstArticleCategoryRepository .cs" />
     <Compile Include="DataAccess\MstAccountCategoryRepository.cs" />
     <Compile Include="DataAccess\MstAccountRepository.cs" />
     <Compile Include="DataAccess\MstAccountTypeRepository.cs" />
+    <Compile Include="DataAccess\MstArticleTypeRepository.cs" />
     <Compile Include="DataAccess\MstArticleGroupRepository.cs" />
     <Compile Include="DataAccess\MstBranchRepository.cs" />
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
@@ -157,6 +159,7 @@
       <DependentUpon>vetappdb.dbml</DependentUpon>
     </Compile>
     <Compile Include="Models\MstAccountCashFlowModel.cs" />
+    <Compile Include="Models\MstArticleTypeModel.cs" />
     <Compile Include="Models\MstAccountCategoryModel.cs" />
     <Compile Include="Models\MstAccountModel.cs" />
     <Compile Include="Models\MstAccountTypeModel.cs" />
@@ -210,7 +213,13 @@
     <Compile Include="ViewModels\HomeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
+    <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstArticleTypeDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstArticleGroupViewModel.cs" />
+    <Compile Include="ViewModels\MstArticleCategoryViewModel.cs" />
+    <Compile Include="ViewModels\MstArticleTypeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCategoryViewModel.cs" />
     <Compile Include="ViewModels\MstAccountDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountTypeDetailViewModel.cs" />
@@ -284,6 +293,24 @@
     </Compile>
     <Compile Include="Views\MstAccountTypeListView.xaml.cs">
       <DependentUpon>MstAccountTypeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstArticleCategoryDetailView.xaml.cs">
+      <DependentUpon>MstArticleCategoryDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstArticleCategoryListView.xaml.cs">
+      <DependentUpon>MstArticleCategoryListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstArticleGroupDetailView.xaml.cs">
+      <DependentUpon>MstArticleGroupDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstArticleGroupListView.xaml.cs">
+      <DependentUpon>MstArticleGroupListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstArticleTypeDetailView.xaml.cs">
+      <DependentUpon>MstArticleTypeDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstArticleTypeListView.xaml.cs">
+      <DependentUpon>MstArticleTypeListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstBranchDetailView.xaml.cs">
       <DependentUpon>MstBranchDetailView.xaml</DependentUpon>
@@ -474,6 +501,30 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstAccountTypeListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstArticleCategoryDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstArticleCategoryListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstArticleGroupDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstArticleGroupListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstArticleTypeDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstArticleTypeListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
