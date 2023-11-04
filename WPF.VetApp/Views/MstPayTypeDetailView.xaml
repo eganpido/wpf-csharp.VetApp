@@ -1,0 +1,165 @@
+﻿<Window x:Class="WPF.VetApp.Views.MstPayTypeDetailView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF.VetApp.Views"
+        mc:Ignorable="d"
+        Title="MstPayTypeDetailView" Height="450" Width="330"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        Background="{x:Null}"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="Window_MouseDown"
+        Loaded="Window_Loaded">
+    <Border CornerRadius="10"
+            Background="WhiteSmoke"
+            BorderBrush="#046767"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <!--#region Header Title and Close Button-->
+            <Border Grid.Row="0" 
+                    Background="#17709a"
+                    CornerRadius="10 10 0 0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="60"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Text="Pay Type Detail"
+                       FontSize="18"
+                       FontWeight="DemiBold"
+                       Foreground="WhiteSmoke"
+                       HorizontalAlignment="Left"
+                       Padding="15"/>
+                    <Button Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource ButtonExitStyle}"
+                        x:Name="btnClose"
+                        Click="btnClose_Click"
+                        Margin="15"/>
+                </Grid>
+            </Border>
+            <!--#endregion-->
+
+            <!--#region Body-->
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="50"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Vertical"
+                                Margin="10 10 10 10">
+                    <TextBlock Text="Pay Type"
+                                   FontFamily="Segoe UI"/>
+                    <TextBox x:Name="txtPayType"
+                                 Style="{StaticResource TextboxDefaultStyle}"
+                                 Width="300"
+                                 Height="30"
+                                 Text="{Binding Path=PayTypeModel.PayType, Mode=TwoWay}"
+                                 IsEnabled="{Binding Path=EnableInputs}"
+                                 GotFocus="txtPayType_GotFocus"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical"
+                                Margin="10 70 10 10"
+                                HorizontalAlignment="Left">
+                    <TextBlock Text="Account"
+                                   FontFamily="Segoe UI"
+                                   Padding="0 0 0 2"/>
+                    <Border CornerRadius="5"
+                                BorderBrush="Black"
+                                BorderThickness="1"
+                                Background="WhiteSmoke"
+                                Width="300">
+                        <ComboBox Width="292"
+                                      Height="30"
+                                      ItemsSource="{Binding Path=PayTypeModel.Accounts}"
+                                      DisplayMemberPath="Account"   
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding PayTypeModel.AccountId, Mode=TwoWay}"
+                                      FontSize="12"
+                                      VerticalContentAlignment="Center"
+                                      FontFamily="Segoe UI"
+                                      FontWeight="Regular"
+                                      x:Name="cbAccount"
+                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
+                                      Opacity="0.6" 
+                                      IsEditable="True" 
+                                      BorderBrush="Transparent"
+                                      BorderThickness="0"
+                                      IsEnabled="{Binding Path=EnableInputs}">
+                        </ComboBox>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Vertical"
+                            Height="50"
+                            Margin="10 90 10 10">
+                    <TextBlock Text="{Binding Path=CreatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"/>
+                    <TextBlock Text="{Binding Path=UpdatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"
+                                   Padding="0 10 0 0"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" 
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button Content="Edit"
+                            Style="{StaticResource ButtonDefaultStyle}"
+                            Width="120"
+                            Margin="5"
+                            x:Name="btnEdit"
+                            IsEnabled="{Binding Path=CanEdit}"
+                            Command="{Binding EditCommand}"/>
+                    <Button Content="Save"
+                            Style="{StaticResource ButtonDefaultStyle}"
+                            Width="120"
+                            Margin="5"
+                            x:Name="btnSave"
+                            IsEnabled="{Binding Path=CanSave}"
+                            Command="{Binding SaveCommand}"/>
+                </StackPanel>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Footer-->
+            <Border Grid.Row="2"
+                    Background="#17709a"
+                    CornerRadius="0 0 10 10">
+                <Grid>
+                    <TextBlock Grid.Column="0"
+                       Grid.Row="2"
+                       Text="{Binding Path=CompanyName}"
+                       Foreground="WhiteSmoke"
+                       FontFamily="Segoe UI"
+                       FontSize="12"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Left"
+                       Margin="10,0,0,25"
+                       FontWeight="DemiBold"/>
+                    <TextBlock Grid.Column="0" 
+                       Grid.Row="2"
+                       Text="{Binding Path=ProgramVersion}"
+                       Foreground="WhiteSmoke"
+                       FontFamily="Segoe UI"
+                       FontSize="10"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Left"
+                       Margin="10,0,0,15"
+                       FontWeight="Light"/>
+                </Grid>
+            </Border>
+            <!--#endregion-->
+
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,270 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstTaxTypeDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        private MstTaxTypeRepository taxTypeRepository;
+        private MstAccountRepository accountRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstTaxTypeModel TaxTypeModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        public MstTaxTypeDetailViewModel(int id)
+        {
+            _id = id;
+            taxTypeRepository = new MstTaxTypeRepository();
+            accountRepository = new MstAccountRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            TaxTypeModel = new MstTaxTypeModel();
+            if (_id != 0)
+            {
+                GetTaxType(_id);
+            }
+            else
+            {
+                TaxTypeModel.TaxType = "NA";
+                TaxTypeModel.TaxRate = "12";
+                TaxTypeModel.IsInclusive = false;
+            }
+            GetAccountList();
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetTaxType(int id)
+        {
+            var edit = taxTypeRepository.Get(id);
+            TaxTypeModel = new MstTaxTypeModel();
+            TaxTypeModel.Id = edit.Id;
+            TaxTypeModel.TaxType = edit.TaxType;
+            TaxTypeModel.TaxRate = edit.TaxRate;
+            TaxTypeModel.IsInclusive = edit.IsInclusive;
+            TaxTypeModel.AccountId = edit.AccountId;
+            TaxTypeModel.Account = edit.Account;
+            TaxTypeModel.IsLocked = edit.IsLocked;
+            TaxTypeModel.CreatedById = edit.CreatedById;
+            TaxTypeModel.CreatedByUsername = edit.CreatedByUsername;
+            TaxTypeModel.CreatedDateTime = edit.CreatedDateTime;
+            TaxTypeModel.UpdatedById = edit.UpdatedById;
+            TaxTypeModel.UpdatedByUsername = edit.UpdatedByUsername;
+            TaxTypeModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void GetAccountList()
+        {
+            TaxTypeModel.Accounts = new ObservableCollection<MstAccountModel>();
+            accountRepository.GetAll().ForEach(data => TaxTypeModel.Accounts.Add(new MstAccountModel()
+            {
+                Id = data.Id,
+                Account = data.Account
+            }));
+        }
+        public void LockControls()
+        {
+            if (TaxTypeModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            TaxTypeModel.IsLocked = false;
+            TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            TaxTypeModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            taxTypeRepository.UpdateIsLocked(TaxTypeModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (TaxTypeModel.TaxType != null
+                    && TaxTypeModel.TaxRate != null
+                    && TaxTypeModel.AccountId != 0)
+                {
+                    TaxTypeModel.IsLocked = true;
+                    TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    TaxTypeModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    taxTypeRepository.UpdateRecord(TaxTypeModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (TaxTypeModel.TaxType != null
+                    && TaxTypeModel.TaxRate != null
+                    && TaxTypeModel.AccountId != 0)
+                {
+                    TaxTypeModel.IsLocked = true;
+                    TaxTypeModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    TaxTypeModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    TaxTypeModel.CreatedDateTime = DateTime.Now;
+                    TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    TaxTypeModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    taxTypeRepository.AddRecord(TaxTypeModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + TaxTypeModel.CreatedByUsername + "  " + TaxTypeModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + TaxTypeModel.UpdatedByUsername + "  " + TaxTypeModel.UpdatedDateTime;
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
+        }
+    }
+}

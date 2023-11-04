@@ -1,0 +1,215 @@
+﻿<UserControl x:Class="WPF.VetApp.Views.MstPayTypeListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:local="clr-namespace:WPF.VetApp.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border Background="WhiteSmoke">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="600"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--#region  Title-->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Pay Type List"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region  Search Bar-->
+            <StackPanel Grid.Column="0">
+                <TextBox x:Name="txtSearch"
+                         Style="{StaticResource SearchBarStyle}"
+                         Margin="5 45 5 0"
+                         Height="35"
+                         Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                         GotFocus="txtSearch_GotFocus"/>
+            </StackPanel>
+            <StackPanel Grid.Column="0">
+                <Image Style="{StaticResource IconSearchStyle}"
+                       Margin="10 50 5 5"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region Datagrid Pay Type List-->
+            <Grid x:Name="dgPayTypeListContainer" Grid.Column="0">
+                <DataGrid Style="{StaticResource DatagridStyle}"
+                          Margin="5,85,5,64.6" x:Name="dgPayTypeList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding PayTypeModel.PayTypes}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Binding="{Binding Path=Id}"
+                                            Visibility="Hidden"/>
+                        <DataGridTextColumn Header="Pay Type"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Path=PayType}"/>
+                        <DataGridCheckBoxColumn Header="Saved"
+                                            IsReadOnly="True"
+                                            Width="50"
+                                            Binding="{Binding Path=IsLocked}"/>
+                        <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="30"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonEditDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnEdit_Click"/>
+                                        <Button x:Name="btnDelete"
+                                                Cursor="Hand"
+                                                Style="{StaticResource ButtonDeleteDGStyle}"
+                                                Grid.Column="1"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click= "btnDelete_Click"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </DataGrid>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Account Category Details-->
+            <Grid Grid.Column="1" Margin="0 30 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="7*"/>
+                    <ColumnDefinition Width="13*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="190"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,0.4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Margin="10 5 5 5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0"
+                                   Text="Pay Type : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="Account : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="Created By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="Created Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="Updated By : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="Updated Date/Time : "
+                                   FontSize="13"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                    <Grid Grid.Column="1" Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock  Grid.Row="0"
+                                    Text="{Binding Path=PayTypeModel.SelectedPayType.PayType, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock  Grid.Row="1"
+                                    Text="{Binding Path=PayTypeModel.SelectedPayType.Account, Mode=OneWay}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="{Binding Path=PayTypeModel.SelectedPayType.CreatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="{Binding Path=PayTypeModel.SelectedPayType.CreatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="4"
+                                   Text="{Binding Path=PayTypeModel.SelectedPayType.UpdatedByUsername, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="5"
+                                   Text="{Binding Path=PayTypeModel.SelectedPayType.UpdatedDateTime, Mode=OneWay}"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+            <!--#endregion-->
+
+            <!--#region Add Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Add Pay Type "
+                            Width="170"
+                            Height="40"
+                            Margin="0 0 0 15"
+                            x:Name="btnAdd"
+                            Command="{Binding AddCommand}"
+                            Click="btnAdd_Click"/>
+            </StackPanel>
+            <!--#endregion-->
+        </Grid>
+    </Border>
+</UserControl>

@@ -33,7 +33,9 @@ namespace WPF.VetApp.Views
             articleTypeListView.Visibility = Visibility.Collapsed;
             articleGroupListView.Visibility = Visibility.Collapsed;
             categoryListView.Visibility = Visibility.Collapsed;
-            //accountCategoryView.Visibility = Visibility.Collapsed;
+            payTypeListView.Visibility = Visibility.Collapsed;
+            unitListView.Visibility = Visibility.Collapsed;
+            taxTypeListView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -87,20 +89,52 @@ namespace WPF.VetApp.Views
                 btnCategory.Height = 40;
             }
 
-            if (control.Name == "accountCategoryView")
+            if (control.Name == "payTypeListView")
             {
                 if (control.Visibility == Visibility.Visible)
                 {
                     BrushConverter bc = new BrushConverter();
-                    //btnAccountCategory.Background = (Brush)bc.ConvertFrom("#FAA0A0");
-                    //btnAccountCategory.Height = 36;
+                    btnPayType.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnPayType.Height = 36;
                 }
             }
             else
             {
                 BrushConverter bc = new BrushConverter();
-                //btnAccountCategory.Background = (Brush)bc.ConvertFrom("#C41E3A");
-                //btnAccountCategory.Height = 40;
+                btnPayType.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnPayType.Height = 40;
+            }
+
+            if (control.Name == "unitListView")
+            {
+                if (control.Visibility == Visibility.Visible)
+                {
+                    BrushConverter bc = new BrushConverter();
+                    btnUnit.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnUnit.Height = 36;
+                }
+            }
+            else
+            {
+                BrushConverter bc = new BrushConverter();
+                btnUnit.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnUnit.Height = 40;
+            }
+
+            if (control.Name == "taxTypeListView")
+            {
+                if (control.Visibility == Visibility.Visible)
+                {
+                    BrushConverter bc = new BrushConverter();
+                    btnTaxType.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnTaxType.Height = 36;
+                }
+            }
+            else
+            {
+                BrushConverter bc = new BrushConverter();
+                btnTaxType.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnTaxType.Height = 40;
             }
         }
 
@@ -147,17 +181,20 @@ namespace WPF.VetApp.Views
 
         private void btnPayType_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(payTypeListView);
+            SetBackGroundColor(payTypeListView);
         }
 
         private void btnUnit_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(unitListView);
+            SetBackGroundColor(unitListView);
         }
 
         private void btnTaxType_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(taxTypeListView);
+            SetBackGroundColor(taxTypeListView);
         }
 
         private void btnTerm_Click(object sender, RoutedEventArgs e)

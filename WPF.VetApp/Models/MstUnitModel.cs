@@ -129,6 +129,19 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
+		private MstUnitModel selectedUnit;
+		public MstUnitModel SelectedUnit
+		{
+			get
+			{
+				return selectedUnit;
+			}
+			set
+			{
+				selectedUnit = value;
+				OnPropertyChanged("SelectedUnit");
+			}
+		}
 		private ObservableCollection<MstUnitModel> units;
 		public ObservableCollection<MstUnitModel> Units
 		{

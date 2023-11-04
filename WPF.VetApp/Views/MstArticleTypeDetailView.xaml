@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="MstArticleTypeDetailView" Height="400" Width="450"
+        Title="MstArticleTypeDetailView" Height="400" Width="330"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"

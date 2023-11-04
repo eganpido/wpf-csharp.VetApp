@@ -215,10 +215,16 @@
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstTaxTypeDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstTaxTypeViewModel.cs" />
+    <Compile Include="ViewModels\MstUnitDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstUnitViewModel.cs" />
+    <Compile Include="ViewModels\MstPayTypeDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleTypeDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCategoryDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryViewModel.cs" />
+    <Compile Include="ViewModels\MstPayTypeViewModel.cs" />
     <Compile Include="ViewModels\MstArticleTypeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCategoryViewModel.cs" />
     <Compile Include="ViewModels\MstAccountDetailViewModel.cs" />
@@ -341,6 +347,24 @@
     </Compile>
     <Compile Include="Views\MstItemListView.xaml.cs">
       <DependentUpon>MstItemListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstPayTypeDetailView.xaml.cs">
+      <DependentUpon>MstPayTypeDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstPayTypeListView.xaml.cs">
+      <DependentUpon>MstPayTypeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstTaxTypeDetailView.xaml.cs">
+      <DependentUpon>MstTaxTypeDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstTaxTypeListView.xaml.cs">
+      <DependentUpon>MstTaxTypeListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstUnitDetailView.xaml.cs">
+      <DependentUpon>MstUnitDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstUnitListView.xaml.cs">
+      <DependentUpon>MstUnitListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\SysLoginView.xaml.cs">
       <DependentUpon>SysLoginView.xaml</DependentUpon>
@@ -565,6 +589,30 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstItemListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstPayTypeDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstPayTypeListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstTaxTypeDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstTaxTypeListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstUnitDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstUnitListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

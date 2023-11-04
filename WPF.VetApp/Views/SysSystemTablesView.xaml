@@ -132,6 +132,9 @@
                 <local:MstArticleTypeListView x:Name="articleTypeListView"/>
                 <local:MstArticleGroupListView x:Name="articleGroupListView"/>
                 <local:MstArticleCategoryListView x:Name="categoryListView"/>
+                <local:MstPayTypeListView x:Name="payTypeListView"/>
+                <local:MstUnitListView x:Name="unitListView"/>
+                <local:MstTaxTypeListView x:Name="taxTypeListView"/>
             </Grid>
             <!--#endregion-->
             

@@ -13,7 +13,7 @@ namespace WPF.VetApp.Models
     {
 		private int id;
 		private string taxType;
-		private decimal taxRate;
+		private string taxRate;
 		private bool isInclusive;
 		private int accountId;
 		private string account;
@@ -49,7 +49,7 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("TaxType");
 			}
 		}
-		public decimal TaxRate
+		public string TaxRate
 		{
 			get
 			{
@@ -179,6 +179,32 @@ namespace WPF.VetApp.Models
 			{
 				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
+			}
+		}
+		private MstTaxTypeModel selectedTax;
+		public MstTaxTypeModel SelectedTax
+		{
+			get
+			{
+				return selectedTax;
+			}
+			set
+			{
+				selectedTax = value;
+				OnPropertyChanged("SelectedTax");
+			}
+		}
+		private ObservableCollection<MstAccountModel> accounts;
+		public ObservableCollection<MstAccountModel> Accounts
+		{
+			get
+			{
+				return accounts;
+			}
+			set
+			{
+				accounts = value;
+				OnPropertyChanged("Accounts");
 			}
 		}
 		private ObservableCollection<MstTaxTypeModel> taxTypes;

@@ -1,0 +1,243 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstUnitDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canEdit;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        private MstUnitRepository unitRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstUnitModel UnitModel { get; set; }
+        private ICommand editCommand;
+        private ICommand saveCommand;
+        public MstUnitDetailViewModel(int id)
+        {
+            _id = id;
+            unitRepository = new MstUnitRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            UnitModel = new MstUnitModel();
+            if (_id != 0)
+            {
+                GetUnit(_id);
+            }
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanEdit
+        {
+            get
+            {
+                return canEdit;
+            }
+            set
+            {
+                canEdit = value;
+                OnPropertyChanged("CanEdit");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => Unlock(), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public void GetUnit(int id)
+        {
+            var edit = unitRepository.Get(id);
+            UnitModel = new MstUnitModel();
+            UnitModel.Id = edit.Id;
+            UnitModel.Unit = edit.Unit;
+            UnitModel.IsLocked = edit.IsLocked;
+            UnitModel.CreatedById = edit.CreatedById;
+            UnitModel.CreatedByUsername = edit.CreatedByUsername;
+            UnitModel.CreatedDateTime = edit.CreatedDateTime;
+            UnitModel.UpdatedById = edit.UpdatedById;
+            UnitModel.UpdatedByUsername = edit.UpdatedByUsername;
+            UnitModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void LockControls()
+        {
+            if (UnitModel.IsLocked == true)
+            {
+                CanSave = false;
+                CanEdit = true;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanSave = true;
+                CanEdit = false;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            UnitModel.IsLocked = false;
+            UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            UnitModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            unitRepository.UpdateIsLocked(UnitModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (UnitModel.Unit != null)
+                {
+                    UnitModel.IsLocked = true;
+                    UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UnitModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    unitRepository.UpdateRecord(UnitModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (UnitModel.Unit != null)
+                {
+                    UnitModel.IsLocked = true;
+                    UnitModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UnitModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UnitModel.CreatedDateTime = DateTime.Now;
+                    UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UnitModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    unitRepository.AddRecord(UnitModel);
+                    LockControls();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + UnitModel.CreatedByUsername + "  " + UnitModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + UnitModel.UpdatedByUsername + "  " + UnitModel.UpdatedDateTime;
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
+        }
+    }
+}

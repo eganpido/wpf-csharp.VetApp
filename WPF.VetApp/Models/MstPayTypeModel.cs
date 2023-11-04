@@ -155,6 +155,32 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
+		private MstPayTypeModel selectedPayType;
+		public MstPayTypeModel SelectedPayType
+		{
+			get
+			{
+				return selectedPayType;
+			}
+			set
+			{
+				selectedPayType = value;
+				OnPropertyChanged("SelectedPayType");
+			}
+		}
+		private ObservableCollection<MstAccountModel> accounts;
+		public ObservableCollection<MstAccountModel> Accounts
+		{
+			get
+			{
+				return accounts;
+			}
+			set
+			{
+				accounts = value;
+				OnPropertyChanged("Accounts");
+			}
+		}
 		private ObservableCollection<MstPayTypeModel> payTypes;
 		public ObservableCollection<MstPayTypeModel> PayTypes
 		{
