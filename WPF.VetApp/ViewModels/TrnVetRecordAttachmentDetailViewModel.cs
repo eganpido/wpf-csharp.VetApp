@@ -1,0 +1,156 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+using Microsoft.Win32;
+using System.IO;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class TrnVetRecordAttachmentDetailViewModel : ViewModelBase
+    {
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        public int _vrId;
+        public TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView;
+        private TrnVetRecordAttachmentRepository attachmentRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public TrnVetRecordAttachmentModel AttachmentModel { get; set; }
+        private ICommand saveCommand;
+        private ICommand browseCommand;
+        public TrnVetRecordAttachmentDetailViewModel(int id, int vrId, TrnVetRecordAttachmentDetailView attachmentDetailView)
+        {
+            _id = id;
+            _vrId = vrId;
+            trnVetRecordAttachmentDetailView = attachmentDetailView;
+            attachmentRepository = new TrnVetRecordAttachmentRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            AttachmentModel = new TrnVetRecordAttachmentModel();
+            if (_id != 0)
+            {
+                GetAttachment(_id);
+            }
+            else
+            {
+                AttachmentModel.Remarks = "NA";
+                AttachmentModel.AttachmentDate = DateTime.Now.ToShortDateString();
+                AttachmentModel.AttachmentFileName = "NA";
+                AttachmentModel.AttachmentFilePath = "NA";
+            }
+            SetCurrent();
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Lock(), null);
+
+                return saveCommand;
+            }
+        }
+        public ICommand BrowseCommand
+        {
+            get
+            {
+                if (browseCommand == null)
+                    browseCommand = new RelayCommand(param => Browse(), null);
+
+                return browseCommand;
+            }
+        }
+        public void GetAttachment(int id)
+        {
+            var edit = attachmentRepository.Get(id);
+            AttachmentModel = new TrnVetRecordAttachmentModel();
+            AttachmentModel.Id = edit.Id;
+            AttachmentModel.VRId = edit.VRId;
+            AttachmentModel.AttachmentDate = edit.AttachmentDate;
+            AttachmentModel.Remarks = edit.Remarks;
+            AttachmentModel.AttachmentFileName = edit.AttachmentFileName;
+            AttachmentModel.AttachmentFilePath = edit.AttachmentFilePath;
+        }
+        private void Lock()
+        {
+            if (_id != 0)
+            {
+                if (AttachmentModel.Remarks != "")
+                {
+                    attachmentRepository.UpdateRecord(AttachmentModel);
+                    trnVetRecordAttachmentDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                if (AttachmentModel.Remarks != "")
+                {
+                    AttachmentModel.VRId = _vrId;
+                    attachmentRepository.AddRecord(AttachmentModel);
+                    trnVetRecordAttachmentDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+        private void Browse()
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Image files (*.jpg, *.jpeg, *.jpe, *.jfif, *.png) | *.jpg; *.jpeg; *.jpe; *.jfif; *.png";
+
+            if (openFileDialog.ShowDialog() == true)
+            {
+                var fileStream = openFileDialog.OpenFile();
+
+                // Save the image to the project resources
+                string destinationFilePath = "Attachments//" + System.IO.Path.GetFileName(openFileDialog.FileName);
+                System.IO.File.Copy(openFileDialog.FileName, destinationFilePath, true);
+
+                AttachmentModel.AttachmentFileName = System.IO.Path.GetFileName(openFileDialog.FileName);
+                AttachmentModel.AttachmentFilePath = Directory.GetCurrentDirectory() + "//" + destinationFilePath;
+            }
+        }
+    }
+}

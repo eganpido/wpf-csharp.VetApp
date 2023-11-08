@@ -150,6 +150,7 @@
     <Compile Include="DataAccess\TrnStockInRepository.cs" />
     <Compile Include="DataAccess\TrnSalesInvoiceRepository.cs" />
     <Compile Include="DataAccess\MstCustomerPetVetRecordRepository.cs" />
+    <Compile Include="DataAccess\TrnVetRecordAttachmentRepository.cs" />
     <Compile Include="DataAccess\TrnVetRecordServiceRepository.cs" />
     <Compile Include="DataAccess\TrnVetRecordPrescriptionRepository.cs" />
     <Compile Include="DataAccess\TrnVetRecordRepository.cs" />
@@ -196,6 +197,7 @@
     <Compile Include="Models\TrnCollectionModel.cs" />
     <Compile Include="Models\TrnSalesInvoiceModel.cs" />
     <Compile Include="Models\TrnVetRecordModel.cs" />
+    <Compile Include="Models\TrnVetRecordAttachmentModel.cs" />
     <Compile Include="Models\TrnVetRecordServiceModel.cs" />
     <Compile Include="Models\TrnVetRecordPrescriptionModel.cs" />
     <Compile Include="Reports\RepDisbursementDetailPrintOut.cs">
@@ -215,6 +217,8 @@
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstTermDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstTermViewModel.cs" />
     <Compile Include="ViewModels\MstTaxTypeDetailViewModel.cs" />
     <Compile Include="ViewModels\MstTaxTypeViewModel.cs" />
     <Compile Include="ViewModels\MstUnitDetailViewModel.cs" />
@@ -262,8 +266,10 @@
     <Compile Include="ViewModels\MstCustomerPetVetRecordDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailViewModel.cs" />
     <Compile Include="ViewModels\HomeActivityDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordAttachmentDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordAttachmentViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordServiceViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordPrescriptionViewModel.cs" />
     <Compile Include="ViewModels\TrnStockInViewModel.cs" />
@@ -360,11 +366,20 @@
     <Compile Include="Views\MstTaxTypeListView.xaml.cs">
       <DependentUpon>MstTaxTypeListView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\MstTermDetailView.xaml.cs">
+      <DependentUpon>MstTermDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstTermListView.xaml.cs">
+      <DependentUpon>MstTermListView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\MstUnitDetailView.xaml.cs">
       <DependentUpon>MstUnitDetailView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstUnitListView.xaml.cs">
       <DependentUpon>MstUnitListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Sample.xaml.cs">
+      <DependentUpon>Sample.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\SysLoginView.xaml.cs">
       <DependentUpon>SysLoginView.xaml</DependentUpon>
@@ -429,6 +444,12 @@
     </Compile>
     <Compile Include="Views\TrnStockOutListView.xaml.cs">
       <DependentUpon>TrnStockOutListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordAttachmentDetailView.xaml.cs">
+      <DependentUpon>TrnVetRecordAttachmentDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordAttachmentListView.xaml.cs">
+      <DependentUpon>TrnVetRecordAttachmentListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\TrnVetRecordDetailView.xaml.cs">
       <DependentUpon>TrnVetRecordDetailView.xaml</DependentUpon>
@@ -608,11 +629,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\MstTermDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstTermListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MstUnitDetailView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstUnitListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Sample.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -693,6 +726,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\TrnStockOutListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordAttachmentDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordAttachmentListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -865,6 +906,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\Calendar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Attachments\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

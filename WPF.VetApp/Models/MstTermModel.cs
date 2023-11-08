@@ -142,6 +142,19 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
+		private MstTermModel selectedTerm;
+		public MstTermModel SelectedTerm
+		{
+			get
+			{
+				return selectedTerm;
+			}
+			set
+			{
+				selectedTerm = value;
+				OnPropertyChanged("SelectedTerm");
+			}
+		}
 		private ObservableCollection<MstTermModel> terms;
 		public ObservableCollection<MstTermModel> Terms
 		{

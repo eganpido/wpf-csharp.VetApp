@@ -830,6 +830,7 @@
       <Association Name="TrnVetRecord_TrnCollection" Member="TrnCollections" ThisKey="Id" OtherKey="VRId" Type="TrnCollection" />
       <Association Name="TrnVetRecord_TrnReturn" Member="TrnReturns" ThisKey="Id" OtherKey="VRId" Type="TrnReturn" />
       <Association Name="TrnVetRecord_TrnSalesInvoice" Member="TrnSalesInvoices" ThisKey="Id" OtherKey="VRId" Type="TrnSalesInvoice" />
+      <Association Name="TrnVetRecord_TrnVetRecordAttachment" Member="TrnVetRecordAttachments" ThisKey="Id" OtherKey="VRId" Type="TrnVetRecordAttachment" />
       <Association Name="TrnVetRecord_TrnVetRecordPrescription" Member="TrnVetRecordPrescriptions" ThisKey="Id" OtherKey="VRId" Type="TrnVetRecordPrescription" />
       <Association Name="MstArticle_TrnVetRecord" Member="MstArticle" ThisKey="CustomerId" OtherKey="Id" Type="MstArticle" IsForeignKey="true" />
       <Association Name="MstArticlePet_TrnVetRecord" Member="MstArticlePet" ThisKey="PetId" OtherKey="Id" Type="MstArticlePet" IsForeignKey="true" />
@@ -837,6 +838,17 @@
       <Association Name="MstDoctor_TrnVetRecord" Member="MstDoctor" ThisKey="DoctorId" OtherKey="Id" Type="MstDoctor" IsForeignKey="true" />
       <Association Name="MstUser_TrnVetRecord" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
       <Association Name="MstUser_TrnVetRecord1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TrnVetRecordAttachment" Member="TrnVetRecordAttachments">
+    <Type Name="TrnVetRecordAttachment">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="VRId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AttachmentDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="AttachmentFileName" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="AttachmentFilePath" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Association Name="TrnVetRecord_TrnVetRecordAttachment" Member="TrnVetRecord" ThisKey="VRId" OtherKey="Id" Type="TrnVetRecord" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.TrnVetRecordPrescription" Member="TrnVetRecordPrescriptions">

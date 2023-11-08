@@ -135,6 +135,7 @@
                 <local:MstPayTypeListView x:Name="payTypeListView"/>
                 <local:MstUnitListView x:Name="unitListView"/>
                 <local:MstTaxTypeListView x:Name="taxTypeListView"/>
+                <local:MstTermListView x:Name="termListView"/>
             </Grid>
             <!--#endregion-->
             

@@ -291,6 +291,21 @@
                                 Command="{Binding ViewServiceCommand}"/>
                     </StackPanel>
                     <!--#endregion-->
+
+                    <!--#region View Attachment Button-->
+                    <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom">
+                        <Button Style="{StaticResource ButtonDefaultStyle}"
+                                Content="Attachments"
+                                Width="100"
+                                Height="40"
+                                Margin="210 0 0 5"
+                                x:Name="btnAttachment"
+                                Command="{Binding ViewAttachmentCommand}"/>
+                    </StackPanel>
+                    <!--#endregion-->
+                    
                     <StackPanel Grid.Column="1" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">

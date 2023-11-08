@@ -150,6 +150,9 @@ namespace WPF.VetApp.Data
     partial void InsertTrnVetRecord(TrnVetRecord instance);
     partial void UpdateTrnVetRecord(TrnVetRecord instance);
     partial void DeleteTrnVetRecord(TrnVetRecord instance);
+    partial void InsertTrnVetRecordAttachment(TrnVetRecordAttachment instance);
+    partial void UpdateTrnVetRecordAttachment(TrnVetRecordAttachment instance);
+    partial void DeleteTrnVetRecordAttachment(TrnVetRecordAttachment instance);
     partial void InsertTrnVetRecordPrescription(TrnVetRecordPrescription instance);
     partial void UpdateTrnVetRecordPrescription(TrnVetRecordPrescription instance);
     partial void DeleteTrnVetRecordPrescription(TrnVetRecordPrescription instance);
@@ -502,6 +505,14 @@ namespace WPF.VetApp.Data
 			get
 			{
 				return this.GetTable<TrnVetRecord>();
+			}
+		}
+		
+		public System.Data.Linq.Table<TrnVetRecordAttachment> TrnVetRecordAttachments
+		{
+			get
+			{
+				return this.GetTable<TrnVetRecordAttachment>();
 			}
 		}
 		
@@ -20123,6 +20134,8 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<TrnSalesInvoice> _TrnSalesInvoices;
 		
+		private EntitySet<TrnVetRecordAttachment> _TrnVetRecordAttachments;
+		
 		private EntitySet<TrnVetRecordPrescription> _TrnVetRecordPrescriptions;
 		
 		private EntityRef<MstArticle> _MstArticle;
@@ -20193,6 +20206,7 @@ namespace WPF.VetApp.Data
 			this._TrnCollections = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections), new Action<TrnCollection>(this.detach_TrnCollections));
 			this._TrnReturns = new EntitySet<TrnReturn>(new Action<TrnReturn>(this.attach_TrnReturns), new Action<TrnReturn>(this.detach_TrnReturns));
 			this._TrnSalesInvoices = new EntitySet<TrnSalesInvoice>(new Action<TrnSalesInvoice>(this.attach_TrnSalesInvoices), new Action<TrnSalesInvoice>(this.detach_TrnSalesInvoices));
+			this._TrnVetRecordAttachments = new EntitySet<TrnVetRecordAttachment>(new Action<TrnVetRecordAttachment>(this.attach_TrnVetRecordAttachments), new Action<TrnVetRecordAttachment>(this.detach_TrnVetRecordAttachments));
 			this._TrnVetRecordPrescriptions = new EntitySet<TrnVetRecordPrescription>(new Action<TrnVetRecordPrescription>(this.attach_TrnVetRecordPrescriptions), new Action<TrnVetRecordPrescription>(this.detach_TrnVetRecordPrescriptions));
 			this._MstArticle = default(EntityRef<MstArticle>);
 			this._MstArticlePet = default(EntityRef<MstArticlePet>);
@@ -20719,6 +20733,19 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordAttachment", Storage="_TrnVetRecordAttachments", ThisKey="Id", OtherKey="VRId")]
+		public EntitySet<TrnVetRecordAttachment> TrnVetRecordAttachments
+		{
+			get
+			{
+				return this._TrnVetRecordAttachments;
+			}
+			set
+			{
+				this._TrnVetRecordAttachments.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordPrescription", Storage="_TrnVetRecordPrescriptions", ThisKey="Id", OtherKey="VRId")]
 		public EntitySet<TrnVetRecordPrescription> TrnVetRecordPrescriptions
 		{
@@ -21004,6 +21031,18 @@ namespace WPF.VetApp.Data
 			entity.TrnVetRecord = null;
 		}
 		
+		private void attach_TrnVetRecordAttachments(TrnVetRecordAttachment entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnVetRecord = this;
+		}
+		
+		private void detach_TrnVetRecordAttachments(TrnVetRecordAttachment entity)
+		{
+			this.SendPropertyChanging();
+			entity.TrnVetRecord = null;
+		}
+		
 		private void attach_TrnVetRecordPrescriptions(TrnVetRecordPrescription entity)
 		{
 			this.SendPropertyChanging();
@@ -21014,6 +21053,229 @@ namespace WPF.VetApp.Data
 		{
 			this.SendPropertyChanging();
 			entity.TrnVetRecord = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TrnVetRecordAttachment")]
+	public partial class TrnVetRecordAttachment : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _Id;
+		
+		private int _VRId;
+		
+		private System.DateTime _AttachmentDate;
+		
+		private string _Remarks;
+		
+		private string _AttachmentFileName;
+		
+		private string _AttachmentFilePath;
+		
+		private EntityRef<TrnVetRecord> _TrnVetRecord;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIdChanging(int value);
+    partial void OnIdChanged();
+    partial void OnVRIdChanging(int value);
+    partial void OnVRIdChanged();
+    partial void OnAttachmentDateChanging(System.DateTime value);
+    partial void OnAttachmentDateChanged();
+    partial void OnRemarksChanging(string value);
+    partial void OnRemarksChanged();
+    partial void OnAttachmentFileNameChanging(string value);
+    partial void OnAttachmentFileNameChanged();
+    partial void OnAttachmentFilePathChanging(string value);
+    partial void OnAttachmentFilePathChanged();
+    #endregion
+		
+		public TrnVetRecordAttachment()
+		{
+			this._TrnVetRecord = default(EntityRef<TrnVetRecord>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int Id
+		{
+			get
+			{
+				return this._Id;
+			}
+			set
+			{
+				if ((this._Id != value))
+				{
+					this.OnIdChanging(value);
+					this.SendPropertyChanging();
+					this._Id = value;
+					this.SendPropertyChanged("Id");
+					this.OnIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VRId", DbType="Int NOT NULL")]
+		public int VRId
+		{
+			get
+			{
+				return this._VRId;
+			}
+			set
+			{
+				if ((this._VRId != value))
+				{
+					if (this._TrnVetRecord.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnVRIdChanging(value);
+					this.SendPropertyChanging();
+					this._VRId = value;
+					this.SendPropertyChanged("VRId");
+					this.OnVRIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AttachmentDate", DbType="DateTime NOT NULL")]
+		public System.DateTime AttachmentDate
+		{
+			get
+			{
+				return this._AttachmentDate;
+			}
+			set
+			{
+				if ((this._AttachmentDate != value))
+				{
+					this.OnAttachmentDateChanging(value);
+					this.SendPropertyChanging();
+					this._AttachmentDate = value;
+					this.SendPropertyChanged("AttachmentDate");
+					this.OnAttachmentDateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remarks", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string Remarks
+		{
+			get
+			{
+				return this._Remarks;
+			}
+			set
+			{
+				if ((this._Remarks != value))
+				{
+					this.OnRemarksChanging(value);
+					this.SendPropertyChanging();
+					this._Remarks = value;
+					this.SendPropertyChanged("Remarks");
+					this.OnRemarksChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AttachmentFileName", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AttachmentFileName
+		{
+			get
+			{
+				return this._AttachmentFileName;
+			}
+			set
+			{
+				if ((this._AttachmentFileName != value))
+				{
+					this.OnAttachmentFileNameChanging(value);
+					this.SendPropertyChanging();
+					this._AttachmentFileName = value;
+					this.SendPropertyChanged("AttachmentFileName");
+					this.OnAttachmentFileNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AttachmentFilePath", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AttachmentFilePath
+		{
+			get
+			{
+				return this._AttachmentFilePath;
+			}
+			set
+			{
+				if ((this._AttachmentFilePath != value))
+				{
+					this.OnAttachmentFilePathChanging(value);
+					this.SendPropertyChanging();
+					this._AttachmentFilePath = value;
+					this.SendPropertyChanged("AttachmentFilePath");
+					this.OnAttachmentFilePathChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnVetRecord_TrnVetRecordAttachment", Storage="_TrnVetRecord", ThisKey="VRId", OtherKey="Id", IsForeignKey=true)]
+		public TrnVetRecord TrnVetRecord
+		{
+			get
+			{
+				return this._TrnVetRecord.Entity;
+			}
+			set
+			{
+				TrnVetRecord previousValue = this._TrnVetRecord.Entity;
+				if (((previousValue != value) 
+							|| (this._TrnVetRecord.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._TrnVetRecord.Entity = null;
+						previousValue.TrnVetRecordAttachments.Remove(this);
+					}
+					this._TrnVetRecord.Entity = value;
+					if ((value != null))
+					{
+						value.TrnVetRecordAttachments.Add(this);
+						this._VRId = value.Id;
+					}
+					else
+					{
+						this._VRId = default(int);
+					}
+					this.SendPropertyChanged("TrnVetRecord");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
 		}
 	}
 	

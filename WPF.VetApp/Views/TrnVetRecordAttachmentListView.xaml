@@ -1,0 +1,125 @@
+﻿<Window x:Class="WPF.VetApp.Views.TrnVetRecordAttachmentListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:local="clr-namespace:WPF.VetApp.Views"
+        mc:Ignorable="d"
+        Title="TrnVetRecordAttachmentListView" Height="550" Width="850"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        Background="{x:Null}"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="Window_MouseDown">
+    <Border CornerRadius="5"
+            Background="WhiteSmoke"
+            BorderBrush="#046767"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <!--#region Header Title and Close Button-->
+                <Grid Grid.Row="0" Background="#17709a">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Text="Attachments"
+                       FontSize="18"
+                       FontWeight="DemiBold"
+                       Foreground="WhiteSmoke"
+                       HorizontalAlignment="Left"
+                       Padding="15"/>
+                    <Button Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource ButtonExitStyle}"
+                        x:Name="btnClose"
+                        Click="btnClose_Click"
+                        Margin="15"/>
+                </Grid>
+                <!--#endregion-->
+            </Grid>
+
+            <!--#region Add Button-->
+            <StackPanel Grid.Row="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultStyle}"
+                        Content="Add Attachment"
+                        Width="140"
+                        Height="40"
+                        x:Name="btnAdd"
+                        Margin="5 5 5 0"
+                        Command="{Binding AddCommand}"
+                        Click="btnAdd_Click"/>
+            </StackPanel>
+            <!--#endregion-->
+
+            <!--#region List View Veterinary Record Attachment List-->
+            <ListView Grid.Row="2"
+                      x:Name="lvAttachmentList"
+                      HorizontalAlignment="Left"
+                      Margin="10,10,0,0"
+                      VerticalAlignment="Top"
+                      Height="365"
+                      Width="830"
+                      ItemsSource="{Binding AttachmentModel.VetRecordAttachments}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Attachment"
+                                        Width="250">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding AttachmentFilePath}" Width="200" Height="200"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Remarks"
+                                        Width="300">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Remarks}" Margin="0,0,0,5"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <!--#region Footer-->
+            <Grid Grid.Row="3"
+                  Background="#17709a">
+                <TextBlock Grid.Column="0"
+                       Grid.Row="2"
+                       Text="{Binding Path=CompanyName}"
+                       Foreground="WhiteSmoke"
+                       FontFamily="Segoe UI"
+                       FontSize="12"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Left"
+                       Margin="10,0,0,35"
+                       FontWeight="DemiBold"/>
+                <TextBlock Grid.Column="0" 
+                       Grid.Row="2"
+                       Text="{Binding Path=ProgramVersion}"
+                       Foreground="WhiteSmoke"
+                       FontFamily="Segoe UI"
+                       FontSize="10"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Left"
+                       Margin="10,0,0,25"
+                       FontWeight="Light"/>
+            </Grid>
+            <!--#endregion-->
+        </Grid>
+    </Border>
+</Window>

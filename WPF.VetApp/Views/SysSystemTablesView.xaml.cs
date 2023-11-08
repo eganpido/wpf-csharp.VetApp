@@ -36,6 +36,7 @@ namespace WPF.VetApp.Views
             payTypeListView.Visibility = Visibility.Collapsed;
             unitListView.Visibility = Visibility.Collapsed;
             taxTypeListView.Visibility = Visibility.Collapsed;
+            termListView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -136,6 +137,22 @@ namespace WPF.VetApp.Views
                 btnTaxType.Background = (Brush)bc.ConvertFrom("#17709a");
                 btnTaxType.Height = 40;
             }
+
+            if (control.Name == "termListView")
+            {
+                if (control.Visibility == Visibility.Visible)
+                {
+                    BrushConverter bc = new BrushConverter();
+                    btnTerm.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnTerm.Height = 36;
+                }
+            }
+            else
+            {
+                BrushConverter bc = new BrushConverter();
+                btnTerm.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnTerm.Height = 40;
+            }
         }
 
         private void btnAccount_Click(object sender, RoutedEventArgs e)
@@ -199,7 +216,8 @@ namespace WPF.VetApp.Views
 
         private void btnTerm_Click(object sender, RoutedEventArgs e)
         {
-
+            SetActiveUserControl(termListView);
+            SetBackGroundColor(termListView);
         }
 
         private void btnCategory_Click(object sender, RoutedEventArgs e)

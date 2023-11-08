@@ -35,6 +35,7 @@ namespace WPF.VetApp.ViewModels
         private ICommand customerSelectectionChangeCommand;
         private ICommand viewPrescriptionCommand;
         private ICommand viewServiceCommand;
+        private ICommand viewAttachmentCommand;
         public MstCustomerPetVetRecordDetailViewModel(int id, int customerId, int petId)
         {
             _id = id;
@@ -201,6 +202,16 @@ namespace WPF.VetApp.ViewModels
                     viewServiceCommand = new RelayCommand(param => ViewServiceList(), null);
 
                 return viewServiceCommand;
+            }
+        }
+        public ICommand ViewAttachmentCommand
+        {
+            get
+            {
+                if (viewAttachmentCommand == null)
+                    viewAttachmentCommand = new RelayCommand(param => ViewAttachmentList(), null);
+
+                return viewAttachmentCommand;
             }
         }
         private ObservableCollection<MstArticleModel> customers;
@@ -400,6 +411,14 @@ namespace WPF.VetApp.ViewModels
             {
                 TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.Id);
                 trnVetRecordServiceListView.Show();
+            }
+        }
+        private void ViewAttachmentList()
+        {
+            if (VetRecordModel.Id != 0)
+            {
+                TrnVetRecordAttachmentListView trnVetRecordAttachmentListView = new TrnVetRecordAttachmentListView(VetRecordModel.Id);
+                trnVetRecordAttachmentListView.Show();
             }
         }
     }
