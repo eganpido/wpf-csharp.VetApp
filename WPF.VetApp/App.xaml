@@ -13,6 +13,7 @@
                 <ResourceDictionary Source="Styles/DatagridStyles.xaml" />
                 <ResourceDictionary Source="Styles/ComboboxStyles.xaml" />
                 <ResourceDictionary Source="Styles/DatePickerStyles.xaml" />
+                <ResourceDictionary Source="Styles/ListViewStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

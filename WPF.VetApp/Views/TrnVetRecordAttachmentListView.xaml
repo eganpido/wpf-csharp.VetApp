@@ -6,7 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="TrnVetRecordAttachmentListView" Height="550" Width="850"
+        Title="TrnVetRecordAttachmentListView" Height="800" Width="850"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
@@ -68,11 +68,12 @@
             <ListView Grid.Row="2"
                       x:Name="lvAttachmentList"
                       HorizontalAlignment="Left"
-                      Margin="10,10,0,0"
+                      Margin="10,10.2,0,0"
                       VerticalAlignment="Top"
-                      Height="365"
+                      Height="613"
                       Width="830"
-                      ItemsSource="{Binding AttachmentModel.VetRecordAttachments}">
+                      ItemsSource="{Binding AttachmentModel.VetRecordAttachments}"
+                      Style="{StaticResource ListViewStyle}">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="Attachment"
@@ -84,10 +85,38 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="Remarks"
-                                        Width="300">
+                                        Width="400">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Remarks}" Margin="0,0,0,5"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header=""
+                                        Width="185">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="btnEdit"
+                                                Content="Select"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonEditLVStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ListView}, Path=DataContext.EditCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnEdit_Click"/>
+                                        <Button x:Name="btnDelete"
+                                                Cursor="Hand"
+                                                Style="{StaticResource ButtonDeleteLVStyle}"
+                                                Grid.Column="1"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ListView}, Path=DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnDelete_Click"/>
+                                    </Grid>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
