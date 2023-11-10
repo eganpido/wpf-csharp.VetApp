@@ -11,6 +11,7 @@ using WPF.VetApp.Models;
 using WPF.VetApp.Views;
 using Microsoft.Win32;
 using System.IO;
+using System.Drawing;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -137,19 +138,37 @@ namespace WPF.VetApp.ViewModels
         }
         private void Browse()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "Image files (*.jpg, *.jpeg, *.jpe, *.jfif, *.png) | *.jpg; *.jpeg; *.jpe; *.jfif; *.png";
-
-            if (openFileDialog.ShowDialog() == true)
+            try
             {
-                var fileStream = openFileDialog.OpenFile();
+                OpenFileDialog openFileDialog = new OpenFileDialog();
+                openFileDialog.Filter = "Image files (*.jpg, *.jpeg, *.jpe, *.jfif, *.png) | *.jpg; *.jpeg; *.jpe; *.jfif; *.png";
 
-                // Save the image to the project resources
-                string destinationFilePath = "Attachments//" + System.IO.Path.GetFileName(openFileDialog.FileName);
-                System.IO.File.Copy(openFileDialog.FileName, destinationFilePath, true);
+                if (openFileDialog.ShowDialog() == true)
+                {
+                    var fileStream = openFileDialog.OpenFile();
 
-                AttachmentModel.AttachmentFileName = System.IO.Path.GetFileName(openFileDialog.FileName);
-                AttachmentModel.AttachmentFilePath = Directory.GetCurrentDirectory() + "//" + destinationFilePath;
+                    // Save the image to the project resources
+                    string currentDate = DateTime.Now.ToString("yyyyMMddhms");
+                    string fileName = Path.GetFileName(openFileDialog.FileName);
+                    string extension = Path.GetExtension(fileName);
+                    string file = fileName.Substring(0, fileName.Length - extension.Length);
+                    string destinationFilePath = "Attachments//" + file + currentDate + extension;
+                    string filePath = Directory.GetCurrentDirectory() + "//" + destinationFilePath;
+                    if(File.Exists(filePath) == false)
+                    {
+                       File.Copy(openFileDialog.FileName, destinationFilePath, true);
+                       AttachmentModel.AttachmentFileName = file + currentDate + extension;
+                       AttachmentModel.AttachmentFilePath = filePath;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Attachment already exist. Please review filename!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
+            catch
+            {
+                MessageBox.Show("Something went wrong!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.IO.Abstractions;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,7 +23,6 @@ namespace WPF.VetApp.ViewModels
         private string programVersion;
         private TrnVetRecordAttachmentRepository attachmentRepository;
         private SysCurrentRepository sysCurrentRepository;
-        private ICommand selectionChangedCommand;
         private ICommand editCommand;
         private ICommand addCommand;
         private ICommand deleteCommand;
@@ -84,16 +85,6 @@ namespace WPF.VetApp.ViewModels
                 OnPropertyChanged("ProgramVersion");
             }
         }
-        public ICommand SelectionChangedCommand
-        {
-            get
-            {
-                if (selectionChangedCommand == null)
-                    selectionChangedCommand = new RelayCommand(param => GetSelectedAttachment((int)param), null);
-
-                return selectionChangedCommand;
-            }
-        }
         public ICommand EditCommand
         {
             get
@@ -144,17 +135,6 @@ namespace WPF.VetApp.ViewModels
             CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
             ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
         }
-        public void GetSelectedAttachment(int id)
-        {
-            var selected = attachmentRepository.Get(id);
-            AttachmentModel.SelectedVetRecordAttachment = new TrnVetRecordAttachmentModel();
-            AttachmentModel.SelectedVetRecordAttachment.Id = selected.Id;
-            AttachmentModel.SelectedVetRecordAttachment.VRId = selected.VRId;
-            AttachmentModel.SelectedVetRecordAttachment.AttachmentDate = selected.AttachmentDate;
-            AttachmentModel.SelectedVetRecordAttachment.Remarks = selected.Remarks;
-            AttachmentModel.SelectedVetRecordAttachment.AttachmentFileName = selected.AttachmentFileName;
-            AttachmentModel.SelectedVetRecordAttachment.AttachmentFilePath = selected.AttachmentFilePath;
-        }
         private void ViewSelectedAttachment(int id)
         {
             TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView = new TrnVetRecordAttachmentDetailView(id, _vrId);
@@ -169,6 +149,11 @@ namespace WPF.VetApp.ViewModels
         {
             if (YesNoDialog("Delete record?", "Delete"))
             {
+                //var selected = attachmentRepository.Get(id);
+                //if (selected.AttachmentFilePath != "NA")
+                //{
+                //    DeleteAttachedImage(selected.AttachmentFilePath);
+                //}
                 attachmentRepository.DeleteRecord(id);
                 GetAttachmentList(_vrId);
                 AttachmentModel.SelectedVetRecordAttachment = null;
@@ -184,5 +169,12 @@ namespace WPF.VetApp.ViewModels
             };
             trnVetRecordAttachmentDetailView.Show();
         }
+        //private void DeleteAttachedImage(string path)
+        //{
+        //    if (File.Exists(path) == true)
+        //    {
+        //        File.Delete(path);
+        //    }
+        //}
     }
 }

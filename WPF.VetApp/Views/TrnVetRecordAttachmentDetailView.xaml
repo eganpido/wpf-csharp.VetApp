@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="TrnVetRecordAttachmentDetailView" Height="500" Width="800"
+        Title="TrnVetRecordAttachmentDetailView" Height="700" Width="1200"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
@@ -58,7 +58,7 @@
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <StackPanel Orientation="Vertical"
-                                Margin="10 10 10 10"
+                                Margin="780 10 10 10"
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Date"
                                    FontFamily="Segoe UI"/>
@@ -76,20 +76,21 @@
                         </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="10 70 10 10"
+                                Margin="780 70 10 10"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Top">
                         <TextBlock Text="Remarks"
                                    FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtRemarks"
                                  Style="{StaticResource TextboxMultilineDefaultStyle}"
-                                 Width="330"
-                                 Height="90"
+                                 Width="390"
+                                 Height="270"
                                  Text="{Binding Path=AttachmentModel.Remarks, Mode=TwoWay}"
                                  GotFocus="txtRemarks_GotFocus"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="10 190 10 10"                                HorizontalAlignment="Left"
+                                Margin="780 370 10 10"                               
+                                HorizontalAlignment="Left"
                                 VerticalAlignment="Top">
                         <TextBlock Text="File Name"
                                    FontFamily="Segoe UI"/>
@@ -102,7 +103,8 @@
                                  IsEnabled="False"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="10 250 10 10"                                HorizontalAlignment="Left"
+                                Margin="780 430 10 10"                                
+                                HorizontalAlignment="Left"
                                 VerticalAlignment="Top">
                         <TextBlock Text="File Path"
                                    FontFamily="Segoe UI"/>
@@ -115,16 +117,17 @@
                                  IsEnabled="False"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="350 10 10 0"
+                                Margin="10 10 10 0"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Top">
                         <Border BorderBrush="#17709a"
-                                BorderThickness="2">
+                                BorderThickness="2" Height="528" Width="745">
                             <Image x:Name="imgAttachment"
-                                   Height="319"
-                                   Width="438"
+                                   Height="528"
+                                   Width="745"
                                    VerticalAlignment="Top"
-                                   Source="{Binding AttachmentModel.AttachmentFilePath}"/>
+                                   Source="{Binding AttachmentModel.AttachmentFilePath}"
+                                   Stretch="Fill"/>
                         </Border>
                     </StackPanel>
                 </Grid>
@@ -135,13 +138,13 @@
                         <ColumnDefinition Width="220"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="1" 
+                    <StackPanel Grid.Column="0" 
                                 Orientation="Horizontal"
-                                HorizontalAlignment="Left"
-                                Margin="120 0 0 0">
+                                HorizontalAlignment="Left">
                         <Button Content="Browse"
                                 Style="{StaticResource ButtonDefaultStyle}"
                                 Width="120"
+                                Height="40"
                                 Margin="5"
                                 x:Name="btnBrowse"
                                 Command="{Binding BrowseCommand}"/>

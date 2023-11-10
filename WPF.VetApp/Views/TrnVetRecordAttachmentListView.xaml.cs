@@ -39,17 +39,15 @@ namespace WPF.VetApp.Views
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
-            //dgAttachmentList.SelectedItem = null;
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-            //dgAttachmentList.SelectedItem = null;
+
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            //dgAttachmentList.SelectedItem = null;
         }
     }
 }
