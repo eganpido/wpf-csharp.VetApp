@@ -113,7 +113,6 @@ namespace WPF.VetApp.DataAccess
 			{
 				TrnSalesInvoice newRecord = new TrnSalesInvoice()
 				{
-					Id = record.Id,
 					VRId = record.VRId,
 					BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId,
 					SINumber = record.SINumber,

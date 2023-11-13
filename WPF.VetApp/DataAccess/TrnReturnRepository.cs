@@ -104,7 +104,6 @@ namespace WPF.VetApp.DataAccess
 			{
 				TrnReturn newRecord = new TrnReturn()
 				{
-					Id = record.Id,
 					VRId = record.VRId,
 					BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId,
 					ReturnNumber = record.ReturnNumber,

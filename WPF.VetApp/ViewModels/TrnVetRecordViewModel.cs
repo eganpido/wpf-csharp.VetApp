@@ -26,9 +26,6 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
-		private ICommand viewBillingCommand;
-		private ICommand viewPaymentCommand;
-		private ICommand viewReturnCommand;
 		private ICommand printCommand;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
@@ -155,36 +152,6 @@ namespace WPF.VetApp.ViewModels
 				return printCommand;
 			}
 		}
-		public ICommand ViewBillingCommand
-		{
-			get
-			{
-				if (viewBillingCommand == null)
-					viewBillingCommand = new RelayCommand(param => ViewBillingList(), null);
-
-				return viewBillingCommand;
-			}
-		}
-		public ICommand ViewPaymentCommand
-		{
-			get
-			{
-				if (viewPaymentCommand == null)
-					viewPaymentCommand = new RelayCommand(param => ViewPaymentList(), null);
-
-				return viewPaymentCommand;
-			}
-		}
-		public ICommand ViewReturnCommand
-		{
-			get
-			{
-				if (viewReturnCommand == null)
-					viewReturnCommand = new RelayCommand(param => ViewReturnList(), null);
-
-				return viewReturnCommand;
-			}
-		}
 		public void GetVetRecordList(string filter, string startDate, string endDate)
 		{
 			VetRecordModel.VetRecords = new ObservableCollection<TrnVetRecordModel>();
@@ -271,14 +238,14 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedVetRecord(int id)
 		{
-			TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(id);
-			trnVetRecordDetailView.Closed += (ss, ee) =>
-			{
-				GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
-				VetRecordModel.SelectedVetRecord = null;
-			};
-			trnVetRecordDetailView.Show();
-		}
+            TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(id, VetRecordModel.SelectedVetRecord.CustomerId);
+            trnVetRecordDetailView.Closed += (ss, ee) =>
+            {
+                GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+                VetRecordModel.SelectedVetRecord = null;
+            };
+            trnVetRecordDetailView.Show();
+        }
 		private void DeleteSelectedVetRecord(int id)
 		{
 			if (YesNoDialog("Delete record?", "Delete"))
@@ -297,51 +264,15 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewAddVetRecord()
 		{
-			TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(0);
-			trnVetRecordDetailView.Closed += (ss, ee) =>
-			{
-				GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
-				VetRecordModel.SelectedVetRecord = null;
-			};
-			trnVetRecordDetailView.Show();
-		}
-		private void ViewBillingList()
-		{
-			if(VetRecordModel.SelectedVetRecord != null)
+            TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(0, 0);
+            trnVetRecordDetailView.Closed += (ss, ee) =>
             {
-				TrnSalesInvoiceListView trnSalesInvoiceListView = new TrnSalesInvoiceListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
-				trnSalesInvoiceListView.Closed += (ss, ee) =>
-				{
-					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
-				};
-				trnSalesInvoiceListView.Show();
-			}
-		}
-		private void ViewPaymentList()
-		{
-			if (VetRecordModel.SelectedVetRecord != null)
-			{
-				TrnCollectionListView trnCollectionListView = new TrnCollectionListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
-				trnCollectionListView.Closed += (ss, ee) =>
-				{
-					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
-				};
-				trnCollectionListView.Show();
-			}
-		}
-		private void ViewReturnList()
-		{
-			if (VetRecordModel.SelectedVetRecord != null)
-			{
-				TrnReturnListView trnReturnListView = new TrnReturnListView(VetRecordModel.SelectedVetRecord.Id, VetRecordModel.SelectedVetRecord.CustomerId);
-				trnReturnListView.Closed += (ss, ee) =>
-				{
-					GetSelectedVetRecord(VetRecordModel.SelectedVetRecord.Id);
-				};
-				trnReturnListView.Show();
-			}
-		}
-		private void Print()
+                GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+                VetRecordModel.SelectedVetRecord = null;
+            };
+            trnVetRecordDetailView.Show();
+        }
+        private void Print()
 		{
 			new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
 		}

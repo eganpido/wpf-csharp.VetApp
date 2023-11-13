@@ -657,7 +657,7 @@
       <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,5) NOT NULL" CanBeNull="false" />
       <Association Name="MstArticle_TrnReturnItem" Member="MstArticle" ThisKey="ItemId" OtherKey="Id" Type="MstArticle" IsForeignKey="true" />
       <Association Name="MstUnit_TrnReturnItem" Member="MstUnit" ThisKey="UnitId" OtherKey="Id" Type="MstUnit" IsForeignKey="true" />
-      <Association Name="TrnReturn_TrnReturnItem" Member="TrnReturn" ThisKey="ReturnId" OtherKey="Id" Type="TrnReturn" IsForeignKey="true" />
+      <Association Name="TrnReturn_TrnReturnItem" Member="TrnReturn" ThisKey="ReturnId" OtherKey="Id" Type="TrnReturn" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="dbo.TrnSalesInvoice" Member="TrnSalesInvoices">

@@ -64,7 +64,6 @@ namespace WPF.VetApp.DataAccess
 			{
 				TrnVetRecordPrescription newRecord = new TrnVetRecordPrescription()
 				{
-					Id = record.Id,
 					VRId = record.VRId,
 					ItemId = record.ItemId,
 					Quantity = Convert.ToDecimal(record.Quantity),

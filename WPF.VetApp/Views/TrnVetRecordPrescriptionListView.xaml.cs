@@ -10,30 +10,24 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
     /// <summary>
     /// Interaction logic for TrnVetRecordPrescriptionListView.xaml
     /// </summary>
-    public partial class TrnVetRecordPrescriptionListView : Window
+    public partial class TrnVetRecordPrescriptionListView : UserControl
     {
-        public TrnVetRecordPrescriptionListView(int vrId)
+        public TrnVetRecordPrescriptionListView()
         {
             InitializeComponent();
-            DataContext = new TrnVetRecordPrescriptionViewModel(vrId);
         }
 
-        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            if (e.LeftButton == MouseButtonState.Pressed)
-                DragMove();
-        }
-        private void btnClose_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
+            dgPrescriptionList.SelectedItem = null;
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
@@ -42,11 +36,6 @@ namespace WPF.VetApp.Views
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
-        {
-            dgPrescriptionList.SelectedItem = null;
-        }
-
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
             dgPrescriptionList.SelectedItem = null;
         }

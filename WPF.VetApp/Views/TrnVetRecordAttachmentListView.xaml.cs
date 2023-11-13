@@ -10,35 +10,24 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
     /// <summary>
     /// Interaction logic for TrnVetRecordAttachmentListView.xaml
     /// </summary>
-    public partial class TrnVetRecordAttachmentListView : Window
+    public partial class TrnVetRecordAttachmentListView : UserControl
     {
-        public TrnVetRecordAttachmentListView(int vrId)
+        public TrnVetRecordAttachmentListView()
         {
             InitializeComponent();
-            DataContext = new TrnVetRecordAttachmentViewModel(vrId);
         }
 
-        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            if (e.LeftButton == MouseButtonState.Pressed)
-                DragMove();
-        }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
@@ -46,8 +35,9 @@ namespace WPF.VetApp.Views
 
         }
 
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
+
         }
     }
 }

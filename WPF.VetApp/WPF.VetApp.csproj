@@ -226,6 +226,8 @@
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\TrnVetRecordDetailMainViewModel.cs" />
+    <Compile Include="ViewModels\MstCustomerPetVetRecordDetailMainViewModel.cs" />
     <Compile Include="ViewModels\MstTermDetailViewModel.cs" />
     <Compile Include="ViewModels\MstTermViewModel.cs" />
     <Compile Include="ViewModels\MstTaxTypeDetailViewModel.cs" />
@@ -351,6 +353,9 @@
     <Compile Include="Views\MstCustomerPetDetailView.xaml.cs">
       <DependentUpon>MstCustomerPetDetailView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\MstCustomerPetVetRecordDetailInformationView.xaml.cs">
+      <DependentUpon>MstCustomerPetVetRecordDetailInformationView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\MstCustomerPetVetRecordDetailView.xaml.cs">
       <DependentUpon>MstCustomerPetVetRecordDetailView.xaml</DependentUpon>
     </Compile>
@@ -386,9 +391,6 @@
     </Compile>
     <Compile Include="Views\MstUnitListView.xaml.cs">
       <DependentUpon>MstUnitListView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Sample.xaml.cs">
-      <DependentUpon>Sample.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\SysLoginView.xaml.cs">
       <DependentUpon>SysLoginView.xaml</DependentUpon>
@@ -459,6 +461,9 @@
     </Compile>
     <Compile Include="Views\TrnVetRecordAttachmentListView.xaml.cs">
       <DependentUpon>TrnVetRecordAttachmentListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TrnVetRecordDetailInformationView.xaml.cs">
+      <DependentUpon>TrnVetRecordDetailInformationView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\TrnVetRecordDetailView.xaml.cs">
       <DependentUpon>TrnVetRecordDetailView.xaml</DependentUpon>
@@ -610,6 +615,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\MstCustomerPetVetRecordDetailInformationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MstCustomerPetVetRecordDetailView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -655,10 +664,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstUnitListView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Sample.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -747,6 +752,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\TrnVetRecordAttachmentListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TrnVetRecordDetailInformationView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

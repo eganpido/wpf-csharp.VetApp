@@ -16641,7 +16641,7 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnReturnItem", Storage="_TrnReturn", ThisKey="ReturnId", OtherKey="Id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TrnReturn_TrnReturnItem", Storage="_TrnReturn", ThisKey="ReturnId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public TrnReturn TrnReturn
 		{
 			get

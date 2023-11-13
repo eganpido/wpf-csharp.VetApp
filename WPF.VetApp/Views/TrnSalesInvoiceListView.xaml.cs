@@ -10,47 +10,44 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
-    public partial class TrnSalesInvoiceListView : Window
+    /// <summary>
+    /// Interaction logic for TrnSalesInvoiceListView.xaml
+    /// </summary>
+    public partial class TrnSalesInvoiceListView : UserControl
     {
-        public TrnSalesInvoiceListView(int vrId, int customerId)
+        public TrnSalesInvoiceListView()
         {
             InitializeComponent();
-            DataContext = new TrnSalesInvoiceViewModel(vrId, customerId, this);
         }
-        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.LeftButton == MouseButtonState.Pressed)
-                DragMove();
-        }
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
-        {
-            dgSalesInvoiceList.SelectedItem = null;
-        }
-        private void btnClose_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
+
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
             dgSalesInvoiceList.SelectedItem = null;
         }
+
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             dgSalesInvoiceList.SelectedItem = null;
         }
+
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            dgSalesInvoiceList.SelectedItem = null;
+        }
+
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
         {
             dgSalesInvoiceList.SelectedItem = null;
         }
 
-        private void btnPrint_Click(object sender, RoutedEventArgs e)
+        private void btnAdd_Click_1(object sender, RoutedEventArgs e)
         {
-            dgSalesInvoiceList.SelectedItem = null;
+
         }
     }
 }

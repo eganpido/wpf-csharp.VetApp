@@ -10,36 +10,24 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
     /// <summary>
     /// Interaction logic for TrnVetRecordServiceListView.xaml
     /// </summary>
-    public partial class TrnVetRecordServiceListView : Window
+    public partial class TrnVetRecordServiceListView : UserControl
     {
-        public TrnVetRecordServiceListView(int vrId)
+        public TrnVetRecordServiceListView()
         {
             InitializeComponent();
-            DataContext = new TrnVetRecordServiceViewModel(vrId);
-        }
-
-        private void btnClose_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
             dgServiceList.SelectedItem = null;
-        }
-
-        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.LeftButton == MouseButtonState.Pressed)
-                DragMove();
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)

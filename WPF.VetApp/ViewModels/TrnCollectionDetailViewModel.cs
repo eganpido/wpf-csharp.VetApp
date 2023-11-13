@@ -301,18 +301,32 @@ namespace WPF.VetApp.ViewModels
               && CollectionModel.CustomerId != 0
               && CollectionModel.Particulars != "")
             {
-                if(CollectionModel.Id == 0)
+                if(CollectionModel.Id != 0)
                 {
-                    CollectionModel.Id = _id;
+                    CollectionModel.IsLocked = true;
+                    CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    CollectionModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    collectionRepository.UpdateRecord(CollectionModel);
+                    LockControls();
                 }
-                CollectionModel.IsLocked = true;
-                CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                CollectionModel.UpdatedDateTime = DateTime.Now;
-                CreatedBy = SetCreatedBy();
-                UpdatedBy = SetUpdatedBy();
-                collectionRepository.UpdateRecord(CollectionModel);
-                LockControls();
+                else
+                {
+                    CollectionModel.IsLocked = true;
+                    CollectionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    CollectionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    CollectionModel.CreatedDateTime = DateTime.Now;
+                    CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    CollectionModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    _id = collectionRepository.AddRecord(CollectionModel);
+                    CollectionModel.Id = _id;
+                    LockControls();
+                }
             }
             else
             {
@@ -343,6 +357,7 @@ namespace WPF.VetApp.ViewModels
                     trnCollectionLineDetailView.Closed += (ss, ee) =>
                     {
                         _id = newORId;
+                        CollectionModel.Id = _id;
                         GetCollectionLineList(_id);
                         CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
                     };

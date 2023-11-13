@@ -17,10 +17,6 @@ namespace WPF.VetApp.ViewModels
     public class TrnVetRecordAttachmentViewModel : ViewModelBase
     {
         public int _vrId;
-        private string currentUser;
-        private string currentBranch;
-        private string companyName;
-        private string programVersion;
         private TrnVetRecordAttachmentRepository attachmentRepository;
         private SysCurrentRepository sysCurrentRepository;
         private ICommand editCommand;
@@ -35,55 +31,6 @@ namespace WPF.VetApp.ViewModels
             AttachmentModel = new TrnVetRecordAttachmentModel();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             GetAttachmentList(_vrId);
-            SetCurrent();
-        }
-        public string CurrentUser
-        {
-            get
-            {
-                return currentUser;
-            }
-            set
-            {
-                currentUser = value;
-                OnPropertyChanged("CurrentUser");
-            }
-        }
-        public string CurrentBranch
-        {
-            get
-            {
-                return currentBranch;
-            }
-            set
-            {
-                currentBranch = value;
-                OnPropertyChanged("CurrentBranch");
-            }
-        }
-        public string CompanyName
-        {
-            get
-            {
-                return companyName;
-            }
-            set
-            {
-                companyName = value;
-                OnPropertyChanged("CompanyName");
-            }
-        }
-        public string ProgramVersion
-        {
-            get
-            {
-                return programVersion;
-            }
-            set
-            {
-                programVersion = value;
-                OnPropertyChanged("ProgramVersion");
-            }
         }
         public ICommand EditCommand
         {
@@ -127,13 +74,6 @@ namespace WPF.VetApp.ViewModels
                 AttachmentFileName = data.AttachmentFileName,
                 AttachmentFilePath = data.AttachmentFilePath,
             }));
-        }
-        public void SetCurrent()
-        {
-            CurrentUser = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            CurrentBranch = sysCurrentRepository.GetCurrentSettings().CurrentBranchName;
-            CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
-            ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
         }
         private void ViewSelectedAttachment(int id)
         {

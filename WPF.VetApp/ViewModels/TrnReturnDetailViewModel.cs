@@ -206,7 +206,7 @@ namespace WPF.VetApp.ViewModels
                 return selectionChangedCommand;
             }
         }
-        public ICommand EditInvoiceItemCommand
+        public ICommand EditItemCommand
         {
             get
             {
@@ -303,23 +303,37 @@ namespace WPF.VetApp.ViewModels
               && ReturnModel.CustomerId != 0
               && ReturnModel.Particulars != "")
             {
-                if (ReturnModel.Id == 0)
-                {
-                    ReturnModel.Id = _id;
-                }
-                ReturnModel.IsLocked = true;
-                ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                ReturnModel.UpdatedDateTime = DateTime.Now;
-                CreatedBy = SetCreatedBy();
-                UpdatedBy = SetUpdatedBy();
-                returnRepository.UpdateRecord(ReturnModel);
-                LockControls();
-
                 if (ReturnModel.Id != 0)
                 {
-                    Inventory inventory = new Inventory();
-                    inventory.InsertInventoryReturn(ReturnModel.Id);
+                    ReturnModel.IsLocked = true;
+                    ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ReturnModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    returnRepository.UpdateRecord(ReturnModel);
+                    LockControls();
+
+                    if (ReturnModel.Id != 0)
+                    {
+                        Inventory inventory = new Inventory();
+                        inventory.InsertInventoryReturn(ReturnModel.Id);
+                    }
+                }
+                else
+                {
+                    ReturnModel.IsLocked = true;
+                    ReturnModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ReturnModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ReturnModel.CreatedDateTime = DateTime.Now;
+                    ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    ReturnModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    _id = returnRepository.AddRecord(ReturnModel);
+                    ReturnModel.Id = _id;
+                    LockControls();
                 }
             }
             else
@@ -351,6 +365,7 @@ namespace WPF.VetApp.ViewModels
                     trnReturnItemDetailView.Closed += (ss, ee) =>
                     {
                         _id = newId;
+                        ReturnModel.Id = _id;
                         GetReturnItemList(_id);
                         ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
                     };

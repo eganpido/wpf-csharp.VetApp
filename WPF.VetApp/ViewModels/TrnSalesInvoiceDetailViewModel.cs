@@ -309,23 +309,37 @@ namespace WPF.VetApp.ViewModels
               && InvoiceModel.CustomerId != 0
               && InvoiceModel.Remarks != "")
             {
-                if (InvoiceModel.Id == 0)
-                {
-                    InvoiceModel.Id = _id;
-                }
-                InvoiceModel.IsLocked = true;
-                InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                InvoiceModel.UpdatedDateTime = DateTime.Now;
-                CreatedBy = SetCreatedBy();
-                UpdatedBy = SetUpdatedBy();
-                salesInvoiceRepository.UpdateRecord(InvoiceModel);
-                LockControls();
-
                 if (InvoiceModel.Id != 0)
                 {
-                    Inventory inventory = new Inventory();
-                    inventory.InsertInventorySalesInvoice(InvoiceModel.Id);
+                    InvoiceModel.IsLocked = true;
+                    InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    InvoiceModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    salesInvoiceRepository.UpdateRecord(InvoiceModel);
+                    LockControls();
+
+                    if (InvoiceModel.Id != 0)
+                    {
+                        Inventory inventory = new Inventory();
+                        inventory.InsertInventorySalesInvoice(InvoiceModel.Id);
+                    }
+                }
+                else
+                {
+                    InvoiceModel.IsLocked = true;
+                    InvoiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    InvoiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    InvoiceModel.CreatedDateTime = DateTime.Now;
+                    InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    InvoiceModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    _id = salesInvoiceRepository.AddRecord(InvoiceModel);
+                    InvoiceModel.Id = _id;
+                    LockControls();
                 }
             }
             else
@@ -357,6 +371,7 @@ namespace WPF.VetApp.ViewModels
                     trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
                     {
                         _id = newInvoiceId;
+                        InvoiceModel.Id = _id;
                         GetSalesInvoiceItemList(_id);
                         InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
                     };

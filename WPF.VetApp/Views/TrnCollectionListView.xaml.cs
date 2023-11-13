@@ -10,30 +10,22 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
-    public partial class TrnCollectionListView : Window
+    /// <summary>
+    /// Interaction logic for TrnCollectionListView.xaml
+    /// </summary>
+    public partial class TrnCollectionListView : UserControl
     {
-        public TrnCollectionListView(int vrId, int customerId)
+        public TrnCollectionListView()
         {
             InitializeComponent();
-            DataContext = new TrnCollectionViewModel(vrId, customerId);
-        }
-
-        private void btnClose_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
         }
 
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
-        {
-            dgCollectionList.SelectedItem = null;
-        }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
             dgCollectionList.SelectedItem = null;
         }
@@ -43,15 +35,14 @@ namespace WPF.VetApp.Views
             dgCollectionList.SelectedItem = null;
         }
 
-        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
             dgCollectionList.SelectedItem = null;
         }
 
-        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            if (e.LeftButton == MouseButtonState.Pressed)
-                DragMove();
+            dgCollectionList.SelectedItem = null;
         }
     }
 }

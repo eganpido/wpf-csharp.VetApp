@@ -277,23 +277,37 @@ namespace WPF.VetApp.ViewModels
               && StockOutModel.ManualOTNumber != ""
               && StockOutModel.Particulars != "")
             {
-                if (StockOutModel.Id == 0)
+                if (StockOutModel.Id != 0)
                 {
-                    StockOutModel.Id = _id;
-                }
-                StockOutModel.IsLocked = true;
-                StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                StockOutModel.UpdatedDateTime = DateTime.Now;
-                CreatedBy = SetCreatedBy();
-                UpdatedBy = SetUpdatedBy();
-                stockOutRepository.UpdateRecord(StockOutModel);
-                LockControls();
+                    StockOutModel.IsLocked = true;
+                    StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockOutModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    stockOutRepository.UpdateRecord(StockOutModel);
+                    LockControls();
 
-                if(StockOutModel.Id != 0)
+                    if (StockOutModel.Id != 0)
+                    {
+                        Inventory inventory = new Inventory();
+                        inventory.InsertInventoryStockOut(StockOutModel.Id);
+                    }
+                }
+                else
                 {
-                    Inventory inventory = new Inventory();
-                    inventory.InsertInventoryStockOut(StockOutModel.Id);
+                    StockOutModel.IsLocked = false;
+                    StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockOutModel.CreatedDateTime = DateTime.Now;
+                    StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockOutModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    _id = stockOutRepository.AddRecord(StockOutModel);
+                    StockOutModel.Id = _id;
+                    LockControls();
                 }
             }
             else

@@ -3,16 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="TrnVetRecordDetailView" Height="660" Width="745"
+        Title="TrnVetRecordDetailView" Height="800" Width="1200"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
         WindowStartupLocation="CenterScreen"
-        MouseDown="Window_MouseDown"
-        Loaded="Window_Loaded">
+        MouseDown="Window_MouseDown">
     <Border CornerRadius="10"
             Background="WhiteSmoke"
             BorderBrush="#046767"
@@ -51,287 +49,106 @@
             </Border>
             <!--#endregion-->
 
-            <!--#region Body-->
             <Grid Grid.Row="1">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="50"/>
-                </Grid.RowDefinitions>
-                <Grid Grid.Row="0">
-                    <StackPanel Orientation="Vertical"
-                                Margin="10 10 10 10">
-                        <TextBlock Text="Record Number"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtVetRecordNumber"
-                                 Style="{StaticResource TextboxDefaultStyle}"
-                                 Width="200"
-                                 Height="30"
-                                 Text="{Binding Path=VetRecordModel.VetRecordNumber, Mode=TwoWay}"
-                                 IsEnabled="false"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="10 70 10 10"
-                                HorizontalAlignment="Left">
-                        <TextBlock Text="Record Date"
-                                   FontFamily="Segoe UI"/>
-                        <Border CornerRadius="5"
-                                BorderBrush="#36454F"
-                                BorderThickness="1"
-                                Background="Transparent"
-                                Width="200"
-                                Height="30"
-                                Margin="0 2 0 0">
-                            <DatePicker x:Name="txtVetRecordDate"
-                                        Style="{StaticResource DatePickerStyle}"
-                                        SelectedDate="{Binding VetRecordModel.VetRecordDate, Mode=TwoWay}"
-                                        IsEnabled="{Binding Path=EnableInputs}"/>
-                        </Border>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="10 130 10 10"
-                                HorizontalAlignment="Left">
-                        <TextBlock Text="Customer"
-                                   FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"/>
-                        <Border CornerRadius="5"
-                                BorderBrush="Black"
-                                BorderThickness="1"
-                                Background="WhiteSmoke"
-                                Width="300">
-                            <ComboBox Width="292"
-                                      Height="30"
-                                      ItemsSource="{Binding Path=VetRecordModel.Customers}"
-                                      DisplayMemberPath="Article"   
-                                      SelectedValuePath="Id"
-                                      SelectedValue="{Binding VetRecordModel.CustomerId, Mode=TwoWay}"
-                                      FontSize="12"
-                                      VerticalContentAlignment="Center"
-                                      FontFamily="Segoe UI"
-                                      FontWeight="Regular"
-                                      x:Name="cbCustomer"
-                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                      Opacity="0.6" 
-                                      IsEditable="True" 
-                                      BorderBrush="Transparent"
-                                      BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
-                                <i:Interaction.Triggers>
-                                    <i:EventTrigger EventName="SelectionChanged">
-                                        <i:InvokeCommandAction Command="{Binding CustomerSelectectionChangeCommand}" />
-                                    </i:EventTrigger>
-                                </i:Interaction.Triggers>
-                            </ComboBox>
-                        </Border>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="10 190 10 10"
-                                HorizontalAlignment="Left">
-                        <TextBlock Text="Pet"
-                                   FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"/>
-                        <Border CornerRadius="5"
-                                BorderBrush="Black"
-                                BorderThickness="1"
-                                Background="WhiteSmoke"
-                                Width="300">
-                            <ComboBox Width="292"
-                                      Height="30"
-                                      ItemsSource="{Binding Path=VetRecordModel.Pets}"
-                                      DisplayMemberPath="PetName"   
-                                      SelectedValuePath="Id"
-                                      SelectedValue="{Binding VetRecordModel.PetId, Mode=TwoWay}"
-                                      FontSize="12"
-                                      VerticalContentAlignment="Center"
-                                      FontFamily="Segoe UI"
-                                      FontWeight="Regular"
-                                      x:Name="cbPet"
-                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                      Opacity="0.6" 
-                                      IsEditable="True"
-                                      BorderBrush="Transparent"
-                                      BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
-                            </ComboBox>
-                        </Border>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="10 250 10 10">
-                        <TextBlock Text="Weight"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtWeight"
-                                 Style="{StaticResource TextboxDefaultStyle}"
-                                 Width="80"
-                                 Height="30"
-                                 Text="{Binding Path=VetRecordModel.Weight, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtWeight_GotFocus"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="100 250 10 10">
-                        <TextBlock Text="Temperature"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtTemperature"
-                                 Style="{StaticResource TextboxDefaultStyle}"
-                                 Width="80"
-                                 Height="30"
-                                 Text="{Binding Path=VetRecordModel.Temperature, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtTemperature_GotFocus"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="10 310 10 10">
-                        <TextBlock Text="Note"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtNote"
-                                 Style="{StaticResource TextboxMultilineDefaultStyle}"
-                                 Width="300"
-                                 Height="150"
-                                 Text="{Binding Path=VetRecordModel.Note, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtNote_GotFocus"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="370 10 10 10"
-                                HorizontalAlignment="Left">
-                        <TextBlock Text="Assigned Doctor"
-                                   FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"/>
-                        <Border CornerRadius="5"
-                                BorderBrush="Black"
-                                BorderThickness="1"
-                                Background="WhiteSmoke"
-                                Width="300">
-                            <ComboBox Width="292"
-                                      Height="30"
-                                      ItemsSource="{Binding Path=VetRecordModel.Doctors}"
-                                      DisplayMemberPath="DoctorName"   
-                                      SelectedValuePath="Id"
-                                      SelectedValue="{Binding VetRecordModel.DoctorId, Mode=TwoWay}"
-                                      FontSize="12"
-                                      VerticalContentAlignment="Center"
-                                      FontFamily="Segoe UI"
-                                      FontWeight="Regular"
-                                      x:Name="cbDoctor"
-                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                      Opacity="0.6" 
-                                      IsEditable="True" 
-                                      BorderBrush="Transparent"
-                                      BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
-                            </ComboBox>
-                        </Border>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="370 70 10 10">
-                        <TextBlock Text="Doctor's Note"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtDoctorNotes"
-                                 Style="{StaticResource TextboxMultilineDefaultStyle}"
-                                 Width="360"
-                                 Height="120"
-                                 Text="{Binding Path=VetRecordModel.DoctorNotes, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtDoctorNotes_GotFocus"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                                Margin="370 220 10 10">
-                        <TextBlock Text="Diagnosis"
-                                   FontFamily="Segoe UI"/>
-                        <TextBox x:Name="txtDiagnosis"
-                                 Style="{StaticResource TextboxMultilineDefaultStyle}"
-                                 Width="360"
-                                 Height="120"
-                                 Text="{Binding Path=VetRecordModel.Diagnosis, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtDiagnosis_GotFocus"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                            Height="50"
-                            Margin="380 380 10 10">
-                        <TextBlock Text="{Binding Path=CreatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"/>
-                        <TextBlock Text="{Binding Path=UpdatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"
-                                   Padding="0 10 0 0"/>
-                    </StackPanel>
-                </Grid>
-                
-                <!--#region View Prescription Button-->
-                <StackPanel Grid.Row="1" Orientation="Horizontal"
-                            HorizontalAlignment="left"
-                            VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Prescription"
-                            Width="100"
-                            Height="40"
-                            Margin="10 0 0 5"
-                            x:Name="btnPrescription"
-                            Command="{Binding ViewPrescriptionCommand}"/>
-                </StackPanel>
-                <!--#endregion-->
-
-                <!--#region View Service Button-->
-                <StackPanel Grid.Row="1" Orientation="Horizontal"
+                <!--#region System Table Tabs-->
+                <Border CornerRadius="5"
+                    BorderBrush="#17709a"
+                    BorderThickness="1"
+                    Margin="10 10 15 10">
+                    <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Left"
-                            VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            VerticalAlignment="Top"
+                            Height="Auto">
+                        <Button x:Name="btnDetail"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Detail"
+                            Margin="5 5 2 5"
+                            Click="btnDetail_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
+                        <Button x:Name="btnPrescription"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Prescriptions"
+                            Margin="0 5 2 5"
+                            Click="btnPrescription_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"
+                            />
+                        <Button x:Name="btnAttachments"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Attachments"
+                            Margin="0 5 2 5"
+                            Click="btnAttachments_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
+                        <Button x:Name="btnServices"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
                             Content="Services"
-                            Width="80"
+                            Margin="0 5 2 5"
+                            Click="btnServices_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
+                        <Button x:Name="btnCharges"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
                             Height="40"
-                            Margin="120 0 0 5"
-                            x:Name="btnService"
-                            Command="{Binding ViewServiceCommand}"/>
-                </StackPanel>
-                <!--#endregion-->
-
-                <!--#region View Attachment Button-->
-                <StackPanel Grid.Row="1"
-                            Orientation="Horizontal"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource ButtonDefaultStyle}"
-                                Content="Attachments"
-                                Width="100"
-                                Height="40"
-                                Margin="210 0 0 5"
-                                x:Name="btnAttachment"
-                                Command="{Binding ViewAttachmentCommand}"/>
-                </StackPanel>
-                <!--#endregion-->
-
-                <!--#region  Edit and Save Button-->
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="1" 
-                            Orientation="Horizontal"
-                            HorizontalAlignment="Right">
-                        <Button Content="Edit"
-                            Style="{StaticResource ButtonDefaultStyle}"
-                            Width="120"
-                            Margin="5"
-                            x:Name="btnEdit"
-                            IsEnabled="{Binding Path=CanEdit}"
-                            Command="{Binding EditCommand}"
-                            Click="btnEdit_Click"/>
-                        <Button Content="Save"
-                            Style="{StaticResource ButtonDefaultStyle}"
-                            Width="120"
-                            Margin="5"
-                            x:Name="btnSave"
-                            IsEnabled="{Binding Path=CanSave}"
-                            Command="{Binding SaveCommand}"/>
+                            Content="Charges"
+                            Margin="0 5 2 5"
+                            Click="btnCharges_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
+                        <Button x:Name="btnPayments"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Payments"
+                            Margin="0 5 2 5"
+                            Click="btnPayments_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
+                        <Button x:Name="btnReturns"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Returns"
+                            Margin="0 5 2 5"
+                            Click="btnReturns_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
                     </StackPanel>
+                </Border>
+                <!--#endregion-->
+
+                <!--#region Tab Contents-->
+                <Grid Background="Transparent"
+                  Margin="15 60 20 12">
+                    <local:TrnVetRecordDetailInformationView x:Name="detailView"/>
+                    <local:TrnVetRecordPrescriptionListView x:Name="prescriptionView"/>
+                    <local:TrnVetRecordAttachmentListView x:Name="attachmentView"/>
+                    <local:TrnVetRecordServiceListView x:Name="serviceView"/>
+                    <local:TrnSalesInvoiceListView x:Name="chargeView"/>
+                    <local:TrnCollectionListView x:Name="paymentView"/>
+                    <local:TrnReturnListView x:Name="returnView"/>
                 </Grid>
                 <!--#endregion-->
-                
+
             </Grid>
-            <!--#endregion-->
-            
+
             <!--#region Footer-->
             <Border Grid.Row="2"
                     Background="#17709a"
@@ -358,6 +175,7 @@
                 </Grid>
             </Border>
             <!--#endregion-->
+
         </Grid>
     </Border>
 </Window>

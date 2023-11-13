@@ -1,51 +1,31 @@
-﻿<Window x:Class="WPF.VetApp.Views.TrnCollectionListView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
-        xmlns:local="clr-namespace:WPF.VetApp.Views"
-        mc:Ignorable="d"
-        Title="TrnCollectionListView" Height="600" Width="1070"
-        AllowsTransparency="True"
-        WindowStyle="None"
-        Background="{x:Null}"
-        WindowStartupLocation="CenterScreen"
-        MouseDown="Window_MouseDown">
-    <Border CornerRadius="5"
-            Background="WhiteSmoke"
-            BorderBrush="#046767"
-            BorderThickness="1">
+﻿<UserControl x:Class="WPF.VetApp.Views.TrnCollectionListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:local="clr-namespace:WPF.VetApp.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Border Background="WhiteSmoke">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="60"/>
+                <RowDefinition Height="50"/>
                 <RowDefinition Height="45"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="60"/>
             </Grid.RowDefinitions>
 
             <!--#region Header Title and Close Button-->
             <Grid Grid.Row="0">
-                <Grid Grid.Row="0" Background="#046767">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Row="0"
-                       Grid.Column="0"
-                       Text="Payment List"
-                       FontSize="18"
-                       FontWeight="DemiBold"
-                       Foreground="WhiteSmoke"
-                       HorizontalAlignment="Left"
-                       Padding="15"/>
-                    <Button Grid.Row="0"
-                        Grid.Column="1"
-                        Style="{StaticResource ButtonExitStyle}"
-                        x:Name="btnClose"
-                        Click="btnClose_Click"
-                        Margin="15"/>
-                </Grid>
+                <!--#region  Title-->
+                <StackPanel>
+                    <TextBlock Text="Payment List"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Padding="10"
+                           Foreground="#046767"/>
+                </StackPanel>
+                <!--#endregion-->
             </Grid>
             <!--#endregion-->
 
@@ -70,7 +50,6 @@
                 </StackPanel>
                 <!--#endregion-->
             </Grid>
-
             <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -309,32 +288,6 @@
                 <!--#endregion-->
 
             </Grid>
-
-            <!--#region Footer-->
-            <Grid Grid.Row="3"
-                  Background="#046767">
-                <TextBlock Grid.Column="0"
-                       Grid.Row="2"
-                       Text="{Binding Path=CompanyName}"
-                       Foreground="WhiteSmoke"
-                       FontFamily="Segoe UI"
-                       FontSize="12"
-                       VerticalAlignment="Bottom"
-                       HorizontalAlignment="Left"
-                       Margin="10,0,0,35"
-                       FontWeight="DemiBold"/>
-                <TextBlock Grid.Column="0" 
-                       Grid.Row="2"
-                       Text="{Binding Path=ProgramVersion}"
-                       Foreground="WhiteSmoke"
-                       FontFamily="Segoe UI"
-                       FontSize="10"
-                       VerticalAlignment="Bottom"
-                       HorizontalAlignment="Left"
-                       Margin="10,0,0,25"
-                       FontWeight="Light"/>
-            </Grid>
-            <!--#endregion-->
         </Grid>
     </Border>
-</Window>
+</UserControl>

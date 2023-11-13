@@ -18,27 +18,20 @@ namespace WPF.VetApp.ViewModels
 		private string textfilter;
 		private int _vrId;
 		private int _customerId;
-		private string companyName;
-		private string programVersion;
-		private TrnSalesInvoiceListView trnSalesInvoiceListView;
 		private TrnSalesInvoiceRepository salesInvoiceRepository;
-		private SysCurrentRepository sysCurrentRepository;
 		private ICommand selectionChangedCommand;
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
 		public TrnSalesInvoiceModel InvoiceModel { get; set; }
-		public TrnSalesInvoiceViewModel(int vrId, int customerId, TrnSalesInvoiceListView salesInvoiceListView)
+		public TrnSalesInvoiceViewModel(int vrId, int customerId)
 		{
 			_vrId = vrId;
 			_customerId = customerId;
-			trnSalesInvoiceListView = salesInvoiceListView;
 			salesInvoiceRepository = new TrnSalesInvoiceRepository();
-			sysCurrentRepository = new SysCurrentRepository();
 			InvoiceModel = new TrnSalesInvoiceModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetSalesInvoiceList(TextFilter);
-			SetCurrent();
 		}
 		public string TextFilter
 		{
@@ -51,30 +44,6 @@ namespace WPF.VetApp.ViewModels
 				textfilter = value;
 				OnPropertyChanged("TextFilter");
 				GetSalesInvoiceList(TextFilter);
-			}
-		}
-		public string CompanyName
-		{
-			get
-			{
-				return companyName;
-			}
-			set
-			{
-				companyName = value;
-				OnPropertyChanged("CompanyName");
-			}
-		}
-		public string ProgramVersion
-		{
-			get
-			{
-				return programVersion;
-			}
-			set
-			{
-				programVersion = value;
-				OnPropertyChanged("ProgramVersion");
 			}
 		}
 		public ICommand SelectionChangedCommand
@@ -232,11 +201,6 @@ namespace WPF.VetApp.ViewModels
 				InvoiceModel.SelectedInvoiceRecord = null;
 			};
 			trnSalesInvoiceDetailView.Show();
-		}
-		public void SetCurrent()
-		{
-			CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
-			ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
 		}
 	}
 }

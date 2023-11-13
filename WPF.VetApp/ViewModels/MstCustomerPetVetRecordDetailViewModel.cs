@@ -19,8 +19,6 @@ namespace WPF.VetApp.ViewModels
         private bool enableInputs;
         private string createdBy;
         private string updatedBy;
-        private string companyName;
-        private string programVersion;
         public int _id;
         public int _customerId;
         public int _petId;
@@ -29,14 +27,12 @@ namespace WPF.VetApp.ViewModels
         private MstCustomerPetRepository petRepository;
         private MstDoctorRepository doctorRepository;
         private SysCurrentRepository sysCurrentRepository;
+        private MstCustomerPetVetRecordDetailView mstCustomerPetVetRecordDetailView;
         public TrnVetRecordModel VetRecordModel { get; set; }
         private ICommand editCommand;
         private ICommand saveCommand;
         private ICommand customerSelectectionChangeCommand;
-        private ICommand viewPrescriptionCommand;
-        private ICommand viewServiceCommand;
-        private ICommand viewAttachmentCommand;
-        public MstCustomerPetVetRecordDetailViewModel(int id, int customerId, int petId)
+        public MstCustomerPetVetRecordDetailViewModel(int id, int customerId, int petId, MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView)
         {
             _id = id;
             _customerId = customerId;
@@ -46,6 +42,7 @@ namespace WPF.VetApp.ViewModels
             petRepository = new MstCustomerPetRepository();
             doctorRepository = new MstDoctorRepository();
             sysCurrentRepository = new SysCurrentRepository();
+            mstCustomerPetVetRecordDetailView = customerPetVetRecordDetailView;
             VetRecordModel = new TrnVetRecordModel();
             if (_id != 0)
             {
@@ -68,7 +65,6 @@ namespace WPF.VetApp.ViewModels
             }
             SetDropdown();
             LockControls();
-            SetCurrent();
         }
         public bool CanSave
         {
@@ -130,30 +126,6 @@ namespace WPF.VetApp.ViewModels
                 OnPropertyChanged("UpdatedBy");
             }
         }
-        public string CompanyName
-        {
-            get
-            {
-                return companyName;
-            }
-            set
-            {
-                companyName = value;
-                OnPropertyChanged("CompanyName");
-            }
-        }
-        public string ProgramVersion
-        {
-            get
-            {
-                return programVersion;
-            }
-            set
-            {
-                programVersion = value;
-                OnPropertyChanged("ProgramVersion");
-            }
-        }
         public ICommand EditCommand
         {
             get
@@ -182,36 +154,6 @@ namespace WPF.VetApp.ViewModels
                     customerSelectectionChangeCommand = new RelayCommand(param => GetPetList(), null);
 
                 return customerSelectectionChangeCommand;
-            }
-        }
-        public ICommand ViewPrescriptionCommand
-        {
-            get
-            {
-                if (viewPrescriptionCommand == null)
-                    viewPrescriptionCommand = new RelayCommand(param => ViewPrescriptionList(), null);
-
-                return viewPrescriptionCommand;
-            }
-        }
-        public ICommand ViewServiceCommand
-        {
-            get
-            {
-                if (viewServiceCommand == null)
-                    viewServiceCommand = new RelayCommand(param => ViewServiceList(), null);
-
-                return viewServiceCommand;
-            }
-        }
-        public ICommand ViewAttachmentCommand
-        {
-            get
-            {
-                if (viewAttachmentCommand == null)
-                    viewAttachmentCommand = new RelayCommand(param => ViewAttachmentList(), null);
-
-                return viewAttachmentCommand;
             }
         }
         private ObservableCollection<MstArticleModel> customers;
@@ -356,6 +298,7 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
+                int newId;
                 if (VetRecordModel.VetRecordDate != ""
                   && VetRecordModel.CustomerId != 0
                   && VetRecordModel.PetId != 0
@@ -375,7 +318,8 @@ namespace WPF.VetApp.ViewModels
                     VetRecordModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    vetRecordRepository.AddRecord(VetRecordModel);
+                    newId = vetRecordRepository.AddRecord(VetRecordModel);
+                    mstCustomerPetVetRecordDetailView._id = newId;
                     LockControls();
                 }
                 else
@@ -391,35 +335,6 @@ namespace WPF.VetApp.ViewModels
         public string SetUpdatedBy()
         {
             return "Updated by :  " + VetRecordModel.UpdatedByUsername + "  " + VetRecordModel.UpdatedDateTime;
-        }
-        public void SetCurrent()
-        {
-            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
-            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
-        }
-        private void ViewPrescriptionList()
-        {
-            if (VetRecordModel.Id != 0)
-            {
-                TrnVetRecordPrescriptionListView trnVetRecordPrescriptionListView = new TrnVetRecordPrescriptionListView(VetRecordModel.Id);
-                trnVetRecordPrescriptionListView.Show();
-            }
-        }
-        private void ViewServiceList()
-        {
-            if (VetRecordModel.Id != 0)
-            {
-                TrnVetRecordServiceListView trnVetRecordServiceListView = new TrnVetRecordServiceListView(VetRecordModel.Id);
-                trnVetRecordServiceListView.Show();
-            }
-        }
-        private void ViewAttachmentList()
-        {
-            if (VetRecordModel.Id != 0)
-            {
-                TrnVetRecordAttachmentListView trnVetRecordAttachmentListView = new TrnVetRecordAttachmentListView(VetRecordModel.Id);
-                trnVetRecordAttachmentListView.Show();
-            }
         }
     }
 }

@@ -277,23 +277,37 @@ namespace WPF.VetApp.ViewModels
               && StockInModel.ManualINNumber != ""
               && StockInModel.Particulars != "")
             {
-                if (StockInModel.Id == 0)
-                {
-                    StockInModel.Id = _id;
-                }
-                StockInModel.IsLocked = true;
-                StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                StockInModel.UpdatedDateTime = DateTime.Now;
-                CreatedBy = SetCreatedBy();
-                UpdatedBy = SetUpdatedBy();
-                stockInRepository.UpdateRecord(StockInModel);
-                LockControls();
-
                 if (StockInModel.Id != 0)
                 {
-                    Inventory inventory = new Inventory();
-                    inventory.InsertInventoryStockIn(StockInModel.Id);
+                    StockInModel.IsLocked = true;
+                    StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockInModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    stockInRepository.UpdateRecord(StockInModel);
+                    LockControls();
+
+                    if (StockInModel.Id != 0)
+                    {
+                        Inventory inventory = new Inventory();
+                        inventory.InsertInventoryStockIn(StockInModel.Id);
+                    }
+                }
+                else
+                {
+                    StockInModel.IsLocked = true;
+                    StockInModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockInModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockInModel.CreatedDateTime = DateTime.Now;
+                    StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    StockInModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    _id = stockInRepository.AddRecord(StockInModel);
+                    StockInModel.Id = _id;
+                    LockControls();
                 }
             }
             else
@@ -325,6 +339,7 @@ namespace WPF.VetApp.ViewModels
                     trnStockInItemDetailView.Closed += (ss, ee) =>
                     {
                         _id = newId;
+                        StockInModel.Id = _id;
                         GetStockInItemList(_id);
                     };
                     trnStockInItemDetailView.Show();

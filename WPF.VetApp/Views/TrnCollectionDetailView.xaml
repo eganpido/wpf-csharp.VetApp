@@ -218,7 +218,7 @@
                         Height="40"
                         Margin="5 110 5 5"
                         x:Name="btnAddLine"
-                        IsEnabled="{Binding Path=CanAddItem}"
+                        IsEnabled="{Binding Path=CanAddLine}"
                         Command="{Binding AddLineCommand}"
                         Click="btnAddLine_Click"/>
             </StackPanel>

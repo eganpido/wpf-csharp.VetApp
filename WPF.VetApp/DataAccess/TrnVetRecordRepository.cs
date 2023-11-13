@@ -131,14 +131,13 @@ namespace WPF.VetApp.DataAccess
                           };
             return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Customer.ToUpper().Contains(filter.ToUpper()) || d.PetName.ToUpper().Contains(filter.ToUpper())).ToList();
         }
-        public void AddRecord(TrnVetRecordModel record)
+        public int AddRecord(TrnVetRecordModel record)
         {
             SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
             if (record != null)
             {
                 TrnVetRecord newRecord = new TrnVetRecord()
                 {
-                    Id = record.Id,
                     BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId,
                     VetRecordNumber = record.VetRecordNumber,
                     VetRecordDate = Convert.ToDateTime(record.VetRecordDate),
@@ -163,6 +162,12 @@ namespace WPF.VetApp.DataAccess
                 };
                 db.TrnVetRecords.InsertOnSubmit(newRecord);
                 db.SubmitChanges();
+
+                return newRecord.Id;
+            }
+            else
+            {
+                return 0;
             }
         }
         public void UpdateRecord(TrnVetRecordModel data)

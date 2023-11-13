@@ -65,7 +65,6 @@ namespace WPF.VetApp.DataAccess
 			{
 				TrnVetRecordService newRecord = new TrnVetRecordService()
 				{
-					Id = record.Id,
 					VRId = record.VRId,
 					ServiceDate = Convert.ToDateTime(record.ServiceDate),
 					Activity = record.Activity,

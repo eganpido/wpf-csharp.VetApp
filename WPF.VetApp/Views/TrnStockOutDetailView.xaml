@@ -116,7 +116,8 @@
                             Width="200"
                             Height="30"
                             Text="{Binding Path=StockOutModel.ManualOTNumber, Mode=TwoWay}"
-                            GotFocus="txtManualOTNumber_GotFocus"/>
+                            GotFocus="txtManualOTNumber_GotFocus"
+                            IsEnabled="{Binding Path=EnableInputs}"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                             Height="50"
