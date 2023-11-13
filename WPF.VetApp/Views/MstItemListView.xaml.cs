@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         public MstItemListView()
         {
             InitializeComponent();
-            DataContext = new MstItemViewModel();
         }
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {

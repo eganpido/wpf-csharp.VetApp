@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         public TrnDisbursementListView()
         {
             InitializeComponent();
-            DataContext = new TrnDisbursementViewModel();
         }
 
         private void txtStartDate_GotFocus(object sender, RoutedEventArgs e)

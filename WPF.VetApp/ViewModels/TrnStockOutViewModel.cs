@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -25,6 +26,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		private ICommand printCommand;
 		public TrnStockOutModel StockOutModel { get; set; }
 		public TrnStockOutViewModel()
 		{
@@ -140,6 +142,16 @@ namespace WPF.VetApp.ViewModels
 				return addCommand;
 			}
 		}
+		public ICommand PrintCommand
+		{
+			get
+			{
+				if (printCommand == null)
+					printCommand = new RelayCommand(param => Print(), null);
+
+				return printCommand;
+			}
+		}
 		public void GetStockOutList(string filter, string startDate, string endDate)
 		{
 			StockOutModel.StockOuts = new ObservableCollection<TrnStockOutModel>();
@@ -237,6 +249,10 @@ namespace WPF.VetApp.ViewModels
 				StockOutModel.SelectedStockOut = null;
 			};
 			trnStockOutDetailView.Show();
+		}
+		private void Print()
+		{
+			new RepStockOutDetailPrintOut(StockOutModel.SelectedStockOut.Id);
 		}
 	}
 }

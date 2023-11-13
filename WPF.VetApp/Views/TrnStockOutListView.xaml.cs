@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         public TrnStockOutListView()
         {
             InitializeComponent();
-            DataContext = new TrnStockOutViewModel();
         }
 
         private void txtStartDate_GotFocus(object sender, RoutedEventArgs e)
@@ -53,6 +52,11 @@ namespace WPF.VetApp.Views
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            dgStockOutList.SelectedItem = null;
+        }
+
+        private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
             dgStockOutList.SelectedItem = null;
         }

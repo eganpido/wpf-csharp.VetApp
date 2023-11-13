@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         public MstCompanyListView()
         {
             InitializeComponent();
-            DataContext = new MstCompanyViewModel();
         }
 
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)

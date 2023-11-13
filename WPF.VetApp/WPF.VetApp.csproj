@@ -221,6 +221,18 @@
     <Compile Include="Reports\RepSalesDetailPrintOut.Designer.cs">
       <DependentUpon>RepSalesDetailPrintOut.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\RepStockInDetailPrintOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepStockInDetailPrintOut.Designer.cs">
+      <DependentUpon>RepStockInDetailPrintOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepStockOutDetailPrintOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepStockOutDetailPrintOut.Designer.cs">
+      <DependentUpon>RepStockOutDetailPrintOut.cs</DependentUpon>
+    </Compile>
     <Compile Include="ViewModels\HomeViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowDetailViewModel.cs" />
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
@@ -391,6 +403,12 @@
     </Compile>
     <Compile Include="Views\MstUnitListView.xaml.cs">
       <DependentUpon>MstUnitListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RepInventoryView.xaml.cs">
+      <DependentUpon>RepInventoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RepSalesView.xaml.cs">
+      <DependentUpon>RepSalesView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\SysLoginView.xaml.cs">
       <DependentUpon>SysLoginView.xaml</DependentUpon>
@@ -667,6 +685,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\RepInventoryView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\RepSalesView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\SysLoginView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -808,6 +834,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepSalesDetailPrintOut.resx">
       <DependentUpon>RepSalesDetailPrintOut.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepStockInDetailPrintOut.resx">
+      <DependentUpon>RepStockInDetailPrintOut.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepStockOutDetailPrintOut.resx">
+      <DependentUpon>RepStockOutDetailPrintOut.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Data\vetappdb.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

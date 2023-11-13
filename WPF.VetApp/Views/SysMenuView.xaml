@@ -178,57 +178,23 @@
 
                         <!--#region Sales Report Sub Menu Button-->
                         <MenuItem Header="Sales"
-                              Template="{StaticResource Menu_SubMenu_Template}">
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemSalesReport"
+                                  Click="menuItemSalesReport_Click">
                             <MenuItem.Icon>
                                 <Image Source="/Images/ReportsSubMenu.png" />
                             </MenuItem.Icon>
-
-                            <!--#region Billing Summary App Button-->
-                            <MenuItem Header="Billing Summary"
-                              Template="{StaticResource Item_Template}">
-                                <MenuItem.Icon>
-                                    <Image Source="/Images/PrintSubMenuItem.png" />
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <!--#endregion-->
-
-                            <!--#region Billing Detail App Button-->
-                            <MenuItem Header="Billing Detail"
-                              Template="{StaticResource Item_Template}">
-                                <MenuItem.Icon>
-                                    <Image Source="/Images/PrintSubMenuItem.png" />
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <!--#endregion-->
-
                         </MenuItem>
                         <!--#endregion-->
 
                         <!--#region Inventory Report Sub Menu Button-->
                         <MenuItem Header="Inventory"
-                              Template="{StaticResource Menu_SubMenu_Template}">
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemInventoryReport"
+                                  Click="menuItemInventoryReport_Click">
                             <MenuItem.Icon>
                                 <Image Source="/Images/ReportsSubMenu.png" />
                             </MenuItem.Icon>
-
-                            <!--#region Stock In Summary App Button-->
-                            <MenuItem Header="Stock - In Summary"
-                              Template="{StaticResource Item_Template}">
-                                <MenuItem.Icon>
-                                    <Image Source="/Images/PrintSubMenuItem.png" />
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <!--#endregion-->
-
-                            <!--#region Stock In Detail App Button-->
-                            <MenuItem Header="Stock - In Detail"
-                              Template="{StaticResource Item_Template}">
-                                <MenuItem.Icon>
-                                    <Image Source="/Images/PrintSubMenuItem.png" />
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <!--#endregion-->
-
                         </MenuItem>
                         <!--#endregion-->
 
@@ -283,6 +249,8 @@
             <local:TrnStockInListView x:Name="stockInView"/>
             <local:TrnStockOutListView x:Name="stockOutView"/>
             <local:MstCompanyListView x:Name="companyView"/>
+            <local:RepSalesView x:Name="salesReportView"/>
+            <local:RepInventoryView x:Name="inventoryReportView"/>
         </Grid>
         <!--#endregion-->
         

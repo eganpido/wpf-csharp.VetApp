@@ -21,7 +21,6 @@ namespace WPF.VetApp.Views
         public TrnStockInListView()
         {
             InitializeComponent();
-            DataContext = new TrnStockInViewModel();
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
@@ -50,6 +49,11 @@ namespace WPF.VetApp.Views
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            dgStockInList.SelectedItem = null;
+        }
+
+        private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
             dgStockInList.SelectedItem = null;
         }

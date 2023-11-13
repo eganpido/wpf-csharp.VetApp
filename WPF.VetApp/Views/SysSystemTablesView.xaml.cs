@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         public SysSystemTablesView()
         {
             InitializeComponent();
-            DataContext = new SysSystemTablesViewModel();
             SetActiveUserControl(articleTypeListView);
             SetBackGroundColor(articleTypeListView);
         }

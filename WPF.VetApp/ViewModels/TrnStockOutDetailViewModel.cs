@@ -296,7 +296,7 @@ namespace WPF.VetApp.ViewModels
                 }
                 else
                 {
-                    StockOutModel.IsLocked = false;
+                    StockOutModel.IsLocked = true;
                     StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                     StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
                     StockOutModel.CreatedDateTime = DateTime.Now;
@@ -339,6 +339,7 @@ namespace WPF.VetApp.ViewModels
                     trnStockOutItemDetailView.Closed += (ss, ee) =>
                     {
                         _id = newId;
+                        StockOutModel.Id = _id;
                         GetStockOutItemList(_id);
                     };
                     trnStockOutItemDetailView.Show();

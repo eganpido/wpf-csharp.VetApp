@@ -42,6 +42,25 @@ namespace WPF.VetApp.DataAccess
 				return null;
             }
 		}
+		public MstUserModel Get(int id)
+		{
+			var users = from d in db.MstUsers
+						where d.Id == id
+						select new MstUserModel
+						{
+							Id = d.Id,
+							UserName = d.UserName,
+							Password = d.Password,
+							FullName = d.FullName,
+							IsLocked = d.IsLocked,
+							CreatedById = d.CreatedById,
+							CreatedDateTime = d.CreatedDateTime,
+							UpdatedById = d.UpdatedById,
+							UpdatedDateTime = d.UpdatedDateTime
+						};
+
+			return users.Single();
+		}
 		public List<MstUserModel> GetAllUsers()
 		{
 			var users = from d in db.MstUsers

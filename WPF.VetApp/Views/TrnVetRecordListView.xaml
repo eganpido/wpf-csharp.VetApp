@@ -10,7 +10,7 @@
     <Border Background="WhiteSmoke">
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="750"/>
+                <ColumnDefinition Width="880"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
@@ -112,6 +112,10 @@
                                             IsReadOnly="True"
                                             Width="120"
                                             Binding="{Binding Path=PetName}"/>
+                        <DataGridTextColumn Header="Balance"
+                                            IsReadOnly="True"
+                                            Width="100"
+                                            Binding="{Binding Path=BalanceAmount}"/>
                         <DataGridCheckBoxColumn Header="Printed"
                                             IsReadOnly="True"
                                             Width="60"

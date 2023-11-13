@@ -21,7 +21,6 @@ namespace WPF.VetApp.Views
         public TrnVetRecordListView()
         {
             InitializeComponent();
-            DataContext = new TrnVetRecordViewModel();
         }
 
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
