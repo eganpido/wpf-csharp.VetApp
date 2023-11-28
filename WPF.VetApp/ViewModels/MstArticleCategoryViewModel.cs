@@ -167,7 +167,7 @@ namespace WPF.VetApp.ViewModels
 				GetCategoryList(TextFilter);
 				CategoryModel.SelectedCategory = null;
 			};
-			mstArticleCategoryDetailView.Show();
+			mstArticleCategoryDetailView.ShowDialog();
 		}
 		private void DeleteSelectedCategory(int id)
 		{
@@ -193,7 +193,7 @@ namespace WPF.VetApp.ViewModels
 				GetCategoryList(TextFilter);
 				CategoryModel.SelectedCategory = null;
 			};
-			mstArticleCategoryDetailView.Show();
+			mstArticleCategoryDetailView.ShowDialog();
 		}
 	}
 }

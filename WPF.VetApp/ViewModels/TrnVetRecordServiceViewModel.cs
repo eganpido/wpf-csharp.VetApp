@@ -111,7 +111,7 @@ namespace WPF.VetApp.ViewModels
                 GetServiceList(_vrId);
                 ServiceModel.SelectedVetRecordService = null;
             };
-            trnVetRecordServiceDetailView.Show();
+            trnVetRecordServiceDetailView.ShowDialog();
         }
         private void DeleteSelectedService(int id)
         {
@@ -130,7 +130,7 @@ namespace WPF.VetApp.ViewModels
                 GetServiceList(_vrId);
                 ServiceModel.SelectedVetRecordService = null;
             };
-            trnVetRecordServiceDetailView.Show();
+            trnVetRecordServiceDetailView.ShowDialog();
         }
     }
 }

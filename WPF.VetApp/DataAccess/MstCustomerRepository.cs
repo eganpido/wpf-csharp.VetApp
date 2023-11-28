@@ -188,7 +188,66 @@ namespace WPF.VetApp.DataAccess
 
 			return records.ToList();
 		}
-        public void AddRecord(MstArticleModel record)
+		public List<MstArticleModel> GetAllLocked()
+		{
+			var records = from d in db.MstArticles
+						  where d.ArticleTypeId == 2
+						  && d.IsLocked == true
+						  select new MstArticleModel
+						  {
+							  Id = d.Id,
+							  ArticleCode = d.ArticleCode,
+							  ManualArticleCode = d.ManualArticleCode,
+							  Article = d.Article,
+							  Category = d.Category,
+							  ArticleTypeId = d.ArticleTypeId,
+							  ArticleGroupId = d.ArticleGroupId,
+							  ArticleGroup = d.MstArticleGroup.ArticleGroup,
+							  AccountId = d.AccountId,
+							  Account = d.MstAccount.Account,
+							  SalesAccountId = d.SalesAccountId,
+							  SalesAccount = d.MstAccount1.Account,
+							  CostAccountId = d.CostAccountId,
+							  CostAccount = d.MstAccount2.Account,
+							  AssetAccountId = d.AssetAccountId,
+							  AssetAccount = d.MstAccount3.Account,
+							  ExpenseAccountId = d.ExpenseAccountId,
+							  ExpenseAccount = d.MstAccount4.Account,
+							  UnitId = d.UnitId,
+							  Unit = d.MstUnit.Unit,
+							  OutputTaxId = d.OutputTaxId,
+							  OutputTax = d.MstTaxType.TaxType,
+							  InputTaxId = d.InputTaxId,
+							  InputTax = d.MstTaxType.TaxType,
+							  WTaxTypeId = d.WTaxTypeId,
+							  WTaxType = d.MstTaxType.TaxType,
+							  IsInventory = d.IsInventory,
+							  Particulars = d.Particulars,
+							  Address = d.Address,
+							  TermId = d.TermId,
+							  Term = d.MstTerm.Term,
+							  ContactNumber = d.ContactNumber,
+							  ContactPerson = d.ContactPerson,
+							  TaxNumber = d.TaxNumber,
+							  CreditLimit = d.CreditLimit,
+							  DateAcquired = d.DateAcquired,
+							  UsefulLife = d.UsefulLife,
+							  SalvageValue = d.SalvageValue,
+							  ManualArticleOldCode = d.ManualArticleOldCode,
+							  ArticleImage = d.ArticleImage,
+							  OldArticleImage = d.OldArticleImage,
+							  IsLocked = d.IsLocked,
+							  CreatedById = d.CreatedById,
+							  CreatedByUsername = d.MstUser.UserName,
+							  CreatedDateTime = d.CreatedDateTime,
+							  UpdatedById = d.UpdatedById,
+							  UpdatedByUsername = d.MstUser1.UserName,
+							  UpdatedDateTime = d.UpdatedDateTime
+						  };
+
+			return records.ToList();
+		}
+		public int AddRecord(MstArticleModel record)
         {
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			var articleGroup = (from d in db.MstArticleGroups where d.Id == record.ArticleGroupId select d).Single();
@@ -236,8 +295,13 @@ namespace WPF.VetApp.DataAccess
 				};
                 db.MstArticles.InsertOnSubmit(newRecord);
                 db.SubmitChanges();
-            }
-        }
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
+			}
+		}
 
         public void UpdateRecord(MstArticleModel data)
         {

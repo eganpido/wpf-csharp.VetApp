@@ -114,6 +114,7 @@ namespace WPF.VetApp.Views
         private void menuItemSalesReport_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(salesReportView);
+            salesReportView.DataContext = new RepSalesViewModel();
         }
 
         private void menuItemInventoryReport_Click(object sender, RoutedEventArgs e)

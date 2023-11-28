@@ -222,7 +222,7 @@ namespace WPF.VetApp.ViewModels
 				GetStockOutList(TextFilter, StartDateFilter, EndDateFilter);
 				StockOutModel.SelectedStockOut = null;
 			};
-			trnStockOutDetailView.Show();
+			trnStockOutDetailView.ShowDialog();
 		}
 		private void DeleteSelectedStockOut(int id)
 		{
@@ -248,7 +248,7 @@ namespace WPF.VetApp.ViewModels
 				GetStockOutList(TextFilter, StartDateFilter, EndDateFilter);
 				StockOutModel.SelectedStockOut = null;
 			};
-			trnStockOutDetailView.Show();
+			trnStockOutDetailView.ShowDialog();
 		}
 		private void Print()
 		{

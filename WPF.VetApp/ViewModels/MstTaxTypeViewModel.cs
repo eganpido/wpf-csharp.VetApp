@@ -179,7 +179,7 @@ namespace WPF.VetApp.ViewModels
 				GetTaxTypeList(TextFilter);
 				TaxTypeModel.SelectedTax = null;
 			};
-			mstTaxTypeDetailView.Show();
+			mstTaxTypeDetailView.ShowDialog();
 		}
 		private void DeleteSelectedTaxType(int id)
 		{
@@ -205,7 +205,7 @@ namespace WPF.VetApp.ViewModels
 				GetTaxTypeList(TextFilter);
 				TaxTypeModel.SelectedTax = null;
 			};
-			mstTaxTypeDetailView.Show();
+			mstTaxTypeDetailView.ShowDialog();
 		}
 	}
 }

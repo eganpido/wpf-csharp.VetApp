@@ -62,7 +62,7 @@ namespace WPF.VetApp.DataAccess
 
             return pets.ToList();
         }
-        public void AddRecord(MstArticlePetModel record)
+        public int AddRecord(MstArticlePetModel record)
         {
             SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
             if (record != null)
@@ -84,6 +84,11 @@ namespace WPF.VetApp.DataAccess
                 };
                 db.MstArticlePets.InsertOnSubmit(newRecord);
                 db.SubmitChanges();
+                return newRecord.Id;
+            }
+            else
+            {
+                return 0;
             }
         }
         public void UpdateRecord(MstArticlePetModel data)

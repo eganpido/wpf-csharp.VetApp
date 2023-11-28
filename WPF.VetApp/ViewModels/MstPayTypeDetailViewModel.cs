@@ -234,7 +234,8 @@ namespace WPF.VetApp.ViewModels
                     PayTypeModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    payTypeRepository.AddRecord(PayTypeModel);
+                    _id = payTypeRepository.AddRecord(PayTypeModel);
+                    PayTypeModel.Id = _id;
                     LockControls();
                 }
                 else

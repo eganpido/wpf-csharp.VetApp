@@ -199,7 +199,7 @@ namespace WPF.VetApp.ViewModels
 				GetCollectionList(TextFilter, _vrId);
 				CollectionModel.SelectedCollection = null;
 			};
-			trnCollectionDetailView.Show();
+			trnCollectionDetailView.ShowDialog();
 		}
 		private void DeleteSelectedCollection(int id)
 		{
@@ -225,7 +225,7 @@ namespace WPF.VetApp.ViewModels
 				GetCollectionList(TextFilter, _vrId);
 				CollectionModel.SelectedCollection = null;
 			};
-			trnCollectionDetailView.Show();
+			trnCollectionDetailView.ShowDialog();
 		}
 		public void SetCurrent()
 		{

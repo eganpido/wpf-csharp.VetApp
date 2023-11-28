@@ -70,7 +70,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.AccountCashFlowCode.ToUpper().Contains(filter.ToUpper()) || d.AccountCashFlow.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstAccountCashFlowModel record)
+		public int AddRecord(MstAccountCashFlowModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -88,6 +88,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstAccountCashFlows.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstAccountCashFlowModel data)

@@ -10,7 +10,8 @@
         WindowStyle="None"
         Background="{x:Null}"
         WindowStartupLocation="CenterScreen"
-        MouseDown="Window_MouseDown">
+        MouseDown="Window_MouseDown"
+        Loaded="Window_Loaded">
     <Border CornerRadius="10"
             Background="WhiteSmoke"
             BorderBrush="#046767"
@@ -37,13 +38,15 @@
                        FontWeight="DemiBold"
                        Foreground="WhiteSmoke"
                        HorizontalAlignment="Left"
-                       Padding="15"/>
+                       Padding="15"
+                       Focusable="False"/>
                     <Button Grid.Row="0"
                         Grid.Column="1"
                         Style="{StaticResource ButtonExitStyle}"
                         x:Name="btnClose"
                         Click="btnClose_Click"
-                        Margin="15"/>
+                        Margin="15"
+                        Focusable="False"/>
                 </Grid>
             </Border>
             <!--#endregion-->
@@ -58,18 +61,21 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 10 10 10">
                         <TextBlock Text="System Generated Code"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtArticleCode"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ArticleCode, Mode=TwoWay}"
-                                 IsEnabled="false"/>
+                                 IsEnabled="false"
+                                 Focusable="False"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 70 10 10">
                         <TextBlock Text="Customer Code"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtManualArticleCode"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
@@ -81,7 +87,8 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 130 10 10">
                         <TextBlock Text="Name"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtName"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="350"
@@ -93,7 +100,8 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 190 10 10">
                         <TextBlock Text="Address"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtAddress"
                                  Style="{StaticResource TextboxMultilineDefaultStyle}"
                                  Width="350"
@@ -105,7 +113,8 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 300 10 10">
                         <TextBlock Text="Contact Number"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtContactNumber"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
@@ -117,7 +126,8 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 360 10 10">
                         <TextBlock Text="Contact Person"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtContactPerson"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
@@ -129,7 +139,8 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 420 10 10">
                         <TextBlock Text="Tax Number"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtTaxNumber"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
@@ -143,7 +154,8 @@
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Customer Group"
                                    FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"/>
+                                   Padding="0 0 0 2"
+                                   Focusable="False"/>
                         <Border CornerRadius="5"
                                 BorderBrush="Black"
                                 BorderThickness="1"
@@ -174,7 +186,8 @@
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Term"
                                    FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"/>
+                                   Padding="0 0 0 2"
+                                   Focusable="False"/>
                         <Border CornerRadius="5"
                                 BorderBrush="Black"
                                 BorderThickness="1"
@@ -203,7 +216,8 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="380 130 10 10">
                         <TextBlock Text="Particulars"
-                                   FontFamily="Segoe UI"/>
+                                   FontFamily="Segoe UI"
+                                   Focusable="False"/>
                         <TextBox x:Name="txtParticulars"
                                  Style="{StaticResource TextboxMultilineDefaultStyle}"
                                  Width="350"
@@ -233,14 +247,18 @@
                             Margin="5"
                             x:Name="btnEdit"
                             IsEnabled="{Binding Path=CanEdit}"
-                            Command="{Binding EditCommand}"/>
+                            Command="{Binding EditCommand}"
+                            FocusManager.FocusedElement="{Binding ElementName=txtManualArticleCode}"
+                            Click="btnEdit_Click"
+                            Focusable="False"/>
                     <Button Content="Save"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
                             x:Name="btnSave"
                             IsEnabled="{Binding Path=CanSave}"
-                            Command="{Binding SaveCommand}"/>
+                            Command="{Binding SaveCommand}"
+                            Focusable="False"/>
                 </StackPanel>
             </Grid>
             <!--#endregion-->

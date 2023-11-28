@@ -235,7 +235,7 @@ namespace WPF.VetApp.ViewModels
 				GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
 				DisbursementModel.SelectedDisbursement = null;
 			};
-			trnDibursementDetailView.Show();
+			trnDibursementDetailView.ShowDialog();
 		}
 		private void DeleteSelectedDisbursement(int id)
 		{
@@ -261,7 +261,7 @@ namespace WPF.VetApp.ViewModels
 				GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
 				DisbursementModel.SelectedDisbursement = null;
 			};
-			trnDisbursementDetailView.Show();
+			trnDisbursementDetailView.ShowDialog();
 		}
 		private void Print()
 		{

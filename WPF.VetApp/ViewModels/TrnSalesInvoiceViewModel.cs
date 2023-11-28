@@ -174,7 +174,7 @@ namespace WPF.VetApp.ViewModels
 				GetSalesInvoiceList(TextFilter);
 				InvoiceModel.SelectedInvoiceRecord = null;
 			};
-			trnSalesInvoiceDetailView.Show();
+			trnSalesInvoiceDetailView.ShowDialog();
 		}
 		private void DeleteSelectedInvoice(int id)
 		{
@@ -200,7 +200,7 @@ namespace WPF.VetApp.ViewModels
 				GetSalesInvoiceList(TextFilter);
 				InvoiceModel.SelectedInvoiceRecord = null;
 			};
-			trnSalesInvoiceDetailView.Show();
+			trnSalesInvoiceDetailView.ShowDialog();
 		}
 	}
 }

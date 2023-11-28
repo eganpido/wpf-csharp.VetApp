@@ -286,7 +286,7 @@ namespace WPF.VetApp.ViewModels
 				GetItemList(TextFilter);
 				ArticleModel.SelectedArticle = null;
 			};
-			mstItemDetailView.Show();
+			mstItemDetailView.ShowDialog();
 		}
 		private void DeleteSelectedArticle(int id)
 		{
@@ -312,7 +312,7 @@ namespace WPF.VetApp.ViewModels
 				GetItemList(TextFilter);
 				ArticleModel.SelectedArticle = null;
 			};
-			mstItemDetailView.Show();
+			mstItemDetailView.ShowDialog();
 		}
 	}
 }

@@ -222,7 +222,7 @@ namespace WPF.VetApp.ViewModels
 				GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
 				StockInModel.SelectedStockIn = null;
 			};
-			trnStockInDetailView.Show();
+			trnStockInDetailView.ShowDialog();
 		}
 		private void DeleteSelectedStockIn(int id)
 		{
@@ -248,7 +248,7 @@ namespace WPF.VetApp.ViewModels
 				GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
 				StockInModel.SelectedStockIn = null;
 			};
-			trnStockInDetailView.Show();
+			trnStockInDetailView.ShowDialog();
 		}
 		private void Print()
 		{

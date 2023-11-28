@@ -113,7 +113,7 @@ namespace WPF.VetApp.ViewModels
                 GetPrescriptionList(_vrId);
                 PrescriptionModel.SelectedVetRecordPrescription = null;
             };
-            trnVetRecordPrescriptionDetailView.Show();
+            trnVetRecordPrescriptionDetailView.ShowDialog();
         }
         private void DeleteSelectedPrescription(int id)
         {
@@ -132,7 +132,7 @@ namespace WPF.VetApp.ViewModels
                 GetPrescriptionList(_vrId);
                 PrescriptionModel.SelectedVetRecordPrescription = null;
             };
-            trnVetRecordPrescriptionDetailView.Show();
+            trnVetRecordPrescriptionDetailView.ShowDialog();
         }
     }
 }

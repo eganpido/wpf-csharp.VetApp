@@ -238,6 +238,7 @@
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\RepSalesViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailMainViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerPetVetRecordDetailMainViewModel.cs" />
     <Compile Include="ViewModels\MstTermDetailViewModel.cs" />

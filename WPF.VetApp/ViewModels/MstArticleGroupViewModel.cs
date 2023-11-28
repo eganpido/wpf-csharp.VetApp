@@ -181,7 +181,7 @@ namespace WPF.VetApp.ViewModels
 				GetArticleGroupList(TextFilter);
 				ArticleGroupModel.SelectedArticleGroup = null;
 			};
-			mstArticleGroupDetailView.Show();
+			mstArticleGroupDetailView.ShowDialog();
 		}
 		private void DeleteSelectedArticleGroup(int id)
 		{
@@ -207,7 +207,7 @@ namespace WPF.VetApp.ViewModels
 				GetArticleGroupList(TextFilter);
 				ArticleGroupModel.SelectedArticleGroup = null;
 			};
-			mstArticleGroupDetailView.Show();
+			mstArticleGroupDetailView.ShowDialog();
 		}
 	}
 }

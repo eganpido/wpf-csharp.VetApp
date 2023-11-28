@@ -221,7 +221,8 @@ namespace WPF.VetApp.ViewModels
                     AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    accountCashFlowRepository.AddRecord(AccountCashFlowModel);
+                    _id = accountCashFlowRepository.AddRecord(AccountCashFlowModel);
+                    AccountCashFlowModel.Id = _id;
                     LockControls();
                 }
                 else

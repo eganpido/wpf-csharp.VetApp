@@ -73,7 +73,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.PayType.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstPayTypeModel record)
+		public int AddRecord(MstPayTypeModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -90,6 +90,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstPayTypes.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstPayTypeModel data)

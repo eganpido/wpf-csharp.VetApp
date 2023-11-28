@@ -70,7 +70,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.Term.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstTermModel record)
+		public int AddRecord(MstTermModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -87,6 +87,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstTerms.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstTermModel data)

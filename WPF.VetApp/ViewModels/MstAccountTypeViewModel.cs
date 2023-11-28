@@ -179,7 +179,7 @@ namespace WPF.VetApp.ViewModels
 				GetAccountTypeList(TextFilter);
 				AccountTypeModel.SelectedAccountType = null;
 			};
-			mstAccountTypeDetailView.Show();
+			mstAccountTypeDetailView.ShowDialog();
 		}
 		private void DeleteSelectedAccountType(int id)
 		{
@@ -205,7 +205,7 @@ namespace WPF.VetApp.ViewModels
 				GetAccountTypeList(TextFilter);
 				AccountTypeModel.SelectedAccountType = null;
 			};
-			mstAccountTypeDetailView.Show();
+			mstAccountTypeDetailView.ShowDialog();
 		}
 	}
 }

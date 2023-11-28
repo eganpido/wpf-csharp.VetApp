@@ -144,7 +144,7 @@ namespace WPF.VetApp.ViewModels
 				CompanyModel.SelectedCompany = null;
 				BranchModel.Branches = null;
 			};
-			mstCompanyDetailView.Show();
+			mstCompanyDetailView.ShowDialog();
 		}
 		private void ViewAddCompany()
 		{
@@ -156,7 +156,7 @@ namespace WPF.VetApp.ViewModels
 				CompanyModel.SelectedCompany = null;
 				BranchModel.Branches = null;
 			};
-			mstCompanyDetailView.Show();
+			mstCompanyDetailView.ShowDialog();
 		}
 		private void DeleteSelectedCompany(int id)
 		{
@@ -183,7 +183,7 @@ namespace WPF.VetApp.ViewModels
 				GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
 				BranchModel.SelectedBranch = null;
 			};
-			mstBranchDetailView.Show();
+			mstBranchDetailView.ShowDialog();
 		}
 		private void ViewAddBranch()
 		{
@@ -193,7 +193,7 @@ namespace WPF.VetApp.ViewModels
 				GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
 				BranchModel.SelectedBranch = null;
 			};
-			mstBranchDetailView.Show();
+			mstBranchDetailView.ShowDialog();
 		}
 		private void DeleteSelectedBranch(int branchId)
 		{

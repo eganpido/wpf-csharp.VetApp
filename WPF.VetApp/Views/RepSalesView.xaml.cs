@@ -29,5 +29,13 @@ namespace WPF.VetApp.Views
         {
 
         }
+
+        private void listSalesReport_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ListBox lb = sender as ListBox;
+            ListBoxItem lbi = lb.SelectedItem as ListBoxItem;
+
+            
+        }
     }
 }

@@ -170,7 +170,7 @@ namespace WPF.VetApp.ViewModels
 				GetAccountCategoryList(TextFilter);
 				AccountCategoryModel.SelectedAccountCategory = null;
 			};
-			mstAccountCategoryDetailView.Show();
+			mstAccountCategoryDetailView.ShowDialog();
 		}
 		private void DeleteSelectedAccountCategory(int id)
 		{
@@ -196,7 +196,7 @@ namespace WPF.VetApp.ViewModels
 				GetAccountCategoryList(TextFilter);
 				AccountCategoryModel.SelectedAccountCategory = null;
 			};
-			mstAccountCategoryDetailView.Show();
+			mstAccountCategoryDetailView.ShowDialog();
 		}
 	}
 }

@@ -34,8 +34,10 @@
                      BorderThickness="1"
                      FontFamily="Segoe UI"
                      FontSize="15"
-                     FontWeight="DemiBold"
-                     Padding="5">
+                     FontWeight="Regular"
+                     Padding="5"
+                     Background="WhiteSmoke"
+                     SelectedValue="{Binding Path=ReportName, Mode=TwoWay,UpdateSourceTrigger = PropertyChanged}">
                 <ListBoxItem Content="Billing per Customer Summary" Padding="5"></ListBoxItem>
                 <ListBoxItem Content= "Billing per Customer Details" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
@@ -126,10 +128,10 @@
                             Width="300">
                         <ComboBox Width="292"
                                 Height="30"
-                                ItemsSource="{Binding Path=ArticleModel.Articles}"
+                                ItemsSource="{Binding Path=Customers}"
                                 DisplayMemberPath="Article"   
                                 SelectedValuePath="Id"
-                                SelectedValue="{Binding ArticleModel.ArticleId, Mode=TwoWay}"
+                                SelectedValue="{Binding CustomerId, Mode=TwoWay}"
                                 FontSize="12"
                                 VerticalContentAlignment="Center"
                                 FontFamily="Segoe UI"
@@ -153,7 +155,7 @@
                             Height="40"
                             Margin="0 0 15 15"
                             x:Name="btnPreview"
-                            Command="{Binding ViewCommand}"
+                            Command="{Binding PreviewCommand}"
                             Click="btnPreview_Click"/>
                 </StackPanel>
                 <!--#endregion-->

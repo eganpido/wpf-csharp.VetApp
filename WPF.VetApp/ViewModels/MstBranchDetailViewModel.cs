@@ -237,7 +237,8 @@ namespace WPF.VetApp.ViewModels
                     BranchModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    branchRepository.AddRecord(BranchModel);
+                    _id = branchRepository.AddRecord(BranchModel);
+                    BranchModel.Id = _id;
                     LockControls();
                 }
                 else

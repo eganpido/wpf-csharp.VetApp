@@ -255,7 +255,8 @@ namespace WPF.VetApp.ViewModels
                     AccountModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    accountRepository.AddRecord(AccountModel);
+                    _id = accountRepository.AddRecord(AccountModel);
+                    AccountModel.Id = _id;
                     LockControls();
                 }
                 else

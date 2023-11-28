@@ -148,7 +148,7 @@ namespace WPF.VetApp.ViewModels
             ServiceModel.SelectedVetRecordService.UpdatedDateTime = selected.UpdatedDateTime;
 
             HomeActivityDetailView homeActivityDetailView = new HomeActivityDetailView(id);
-            homeActivityDetailView.Show();
+            homeActivityDetailView.ShowDialog();
         }
     }
 }

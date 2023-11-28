@@ -244,7 +244,7 @@ namespace WPF.VetApp.ViewModels
                 GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
                 VetRecordModel.SelectedVetRecord = null;
             };
-            trnVetRecordDetailView.Show();
+            trnVetRecordDetailView.ShowDialog();
         }
 		private void DeleteSelectedVetRecord(int id)
 		{
@@ -270,7 +270,7 @@ namespace WPF.VetApp.ViewModels
                 GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
                 VetRecordModel.SelectedVetRecord = null;
             };
-            trnVetRecordDetailView.Show();
+            trnVetRecordDetailView.ShowDialog();
         }
         private void Print()
 		{

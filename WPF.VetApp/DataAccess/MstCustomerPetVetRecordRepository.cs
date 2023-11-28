@@ -133,7 +133,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Note.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(TrnVetRecordModel record)
+		public int AddRecord(TrnVetRecordModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -165,6 +165,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.TrnVetRecords.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(TrnVetRecordModel data)

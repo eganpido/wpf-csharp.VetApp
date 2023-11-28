@@ -235,7 +235,8 @@ namespace WPF.VetApp.ViewModels
                     CompanyModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    companyRepository.AddRecord(CompanyModel);
+                    _id = companyRepository.AddRecord(CompanyModel);
+                    CompanyModel.Id = _id;
                     LockControls();
                 }
                 else

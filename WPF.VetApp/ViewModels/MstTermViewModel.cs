@@ -170,7 +170,7 @@ namespace WPF.VetApp.ViewModels
 				GetTermList(TextFilter);
 				TermModel.SelectedTerm = null;
 			};
-			mstTermDetailView.Show();
+			mstTermDetailView.ShowDialog();
 		}
 		private void DeleteSelectedTerm(int id)
 		{
@@ -196,7 +196,7 @@ namespace WPF.VetApp.ViewModels
 				GetTermList(TextFilter);
 				TermModel.SelectedTerm = null;
 			};
-			mstTermDetailView.Show();
+			mstTermDetailView.ShowDialog();
 		}
 	}
 }

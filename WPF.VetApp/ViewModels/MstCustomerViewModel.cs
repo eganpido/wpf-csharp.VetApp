@@ -155,7 +155,7 @@ namespace WPF.VetApp.ViewModels
 				ArticleModel.SelectedArticle = null;
 				ArticlePetModel.ArticlePetRecords = null;
 			};
-            mstCustomerDetailView.Show();
+            mstCustomerDetailView.ShowDialog();
 		}
 		private void ViewAddArticle()
 		{
@@ -166,7 +166,7 @@ namespace WPF.VetApp.ViewModels
 				ArticleModel.SelectedArticle = null;
 				ArticlePetModel.ArticlePetRecords = null;
 			};
-			mstCustomerDetailView.Show();
+			mstCustomerDetailView.ShowDialog();
 		}
 		private void DeleteSelectedArticle(int id)
 		{
@@ -193,7 +193,7 @@ namespace WPF.VetApp.ViewModels
 				GetPetList(ArticleModel.SelectedArticle.Id);
 				ArticlePetModel.SelectedArticlePet = null;
 			};
-			mstCustomerPetDetailView.Show();
+			mstCustomerPetDetailView.ShowDialog();
 		}
 		private void ViewAddPetArticle()
 		{
@@ -203,12 +203,12 @@ namespace WPF.VetApp.ViewModels
 				GetPetList(ArticleModel.SelectedArticle.Id);
 				ArticlePetModel.SelectedArticlePet = null;
 			};
-			mstCustomerPetDetailView.Show();
+			mstCustomerPetDetailView.ShowDialog();
 		}
 		private void ViewAddVetRecordArticle()
 		{
 			MstCustomerPetVetRecordListView mstCustomerPetVetRecordListView = new MstCustomerPetVetRecordListView(ArticleModel.SelectedArticle.Id, ArticlePetModel.SelectedArticlePet.Id);
-			mstCustomerPetVetRecordListView.Show();
+			mstCustomerPetVetRecordListView.ShowDialog();
 		}
 		private void DeleteSelectedPetArticle(int petId)
 		{

@@ -81,7 +81,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.BranchCode.ToUpper().Contains(filter.ToUpper()) || d.Branch.ToUpper().Contains(filter.ToUpper()) || d.Address.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstBranchModel record)
+		public int AddRecord(MstBranchModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -102,6 +102,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstBranches.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstBranchModel data)

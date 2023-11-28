@@ -76,7 +76,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.Company.ToUpper().Contains(filter.ToUpper()) || d.Address.ToUpper().Contains(filter.ToUpper()) || d.ContactNumber.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstCompanyModel record)
+		public int AddRecord(MstCompanyModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -96,6 +96,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstCompanies.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstCompanyModel data)

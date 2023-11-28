@@ -67,7 +67,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.Unit.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstUnitModel record)
+		public int AddRecord(MstUnitModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -83,6 +83,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstUnits.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstUnitModel data)

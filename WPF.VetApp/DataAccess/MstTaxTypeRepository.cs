@@ -79,7 +79,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.TaxType.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstTaxTypeModel record)
+		public int AddRecord(MstTaxTypeModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -98,6 +98,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstTaxTypes.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstTaxTypeModel data)

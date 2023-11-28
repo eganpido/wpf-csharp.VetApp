@@ -244,7 +244,8 @@ namespace WPF.VetApp.ViewModels
                     TaxTypeModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    taxTypeRepository.AddRecord(TaxTypeModel);
+                    _id = taxTypeRepository.AddRecord(TaxTypeModel);
+                    TaxTypeModel.Id = _id;
                     LockControls();
                 }
                 else

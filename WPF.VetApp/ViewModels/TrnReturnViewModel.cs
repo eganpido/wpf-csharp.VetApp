@@ -193,7 +193,7 @@ namespace WPF.VetApp.ViewModels
 				GetReturnList(TextFilter);
 				ReturnModel.SelectedReturn = null;
 			};
-			trnReturnDetailView.Show();
+			trnReturnDetailView.ShowDialog();
 		}
 		private void DeleteSelectedReturn(int id)
 		{
@@ -219,7 +219,7 @@ namespace WPF.VetApp.ViewModels
 				GetReturnList(TextFilter);
 				ReturnModel.SelectedReturn = null;
 			};
-			trnReturnDetailView.Show();
+			trnReturnDetailView.ShowDialog();
 		}
 		public void SetCurrent()
 		{

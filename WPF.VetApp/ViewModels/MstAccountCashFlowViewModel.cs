@@ -170,7 +170,7 @@ namespace WPF.VetApp.ViewModels
 				GetAccountCashFlowList(TextFilter);
 				AccountCashFlowModel.SelectedAccountCashFlow = null;
 			};
-			mstAccountCashFlowDetailView.Show();
+			mstAccountCashFlowDetailView.ShowDialog();
 		}
 		private void DeleteSelectedAccountCashFlow(int id)
 		{
@@ -196,7 +196,7 @@ namespace WPF.VetApp.ViewModels
 				GetAccountCashFlowList(TextFilter);
 				AccountCashFlowModel.SelectedAccountCashFlow = null;
 			};
-			mstAccountCashFlowDetailView.Show();
+			mstAccountCashFlowDetailView.ShowDialog();
 		}
 	}
 }

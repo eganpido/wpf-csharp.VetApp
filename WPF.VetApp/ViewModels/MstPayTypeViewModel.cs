@@ -173,7 +173,7 @@ namespace WPF.VetApp.ViewModels
 				GetPayTypeList(TextFilter);
 				PayTypeModel.SelectedPayType = null;
 			};
-			mstPayTypeDetailView.Show();
+			mstPayTypeDetailView.ShowDialog();
 		}
 		private void DeleteSelectedPayType(int id)
 		{
@@ -199,7 +199,7 @@ namespace WPF.VetApp.ViewModels
 				GetPayTypeList(TextFilter);
 				PayTypeModel.SelectedPayType = null;
 			};
-			mstPayTypeDetailView.Show();
+			mstPayTypeDetailView.ShowDialog();
 		}
 	}
 }

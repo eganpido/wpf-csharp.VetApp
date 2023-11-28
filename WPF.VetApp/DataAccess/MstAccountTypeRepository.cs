@@ -79,7 +79,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.AccountTypeCode.ToUpper().Contains(filter.ToUpper()) || d.AccountType.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
-		public void AddRecord(MstAccountTypeModel record)
+		public int AddRecord(MstAccountTypeModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
@@ -99,6 +99,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstAccountTypes.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 		public void UpdateRecord(MstAccountTypeModel data)

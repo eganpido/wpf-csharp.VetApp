@@ -167,7 +167,7 @@ namespace WPF.VetApp.ViewModels
 				GetArticleTypeList(TextFilter);
 				ArticleTypeModel.SelectedArticleType = null;
 			};
-			mstArticleTypeDetailView.Show();
+			mstArticleTypeDetailView.ShowDialog();
 		}
 		private void DeleteSelectedArticleType(int id)
 		{
@@ -193,7 +193,7 @@ namespace WPF.VetApp.ViewModels
 				GetArticleTypeList(TextFilter);
 				ArticleTypeModel.SelectedArticleType = null;
 			};
-			mstArticleTypeDetailView.Show();
+			mstArticleTypeDetailView.ShowDialog();
 		}
 	}
 }

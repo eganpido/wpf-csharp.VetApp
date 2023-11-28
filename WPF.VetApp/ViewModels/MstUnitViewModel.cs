@@ -167,7 +167,7 @@ namespace WPF.VetApp.ViewModels
 				GetUnitList(TextFilter);
 				UnitModel.SelectedUnit = null;
 			};
-			mstUnitDetailView.Show();
+			mstUnitDetailView.ShowDialog();
 		}
 		private void DeleteSelectedUnit(int id)
 		{
@@ -193,7 +193,7 @@ namespace WPF.VetApp.ViewModels
 				GetUnitList(TextFilter);
 				UnitModel.SelectedUnit = null;
 			};
-			mstUnitDetailView.Show();
+			mstUnitDetailView.ShowDialog();
 		}
 	}
 }

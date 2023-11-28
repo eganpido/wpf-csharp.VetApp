@@ -211,7 +211,7 @@ namespace WPF.VetApp.DataAccess
 						
 			return record.ToList();
         }
-		public void AddRecord(MstArticleModel record)
+		public int AddRecord(MstArticleModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			var articleGroup = (from d in db.MstArticleGroups where d.Id == record.ArticleGroupId select d).Single();
@@ -259,6 +259,11 @@ namespace WPF.VetApp.DataAccess
 				};
 				db.MstArticles.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
 			}
 		}
 

@@ -83,7 +83,7 @@ namespace WPF.VetApp.ViewModels
                 GetAttachmentList(_vrId);
                 AttachmentModel.SelectedVetRecordAttachment = null;
             };
-            trnVetRecordAttachmentDetailView.Show();
+            trnVetRecordAttachmentDetailView.ShowDialog();
         }
         private void DeleteSelectedAttachment(int id)
         {
@@ -107,7 +107,7 @@ namespace WPF.VetApp.ViewModels
                 GetAttachmentList(_vrId);
                 AttachmentModel.SelectedVetRecordAttachment = null;
             };
-            trnVetRecordAttachmentDetailView.Show();
+            trnVetRecordAttachmentDetailView.ShowDialog();
         }
         //private void DeleteAttachedImage(string path)
         //{

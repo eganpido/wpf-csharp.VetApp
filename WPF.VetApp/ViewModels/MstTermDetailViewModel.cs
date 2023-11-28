@@ -223,7 +223,8 @@ namespace WPF.VetApp.ViewModels
                     TermModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    termRepository.AddRecord(TermModel);
+                    _id = termRepository.AddRecord(TermModel);
+                    TermModel.Id = _id;
                     LockControls();
                 }
                 else

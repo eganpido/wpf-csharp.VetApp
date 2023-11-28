@@ -217,7 +217,8 @@ namespace WPF.VetApp.ViewModels
                     CategoryModel.UpdatedDateTime = DateTime.Now;
                     CreatedBy = SetCreatedBy();
                     UpdatedBy = SetUpdatedBy();
-                    categoryRepository.AddRecord(CategoryModel);
+                    _id = categoryRepository.AddRecord(CategoryModel);
+                    CategoryModel.Id = _id;
                     LockControls();
                 }
                 else
