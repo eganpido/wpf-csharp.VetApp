@@ -106,6 +106,21 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.AvalonDock, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.4.5.1\lib\net40\Xceed.Wpf.AvalonDock.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Aero, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.4.5.1\lib\net40\Xceed.Wpf.AvalonDock.Themes.Aero.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Metro, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.4.5.1\lib\net40\Xceed.Wpf.AvalonDock.Themes.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.VS2010, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.4.5.1\lib\net40\Xceed.Wpf.AvalonDock.Themes.VS2010.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.4.5.1\lib\net40\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -116,6 +131,9 @@
     <Compile Include="Business\Receivables.cs" />
     <Compile Include="Controls\BindablePasswordBox.xaml.cs">
       <DependentUpon>BindablePasswordBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\BindablePasswordBoxUserAccount.xaml.cs">
+      <DependentUpon>BindablePasswordBoxUserAccount.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\BlankDaysControl.xaml.cs">
       <DependentUpon>BlankDaysControl.xaml</DependentUpon>
@@ -134,12 +152,16 @@
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
     <Compile Include="DataAccess\MstCustomerRepository.cs" />
     <Compile Include="DataAccess\MstDoctorRepository.cs" />
+    <Compile Include="DataAccess\MstUserFormFunctionRepository.cs" />
+    <Compile Include="DataAccess\MstUserFormRepository.cs" />
+    <Compile Include="DataAccess\SysFormRepository.cs" />
     <Compile Include="DataAccess\MstOtherArticleRepository.cs" />
     <Compile Include="DataAccess\MstItemRepository.cs" />
     <Compile Include="DataAccess\MstPayTypeRepository.cs" />
     <Compile Include="DataAccess\MstTaxTypeRepository.cs" />
     <Compile Include="DataAccess\MstTermRepository.cs" />
     <Compile Include="DataAccess\MstCompanyRepository.cs" />
+    <Compile Include="DataAccess\MstFunctionRepository.cs" />
     <Compile Include="DataAccess\MstUnitRepository.cs" />
     <Compile Include="DataAccess\MstUserRepository.cs" />
     <Compile Include="DataAccess\RepSalesDetailPrintOutRepository.cs" />
@@ -182,11 +204,15 @@
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstDoctorModel.cs" />
     <Compile Include="Models\MstDisbursementTypeModel.cs" />
+    <Compile Include="Models\SysFormModel.cs" />
     <Compile Include="Models\MstGenderModel.cs" />
     <Compile Include="Models\MstPayTypeModel.cs" />
     <Compile Include="Models\MstTaxTypeModel.cs" />
     <Compile Include="Models\MstTermModel.cs" />
     <Compile Include="Models\MstUnitModel.cs" />
+    <Compile Include="Models\MstFunctionModel.cs" />
+    <Compile Include="Models\MstUserFormFunctionModel.cs" />
+    <Compile Include="Models\MstUserFormModel.cs" />
     <Compile Include="Models\MstUserModel.cs" />
     <Compile Include="Models\RepSalesDetailPrintOutCollectionModel.cs" />
     <Compile Include="Models\RepSalesDetailPrintOutReturnModel.cs" />
@@ -238,7 +264,9 @@
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstUserViewModel.cs" />
     <Compile Include="ViewModels\RepSalesViewModel.cs" />
+    <Compile Include="ViewModels\MstUserDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailMainViewModel.cs" />
     <Compile Include="ViewModels\MstCustomerPetVetRecordDetailMainViewModel.cs" />
     <Compile Include="ViewModels\MstTermDetailViewModel.cs" />
@@ -405,6 +433,12 @@
     <Compile Include="Views\MstUnitListView.xaml.cs">
       <DependentUpon>MstUnitListView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\MstUserDetailView.xaml.cs">
+      <DependentUpon>MstUserDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstUserListView.xaml.cs">
+      <DependentUpon>MstUserListView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\RepInventoryView.xaml.cs">
       <DependentUpon>RepInventoryView.xaml</DependentUpon>
     </Compile>
@@ -503,6 +537,10 @@
       <DependentUpon>TrnVetRecordServiceListView.xaml</DependentUpon>
     </Compile>
     <Page Include="Controls\BindablePasswordBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controls\BindablePasswordBoxUserAccount.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -683,6 +721,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstUnitListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstUserDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstUserListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -964,6 +1010,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Attachments\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UserSubMenu.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

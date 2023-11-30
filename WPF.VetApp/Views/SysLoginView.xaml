@@ -74,7 +74,7 @@
                          x:Name="txtUsername"
                          Opacity="0.6"
                          FontSize="14"
-                         Text="{Binding Path=UserModel.UserName, Mode=TwoWay}"/>
+                         Text="{Binding Path=UserModel.Username, Mode=TwoWay}"/>
                 <TextBlock Text="Password"
                            FontSize="12"
                            Margin="20 20 0 5"/>

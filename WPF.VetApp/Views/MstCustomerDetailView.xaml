@@ -39,14 +39,14 @@
                        Foreground="WhiteSmoke"
                        HorizontalAlignment="Left"
                        Padding="15"
-                       Focusable="False"/>
+                       KeyboardNavigation.IsTabStop="False"/>
                     <Button Grid.Row="0"
                         Grid.Column="1"
                         Style="{StaticResource ButtonExitStyle}"
                         x:Name="btnClose"
                         Click="btnClose_Click"
                         Margin="15"
-                        Focusable="False"/>
+                        KeyboardNavigation.IsTabStop="False"/>
                 </Grid>
             </Border>
             <!--#endregion-->
@@ -61,101 +61,99 @@
                     <StackPanel Orientation="Vertical"
                                 Margin="10 10 10 10">
                         <TextBlock Text="System Generated Code"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtArticleCode"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ArticleCode, Mode=TwoWay}"
                                  IsEnabled="false"
-                                 Focusable="False"/>
+                                 KeyboardNavigation.IsTabStop="False"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 70 10 10">
                         <TextBlock Text="Customer Code"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtManualArticleCode"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ManualArticleCode, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtManualArticleCode_GotFocus"/>
+                                 GotFocus="txtManualArticleCode_GotFocus"
+                                 KeyboardNavigation.TabIndex="0"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 130 10 10">
                         <TextBlock Text="Name"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtName"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="350"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.Article, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtName_GotFocus"/>
+                                 GotFocus="txtName_GotFocus"
+                                 KeyboardNavigation.TabIndex="1"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 190 10 10">
                         <TextBlock Text="Address"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtAddress"
                                  Style="{StaticResource TextboxMultilineDefaultStyle}"
                                  Width="350"
                                  Height="80"
                                  Text="{Binding Path=ArticleModel.Address, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtAddress_GotFocus"/>
+                                 GotFocus="txtAddress_GotFocus"
+                                 KeyboardNavigation.TabIndex="2"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 300 10 10">
                         <TextBlock Text="Contact Number"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtContactNumber"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ContactNumber, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtContactNumber_GotFocus"/>
+                                 GotFocus="txtContactNumber_GotFocus"
+                                 KeyboardNavigation.TabIndex="3"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 360 10 10">
                         <TextBlock Text="Contact Person"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtContactPerson"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.ContactPerson, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtContactPerson_GotFocus"/>
+                                 GotFocus="txtContactPerson_GotFocus"
+                                 KeyboardNavigation.TabIndex="4"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 420 10 10">
                         <TextBlock Text="Tax Number"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtTaxNumber"
                                  Style="{StaticResource TextboxDefaultStyle}"
                                  Width="200"
                                  Height="30"
                                  Text="{Binding Path=ArticleModel.TaxNumber, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtTaxNumber_GotFocus"/>
+                                 GotFocus="txtTaxNumber_GotFocus"
+                                 KeyboardNavigation.TabIndex="5"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="380 10 10 10"
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Customer Group"
                                    FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"
-                                   Focusable="False"/>
+                                   Padding="0 0 0 2"/>
                         <Border CornerRadius="5"
                                 BorderBrush="Black"
                                 BorderThickness="1"
@@ -177,7 +175,8 @@
                                       IsEditable="True" 
                                       BorderBrush="Transparent"
                                       BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
+                                      IsEnabled="{Binding Path=EnableInputs}"
+                                      KeyboardNavigation.TabIndex="6">
                             </ComboBox>
                         </Border>
                     </StackPanel>
@@ -186,8 +185,7 @@
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Term"
                                    FontFamily="Segoe UI"
-                                   Padding="0 0 0 2"
-                                   Focusable="False"/>
+                                   Padding="0 0 0 2"/>
                         <Border CornerRadius="5"
                                 BorderBrush="Black"
                                 BorderThickness="1"
@@ -209,22 +207,23 @@
                                       IsEditable="True" 
                                       BorderBrush="Transparent"
                                       BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
+                                      IsEnabled="{Binding Path=EnableInputs}"
+                                      KeyboardNavigation.TabIndex="7">
                             </ComboBox>
                         </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="380 130 10 10">
                         <TextBlock Text="Particulars"
-                                   FontFamily="Segoe UI"
-                                   Focusable="False"/>
+                                   FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtParticulars"
                                  Style="{StaticResource TextboxMultilineDefaultStyle}"
                                  Width="350"
                                  Height="80"
                                  Text="{Binding Path=ArticleModel.Particulars, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtParticulars_GotFocus"/>
+                                 GotFocus="txtParticulars_GotFocus"
+                                 KeyboardNavigation.TabIndex="8"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                             Height="50"
@@ -250,7 +249,7 @@
                             Command="{Binding EditCommand}"
                             FocusManager.FocusedElement="{Binding ElementName=txtManualArticleCode}"
                             Click="btnEdit_Click"
-                            Focusable="False"/>
+                            KeyboardNavigation.IsTabStop="False"/>
                     <Button Content="Save"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
@@ -258,7 +257,7 @@
                             x:Name="btnSave"
                             IsEnabled="{Binding Path=CanSave}"
                             Command="{Binding SaveCommand}"
-                            Focusable="False"/>
+                            KeyboardNavigation.IsTabStop="False"/>
                 </StackPanel>
             </Grid>
             <!--#endregion-->
@@ -269,25 +268,27 @@
                     CornerRadius="0 0 10 10">
                 <Grid>
                     <TextBlock Grid.Column="0"
-                       Grid.Row="2"
-                       Text="{Binding Path=CompanyName}"
-                       Foreground="WhiteSmoke"
-                       FontFamily="Segoe UI"
-                       FontSize="12"
-                       VerticalAlignment="Bottom"
-                       HorizontalAlignment="Left"
-                       Margin="10,0,0,25"
-                       FontWeight="DemiBold"/>
+                               Grid.Row="2"
+                               Text="{Binding Path=CompanyName}"
+                               Foreground="WhiteSmoke"
+                               FontFamily="Segoe UI"
+                               FontSize="12"
+                               VerticalAlignment="Bottom"
+                               HorizontalAlignment="Left"
+                               Margin="10,0,0,25"
+                               FontWeight="DemiBold"
+                               KeyboardNavigation.IsTabStop="False"/>
                     <TextBlock Grid.Column="0" 
-                       Grid.Row="2"
-                       Text="{Binding Path=ProgramVersion}"
-                       Foreground="WhiteSmoke"
-                       FontFamily="Segoe UI"
-                       FontSize="10"
-                       VerticalAlignment="Bottom"
-                       HorizontalAlignment="Left"
-                       Margin="10,0,0,15"
-                       FontWeight="Light"/>
+                               Grid.Row="2"
+                               Text="{Binding Path=ProgramVersion}"
+                               Foreground="WhiteSmoke"
+                               FontFamily="Segoe UI"
+                               FontSize="10"
+                               VerticalAlignment="Bottom"
+                               HorizontalAlignment="Left"
+                               Margin="10,0,0,15"
+                               FontWeight="Light"
+                               KeyboardNavigation.IsTabStop="False"/>
                 </Grid>
             </Border>
             <!--#endregion-->

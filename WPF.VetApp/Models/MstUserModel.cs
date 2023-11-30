@@ -13,14 +13,16 @@ namespace WPF.VetApp.Models
     public class MstUserModel : ViewModelBase
     {
 		private int _id;
-		private string _username;
-		private string _password;
-		private string _fullname;
-		private bool _islocked;
-		private int _createdbyid;
-		private DateTime _createdatetime;
-		private int _updatedbyid;
-		private DateTime _updatedatetime;
+		private string username;
+		private string password;
+		private string fullName;
+		private bool isLocked;
+		private int createdById;
+		private string createdByUsername;
+		private DateTime createdDateTime;
+		private int updatedById;
+		private string updatedByUsername;
+		private DateTime updateDateTime;
 
 		public int Id
 		{
@@ -34,27 +36,27 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Id");
 			}
 		}
-		public string UserName
+		public string Username
 		{
 			get
 			{
-				return _username;
+				return username;
 			}
 			set
 			{
-				_username = value;
-				OnPropertyChanged("UserName");
+				username = value;
+				OnPropertyChanged("Username");
 			}
 		}
 		public string Password
 		{
 			get
 			{
-				return _password;
+				return password;
 			}
 			set
 			{
-				_password = value;
+				password = value;
 				OnPropertyChanged("Password");
 			}
 		}
@@ -62,11 +64,11 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return _fullname;
+				return fullName;
 			}
 			set
 			{
-				_fullname = value;
+				fullName = value;
 				OnPropertyChanged("FullName");
 			}
 		}
@@ -74,11 +76,11 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return _islocked;
+				return isLocked;
 			}
 			set
 			{
-				_islocked = value;
+				isLocked = value;
 				OnPropertyChanged("IsLocked");
 			}
 		}
@@ -86,23 +88,35 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return _createdbyid;
+				return createdById;
 			}
 			set
 			{
-				_createdbyid = value;
+				createdById = value;
 				OnPropertyChanged("CreatedById");
+			}
+		}
+		public string CreatedByUsername
+		{
+			get
+			{
+				return createdByUsername;
+			}
+			set
+			{
+				createdByUsername = value;
+				OnPropertyChanged("CreatedByUsername");
 			}
 		}
 		public DateTime CreatedDateTime
 		{
 			get
 			{
-				return _createdatetime;
+				return createdDateTime;
 			}
 			set
 			{
-				_createdatetime = value;
+				createdDateTime = value;
 				OnPropertyChanged("CreatedDateTime");
 			}
 		}
@@ -110,44 +124,69 @@ namespace WPF.VetApp.Models
 		{
 			get
 			{
-				return _updatedbyid;
+				return updatedById;
 			}
 			set
 			{
-				_updatedbyid = value;
+				updatedById = value;
 				OnPropertyChanged("UpdatedById");
+			}
+		}
+		public string UpdatedByUsername
+		{
+			get
+			{
+				return updatedByUsername;
+			}
+			set
+			{
+				updatedByUsername = value;
+				OnPropertyChanged("UpdatedByUsername");
 			}
 		}
 		public DateTime UpdatedDateTime
 		{
 			get
 			{
-				return _updatedatetime;
+				return updateDateTime;
 			}
 			set
 			{
-				_updatedatetime = value;
+				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
 			}
 		}
-		private ObservableCollection<MstUserModel> _users;
+		private MstUserModel selectedUser;
+		public MstUserModel SelectedUser
+		{
+			get
+			{
+				return selectedUser;
+			}
+			set
+			{
+				selectedUser = value;
+				OnPropertyChanged("SelectedUser");
+			}
+		}
+		private ObservableCollection<MstUserModel> users;
 		public ObservableCollection<MstUserModel> Users
 		{
 			get
 			{
-				return _users;
+				return users;
 			}
 			set
 			{
-				_users = value;
+				users = value;
 				OnPropertyChanged("Users");
-            }
-        }
+			}
+		}
 
-        private void UserModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
-        {
-            OnPropertyChanged("Users");
-        }
+		private void UserModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+		{
+			OnPropertyChanged("Users");
+		}
 		private ObservableCollection<MstBranchModel> branches;
 		public ObservableCollection<MstBranchModel> Branches
 		{

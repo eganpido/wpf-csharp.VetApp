@@ -1,0 +1,417 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.Business;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstUserDetailViewModel : ViewModelBase
+    {
+        private bool canLock;
+        private bool canUnlock;
+        private bool canAdd;
+        private bool enableInputs;
+        private string createdBy;
+        private string updatedBy;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        private MstUserRepository userRepository;
+        private MstUserFormRepository userFormRepository;
+        private MstUserFormFunctionRepository userFormFunctionRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstUserModel UserModel { get; set; }
+        public MstUserFormModel FormModel { get; set; }
+        public MstUserFormFunctionModel FunctionModel { get; set; }
+        private ICommand lockCommand;
+        private ICommand unlockCommand;
+        private ICommand addCommand;
+        private ICommand editCommand;
+        private ICommand deleteCommand;
+        private ICommand selectionChangedCommand;
+        public MstUserDetailViewModel(int id)
+        {
+            _id = id;
+            userRepository = new MstUserRepository();
+            userFormRepository = new MstUserFormRepository();
+            userFormFunctionRepository = new MstUserFormFunctionRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            UserModel = new MstUserModel();
+            FormModel = new MstUserFormModel();
+            FunctionModel = new MstUserFormFunctionModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            if (_id != 0)
+            {
+                GetUser(_id);
+                GetUserFormList(_id);
+            }
+            else
+            {
+                UserModel.Username = "NA";
+                UserModel.Password = "NA";
+                UserModel.FullName = "NA";
+            }
+            LockControls();
+            SetCurrent();
+        }
+        public bool CanLock
+        {
+            get
+            {
+                return canLock;
+            }
+            set
+            {
+                canLock = value;
+                OnPropertyChanged("CanLock");
+            }
+        }
+        public bool CanUnlock
+        {
+            get
+            {
+                return canUnlock;
+            }
+            set
+            {
+                canUnlock = value;
+                OnPropertyChanged("CanUnlock");
+            }
+        }
+        public bool CanAdd
+        {
+            get
+            {
+                return canAdd;
+            }
+            set
+            {
+                canAdd = value;
+                OnPropertyChanged("CanAdd");
+            }
+        }
+        public bool EnableInputs
+        {
+            get
+            {
+                return enableInputs;
+            }
+            set
+            {
+                enableInputs = value;
+                OnPropertyChanged("EnableInputs");
+            }
+        }
+        public string CreatedBy
+        {
+            get
+            {
+                return createdBy;
+            }
+            set
+            {
+                createdBy = value;
+                OnPropertyChanged("CreatedBy");
+            }
+        }
+        public string UpdatedBy
+        {
+            get
+            {
+                return updatedBy;
+            }
+            set
+            {
+                updatedBy = value;
+                OnPropertyChanged("UpdatedBy");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand UnlockCommand
+        {
+            get
+            {
+                if (unlockCommand == null)
+                    unlockCommand = new RelayCommand(param => Unlock(), null);
+
+                return unlockCommand;
+            }
+        }
+        public ICommand LockCommand
+        {
+            get
+            {
+                if (lockCommand == null)
+                    lockCommand = new RelayCommand(param => Lock(), null);
+
+                return lockCommand;
+            }
+        }
+        public ICommand AddCommand
+        {
+            get
+            {
+                if (addCommand == null)
+                    addCommand = new RelayCommand(param => ViewAdd(), null);
+
+                return addCommand;
+            }
+        }
+        public ICommand SelectionChangedCommand
+        {
+            get
+            {
+                if (selectionChangedCommand == null)
+                    selectionChangedCommand = new RelayCommand(param => GetSelected((int)param), null);
+
+                return selectionChangedCommand;
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => ViewSelected((int)param), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand DeleteCommand
+        {
+            get
+            {
+                if (deleteCommand == null)
+                    deleteCommand = new RelayCommand(param => DeleteSelected((int)param), null);
+
+                return deleteCommand;
+            }
+        }
+        public void GetUser(int id)
+        {
+            var edit = userRepository.Get(id);
+            UserModel = new MstUserModel();
+            UserModel.Id = edit.Id;
+            UserModel.Username = edit.Username;
+            UserModel.Password = edit.Password;
+            UserModel.FullName = edit.FullName;
+            UserModel.IsLocked = edit.IsLocked;
+            UserModel.CreatedById = edit.CreatedById;
+            UserModel.CreatedByUsername = edit.CreatedByUsername;
+            UserModel.CreatedDateTime = edit.CreatedDateTime;
+            UserModel.UpdatedById = edit.UpdatedById;
+            UserModel.UpdatedByUsername = edit.UpdatedByUsername;
+            UserModel.UpdatedDateTime = edit.UpdatedDateTime;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+        }
+        public void LockControls()
+        {
+            if (UserModel.IsLocked == true)
+            {
+                CanLock = false;
+                CanUnlock = true;
+                CanAdd = false;
+                EnableInputs = false;
+            }
+            else
+            {
+                CanLock = true;
+                CanUnlock = false;
+                CanAdd = true;
+                EnableInputs = true;
+            }
+        }
+        private void Unlock()
+        {
+            UserModel.IsLocked = false;
+            UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+            UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+            UserModel.UpdatedDateTime = DateTime.Now;
+            CreatedBy = SetCreatedBy();
+            UpdatedBy = SetUpdatedBy();
+            userRepository.UpdateIsLocked(UserModel.Id);
+            LockControls();
+        }
+        private void Lock()
+        {
+            if (UserModel.Username != ""
+              && UserModel.Password != ""
+              && UserModel.FullName != "")
+            {
+                if (UserModel.Id != 0)
+                {
+                    UserModel.IsLocked = true;
+                    UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UserModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    userRepository.UpdateRecord(UserModel);
+                    LockControls();
+                }
+                else
+                {
+                    UserModel.IsLocked = true;
+                    UserModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UserModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UserModel.CreatedDateTime = DateTime.Now;
+                    UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UserModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    _id = userRepository.AddRecord(UserModel);
+                    UserModel.Id = _id;
+                    LockControls();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAdd()
+        {
+            int newId;
+            if (_id == 0)
+            {
+                if (UserModel.Username != ""
+                  && UserModel.Password != ""
+                  && UserModel.FullName != "")
+                {
+                    UserModel.IsLocked = false;
+                    UserModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UserModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UserModel.CreatedDateTime = DateTime.Now;
+                    UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                    UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                    UserModel.UpdatedDateTime = DateTime.Now;
+                    CreatedBy = SetCreatedBy();
+                    UpdatedBy = SetUpdatedBy();
+                    newId = userRepository.AddRecord(UserModel);
+
+                    //MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, newId);
+                    //mstUserFormDetailView.Closed += (ss, ee) =>
+                    //{
+                    //    _id = newId;
+                    //    UserModel.Id = _id;
+                    //    GetUserFormList(_id);
+                    //};
+                    //mstUserFormDetailView.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                //MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, _id);
+                //mstUserFormDetailView.Closed += (ss, ee) =>
+                //{
+                //    GetUserFormList(_id);
+                //};
+                //mstUserFormDetailView.Show();
+            }
+        }
+        public void GetUserFormList(int userId)
+        {
+            FormModel.UserForms = new ObservableCollection<MstUserFormModel>();
+            userFormRepository.GetAll(userId).ForEach(data => FormModel.UserForms.Add(new MstUserFormModel()
+            {
+                Id = data.Id,
+                UserId = data.UserId,
+                FormId = data.FormId,
+                FormName = data.FormName,
+                FormDescription = data.FormDescription
+            }));
+        }
+        public void GetUserFormFunctionList(int userId, int formId)
+        {
+            FunctionModel.UserFormFunctions = new ObservableCollection<MstUserFormFunctionModel>();
+            userFormFunctionRepository.GetAll(userId, formId).ForEach(data => FunctionModel.UserFormFunctions.Add(new MstUserFormFunctionModel()
+            {
+                Id = data.Id,
+                UserId = data.UserId,
+                FormId = data.FormId,
+                Function = data.Function
+            }));
+        }
+        public string SetCreatedBy()
+        {
+            return "Created by :  " + UserModel.CreatedByUsername + "  " + UserModel.CreatedDateTime;
+        }
+        public string SetUpdatedBy()
+        {
+            return "Updated by :  " + UserModel.UpdatedByUsername + "  " + UserModel.UpdatedDateTime;
+        }
+        public void GetSelected(int id)
+        {
+            var selected = userFormRepository.Get(id);
+            FormModel.SelectedForm = new MstUserFormModel();
+            FormModel.SelectedForm.Id = selected.Id;
+            FormModel.SelectedForm.UserId = selected.UserId;
+            FormModel.SelectedForm.FormId = selected.FormId;
+            FormModel.SelectedForm.FormName = selected.FormName;
+            FormModel.SelectedForm.FormDescription = selected.FormDescription;
+
+            GetUserFormFunctionList(selected.UserId, selected.FormId);
+        }
+        private void ViewSelected(int id)
+        {
+            //MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(id, FormModel.SelectedForm.UserId);
+            //mstUserFormDetailView.Closed += (ss, ee) =>
+            //{
+            //    GetUserFormList(_id);
+            //    FormModel.SelectedForm = null;
+            //};
+            //mstUserFormDetailView.Show();
+        }
+        private void DeleteSelected(int id)
+        {
+            if (YesNoDialog("Delete record?", "Delete"))
+            {
+                userFormRepository.DeleteRecord(id);
+                GetUserFormList(_id);
+                FormModel.SelectedForm = null;
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

@@ -91,6 +91,17 @@
                         </MenuItem>
                         <!--#endregion-->
 
+                        <!--#region User Sub Menu Button-->
+                        <MenuItem Header="User Account"
+                                  Template="{StaticResource Item_Template}"
+                                  x:Name="menuItemUser"
+                                  Click="menuItemUser_Click">
+                            <MenuItem.Icon>
+                                <Image Source="/Images/UserSubMenu.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <!--#endregion-->
+                        
                         <!--#region Company Sub Menu Button-->
                         <MenuItem Header="Company"
                                   Template="{StaticResource Item_Template}"
@@ -243,6 +254,7 @@
             <local:HomeView x:Name="homeView"/>
             <local:MstCustomerListView x:Name="customerView"/>
             <local:MstItemListView x:Name="itemView"/>
+            <local:MstUserListView x:Name="userView"/>
             <local:SysSystemTablesView x:Name="systemTablesView"/>
             <local:TrnVetRecordListView x:Name="vetRecordView"/>
             <local:TrnDisbursementListView x:Name="disbursementView"/>

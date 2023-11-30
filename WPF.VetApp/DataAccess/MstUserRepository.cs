@@ -23,7 +23,7 @@ namespace WPF.VetApp.DataAccess
 						  select new MstUserModel
 						  {
 							  Id = d.Id,
-							  UserName = d.UserName,
+							  Username = d.UserName,
 							  Password = d.Password,
 							  FullName = d.FullName,
 							  IsLocked = d.IsLocked,
@@ -49,37 +49,60 @@ namespace WPF.VetApp.DataAccess
 						select new MstUserModel
 						{
 							Id = d.Id,
-							UserName = d.UserName,
+							Username = d.UserName,
 							Password = d.Password,
 							FullName = d.FullName,
 							IsLocked = d.IsLocked,
 							CreatedById = d.CreatedById,
+							CreatedByUsername = d.MstUser1.UserName,
 							CreatedDateTime = d.CreatedDateTime,
 							UpdatedById = d.UpdatedById,
+							UpdatedByUsername = d.MstUser2.UserName,
 							UpdatedDateTime = d.UpdatedDateTime
 						};
 
 			return users.Single();
 		}
-		public List<MstUserModel> GetAllUsers()
+		public List<MstUserModel> GetAll()
 		{
 			var users = from d in db.MstUsers
 						   select new MstUserModel
 						   {
 							   Id = d.Id,
-							   UserName = d.UserName,
+							   Username = d.UserName,
 							   Password = d.Password,
 							   FullName = d.FullName,
 							   IsLocked = d.IsLocked,
 							   CreatedById = d.CreatedById,
+							   CreatedByUsername = d.MstUser1.UserName,
 							   CreatedDateTime = d.CreatedDateTime,
 							   UpdatedById = d.UpdatedById,
+							   UpdatedByUsername = d.MstUser2.UserName,
 							   UpdatedDateTime = d.UpdatedDateTime
 						   };
 
 			return users.ToList();
 		}
-		public List<MstBranchModel> GetAllBranch()
+		public List<MstUserModel> GetAllFilter(string filter)
+		{
+			var records = from d in db.MstUsers
+						  select new MstUserModel
+						  {
+							  Id = d.Id,
+							  Username = d.UserName,
+							  Password = d.Password,
+							  FullName = d.FullName,
+							  IsLocked = d.IsLocked,
+							  CreatedById = d.CreatedById,
+							  CreatedByUsername = d.MstUser1.UserName,
+							  CreatedDateTime = d.CreatedDateTime,
+							  UpdatedById = d.UpdatedById,
+							  UpdatedByUsername = d.MstUser2.UserName,
+							  UpdatedDateTime = d.UpdatedDateTime
+						  };
+			return records.Where(d => d.Username.ToUpper().Contains(filter.ToUpper()) || d.FullName.ToUpper().Contains(filter.ToUpper())).ToList();
+		}
+		public List<MstBranchModel> GetBranches()
 		{
 			var branches = from d in db.MstBranches
 						select new MstBranchModel
@@ -98,6 +121,70 @@ namespace WPF.VetApp.DataAccess
 						};
 
 			return branches.ToList();
+		}
+		public int AddRecord(MstUserModel record)
+		{
+			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
+			if (record != null)
+			{
+				MstUser newRecord = new MstUser()
+				{
+					UserName = record.Username,
+					Password = record.Password,
+					FullName = record.FullName,
+					IsLocked = true,
+					CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					CreatedDateTime = DateTime.Now,
+					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					UpdatedDateTime = DateTime.Now,
+				};
+				db.MstUsers.InsertOnSubmit(newRecord);
+				db.SubmitChanges();
+				return newRecord.Id;
+			}
+			else
+			{
+				return 0;
+			}
+		}
+		public void UpdateRecord(MstUserModel data)
+		{
+			var record = (from d in db.MstUsers where d.Id == data.Id select d).Single();
+			if (record != null)
+			{
+				record.UserName = data.Username;
+				record.Password = data.Password;
+				record.FullName = data.FullName;
+				record.IsLocked = true;
+				record.UpdatedById = data.UpdatedById;
+				record.UpdatedDateTime = DateTime.Now;
+				db.SubmitChanges();
+			}
+		}
+		public void UpdateIsLocked(int id)
+		{
+			var record = (from d in db.MstUsers where d.Id == id select d).Single();
+			if (record != null)
+			{
+				if (record.IsLocked == true)
+				{
+					record.IsLocked = false;
+				}
+				else
+				{
+					record.IsLocked = true;
+				}
+				db.SubmitChanges();
+			}
+		}
+		public void DeleteRecord(int id)
+		{
+			var record = (from d in db.MstUsers where d.Id == id select d).Single();
+			if (record != null)
+			{
+				db.MstUsers.DeleteOnSubmit(record);
+				db.SubmitChanges();
+			}
 		}
 	}
 }

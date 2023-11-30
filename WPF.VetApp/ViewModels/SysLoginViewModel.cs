@@ -42,11 +42,11 @@ namespace WPF.VetApp.ViewModels
         }
         public void AuthenticateUser()
         {
-            var user = userRepository.GetUser(UserModel.UserName, UserModel.Password);
+            var user = userRepository.GetUser(UserModel.Username, UserModel.Password);
             if(user != null)
             {
                 UserModel.Id = user.Id;
-                UserModel.UserName = user.UserName;
+                UserModel.Username = user.Username;
                 UpdateSysCurrentLogin();
                 SysMenuView sysMenuView = new SysMenuView();
                 sysMenuView.Show();
@@ -60,7 +60,7 @@ namespace WPF.VetApp.ViewModels
         public void GetBranchList()
         {
             UserModel.Branches = new ObservableCollection<MstBranchModel>();
-            userRepository.GetAllBranch().ForEach(data => UserModel.Branches.Add(new MstBranchModel()
+            userRepository.GetBranches().ForEach(data => UserModel.Branches.Add(new MstBranchModel()
             {
                 Id = data.Id,
                 CompanyId = data.CompanyId,
@@ -91,7 +91,7 @@ namespace WPF.VetApp.ViewModels
         public void UpdateSysCurrentLogin()
         {
             sysCurrentRepository.UpdateCurrentSettingsLogin(UserModel.Id,
-                                                            UserModel.UserName,
+                                                            UserModel.Username,
                                                             SysCurrentModel.CurrentBranchId);
         }
     }

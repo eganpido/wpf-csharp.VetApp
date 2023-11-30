@@ -32,19 +32,20 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Row="0"
-                       Grid.Column="0"
-                       Text="Customer Pet Detail"
-                       FontSize="18"
-                       FontWeight="DemiBold"
-                       Foreground="WhiteSmoke"
-                       HorizontalAlignment="Left"
-                       Padding="15"/>
+                               Grid.Column="0"
+                               Text="Customer Pet Detail"
+                               FontSize="18"
+                               FontWeight="DemiBold"
+                               Foreground="WhiteSmoke"
+                               HorizontalAlignment="Left"
+                               Padding="15"/>
                     <Button Grid.Row="0"
-                        Grid.Column="1"
-                        Style="{StaticResource ButtonExitStyle}"
-                        x:Name="btnClose"
-                        Margin="15"
-                        Click="btnClose_Click"/>
+                            Grid.Column="1"
+                            Style="{StaticResource ButtonExitStyle}"
+                            x:Name="btnClose"
+                            Margin="15"
+                            Click="btnClose_Click"
+                            KeyboardNavigation.IsTabStop="False"/>
                 </Grid>
             </Border>
             <!--#endregion-->
@@ -66,7 +67,8 @@
                                  Height="30"
                                  Text="{Binding Path=ArticlePetModel.PetName, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtPetName_GotFocus"/>
+                                 GotFocus="txtPetName_GotFocus"
+                                 KeyboardNavigation.TabIndex="0"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 70 10 10">
@@ -78,7 +80,8 @@
                                  Height="30"
                                  Text="{Binding Path=ArticlePetModel.Species, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtSpecies_GotFocus"/>
+                                 GotFocus="txtSpecies_GotFocus"
+                                 KeyboardNavigation.TabIndex="1"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 130 10 10">
@@ -90,7 +93,8 @@
                                  Height="30"
                                  Text="{Binding Path=ArticlePetModel.Breed, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtBreed_GotFocus"/>
+                                 GotFocus="txtBreed_GotFocus"
+                                 KeyboardNavigation.TabIndex="2"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
                                 Margin="10 190 10 10">
@@ -106,7 +110,8 @@
                             <DatePicker x:Name="txtDateOfBirth"
                                         Style="{StaticResource DatePickerStyle}"
                                         SelectedDate="{Binding ArticlePetModel.DateOfBirth, Mode=TwoWay}"
-                                        IsEnabled="{Binding Path=EnableInputs}"/>
+                                        IsEnabled="{Binding Path=EnableInputs}"
+                                        KeyboardNavigation.TabIndex="3"/>
                         </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
@@ -136,7 +141,8 @@
                                       IsEditable="True" 
                                       BorderBrush="Transparent"
                                       BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
+                                      IsEnabled="{Binding Path=EnableInputs}"
+                                      KeyboardNavigation.TabIndex="4">
                             </ComboBox>
                         </Border>
                     </StackPanel>
@@ -163,14 +169,16 @@
                             Margin="5"
                             x:Name="btnEdit"
                             IsEnabled="{Binding Path=CanEdit}"
-                            Command="{Binding EditCommand}"/>
+                            Command="{Binding EditCommand}"
+                            KeyboardNavigation.IsTabStop="False"/>
                     <Button Content="Save"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
                             x:Name="btnSave"
                             IsEnabled="{Binding Path=CanSave}"
-                            Command="{Binding SaveCommand}"/>
+                            Command="{Binding SaveCommand}"
+                            KeyboardNavigation.IsTabStop="False"/>
                 </StackPanel>
             </Grid>
             <!--#endregion-->

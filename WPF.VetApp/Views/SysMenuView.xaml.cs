@@ -29,6 +29,7 @@ namespace WPF.VetApp.Views
             homeView.Visibility = Visibility.Collapsed;
             customerView.Visibility = Visibility.Collapsed;
             itemView.Visibility = Visibility.Collapsed;
+            userView.Visibility = Visibility.Collapsed;
             systemTablesView.Visibility = Visibility.Collapsed;
             vetRecordView.Visibility = Visibility.Collapsed;
             stockInView.Visibility = Visibility.Collapsed;
@@ -120,6 +121,13 @@ namespace WPF.VetApp.Views
         private void menuItemInventoryReport_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(inventoryReportView);
+        }
+
+        private void menuItemUser_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(userView);
+            userView.dgUserList.SelectedItem = null;
+            //userView.DataContext = new MstItemViewModel();
         }
     }
 }

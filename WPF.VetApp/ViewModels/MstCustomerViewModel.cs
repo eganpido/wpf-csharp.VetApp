@@ -428,7 +428,7 @@ namespace WPF.VetApp.ViewModels
 				PetName = data.PetName,
 				Species = data.Species,
 				Breed = data.Breed,
-				DateOfBirth  = data.DateOfBirth,
+				DateOfBirth  = data.DateOfBirth != null ? Convert.ToDateTime(data.DateOfBirth).ToShortDateString() : "",
 				Gender = data.Gender,
 				IsLocked = data.IsLocked,
 				CreatedById = data.CreatedById,

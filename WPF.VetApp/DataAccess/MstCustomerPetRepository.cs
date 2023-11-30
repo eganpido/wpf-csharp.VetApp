@@ -26,7 +26,7 @@ namespace WPF.VetApp.DataAccess
                           PetName = d.PetName,
                           Species = d.Species,
                           Breed = d.Breed,
-                          DateOfBirth = d.DateOfBirth,
+                          DateOfBirth = d.DateOfBirth.ToString(),
                           Gender = d.Gender,
                           IsLocked = d.IsLocked,
                           CreatedById = d.CreatedById,
@@ -49,7 +49,7 @@ namespace WPF.VetApp.DataAccess
                            PetName = d.PetName,
                            Species = d.Species,
                            Breed = d.Breed,
-                           DateOfBirth = d.DateOfBirth,
+                           DateOfBirth = d.DateOfBirth.ToString(),
                            Gender = d.Gender,
                            IsLocked = d.IsLocked,
                            CreatedById = d.CreatedById,
@@ -74,7 +74,7 @@ namespace WPF.VetApp.DataAccess
                     PetName = record.PetName,
                     Species = record.Species,
                     Breed = record.Breed,
-                    DateOfBirth = record.DateOfBirth,
+                    DateOfBirth = Convert.ToDateTime(record.DateOfBirth),
                     Gender = record.Gender,
                     IsLocked = true,
                     CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
@@ -99,7 +99,7 @@ namespace WPF.VetApp.DataAccess
                 record.PetName = data.PetName;
                 record.Species = data.Species;
                 record.Breed = data.Breed;
-                record.DateOfBirth = data.DateOfBirth;
+                record.DateOfBirth = Convert.ToDateTime(data.DateOfBirth);
                 record.Gender = data.Gender;
                 record.IsLocked = true;
                 record.UpdatedById = data.UpdatedById;
