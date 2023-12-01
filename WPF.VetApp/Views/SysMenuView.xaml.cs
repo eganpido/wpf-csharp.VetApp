@@ -11,15 +11,23 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using WPF.VetApp.Business;
+using WPF.VetApp.DataAccess;
 using WPF.VetApp.ViewModels;
 
 namespace WPF.VetApp.Views
 {
     public partial class SysMenuView : Window
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
+        public SysCurrentRepository currentRepository;
         public static DataGrid dataGridCustomerList;
         public SysMenuView()
         {
+            userRights = new UserRights();
+            currentRepository = new SysCurrentRepository();
             InitializeComponent();
             DataContext = new SysMenuViewModel();
             SetActiveUserControl(homeView);
@@ -55,9 +63,18 @@ namespace WPF.VetApp.Views
 
         private void menuItemCustomer_Click(object sender, RoutedEventArgs e)
         {
-            SetActiveUserControl(customerView);
-            customerView.dgCustomerList.SelectedItem = null;
-            customerView.DataContext = new MstCustomerViewModel();
+            formId = userRights.GetFormId("MstCustomerListView");
+            proceed = userRights.CanView(currentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                SetActiveUserControl(customerView);
+                customerView.dgCustomerList.SelectedItem = null;
+                customerView.DataContext = new MstCustomerViewModel();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void homeItemMenu_Click(object sender, RoutedEventArgs e)

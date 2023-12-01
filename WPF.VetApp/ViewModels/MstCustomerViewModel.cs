@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -16,6 +17,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstCustomerViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private ICommand _selectionChangedCommand;
 		private ICommand petselectionChangedCommand;
 		private ICommand editCommand;
@@ -148,82 +152,139 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedArticle(int id)
 		{
-			MstCustomerDetailView mstCustomerDetailView = new MstCustomerDetailView(id);
-			mstCustomerDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetCustomerList(TextFilter);
-				ArticleModel.SelectedArticle = null;
-				ArticlePetModel.ArticlePetRecords = null;
-			};
-            mstCustomerDetailView.ShowDialog();
-		}
-		private void ViewAddArticle()
-		{
-			MstCustomerDetailView mstCustomerDetailView = new MstCustomerDetailView(0);
-			mstCustomerDetailView.Closed += (ss, ee) =>
-			{
-				GetCustomerList(TextFilter);
-				ArticleModel.SelectedArticle = null;
-				ArticlePetModel.ArticlePetRecords = null;
-			};
-			mstCustomerDetailView.ShowDialog();
-		}
-		private void DeleteSelectedArticle(int id)
-		{
-			if(YesNoDialog("Delete record?", "Delete"))
-            {
-				if(ArticleModel.SelectedArticle.IsLocked == false)
-                {
-					_repository.DeleteRecord(id);
+				MstCustomerDetailView mstCustomerDetailView = new MstCustomerDetailView(id);
+				mstCustomerDetailView.Closed += (ss, ee) =>
+				{
 					GetCustomerList(TextFilter);
 					ArticleModel.SelectedArticle = null;
 					ArticlePetModel.ArticlePetRecords = null;
+				};
+				mstCustomerDetailView.ShowDialog();
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
+		}
+		private void ViewAddArticle()
+		{
+			proceed = userRights.CanAdd(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+				MstCustomerDetailView mstCustomerDetailView = new MstCustomerDetailView(0);
+				mstCustomerDetailView.Closed += (ss, ee) =>
+				{
+					GetCustomerList(TextFilter);
+					ArticleModel.SelectedArticle = null;
+					ArticlePetModel.ArticlePetRecords = null;
+				};
+				mstCustomerDetailView.ShowDialog();
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
+		}
+		private void DeleteSelectedArticle(int id)
+		{
+			proceed = userRights.CanDelete(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+				if (YesNoDialog("Delete record?", "Delete"))
+				{
+					if (ArticleModel.SelectedArticle.IsLocked == false)
+					{
+						_repository.DeleteRecord(id);
+						GetCustomerList(TextFilter);
+						ArticleModel.SelectedArticle = null;
+						ArticlePetModel.ArticlePetRecords = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-                else
-                {
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewSelectedPetArticle(int petId)
 		{
-			MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(petId, ArticleModel.SelectedArticle.Id);
-			mstCustomerPetDetailView.Closed += (ss, ee) =>
-			{
-				GetPetList(ArticleModel.SelectedArticle.Id);
-				ArticlePetModel.SelectedArticlePet = null;
-			};
-			mstCustomerPetDetailView.ShowDialog();
+			proceed = userRights.CanEdit(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+				MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(petId, ArticleModel.SelectedArticle.Id);
+				mstCustomerPetDetailView.Closed += (ss, ee) =>
+				{
+					GetPetList(ArticleModel.SelectedArticle.Id);
+					ArticlePetModel.SelectedArticlePet = null;
+				};
+				mstCustomerPetDetailView.ShowDialog();
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void ViewAddPetArticle()
 		{
-			MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(0, ArticleModel.SelectedArticle.Id);
-			mstCustomerPetDetailView.Closed += (ss, ee) =>
-			{
-				GetPetList(ArticleModel.SelectedArticle.Id);
-				ArticlePetModel.SelectedArticlePet = null;
-			};
-			mstCustomerPetDetailView.ShowDialog();
+			proceed = userRights.CanAdd(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+				MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(0, ArticleModel.SelectedArticle.Id);
+				mstCustomerPetDetailView.Closed += (ss, ee) =>
+				{
+					GetPetList(ArticleModel.SelectedArticle.Id);
+					ArticlePetModel.SelectedArticlePet = null;
+				};
+				mstCustomerPetDetailView.ShowDialog();
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void ViewAddVetRecordArticle()
 		{
-			MstCustomerPetVetRecordListView mstCustomerPetVetRecordListView = new MstCustomerPetVetRecordListView(ArticleModel.SelectedArticle.Id, ArticlePetModel.SelectedArticlePet.Id);
-			mstCustomerPetVetRecordListView.ShowDialog();
+			int vetFormId = userRights.GetFormId("MstCustomerDetailView");
+			proceed = userRights.CanView(syscurrentrepository.GetCurrentSettings().CurrentUserId, vetFormId);
+            if (proceed)
+            {
+				MstCustomerPetVetRecordListView mstCustomerPetVetRecordListView = new MstCustomerPetVetRecordListView(ArticleModel.SelectedArticle.Id, ArticlePetModel.SelectedArticlePet.Id);
+				mstCustomerPetVetRecordListView.ShowDialog();
+			}
+            else
+            {
+
+            }
 		}
 		private void DeleteSelectedPetArticle(int petId)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
-			{
-				if (ArticlePetModel.SelectedArticlePet.IsLocked == false)
-                {
-					petrepository.DeleteRecord(petId);
-					GetPetList(ArticleModel.SelectedArticle.Id);
-					ArticlePetModel.SelectedArticlePet = null;
+			proceed = userRights.CanDelete(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+				if (YesNoDialog("Delete record?", "Delete"))
+				{
+					if (ArticlePetModel.SelectedArticlePet.IsLocked == false)
+					{
+						petrepository.DeleteRecord(petId);
+						GetPetList(ArticleModel.SelectedArticle.Id);
+						ArticlePetModel.SelectedArticlePet = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-                else
-                {
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private string textfilter;
@@ -242,7 +303,9 @@ namespace WPF.VetApp.ViewModels
 		}
 		public MstCustomerViewModel()
         {
-            _repository = new MstCustomerRepository();
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstCustomerListView");
+			_repository = new MstCustomerRepository();
             petrepository = new MstCustomerPetRepository();
             syscurrentrepository = new SysCurrentRepository();
             ArticleModel = new MstArticleModel();

@@ -132,7 +132,7 @@ namespace WPF.VetApp.DataAccess
 					UserName = record.Username,
 					Password = record.Password,
 					FullName = record.FullName,
-					IsLocked = true,
+					IsLocked = record.IsLocked,
 					CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					CreatedDateTime = DateTime.Now,
 					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,

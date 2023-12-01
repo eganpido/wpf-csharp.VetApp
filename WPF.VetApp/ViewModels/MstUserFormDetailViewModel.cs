@@ -1,0 +1,256 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using WPF.VetApp.Business;
+using WPF.VetApp.DataAccess;
+using WPF.VetApp.Models;
+using WPF.VetApp.Views;
+
+namespace WPF.VetApp.ViewModels
+{
+    public class MstUserFormDetailViewModel : ViewModelBase
+    {
+        private bool canSave;
+        private bool canAdd;
+        private string companyName;
+        private string programVersion;
+        public int _id;
+        public int _userId;
+        public MstUserFormDetailView mstUserFormDetailView;
+        private SysFormRepository formRepository;
+        private MstUserFormRepository userFormRepository;
+        private MstUserFormFunctionRepository userFormFunctionRepository;
+        private SysCurrentRepository sysCurrentRepository;
+        public MstUserFormModel FormModel { get; set; }
+        public MstUserFormFunctionModel FunctionModel { get; set; }
+        private ICommand saveCommand;
+        private ICommand addCommand;
+        private ICommand editCommand;
+        private ICommand deleteCommand;
+        private ICommand selectionChangedCommand;
+        public MstUserFormDetailViewModel(int id , int userId, MstUserFormDetailView userFormDetailView)
+        {
+            _id = id;
+            _userId = userId;
+            mstUserFormDetailView = userFormDetailView;
+            formRepository = new SysFormRepository();
+            userFormRepository = new MstUserFormRepository();
+            userFormFunctionRepository = new MstUserFormFunctionRepository();
+            sysCurrentRepository = new SysCurrentRepository();
+            FormModel = new MstUserFormModel();
+            FunctionModel = new MstUserFormFunctionModel();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+            if (_id != 0)
+            {
+                GetUserForm(_id);
+                GetUserFormFunctionList();
+            }
+            GetFormList();
+            SetCurrent();
+        }
+        public bool CanSave
+        {
+            get
+            {
+                return canSave;
+            }
+            set
+            {
+                canSave = value;
+                OnPropertyChanged("CanSave");
+            }
+        }
+        public bool CanAdd
+        {
+            get
+            {
+                return canAdd;
+            }
+            set
+            {
+                canAdd = value;
+                OnPropertyChanged("CanAdd");
+            }
+        }
+        public string CompanyName
+        {
+            get
+            {
+                return companyName;
+            }
+            set
+            {
+                companyName = value;
+                OnPropertyChanged("CompanyName");
+            }
+        }
+        public string ProgramVersion
+        {
+            get
+            {
+                return programVersion;
+            }
+            set
+            {
+                programVersion = value;
+                OnPropertyChanged("ProgramVersion");
+            }
+        }
+        public ICommand SaveCommand
+        {
+            get
+            {
+                if (saveCommand == null)
+                    saveCommand = new RelayCommand(param => Save(), null);
+
+                return saveCommand;
+            }
+        }
+        public ICommand AddCommand
+        {
+            get
+            {
+                if (addCommand == null)
+                    addCommand = new RelayCommand(param => ViewAdd(), null);
+
+                return addCommand;
+            }
+        }
+        public ICommand SelectionChangedCommand
+        {
+            get
+            {
+                if (selectionChangedCommand == null)
+                    selectionChangedCommand = new RelayCommand(param => GetSelected((int)param), null);
+
+                return selectionChangedCommand;
+            }
+        }
+        public ICommand EditCommand
+        {
+            get
+            {
+                if (editCommand == null)
+                    editCommand = new RelayCommand(param => ViewSelected((int)param), null);
+
+                return editCommand;
+            }
+        }
+        public ICommand DeleteCommand
+        {
+            get
+            {
+                if (deleteCommand == null)
+                    deleteCommand = new RelayCommand(param => DeleteSelected((int)param), null);
+
+                return deleteCommand;
+            }
+        }
+        public void GetUserForm(int id)
+        {
+            var edit = userFormRepository.Get(id);
+            FormModel = new MstUserFormModel();
+            FormModel.Id = edit.Id;
+            FormModel.UserId = edit.UserId;
+            FormModel.FormId = edit.FormId;
+            FormModel.FormName = edit.FormName;
+            FormModel.FormDescription = edit.FormDescription;
+        }
+        public void GetFormList()
+        {
+            FormModel.Forms = new ObservableCollection<SysFormModel>();
+            formRepository.GetAll().ForEach(data => FormModel.Forms.Add(new SysFormModel()
+            {
+                Id = data.Id,
+                FormName = data.FormName,
+                FormDescription = data.FormDescription
+            }));
+        }
+        public void GetUserFormFunctionList()
+        {
+            FunctionModel.UserFormFunctions = new ObservableCollection<MstUserFormFunctionModel>();
+            userFormFunctionRepository.GetAll(FormModel.UserId, FormModel.FormId).ForEach(data => FunctionModel.UserFormFunctions.Add(new MstUserFormFunctionModel()
+            {
+                Id = data.Id,
+                UserId = data.UserId,
+                FormId = data.FormId,
+                FunctionId = data.FunctionId,
+                Function = data.Function
+            }));
+        }
+        private void Save()
+        {
+            if (_id != 0)
+            {
+                if (FormModel.FormId != 0)
+                {
+                    userFormRepository.UpdateRecord(FormModel);
+
+                    mstUserFormDetailView.Close();
+
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                FormModel.UserId = _userId;
+                userFormRepository.AddRecord(FormModel);
+
+                mstUserFormDetailView.Close();
+
+            }
+        }
+        private void ViewAdd()
+        {
+            MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, _userId, FormModel.FormId);
+            mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+            {
+                GetUserFormFunctionList();
+                FunctionModel.SelectedFunction = null;
+            };
+            mstUserFormFunctionDetailView.ShowDialog();
+        }
+        public void GetSelected(int id)
+        {
+            var selected = userFormFunctionRepository.Get(id);
+            FunctionModel.SelectedFunction = new MstUserFormFunctionModel();
+            FunctionModel.SelectedFunction.Id = selected.Id;
+            FunctionModel.SelectedFunction.UserId = selected.UserId;
+            FunctionModel.SelectedFunction.FormId = selected.FormId;
+            FunctionModel.SelectedFunction.FunctionId = selected.FunctionId;
+            FunctionModel.SelectedFunction.Function = selected.Function;
+        }
+        private void ViewSelected(int id)
+        {
+            MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(id, _userId, FunctionModel.SelectedFunction.FormId);
+            mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+            {
+                GetUserFormFunctionList();
+                FunctionModel.SelectedFunction = null;
+            };
+            mstUserFormFunctionDetailView.ShowDialog();
+        }
+        private void DeleteSelected(int id)
+        {
+            if (YesNoDialog("Delete record?", "Delete"))
+            {
+                userFormFunctionRepository.DeleteRecord(id);
+                GetUserFormFunctionList();
+                FunctionModel.SelectedFunction = null;
+            }
+        }
+        public void SetCurrent()
+        {
+            CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
+            ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+    }
+}

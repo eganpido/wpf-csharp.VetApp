@@ -15,12 +15,10 @@ namespace WPF.VetApp.DataAccess
         {
 			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
-		public MstUserFormFunctionModel Get(int id, int userId, int formId)
+		public MstUserFormFunctionModel Get(int id)
 		{
 			var record = from d in db.MstUserFormFunctions
 						where d.Id == id
-						&& d.UserId == userId
-						&& d.FormId == formId
 						select new MstUserFormFunctionModel
 						{
 							Id = d.Id,

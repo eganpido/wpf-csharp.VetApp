@@ -104,8 +104,21 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("UserForms");
             }
         }
+		private ObservableCollection<SysFormModel> forms;
+		public ObservableCollection<SysFormModel> Forms
+		{
+			get
+			{
+				return forms;
+			}
+			set
+			{
+				forms = value;
+				OnPropertyChanged("Forms");
+			}
+		}
 
-        private void UserFormModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+		private void UserFormModels_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             OnPropertyChanged("UserForms");
         }

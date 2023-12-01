@@ -75,5 +75,23 @@ namespace WPF.VetApp.Views
             dgUserFormList.SelectedItem = null;
             dgUserFunctionList.SelectedItem = null;
         }
+
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            dgUserFormList.SelectedItem = null;
+            dgUserFunctionList.SelectedItem = null;
+        }
+
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
+        {
+            dgUserFormList.SelectedItem = null;
+            dgUserFunctionList.SelectedItem = null;
+        }
+
+        private void btnLock_Click(object sender, RoutedEventArgs e)
+        {
+            dgUserFormList.SelectedItem = null;
+            dgUserFunctionList.SelectedItem = null;
+        }
     }
 }

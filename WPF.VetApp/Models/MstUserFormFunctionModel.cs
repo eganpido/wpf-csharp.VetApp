@@ -78,6 +78,32 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Function");
 			}
 		}
+		private MstUserFormFunctionModel selectedFunction;
+		public MstUserFormFunctionModel SelectedFunction
+		{
+			get
+			{
+				return selectedFunction;
+			}
+			set
+			{
+				selectedFunction = value;
+				OnPropertyChanged("SelectedFunction");
+			}
+		}
+		private ObservableCollection<MstFunctionModel> functions;
+		public ObservableCollection<MstFunctionModel> Functions
+		{
+			get
+			{
+				return functions;
+			}
+			set
+			{
+				functions = value;
+				OnPropertyChanged("Functions");
+			}
+		}
 		private ObservableCollection<MstUserFormFunctionModel> userFormFunctions;
 		public ObservableCollection<MstUserFormFunctionModel> UserFormFunctions
 		{

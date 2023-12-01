@@ -16,7 +16,7 @@ namespace WPF.VetApp.Business
         private vetappdbDataContext db = null;
         public Inventory()
         {
-            db = new vetappdbDataContext();
+            db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
             sysCurrentRepository = new SysCurrentRepository();
             branchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
         }

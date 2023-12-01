@@ -45,12 +45,19 @@ namespace WPF.VetApp.ViewModels
             var user = userRepository.GetUser(UserModel.Username, UserModel.Password);
             if(user != null)
             {
-                UserModel.Id = user.Id;
-                UserModel.Username = user.Username;
-                UpdateSysCurrentLogin();
-                SysMenuView sysMenuView = new SysMenuView();
-                sysMenuView.Show();
-                sysLoginView.Hide();
+                if(user.IsLocked == true)
+                {
+                    UserModel.Id = user.Id;
+                    UserModel.Username = user.Username;
+                    UpdateSysCurrentLogin();
+                    SysMenuView sysMenuView = new SysMenuView();
+                    sysMenuView.Show();
+                    sysLoginView.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("User is not active!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
             else
             {

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WPF.VetApp.Data;
+using WPF.VetApp.DataAccess;
 
 namespace WPF.VetApp.Business
 {
@@ -12,7 +13,7 @@ namespace WPF.VetApp.Business
         private vetappdbDataContext db = null;
         public Receivables()
         {
-            db = new vetappdbDataContext();
+            db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
         }
         public void UpdateReceivables(int vrId)
         {

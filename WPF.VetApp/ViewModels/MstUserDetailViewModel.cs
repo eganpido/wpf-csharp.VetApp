@@ -56,7 +56,6 @@ namespace WPF.VetApp.ViewModels
             else
             {
                 UserModel.Username = "NA";
-                UserModel.Password = "NA";
                 UserModel.FullName = "NA";
             }
             LockControls();
@@ -267,6 +266,7 @@ namespace WPF.VetApp.ViewModels
         private void Lock()
         {
             if (UserModel.Username != ""
+              && UserModel.Password != null
               && UserModel.Password != ""
               && UserModel.FullName != "")
             {
@@ -308,6 +308,7 @@ namespace WPF.VetApp.ViewModels
             if (_id == 0)
             {
                 if (UserModel.Username != ""
+                  && UserModel.Password != null
                   && UserModel.Password != ""
                   && UserModel.FullName != "")
                 {
@@ -322,14 +323,14 @@ namespace WPF.VetApp.ViewModels
                     UpdatedBy = SetUpdatedBy();
                     newId = userRepository.AddRecord(UserModel);
 
-                    //MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, newId);
-                    //mstUserFormDetailView.Closed += (ss, ee) =>
-                    //{
-                    //    _id = newId;
-                    //    UserModel.Id = _id;
-                    //    GetUserFormList(_id);
-                    //};
-                    //mstUserFormDetailView.Show();
+                    MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, newId);
+                    mstUserFormDetailView.Closed += (ss, ee) =>
+                    {
+                        _id = newId;
+                        UserModel.Id = _id;
+                        GetUserFormList(_id);
+                    };
+                    mstUserFormDetailView.ShowDialog();
                 }
                 else
                 {
@@ -338,12 +339,12 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                //MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, _id);
-                //mstUserFormDetailView.Closed += (ss, ee) =>
-                //{
-                //    GetUserFormList(_id);
-                //};
-                //mstUserFormDetailView.Show();
+                MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, _id);
+                mstUserFormDetailView.Closed += (ss, ee) =>
+                {
+                    GetUserFormList(_id);
+                };
+                mstUserFormDetailView.ShowDialog();
             }
         }
         public void GetUserFormList(int userId)
@@ -391,13 +392,15 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelected(int id)
         {
-            //MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(id, FormModel.SelectedForm.UserId);
-            //mstUserFormDetailView.Closed += (ss, ee) =>
-            //{
-            //    GetUserFormList(_id);
-            //    FormModel.SelectedForm = null;
-            //};
-            //mstUserFormDetailView.Show();
+            MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(id, FormModel.SelectedForm.UserId);
+            mstUserFormDetailView.Closed += (ss, ee) =>
+            {
+                GetUserFormList(_id);
+                FormModel.SelectedForm = null;
+            };
+            mstUserFormDetailView.ShowDialog();
+            FormModel.SelectedForm = null;
+            FunctionModel.UserFormFunctions = null;
         }
         private void DeleteSelected(int id)
         {
