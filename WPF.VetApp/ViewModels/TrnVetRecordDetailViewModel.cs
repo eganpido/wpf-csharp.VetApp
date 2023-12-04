@@ -14,8 +14,8 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordDetailViewModel : ViewModelBase
     {
-        private bool canSave;
-        private bool canEdit;
+        private bool canLock;
+        private bool canUnlock;
         private bool enableInputs;
         private string createdBy;
         private string updatedBy;
@@ -28,8 +28,8 @@ namespace WPF.VetApp.ViewModels
         private SysCurrentRepository sysCurrentRepository;
         private TrnVetRecordDetailView trnVetRecordDetailView;
         public TrnVetRecordModel VetRecordModel { get; set; }
-        private ICommand editCommand;
-        private ICommand saveCommand;
+        private ICommand unlockCommand;
+        private ICommand lockCommand;
         private ICommand customerSelectectionChangeCommand;
         public TrnVetRecordDetailViewModel(int id, TrnVetRecordDetailView vetRecordDetailView)
         {
@@ -61,28 +61,28 @@ namespace WPF.VetApp.ViewModels
             SetDropdown();
             LockControls();
         }
-        public bool CanSave
+        public bool CanLock
         {
             get
             {
-                return canSave;
+                return canLock;
             }
             set
             {
-                canSave = value;
-                OnPropertyChanged("CanSave");
+                canLock = value;
+                OnPropertyChanged("CanLock");
             }
         }
-        public bool CanEdit
+        public bool CanUnlock
         {
             get
             {
-                return canEdit;
+                return canUnlock;
             }
             set
             {
-                canEdit = value;
-                OnPropertyChanged("CanEdit");
+                canUnlock = value;
+                OnPropertyChanged("CanUnlock");
             }
         }
         public bool EnableInputs
@@ -121,24 +121,24 @@ namespace WPF.VetApp.ViewModels
                 OnPropertyChanged("UpdatedBy");
             }
         }
-        public ICommand EditCommand
+        public ICommand UnlockCommand
         {
             get
             {
-                if (editCommand == null)
-                    editCommand = new RelayCommand(param => Unlock(), null);
+                if (unlockCommand == null)
+                    unlockCommand = new RelayCommand(param => Unlock(), null);
 
-                return editCommand;
+                return unlockCommand;
             }
         }
-        public ICommand SaveCommand
+        public ICommand LockCommand
         {
             get
             {
-                if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                if (lockCommand == null)
+                    lockCommand = new RelayCommand(param => Lock(), null);
 
-                return saveCommand;
+                return lockCommand;
             }
         }
         public ICommand CustomerSelectectionChangeCommand
@@ -240,14 +240,14 @@ namespace WPF.VetApp.ViewModels
         {
             if (VetRecordModel.IsLocked == true)
             {
-                CanSave = false;
-                CanEdit = true;
+                CanLock = false;
+                CanUnlock = true;
                 EnableInputs = false;
             }
             else
             {
-                CanSave = true;
-                CanEdit = false;
+                CanLock = true;
+                CanUnlock = false;
                 EnableInputs = true;
             }
         }

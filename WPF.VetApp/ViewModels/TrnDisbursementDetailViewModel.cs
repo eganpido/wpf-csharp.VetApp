@@ -15,8 +15,8 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnDisbursementDetailViewModel : ViewModelBase
     {
-        private bool canSave;
-        private bool canEdit;
+        private bool canLock;
+        private bool canUnlock;
         private bool enableInputs;
         private string createdBy;
         private string updatedBy;
@@ -41,8 +41,8 @@ namespace WPF.VetApp.ViewModels
         private MstPayTypeRepository payTypeRepository;
         private SysCurrentRepository sysCurrentRepository;
         public TrnDisbursementModel DisbursementModel { get; set; }
-        private ICommand editCommand;
-        private ICommand saveCommand;
+        private ICommand unlockCommand;
+        private ICommand lockCommand;
         public TrnDisbursementDetailViewModel(int id)
         {
             _id = id;
@@ -95,28 +95,28 @@ namespace WPF.VetApp.ViewModels
             LockControls();
             SetCurrent();
         }
-        public bool CanSave
+        public bool CanLock
         {
             get
             {
-                return canSave;
+                return canLock;
             }
             set
             {
-                canSave = value;
-                OnPropertyChanged("CanSave");
+                canLock = value;
+                OnPropertyChanged("CanLock");
             }
         }
-        public bool CanEdit
+        public bool CanUnlock
         {
             get
             {
-                return canEdit;
+                return canUnlock;
             }
             set
             {
-                canEdit = value;
-                OnPropertyChanged("CanEdit");
+                canUnlock = value;
+                OnPropertyChanged("CanUnlock");
             }
         }
         public bool EnableInputs
@@ -400,24 +400,24 @@ namespace WPF.VetApp.ViewModels
                 }
             }
         }
-        public ICommand EditCommand
+        public ICommand UnlockCommand
         {
             get
             {
-                if (editCommand == null)
-                    editCommand = new RelayCommand(param => Unlock(), null);
+                if (unlockCommand == null)
+                    unlockCommand = new RelayCommand(param => Unlock(), null);
 
-                return editCommand;
+                return unlockCommand;
             }
         }
-        public ICommand SaveCommand
+        public ICommand LockCommand
         {
             get
             {
-                if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                if (lockCommand == null)
+                    lockCommand = new RelayCommand(param => Lock(), null);
 
-                return saveCommand;
+                return lockCommand;
             }
         }
         public void GetDisbursement(int id)
@@ -506,14 +506,14 @@ namespace WPF.VetApp.ViewModels
         {
             if (DisbursementModel.IsLocked == true)
             {
-                CanSave = false;
-                CanEdit = true;
+                CanLock = false;
+                CanUnlock = true;
                 EnableInputs = false;
             }
             else
             {
-                CanSave = true;
-                CanEdit = false;
+                CanLock = true;
+                CanUnlock = false;
                 EnableInputs = true;
             }
         }
