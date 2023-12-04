@@ -43,17 +43,6 @@ namespace WPF.VetApp.Views
         {
             Close();
         }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            dgSalesInvoiceItemList.SelectedItem = null;
-        }
-
-        private void btnSave_Click(object sender, RoutedEventArgs e)
-        {
-            dgSalesInvoiceItemList.SelectedItem = null;
-        }
-
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             dgSalesInvoiceItemList.SelectedItem = null;
@@ -65,6 +54,16 @@ namespace WPF.VetApp.Views
         }
 
         private void btnAddItem_Click(object sender, RoutedEventArgs e)
+        {
+            dgSalesInvoiceItemList.SelectedItem = null;
+        }
+
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
+        {
+            dgSalesInvoiceItemList.SelectedItem = null;
+        }
+
+        private void btnLock_Click(object sender, RoutedEventArgs e)
         {
             dgSalesInvoiceItemList.SelectedItem = null;
         }

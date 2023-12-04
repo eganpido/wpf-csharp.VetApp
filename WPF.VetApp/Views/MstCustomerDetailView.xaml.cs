@@ -69,14 +69,13 @@ namespace WPF.VetApp.Views
         {
             txtParticulars.SelectAll();
         }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             Keyboard.Focus(txtManualArticleCode);
             txtManualArticleCode.SelectAll();
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
         {
             Keyboard.Focus(txtManualArticleCode);
             txtManualArticleCode.SelectAll();

@@ -224,21 +224,21 @@
                 <StackPanel Grid.Column="1" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">
-                    <Button Content="Edit"
+                    <Button Content="Unlock"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
-                            x:Name="btnEdit"
-                            IsEnabled="{Binding Path=CanEdit}"
-                            Command="{Binding EditCommand}"
+                            x:Name="btnUnlock"
+                            IsEnabled="{Binding Path=CanUnlock}"
+                            Command="{Binding UnlockCommand}"
                             Click="btnEdit_Click"/>
-                    <Button Content="Save"
+                    <Button Content="Lock"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
-                            x:Name="btnSave"
-                            IsEnabled="{Binding Path=CanSave}"
-                            Command="{Binding SaveCommand}"/>
+                            x:Name="btnLock"
+                            IsEnabled="{Binding Path=CanLock}"
+                            Command="{Binding LockCommand}"/>
                 </StackPanel>
             </Grid>
             <!--#endregion-->

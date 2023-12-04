@@ -46,17 +46,6 @@ namespace WPF.VetApp.Views
         {
             txtParticulars.SelectAll();
         }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            dgStockOutItemList.SelectedItem = null;
-        }
-
-        private void btnSave_Click(object sender, RoutedEventArgs e)
-        {
-            dgStockOutItemList.SelectedItem = null;
-        }
-
         private void btnAddItem_Click(object sender, RoutedEventArgs e)
         {
             dgStockOutItemList.SelectedItem = null;
@@ -75,6 +64,16 @@ namespace WPF.VetApp.Views
         private void txtManualOTNumber_GotFocus(object sender, RoutedEventArgs e)
         {
             txtManualOTNumber.SelectAll();
+        }
+
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
+        {
+            dgStockOutItemList.SelectedItem = null;
+        }
+
+        private void btnLock_Click(object sender, RoutedEventArgs e)
+        {
+            dgStockOutItemList.SelectedItem = null;
         }
     }
 }

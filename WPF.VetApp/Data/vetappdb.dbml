@@ -478,7 +478,6 @@
       <Association Name="MstUser_MstUser" Member="MstUsers" ThisKey="Id" OtherKey="CreatedById" Type="MstUser" />
       <Association Name="MstUser_MstUser1" Member="MstUsers1" ThisKey="Id" OtherKey="UpdatedById" Type="MstUser" />
       <Association Name="MstUser_MstUserForm" Member="MstUserForms" ThisKey="Id" OtherKey="UserId" Type="MstUserForm" />
-      <Association Name="MstUser_MstUserFormFunction" Member="MstUserFormFunctions" ThisKey="Id" OtherKey="UserId" Type="MstUserFormFunction" />
       <Association Name="MstUser_SysAuditTrail" Member="SysAuditTrails" ThisKey="Id" OtherKey="UserId" Type="SysAuditTrail" />
       <Association Name="MstUser_TrnCollection" Member="TrnCollections" ThisKey="Id" OtherKey="CreatedById" Type="TrnCollection" />
       <Association Name="MstUser_TrnCollection1" Member="TrnCollections1" ThisKey="Id" OtherKey="UpdatedById" Type="TrnCollection" />
@@ -505,6 +504,7 @@
       <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="UserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="FormId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="MstUserForm_MstUserFormFunction" Member="MstUserFormFunctions" ThisKey="Id" OtherKey="UserFormId" Type="MstUserFormFunction" />
       <Association Name="MstUser_MstUserForm" Member="MstUser" ThisKey="UserId" OtherKey="Id" Type="MstUser" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
       <Association Name="SysForm_MstUserForm" Member="SysForm" ThisKey="FormId" OtherKey="Id" Type="SysForm" IsForeignKey="true" />
     </Type>
@@ -512,12 +512,10 @@
   <Table Name="dbo.MstUserFormFunction" Member="MstUserFormFunctions">
     <Type Name="MstUserFormFunction">
       <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="FormId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UserFormId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="FunctionId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Association Name="MstFunction_MstUserFormFunction" Member="MstFunction" ThisKey="FunctionId" OtherKey="Id" Type="MstFunction" IsForeignKey="true" />
-      <Association Name="MstUser_MstUserFormFunction" Member="MstUser" ThisKey="UserId" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
-      <Association Name="SysForm_MstUserFormFunction" Member="SysForm" ThisKey="FormId" OtherKey="Id" Type="SysForm" IsForeignKey="true" />
+      <Association Name="MstUserForm_MstUserFormFunction" Member="MstUserForm" ThisKey="UserFormId" OtherKey="Id" Type="MstUserForm" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="dbo.SysAuditTrail" Member="SysAuditTrails">
@@ -538,7 +536,6 @@
       <Column Name="FormName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="FormDescription" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
       <Association Name="SysForm_MstUserForm" Member="MstUserForms" ThisKey="Id" OtherKey="FormId" Type="MstUserForm" />
-      <Association Name="SysForm_MstUserFormFunction" Member="MstUserFormFunctions" ThisKey="Id" OtherKey="FormId" Type="MstUserFormFunction" />
     </Type>
   </Table>
   <Table Name="dbo.TrnCollection" Member="TrnCollections">

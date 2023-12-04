@@ -36,12 +36,6 @@ namespace WPF.VetApp.Views
         {
             Keyboard.Focus(txtRemittanceDate);
         }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
             Close();
@@ -120,6 +114,11 @@ namespace WPF.VetApp.Views
         private void txtAmount001_GotFocus(object sender, RoutedEventArgs e)
         {
             txtAmount001.SelectAll();
+        }
+
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

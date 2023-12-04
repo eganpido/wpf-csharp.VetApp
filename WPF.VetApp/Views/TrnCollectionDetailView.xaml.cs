@@ -25,49 +25,40 @@ namespace WPF.VetApp.Views
             InitializeComponent();
             DataContext = new TrnCollectionDetailViewModel(orId, customerId, vrId);
         }
-
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             Keyboard.Focus(txtORDate);
         }
-
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (e.LeftButton == MouseButtonState.Pressed)
                 DragMove();
         }
-
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
-
         private void txtParticulars_GotFocus(object sender, RoutedEventArgs e)
         {
             txtParticulars.SelectAll();
         }
-
         private void btnEditLine_Click(object sender, RoutedEventArgs e)
         {
             dgCollectionLineList.SelectedItem = null;
         }
-
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             dgCollectionLineList.SelectedItem = null;
         }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            dgCollectionLineList.SelectedItem = null;
-        }
-
-        private void btnSave_Click(object sender, RoutedEventArgs e)
-        {
-            dgCollectionLineList.SelectedItem = null;
-        }
-
         private void btnAddLine_Click(object sender, RoutedEventArgs e)
+        {
+            dgCollectionLineList.SelectedItem = null;
+        }
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
+        {
+            dgCollectionLineList.SelectedItem = null;
+        }
+        private void btnLock_Click(object sender, RoutedEventArgs e)
         {
             dgCollectionLineList.SelectedItem = null;
         }

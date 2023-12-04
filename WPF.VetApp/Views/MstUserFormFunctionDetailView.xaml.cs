@@ -20,10 +20,10 @@ namespace WPF.VetApp.Views
     /// </summary>
     public partial class MstUserFormFunctionDetailView : Window
     {
-        public MstUserFormFunctionDetailView(int id, int userId, int formId)
+        public MstUserFormFunctionDetailView(int id, int userFormId)
         {
             InitializeComponent();
-            DataContext = new MstUserFormFunctionDetailViewModel(id, userId, formId, this);
+            DataContext = new MstUserFormFunctionDetailViewModel(id, userFormId,  this);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,43 +14,46 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstCustomerDetailViewModel : ViewModelBase
     {
-        private ICommand editCommand;
-        private ICommand saveCommand;
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
+        private ICommand unlockCommand;
+        private ICommand lockCommand;
         private MstCustomerRepository _repository;
         private MstArticleGroupRepository articleGrouprepository;
         private MstTermRepository termrepository;
         private SysCurrentRepository syscurrentrepository;
         public MstArticleModel ArticleModel { get; set; }
-        private bool canSave;
-        private bool canEdit;
+        private bool canLock;
+        private bool canUnlock;
         private bool enableInputs;
         private string createdBy;
         private string updatedBy;
         private string companyName;
         private string programVersion;
         public int _id;
-        public bool CanSave
+        public bool CanLock
         {
             get
             {
-                return canSave;
+                return canLock;
             }
             set
             {
-                canSave = value;
-                OnPropertyChanged("CanSave");
+                canLock = value;
+                OnPropertyChanged("CanLock");
             }
         }
-        public bool CanEdit
+        public bool CanUnlock
         {
             get
             {
-                return canEdit;
+                return canUnlock;
             }
             set
             {
-                canEdit = value;
-                OnPropertyChanged("CanEdit");
+                canUnlock = value;
+                OnPropertyChanged("CanUnlock");
             }
         }
         public bool EnableInputs
@@ -112,30 +116,32 @@ namespace WPF.VetApp.ViewModels
                 OnPropertyChanged("ProgramVersion");
             }
         }
-        public ICommand EditCommand
+        public ICommand UnlockCommand
         {
             get
             {
-                if (editCommand == null)
-                    editCommand = new RelayCommand(param => Unlock(), null);
+                if (unlockCommand == null)
+                    unlockCommand = new RelayCommand(param => Unlock(), null);
 
-                return editCommand;
+                return unlockCommand;
             }
         }
-        public ICommand SaveCommand
+        public ICommand LockCommand
         {
             get
             {
-                if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                if (lockCommand == null)
+                    lockCommand = new RelayCommand(param => Lock(), null);
 
-                return saveCommand;
+                return lockCommand;
             }
         }
 
         public MstCustomerDetailViewModel(int id)
         {
             _id = id;
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstCustomerDetailView");
             _repository = new MstCustomerRepository();
             articleGrouprepository = new MstArticleGroupRepository();
             termrepository = new MstTermRepository();
@@ -244,86 +250,102 @@ namespace WPF.VetApp.ViewModels
         {
             if (ArticleModel.IsLocked == true)
             {
-                CanSave = false;
-                CanEdit = true;
+                CanLock = false;
+                CanUnlock = true;
                 EnableInputs = false;
             }
             else
             {
-                CanSave = true;
-                CanEdit = false;
+                CanLock = true;
+                CanUnlock = false;
                 EnableInputs = true;
             }
         }
         private void Unlock()
         {
-            ArticleModel.IsLocked = false;
-            ArticleModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-            ArticleModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-            ArticleModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            _repository.UpdateIsLocked(ArticleModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                ArticleModel.IsLocked = false;
+                ArticleModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                ArticleModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                ArticleModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                _repository.UpdateIsLocked(ArticleModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (ArticleModel.ManualArticleCode != null
-                  && ArticleModel.Article != null
-                  && ArticleModel.Address != null
-                  && ArticleModel.ContactNumber != null
-                  && ArticleModel.ContactPerson != null
-                  && ArticleModel.TaxNumber != null
-                  && ArticleModel.ArticleGroupId != 0
-                  && ArticleModel.TermId != 0
-                  && ArticleModel.Particulars != null)
+                if (_id != 0)
                 {
-                    ArticleModel.IsLocked = true;
-                    ArticleModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    ArticleModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    ArticleModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _repository.UpdateRecord(ArticleModel);
-                    LockControls();
+                    if (ArticleModel.ManualArticleCode != null
+                      && ArticleModel.Article != null
+                      && ArticleModel.Address != null
+                      && ArticleModel.ContactNumber != null
+                      && ArticleModel.ContactPerson != null
+                      && ArticleModel.TaxNumber != null
+                      && ArticleModel.ArticleGroupId != 0
+                      && ArticleModel.TermId != 0
+                      && ArticleModel.Particulars != null)
+                    {
+                        ArticleModel.IsLocked = true;
+                        ArticleModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        ArticleModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        ArticleModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _repository.UpdateRecord(ArticleModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (ArticleModel.ManualArticleCode != null
+                      && ArticleModel.Article != null
+                      && ArticleModel.Address != null
+                      && ArticleModel.ContactNumber != null
+                      && ArticleModel.ContactPerson != null
+                      && ArticleModel.TaxNumber != null
+                      && ArticleModel.ArticleGroupId != 0
+                      && ArticleModel.TermId != 0
+                      && ArticleModel.Particulars != null)
+                    {
+                        ArticleModel.IsLocked = true;
+                        ArticleModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        ArticleModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        ArticleModel.CreatedDateTime = DateTime.Now;
+                        ArticleModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        ArticleModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        ArticleModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = _repository.AddRecord(ArticleModel);
+                        ArticleModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (ArticleModel.ManualArticleCode != null
-                  && ArticleModel.Article != null
-                  && ArticleModel.Address != null
-                  && ArticleModel.ContactNumber != null
-                  && ArticleModel.ContactPerson != null
-                  && ArticleModel.TaxNumber != null
-                  && ArticleModel.ArticleGroupId != 0
-                  && ArticleModel.TermId != 0
-                  && ArticleModel.Particulars != null)
-                {
-                    ArticleModel.IsLocked = true;
-                    ArticleModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    ArticleModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    ArticleModel.CreatedDateTime = DateTime.Now;
-                    ArticleModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    ArticleModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    ArticleModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = _repository.AddRecord(ArticleModel);
-                    ArticleModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }   
         }
         public string SetCreatedBy()
         {

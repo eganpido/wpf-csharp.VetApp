@@ -22,24 +22,21 @@ namespace WPF.VetApp.DataAccess
 						select new MstUserFormFunctionModel
 						{
 							Id = d.Id,
-							UserId = d.UserId,
-							FormId = d.FormId,
+							UserFormId = d.UserFormId,
 							FunctionId = d.FunctionId,
 							Function = d.MstFunction.UserFunction
 						};
 
 			return record.Single();
 		}
-		public List<MstUserFormFunctionModel> GetAll(int userId, int formId)
+		public List<MstUserFormFunctionModel> GetAll(int id)
 		{
 			var records = from d in db.MstUserFormFunctions
-						  where d.UserId == userId
-						  && d.FormId == formId
-						   select new MstUserFormFunctionModel
+						  where d.UserFormId == id
+						  select new MstUserFormFunctionModel
 						   {
 							   Id = d.Id,
-							   UserId = d.UserId,
-							   FormId = d.FormId,
+							   UserFormId = d.UserFormId,
 							   FunctionId = d.FunctionId,
 							   Function = d.MstFunction.UserFunction
 						   };
@@ -52,8 +49,7 @@ namespace WPF.VetApp.DataAccess
 			{
 				MstUserFormFunction newRecord = new MstUserFormFunction()
 				{
-					UserId = record.UserId,
-					FormId = record.FormId,
+					UserFormId = record.UserFormId,
 					FunctionId = record.FunctionId
 				};
 				db.MstUserFormFunctions.InsertOnSubmit(newRecord);
@@ -70,8 +66,7 @@ namespace WPF.VetApp.DataAccess
 			var record = (from d in db.MstUserFormFunctions where d.Id == data.Id select d).Single();
 			if (record != null)
 			{
-				record.UserId = data.UserId;
-				record.FormId = data.FormId;
+				record.UserFormId = data.UserFormId;
 				record.FunctionId = data.FunctionId;
 				db.SubmitChanges();
 			}

@@ -11105,8 +11105,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<MstUserForm> _MstUserForms;
 		
-		private EntitySet<MstUserFormFunction> _MstUserFormFunctions;
-		
 		private EntitySet<SysAuditTrail> _SysAuditTrails;
 		
 		private EntitySet<TrnCollection> _TrnCollections;
@@ -11208,7 +11206,6 @@ namespace WPF.VetApp.Data
 			this._MstUsers = new EntitySet<MstUser>(new Action<MstUser>(this.attach_MstUsers), new Action<MstUser>(this.detach_MstUsers));
 			this._MstUsers1 = new EntitySet<MstUser>(new Action<MstUser>(this.attach_MstUsers1), new Action<MstUser>(this.detach_MstUsers1));
 			this._MstUserForms = new EntitySet<MstUserForm>(new Action<MstUserForm>(this.attach_MstUserForms), new Action<MstUserForm>(this.detach_MstUserForms));
-			this._MstUserFormFunctions = new EntitySet<MstUserFormFunction>(new Action<MstUserFormFunction>(this.attach_MstUserFormFunctions), new Action<MstUserFormFunction>(this.detach_MstUserFormFunctions));
 			this._SysAuditTrails = new EntitySet<SysAuditTrail>(new Action<SysAuditTrail>(this.attach_SysAuditTrails), new Action<SysAuditTrail>(this.detach_SysAuditTrails));
 			this._TrnCollections = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections), new Action<TrnCollection>(this.detach_TrnCollections));
 			this._TrnCollections1 = new EntitySet<TrnCollection>(new Action<TrnCollection>(this.attach_TrnCollections1), new Action<TrnCollection>(this.detach_TrnCollections1));
@@ -11897,19 +11894,6 @@ namespace WPF.VetApp.Data
 			set
 			{
 				this._MstUserForms.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_MstUserFormFunction", Storage="_MstUserFormFunctions", ThisKey="Id", OtherKey="UserId")]
-		public EntitySet<MstUserFormFunction> MstUserFormFunctions
-		{
-			get
-			{
-				return this._MstUserFormFunctions;
-			}
-			set
-			{
-				this._MstUserFormFunctions.Assign(value);
 			}
 		}
 		
@@ -12666,18 +12650,6 @@ namespace WPF.VetApp.Data
 			entity.MstUser = null;
 		}
 		
-		private void attach_MstUserFormFunctions(MstUserFormFunction entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUser = this;
-		}
-		
-		private void detach_MstUserFormFunctions(MstUserFormFunction entity)
-		{
-			this.SendPropertyChanging();
-			entity.MstUser = null;
-		}
-		
 		private void attach_SysAuditTrails(SysAuditTrail entity)
 		{
 			this.SendPropertyChanging();
@@ -12895,6 +12867,8 @@ namespace WPF.VetApp.Data
 		
 		private int _FormId;
 		
+		private EntitySet<MstUserFormFunction> _MstUserFormFunctions;
+		
 		private EntityRef<MstUser> _MstUser;
 		
 		private EntityRef<SysForm> _SysForm;
@@ -12913,6 +12887,7 @@ namespace WPF.VetApp.Data
 		
 		public MstUserForm()
 		{
+			this._MstUserFormFunctions = new EntitySet<MstUserFormFunction>(new Action<MstUserFormFunction>(this.attach_MstUserFormFunctions), new Action<MstUserFormFunction>(this.detach_MstUserFormFunctions));
 			this._MstUser = default(EntityRef<MstUser>);
 			this._SysForm = default(EntityRef<SysForm>);
 			OnCreated();
@@ -12983,6 +12958,19 @@ namespace WPF.VetApp.Data
 					this.SendPropertyChanged("FormId");
 					this.OnFormIdChanged();
 				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUserForm_MstUserFormFunction", Storage="_MstUserFormFunctions", ThisKey="Id", OtherKey="UserFormId")]
+		public EntitySet<MstUserFormFunction> MstUserFormFunctions
+		{
+			get
+			{
+				return this._MstUserFormFunctions;
+			}
+			set
+			{
+				this._MstUserFormFunctions.Assign(value);
 			}
 		}
 		
@@ -13073,6 +13061,18 @@ namespace WPF.VetApp.Data
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
+		
+		private void attach_MstUserFormFunctions(MstUserFormFunction entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUserForm = this;
+		}
+		
+		private void detach_MstUserFormFunctions(MstUserFormFunction entity)
+		{
+			this.SendPropertyChanging();
+			entity.MstUserForm = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.MstUserFormFunction")]
@@ -13083,17 +13083,13 @@ namespace WPF.VetApp.Data
 		
 		private int _Id;
 		
-		private int _UserId;
-		
-		private int _FormId;
+		private int _UserFormId;
 		
 		private int _FunctionId;
 		
 		private EntityRef<MstFunction> _MstFunction;
 		
-		private EntityRef<MstUser> _MstUser;
-		
-		private EntityRef<SysForm> _SysForm;
+		private EntityRef<MstUserForm> _MstUserForm;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -13101,10 +13097,8 @@ namespace WPF.VetApp.Data
     partial void OnCreated();
     partial void OnIdChanging(int value);
     partial void OnIdChanged();
-    partial void OnUserIdChanging(int value);
-    partial void OnUserIdChanged();
-    partial void OnFormIdChanging(int value);
-    partial void OnFormIdChanged();
+    partial void OnUserFormIdChanging(int value);
+    partial void OnUserFormIdChanged();
     partial void OnFunctionIdChanging(int value);
     partial void OnFunctionIdChanged();
     #endregion
@@ -13112,8 +13106,7 @@ namespace WPF.VetApp.Data
 		public MstUserFormFunction()
 		{
 			this._MstFunction = default(EntityRef<MstFunction>);
-			this._MstUser = default(EntityRef<MstUser>);
-			this._SysForm = default(EntityRef<SysForm>);
+			this._MstUserForm = default(EntityRef<MstUserForm>);
 			OnCreated();
 		}
 		
@@ -13137,50 +13130,26 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="Int NOT NULL")]
-		public int UserId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserFormId", DbType="Int NOT NULL")]
+		public int UserFormId
 		{
 			get
 			{
-				return this._UserId;
+				return this._UserFormId;
 			}
 			set
 			{
-				if ((this._UserId != value))
+				if ((this._UserFormId != value))
 				{
-					if (this._MstUser.HasLoadedOrAssignedValue)
+					if (this._MstUserForm.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
-					this.OnUserIdChanging(value);
+					this.OnUserFormIdChanging(value);
 					this.SendPropertyChanging();
-					this._UserId = value;
-					this.SendPropertyChanged("UserId");
-					this.OnUserIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FormId", DbType="Int NOT NULL")]
-		public int FormId
-		{
-			get
-			{
-				return this._FormId;
-			}
-			set
-			{
-				if ((this._FormId != value))
-				{
-					if (this._SysForm.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnFormIdChanging(value);
-					this.SendPropertyChanging();
-					this._FormId = value;
-					this.SendPropertyChanged("FormId");
-					this.OnFormIdChanged();
+					this._UserFormId = value;
+					this.SendPropertyChanged("UserFormId");
+					this.OnUserFormIdChanged();
 				}
 			}
 		}
@@ -13243,70 +13212,36 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUser_MstUserFormFunction", Storage="_MstUser", ThisKey="UserId", OtherKey="Id", IsForeignKey=true)]
-		public MstUser MstUser
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="MstUserForm_MstUserFormFunction", Storage="_MstUserForm", ThisKey="UserFormId", OtherKey="Id", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public MstUserForm MstUserForm
 		{
 			get
 			{
-				return this._MstUser.Entity;
+				return this._MstUserForm.Entity;
 			}
 			set
 			{
-				MstUser previousValue = this._MstUser.Entity;
+				MstUserForm previousValue = this._MstUserForm.Entity;
 				if (((previousValue != value) 
-							|| (this._MstUser.HasLoadedOrAssignedValue == false)))
+							|| (this._MstUserForm.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._MstUser.Entity = null;
+						this._MstUserForm.Entity = null;
 						previousValue.MstUserFormFunctions.Remove(this);
 					}
-					this._MstUser.Entity = value;
+					this._MstUserForm.Entity = value;
 					if ((value != null))
 					{
 						value.MstUserFormFunctions.Add(this);
-						this._UserId = value.Id;
+						this._UserFormId = value.Id;
 					}
 					else
 					{
-						this._UserId = default(int);
+						this._UserFormId = default(int);
 					}
-					this.SendPropertyChanged("MstUser");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SysForm_MstUserFormFunction", Storage="_SysForm", ThisKey="FormId", OtherKey="Id", IsForeignKey=true)]
-		public SysForm SysForm
-		{
-			get
-			{
-				return this._SysForm.Entity;
-			}
-			set
-			{
-				SysForm previousValue = this._SysForm.Entity;
-				if (((previousValue != value) 
-							|| (this._SysForm.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._SysForm.Entity = null;
-						previousValue.MstUserFormFunctions.Remove(this);
-					}
-					this._SysForm.Entity = value;
-					if ((value != null))
-					{
-						value.MstUserFormFunctions.Add(this);
-						this._FormId = value.Id;
-					}
-					else
-					{
-						this._FormId = default(int);
-					}
-					this.SendPropertyChanged("SysForm");
+					this.SendPropertyChanged("MstUserForm");
 				}
 			}
 		}
@@ -13593,8 +13528,6 @@ namespace WPF.VetApp.Data
 		
 		private EntitySet<MstUserForm> _MstUserForms;
 		
-		private EntitySet<MstUserFormFunction> _MstUserFormFunctions;
-		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -13610,7 +13543,6 @@ namespace WPF.VetApp.Data
 		public SysForm()
 		{
 			this._MstUserForms = new EntitySet<MstUserForm>(new Action<MstUserForm>(this.attach_MstUserForms), new Action<MstUserForm>(this.detach_MstUserForms));
-			this._MstUserFormFunctions = new EntitySet<MstUserFormFunction>(new Action<MstUserFormFunction>(this.attach_MstUserFormFunctions), new Action<MstUserFormFunction>(this.detach_MstUserFormFunctions));
 			OnCreated();
 		}
 		
@@ -13687,19 +13619,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SysForm_MstUserFormFunction", Storage="_MstUserFormFunctions", ThisKey="Id", OtherKey="FormId")]
-		public EntitySet<MstUserFormFunction> MstUserFormFunctions
-		{
-			get
-			{
-				return this._MstUserFormFunctions;
-			}
-			set
-			{
-				this._MstUserFormFunctions.Assign(value);
-			}
-		}
-		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -13727,18 +13646,6 @@ namespace WPF.VetApp.Data
 		}
 		
 		private void detach_MstUserForms(MstUserForm entity)
-		{
-			this.SendPropertyChanging();
-			entity.SysForm = null;
-		}
-		
-		private void attach_MstUserFormFunctions(MstUserFormFunction entity)
-		{
-			this.SendPropertyChanging();
-			entity.SysForm = this;
-		}
-		
-		private void detach_MstUserFormFunctions(MstUserFormFunction entity)
 		{
 			this.SendPropertyChanging();
 			entity.SysForm = null;

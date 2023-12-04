@@ -19,19 +19,17 @@ namespace WPF.VetApp.ViewModels
         private string companyName;
         private string programVersion;
         public int _id;
-        public int _userId;
-        public int _formId;
+        public int _userFormId;
         public MstUserFormFunctionDetailView mstUserFormFunctionDetailView;
         private MstUserFormFunctionRepository userFormFunctionRepository;
         private MstFunctionRepository functionRepository;
         private SysCurrentRepository sysCurrentRepository;
         public MstUserFormFunctionModel FunctionModel { get; set; }
         private ICommand saveCommand;
-        public MstUserFormFunctionDetailViewModel(int id , int userId, int formId, MstUserFormFunctionDetailView userFormFunctionDetailView)
+        public MstUserFormFunctionDetailViewModel(int id, int userFormId, MstUserFormFunctionDetailView userFormFunctionDetailView)
         {
             _id = id;
-            _userId = userId;
-            _formId = formId;
+            _userFormId = userFormId;
             mstUserFormFunctionDetailView = userFormFunctionDetailView;
             userFormFunctionRepository = new MstUserFormFunctionRepository();
             functionRepository = new MstFunctionRepository();
@@ -96,8 +94,7 @@ namespace WPF.VetApp.ViewModels
             var edit = userFormFunctionRepository.Get(id);
             FunctionModel = new MstUserFormFunctionModel();
             FunctionModel.Id = edit.Id;
-            FunctionModel.UserId = edit.UserId;
-            FunctionModel.FormId = edit.FormId;
+            FunctionModel.UserFormId = edit.UserFormId;
             FunctionModel.FunctionId = edit.FunctionId;
             FunctionModel.Function = edit.Function;
         }
@@ -128,8 +125,8 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                FunctionModel.FormId = _formId;
-                FunctionModel.UserId = _userId;
+                FunctionModel.Id = _id;
+                FunctionModel.UserFormId = _userFormId;
                 userFormFunctionRepository.AddRecord(FunctionModel);
 
                 mstUserFormFunctionDetailView.Close();

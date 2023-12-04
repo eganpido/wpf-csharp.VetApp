@@ -18,8 +18,8 @@ namespace WPF.VetApp.Business
         public bool CanView(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 1
                            select d;
             if (function.Any())
@@ -34,8 +34,8 @@ namespace WPF.VetApp.Business
         public bool CanAdd(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 2
                            select d;
             if (function.Any())
@@ -50,8 +50,8 @@ namespace WPF.VetApp.Business
         public bool CanEdit(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 3
                            select d;
             if (function.Any())
@@ -66,8 +66,8 @@ namespace WPF.VetApp.Business
         public bool CanDelete(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 4
                            select d;
             if (function.Any())
@@ -82,8 +82,8 @@ namespace WPF.VetApp.Business
         public bool CanSave(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 5
                            select d;
             if (function.Any())
@@ -98,8 +98,8 @@ namespace WPF.VetApp.Business
         public bool CanLock(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 6
                            select d;
             if (function.Any())
@@ -114,8 +114,8 @@ namespace WPF.VetApp.Business
         public bool CanUnlock(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 7
                            select d;
             if (function.Any())
@@ -130,8 +130,8 @@ namespace WPF.VetApp.Business
         public bool CanPrint(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId ==8
                            select d;
             if (function.Any())
@@ -146,8 +146,8 @@ namespace WPF.VetApp.Business
         public bool CanEditLine(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 9
                            select d;
             if (function.Any())
@@ -162,8 +162,8 @@ namespace WPF.VetApp.Business
         public bool CanAddLine(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 10
                            select d;
             if (function.Any())
@@ -178,8 +178,8 @@ namespace WPF.VetApp.Business
         public bool CanDeleteLine(int userId, int formId)
         {
             var function = from d in db.MstUserFormFunctions
-                           where d.UserId == userId
-                           && d.FormId == formId
+                           where d.MstUserForm.UserId == userId
+                           && d.MstUserForm.FormId == formId
                            && d.FunctionId == 11
                            select d;
             if (function.Any())

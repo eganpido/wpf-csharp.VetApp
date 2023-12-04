@@ -251,7 +251,7 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewAddVetRecordArticle()
 		{
-			int vetFormId = userRights.GetFormId("MstCustomerDetailView");
+			int vetFormId = userRights.GetFormId("MstCustomerPetVetRecordListView");
 			proceed = userRights.CanView(syscurrentrepository.GetCurrentSettings().CurrentUserId, vetFormId);
             if (proceed)
             {
@@ -260,8 +260,8 @@ namespace WPF.VetApp.ViewModels
 			}
             else
             {
-
-            }
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedPetArticle(int petId)
 		{

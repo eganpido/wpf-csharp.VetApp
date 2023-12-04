@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Reports;
@@ -15,6 +16,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstCustomerPetVetRecordViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		public int _customerId;
 		public int _petId;
 		private string currentUser;
@@ -38,6 +42,8 @@ namespace WPF.VetApp.ViewModels
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public MstCustomerPetVetRecordViewModel(int customerId, int petId)
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstCustomerPetVetRecordListView");
 			_customerId = customerId;
 			_petId = petId;
 			vetRecordRepository = new MstCustomerPetVetRecordRepository();
@@ -297,43 +303,76 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedVetRecord(int id)
 		{
-			MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(id, _customerId, _petId);
-			customerPetVetRecordDetailView.Closed += (ss, ee) =>
+			int vetDetailformId = userRights.GetFormId("MstCustomerPetVetRecordDetailView");
+			proceed = userRights.CanView(sysCurrentRepository.GetCurrentSettings().CurrentUserId, vetDetailformId);
+			if (proceed)
 			{
-				GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
-				VetRecordModel.SelectedVetRecord = null;
-			};
-			customerPetVetRecordDetailView.ShowDialog();
+				MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(id, _customerId, _petId);
+				customerPetVetRecordDetailView.Closed += (ss, ee) =>
+				{
+					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
+					VetRecordModel.SelectedVetRecord = null;
+				};
+				customerPetVetRecordDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedVetRecord(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (VetRecordModel.SelectedVetRecord.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					vetRecordRepository.DeleteRecord(id);
-					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
-					VetRecordModel.SelectedVetRecord = null;
+					if (VetRecordModel.SelectedVetRecord.IsLocked == false)
+					{
+						vetRecordRepository.DeleteRecord(id);
+						GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
+						VetRecordModel.SelectedVetRecord = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddVetRecord()
 		{
-			MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(0, _customerId, _petId);
-			customerPetVetRecordDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
-				VetRecordModel.SelectedVetRecord = null;
-			};
-			customerPetVetRecordDetailView.ShowDialog();
+				MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(0, _customerId, _petId);
+				customerPetVetRecordDetailView.Closed += (ss, ee) =>
+				{
+					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
+					VetRecordModel.SelectedVetRecord = null;
+				};
+				customerPetVetRecordDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void Print()
 		{
-			new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
+			proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+            {
+				new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

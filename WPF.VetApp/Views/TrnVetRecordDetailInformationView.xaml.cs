@@ -50,7 +50,7 @@ namespace WPF.VetApp.Views
 
         }
 
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        private void btnUnlock_Click(object sender, RoutedEventArgs e)
         {
 
         }

@@ -362,11 +362,10 @@ namespace WPF.VetApp.ViewModels
         public void GetUserFormFunctionList(int userId, int formId)
         {
             FunctionModel.UserFormFunctions = new ObservableCollection<MstUserFormFunctionModel>();
-            userFormFunctionRepository.GetAll(userId, formId).ForEach(data => FunctionModel.UserFormFunctions.Add(new MstUserFormFunctionModel()
+            userFormFunctionRepository.GetAll(FormModel.SelectedForm.Id).ForEach(data => FunctionModel.UserFormFunctions.Add(new MstUserFormFunctionModel()
             {
                 Id = data.Id,
-                UserId = data.UserId,
-                FormId = data.FormId,
+                UserFormId = data.UserFormId,
                 Function = data.Function
             }));
         }

@@ -13,8 +13,7 @@ namespace WPF.VetApp.Models
     public class MstUserFormFunctionModel : ViewModelBase
     {
 		private int id;
-		private int userId;
-		private int formId;
+		private int userFormId;
 		private int functionId;
 		private string function;
 
@@ -30,28 +29,16 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Id");
 			}
 		}
-		public int UserId
+		public int UserFormId
 		{
 			get
 			{
-				return userId;
+				return userFormId;
 			}
 			set
 			{
-				userId = value;
-				OnPropertyChanged("UserId");
-			}
-		}
-		public int FormId
-		{
-			get
-			{
-				return formId;
-			}
-			set
-			{
-				formId = value;
-				OnPropertyChanged("FormId");
+				userFormId = value;
+				OnPropertyChanged("UserFormId");
 			}
 		}
 		public int FunctionId

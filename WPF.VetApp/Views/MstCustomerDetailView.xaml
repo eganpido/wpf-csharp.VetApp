@@ -240,23 +240,23 @@
                 <StackPanel Grid.Row="1" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">
-                    <Button Content="Edit"
+                    <Button Content="Unlock"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
-                            x:Name="btnEdit"
+                            x:Name="btnUnlock"
                             IsEnabled="{Binding Path=CanEdit}"
-                            Command="{Binding EditCommand}"
+                            Command="{Binding UnlockCommand}"
                             FocusManager.FocusedElement="{Binding ElementName=txtManualArticleCode}"
-                            Click="btnEdit_Click"
+                            Click="btnUnlock_Click"
                             KeyboardNavigation.IsTabStop="False"/>
-                    <Button Content="Save"
+                    <Button Content="Lock"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
-                            x:Name="btnSave"
+                            x:Name="btnLock"
                             IsEnabled="{Binding Path=CanSave}"
-                            Command="{Binding SaveCommand}"
+                            Command="{Binding LockCommand}"
                             KeyboardNavigation.IsTabStop="False"/>
                 </StackPanel>
             </Grid>

@@ -33,7 +33,7 @@ namespace WPF.VetApp.ViewModels
         private ICommand editCommand;
         private ICommand deleteCommand;
         private ICommand selectionChangedCommand;
-        public MstUserFormDetailViewModel(int id , int userId, MstUserFormDetailView userFormDetailView)
+        public MstUserFormDetailViewModel(int id, int userId, MstUserFormDetailView userFormDetailView)
         {
             _id = id;
             _userId = userId;
@@ -174,11 +174,10 @@ namespace WPF.VetApp.ViewModels
         public void GetUserFormFunctionList()
         {
             FunctionModel.UserFormFunctions = new ObservableCollection<MstUserFormFunctionModel>();
-            userFormFunctionRepository.GetAll(FormModel.UserId, FormModel.FormId).ForEach(data => FunctionModel.UserFormFunctions.Add(new MstUserFormFunctionModel()
+            userFormFunctionRepository.GetAll(_id).ForEach(data => FunctionModel.UserFormFunctions.Add(new MstUserFormFunctionModel()
             {
                 Id = data.Id,
-                UserId = data.UserId,
-                FormId = data.FormId,
+                UserFormId = data.UserFormId,
                 FunctionId = data.FunctionId,
                 Function = data.Function
             }));
@@ -201,7 +200,6 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                FormModel.UserId = _userId;
                 userFormRepository.AddRecord(FormModel);
 
                 mstUserFormDetailView.Close();
@@ -210,27 +208,51 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewAdd()
         {
-            MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, _userId, FormModel.FormId);
-            mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+            int newId;
+            if (_id == 0)
             {
-                GetUserFormFunctionList();
-                FunctionModel.SelectedFunction = null;
-            };
-            mstUserFormFunctionDetailView.ShowDialog();
+                if (FormModel.FormId != 0)
+                {
+                    FormModel.UserId = _userId;
+                    newId = userFormRepository.AddRecord(FormModel);
+
+                    MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, newId);
+                    mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+                    {
+                        _id = newId;
+                        FormModel.Id = _id;
+                        GetUserFormFunctionList();
+                    };
+                    mstUserFormFunctionDetailView.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, _id);
+                mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+                {
+                    GetUserFormFunctionList();
+                    FunctionModel.SelectedFunction = null;
+                };
+                mstUserFormFunctionDetailView.ShowDialog();
+            }
         }
         public void GetSelected(int id)
         {
             var selected = userFormFunctionRepository.Get(id);
             FunctionModel.SelectedFunction = new MstUserFormFunctionModel();
             FunctionModel.SelectedFunction.Id = selected.Id;
-            FunctionModel.SelectedFunction.UserId = selected.UserId;
-            FunctionModel.SelectedFunction.FormId = selected.FormId;
+            FunctionModel.SelectedFunction.UserFormId = selected.UserFormId;
             FunctionModel.SelectedFunction.FunctionId = selected.FunctionId;
             FunctionModel.SelectedFunction.Function = selected.Function;
         }
         private void ViewSelected(int id)
         {
-            MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(id, _userId, FunctionModel.SelectedFunction.FormId);
+            MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(id, FunctionModel.SelectedFunction.UserFormId);
             mstUserFormFunctionDetailView.Closed += (ss, ee) =>
             {
                 GetUserFormFunctionList();
