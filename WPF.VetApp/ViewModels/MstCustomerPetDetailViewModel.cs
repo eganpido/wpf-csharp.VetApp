@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,7 +14,10 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstCustomerPetDetailViewModel : ViewModelBase
     {
-        private ICommand unlockCommand;
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
+		private ICommand unlockCommand;
         private ICommand lockCommand;
         private MstCustomerPetRepository petrepository;
         private SysCurrentRepository syscurrentrepository;
@@ -135,6 +139,8 @@ namespace WPF.VetApp.ViewModels
 
 		public MstCustomerPetDetailViewModel(int id, int customerId)
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstCustomerPetDetailView");
 			_id = id;
 			_customerId = customerId;
 			petrepository = new MstCustomerPetRepository();
@@ -192,63 +198,79 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void Unlock()
 		{
-			ArticlePetModel.IsLocked = false;
-			ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-			ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-			ArticlePetModel.UpdatedDateTime = DateTime.Now;
-			CreatedBy = SetCreatedBy();
-			UpdatedBy = SetUpdatedBy();
-			petrepository.UpdateIsLocked(ArticlePetModel.Id);
-			LockControls();
+			proceed = userRights.CanUnlock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+            {
+				ArticlePetModel.IsLocked = false;
+				ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+				ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+				ArticlePetModel.UpdatedDateTime = DateTime.Now;
+				CreatedBy = SetCreatedBy();
+				UpdatedBy = SetUpdatedBy();
+				petrepository.UpdateIsLocked(ArticlePetModel.Id);
+				LockControls();
+			}
+            else
+            {
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void Lock()
 		{
-			if (_id != 0)
+			proceed = userRights.CanLock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (ArticlePetModel.PetName != null
-				  && ArticlePetModel.Species != null
-				  && ArticlePetModel.Breed != null
-				  && ArticlePetModel.Gender != null)
-                {
-					ArticlePetModel.IsLocked = true;
-					ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-					ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-					ArticlePetModel.UpdatedDateTime = DateTime.Now;
-					CreatedBy = SetCreatedBy();
-					UpdatedBy = SetUpdatedBy();
-					petrepository.UpdateRecord(ArticlePetModel);
-					LockControls();
+				if (_id != 0)
+				{
+					if (ArticlePetModel.PetName != null
+					  && ArticlePetModel.Species != null
+					  && ArticlePetModel.Breed != null
+					  && ArticlePetModel.Gender != null)
+					{
+						ArticlePetModel.IsLocked = true;
+						ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+						ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+						ArticlePetModel.UpdatedDateTime = DateTime.Now;
+						CreatedBy = SetCreatedBy();
+						UpdatedBy = SetUpdatedBy();
+						petrepository.UpdateRecord(ArticlePetModel);
+						LockControls();
+					}
+					else
+					{
+						MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-                else
-                {
-					MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				else
+				{
+					if (ArticlePetModel.PetName != null
+					  && ArticlePetModel.Species != null
+					  && ArticlePetModel.Breed != null
+					  && ArticlePetModel.Gender != null)
+					{
+						ArticlePetModel.CustomerId = _customerId;
+						ArticlePetModel.IsLocked = true;
+						ArticlePetModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+						ArticlePetModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+						ArticlePetModel.CreatedDateTime = DateTime.Now;
+						ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+						ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+						ArticlePetModel.UpdatedDateTime = DateTime.Now;
+						CreatedBy = SetCreatedBy();
+						UpdatedBy = SetUpdatedBy();
+						_id = petrepository.AddRecord(ArticlePetModel);
+						ArticlePetModel.Id = _id;
+						LockControls();
+					}
+					else
+					{
+						MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
 			}
 			else
 			{
-				if (ArticlePetModel.PetName != null
-				  && ArticlePetModel.Species != null
-				  && ArticlePetModel.Breed != null
-				  && ArticlePetModel.Gender != null)
-                {
-					ArticlePetModel.CustomerId = _customerId;
-					ArticlePetModel.IsLocked = true;
-					ArticlePetModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-					ArticlePetModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-					ArticlePetModel.CreatedDateTime = DateTime.Now;
-					ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-					ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-					ArticlePetModel.UpdatedDateTime = DateTime.Now;
-					CreatedBy = SetCreatedBy();
-					UpdatedBy = SetUpdatedBy();
-					_id = petrepository.AddRecord(ArticlePetModel);
-					ArticlePetModel.Id = _id;
-					LockControls();
-				}
-                else
-                {
-					MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		public string SetCreatedBy()

@@ -191,7 +191,6 @@ namespace WPF.VetApp.ViewModels
                     userFormRepository.UpdateRecord(FormModel);
 
                     mstUserFormDetailView.Close();
-
                 }
                 else
                 {
@@ -200,10 +199,16 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                userFormRepository.AddRecord(FormModel);
+                if (FormModel.FormId != 0)
+                {
+                    userFormRepository.AddRecord(FormModel);
 
-                mstUserFormDetailView.Close();
-
+                    mstUserFormDetailView.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
         private void ViewAdd()

@@ -66,7 +66,7 @@
                                             IsReadOnly="True"
                                             Width="70"
                                             Binding="{Binding Path=IsInventory}"/>
-                        <DataGridCheckBoxColumn Header="Saved"
+                        <DataGridCheckBoxColumn Header="Locked"
                                             IsReadOnly="True"
                                             Width="50"
                                             Binding="{Binding Path=IsLocked}"/>

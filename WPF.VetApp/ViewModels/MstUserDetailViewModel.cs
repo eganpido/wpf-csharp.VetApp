@@ -19,6 +19,7 @@ namespace WPF.VetApp.ViewModels
         private bool canUnlock;
         private bool canAdd;
         private bool enableInputs;
+        private string textfilter;
         private string createdBy;
         private string updatedBy;
         private string companyName;
@@ -51,7 +52,7 @@ namespace WPF.VetApp.ViewModels
             if (_id != 0)
             {
                 GetUser(_id);
-                GetUserFormList(_id);
+                GetUserFormList(TextFilter, _id);
             }
             else
             {
@@ -60,6 +61,19 @@ namespace WPF.VetApp.ViewModels
             }
             LockControls();
             SetCurrent();
+        }
+        public string TextFilter
+        {
+            get
+            {
+                return textfilter;
+            }
+            set
+            {
+                textfilter = value;
+                OnPropertyChanged("TextFilter");
+                GetUserFormList(TextFilter, _id);
+            }
         }
         public bool CanLock
         {
@@ -328,7 +342,7 @@ namespace WPF.VetApp.ViewModels
                     {
                         _id = newId;
                         UserModel.Id = _id;
-                        GetUserFormList(_id);
+                        GetUserFormList(TextFilter, _id);
                     };
                     mstUserFormDetailView.ShowDialog();
                 }
@@ -342,22 +356,36 @@ namespace WPF.VetApp.ViewModels
                 MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, _id);
                 mstUserFormDetailView.Closed += (ss, ee) =>
                 {
-                    GetUserFormList(_id);
+                    GetUserFormList(TextFilter, _id);
                 };
                 mstUserFormDetailView.ShowDialog();
             }
         }
-        public void GetUserFormList(int userId)
+        public void GetUserFormList(string filter, int userId)
         {
             FormModel.UserForms = new ObservableCollection<MstUserFormModel>();
-            userFormRepository.GetAll(userId).ForEach(data => FormModel.UserForms.Add(new MstUserFormModel()
+            if (filter != null)
             {
-                Id = data.Id,
-                UserId = data.UserId,
-                FormId = data.FormId,
-                FormName = data.FormName,
-                FormDescription = data.FormDescription
-            }));
+                userFormRepository.GetAllFilter(filter, userId).ForEach(data => FormModel.UserForms.Add(new MstUserFormModel()
+                {
+                    Id = data.Id,
+                    UserId = data.UserId,
+                    FormId = data.FormId,
+                    FormName = data.FormName,
+                    FormDescription = data.FormDescription
+                }));
+            }
+            else
+            {
+                userFormRepository.GetAll(userId).ForEach(data => FormModel.UserForms.Add(new MstUserFormModel()
+                {
+                    Id = data.Id,
+                    UserId = data.UserId,
+                    FormId = data.FormId,
+                    FormName = data.FormName,
+                    FormDescription = data.FormDescription
+                }));
+            }
         }
         public void GetUserFormFunctionList(int userId, int formId)
         {
@@ -394,7 +422,7 @@ namespace WPF.VetApp.ViewModels
             MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(id, FormModel.SelectedForm.UserId);
             mstUserFormDetailView.Closed += (ss, ee) =>
             {
-                GetUserFormList(_id);
+                GetUserFormList(TextFilter, _id);
                 FormModel.SelectedForm = null;
             };
             mstUserFormDetailView.ShowDialog();
@@ -406,7 +434,7 @@ namespace WPF.VetApp.ViewModels
             if (YesNoDialog("Delete record?", "Delete"))
             {
                 userFormRepository.DeleteRecord(id);
-                GetUserFormList(_id);
+                GetUserFormList(TextFilter, _id);
                 FormModel.SelectedForm = null;
             }
         }

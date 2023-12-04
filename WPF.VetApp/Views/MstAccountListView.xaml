@@ -62,7 +62,7 @@
                                             IsReadOnly="True"
                                             Width="*"
                                             Binding="{Binding Path=Account}"/>
-                        <DataGridCheckBoxColumn Header="Saved"
+                        <DataGridCheckBoxColumn Header="Locked"
                                             IsReadOnly="True"
                                             Width="50"
                                             Binding="{Binding Path=IsLocked}"/>
