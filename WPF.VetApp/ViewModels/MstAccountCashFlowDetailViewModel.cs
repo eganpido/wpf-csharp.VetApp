@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,6 +14,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountCashFlowDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -28,6 +32,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         public MstAccountCashFlowDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstAccountCashFlowDetailView");
             _id = id;
             accountCashFlowRepository = new MstAccountCashFlowRepository();
             sysCurrentRepository = new SysCurrentRepository();
@@ -177,58 +183,74 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            AccountCashFlowModel.IsLocked = false;
-            AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            accountCashFlowRepository.UpdateIsLocked(AccountCashFlowModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                AccountCashFlowModel.IsLocked = false;
+                AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                accountCashFlowRepository.UpdateIsLocked(AccountCashFlowModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (AccountCashFlowModel.AccountCashFlowCode != null
-                  && AccountCashFlowModel.AccountCashFlow != null)
+                if (_id != 0)
                 {
-                    AccountCashFlowModel.IsLocked = true;
-                    AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    accountCashFlowRepository.UpdateRecord(AccountCashFlowModel);
-                    LockControls();
+                    if (AccountCashFlowModel.AccountCashFlowCode != null
+                      && AccountCashFlowModel.AccountCashFlow != null)
+                    {
+                        AccountCashFlowModel.IsLocked = true;
+                        AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        accountCashFlowRepository.UpdateRecord(AccountCashFlowModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (AccountCashFlowModel.AccountCashFlowCode != null
+                      && AccountCashFlowModel.AccountCashFlow != null)
+                    {
+                        AccountCashFlowModel.IsLocked = true;
+                        AccountCashFlowModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountCashFlowModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountCashFlowModel.CreatedDateTime = DateTime.Now;
+                        AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = accountCashFlowRepository.AddRecord(AccountCashFlowModel);
+                        AccountCashFlowModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (AccountCashFlowModel.AccountCashFlowCode != null
-                  && AccountCashFlowModel.AccountCashFlow != null)
-                {
-                    AccountCashFlowModel.IsLocked = true;
-                    AccountCashFlowModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountCashFlowModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountCashFlowModel.CreatedDateTime = DateTime.Now;
-                    AccountCashFlowModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountCashFlowModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountCashFlowModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = accountCashFlowRepository.AddRecord(AccountCashFlowModel);
-                    AccountCashFlowModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

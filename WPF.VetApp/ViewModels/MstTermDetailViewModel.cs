@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -12,6 +13,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstTermDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -27,6 +31,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         public MstTermDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstTermDetailView");
             _id = id;
             termRepository = new MstTermRepository();
             sysCurrentRepository = new SysCurrentRepository();
@@ -181,56 +187,72 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            TermModel.IsLocked = false;
-            TermModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            TermModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            TermModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            termRepository.UpdateIsLocked(TermModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                TermModel.IsLocked = false;
+                TermModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                TermModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                TermModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                termRepository.UpdateIsLocked(TermModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (TermModel.Term != null)
+                if (_id != 0)
                 {
-                    TermModel.IsLocked = true;
-                    TermModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    TermModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    TermModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    termRepository.UpdateRecord(TermModel);
-                    LockControls();
+                    if (TermModel.Term != null)
+                    {
+                        TermModel.IsLocked = true;
+                        TermModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        TermModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        TermModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        termRepository.UpdateRecord(TermModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (TermModel.Term != null)
+                    {
+                        TermModel.IsLocked = true;
+                        TermModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        TermModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        TermModel.CreatedDateTime = DateTime.Now;
+                        TermModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        TermModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        TermModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = termRepository.AddRecord(TermModel);
+                        TermModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (TermModel.Term != null)
-                {
-                    TermModel.IsLocked = true;
-                    TermModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    TermModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    TermModel.CreatedDateTime = DateTime.Now;
-                    TermModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    TermModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    TermModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = termRepository.AddRecord(TermModel);
-                    TermModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

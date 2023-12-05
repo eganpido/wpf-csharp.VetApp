@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstUserViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstUserModel UserModel { get; set; }
 		public MstUserViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstUserListView");
 			userRepository = new MstUserRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			UserModel = new MstUserModel();
@@ -167,39 +173,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedUser(int id)
 		{
-            MstUserDetailView mstUserDetailView = new MstUserDetailView(id);
-            mstUserDetailView.Closed += (ss, ee) =>
-            {
-                GetUserList(TextFilter);
-                UserModel.SelectedUser = null;
-            };
-            mstUserDetailView.ShowDialog();
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				MstUserDetailView mstUserDetailView = new MstUserDetailView(id);
+				mstUserDetailView.Closed += (ss, ee) =>
+				{
+					GetUserList(TextFilter);
+					UserModel.SelectedUser = null;
+				};
+				mstUserDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
         }
 		private void DeleteSelectedUser(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (UserModel.SelectedUser.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					userRepository.DeleteRecord(id);
-					GetUserList(TextFilter);
-					UserModel.SelectedUser= null;
+					if (UserModel.SelectedUser.IsLocked == false)
+					{
+						userRepository.DeleteRecord(id);
+						GetUserList(TextFilter);
+						UserModel.SelectedUser = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddUser()
 		{
-            MstUserDetailView mstUserDetailView = new MstUserDetailView(0);
-            mstUserDetailView.Closed += (ss, ee) =>
-            {
-                GetUserList(TextFilter);
-                UserModel.SelectedUser = null;
-            };
-            mstUserDetailView.ShowDialog();
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				MstUserDetailView mstUserDetailView = new MstUserDetailView(0);
+				mstUserDetailView.Closed += (ss, ee) =>
+				{
+					GetUserList(TextFilter);
+					UserModel.SelectedUser = null;
+				};
+				mstUserDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
         }
 	}
 }

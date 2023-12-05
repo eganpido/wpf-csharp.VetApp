@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Reports;
@@ -15,9 +16,13 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnSalesInvoiceViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string textfilter;
 		private int _vrId;
 		private int _customerId;
+		private SysCurrentRepository sysCurrentRepository;
 		private TrnSalesInvoiceRepository salesInvoiceRepository;
 		private ICommand selectionChangedCommand;
 		private ICommand editCommand;
@@ -26,8 +31,11 @@ namespace WPF.VetApp.ViewModels
 		public TrnSalesInvoiceModel InvoiceModel { get; set; }
 		public TrnSalesInvoiceViewModel(int vrId, int customerId)
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("TrnSalesInvoiceListView");
 			_vrId = vrId;
 			_customerId = customerId;
+			sysCurrentRepository = new SysCurrentRepository();
 			salesInvoiceRepository = new TrnSalesInvoiceRepository();
 			InvoiceModel = new TrnSalesInvoiceModel();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
@@ -168,39 +176,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedInvoice(int id)
 		{
-			TrnSalesInvoiceDetailView trnSalesInvoiceDetailView = new TrnSalesInvoiceDetailView(id, InvoiceModel.SelectedInvoiceRecord.CustomerId, InvoiceModel.SelectedInvoiceRecord.VRId);
-			trnSalesInvoiceDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetSalesInvoiceList(TextFilter);
-				InvoiceModel.SelectedInvoiceRecord = null;
-			};
-			trnSalesInvoiceDetailView.ShowDialog();
+				TrnSalesInvoiceDetailView trnSalesInvoiceDetailView = new TrnSalesInvoiceDetailView(id, InvoiceModel.SelectedInvoiceRecord.CustomerId, InvoiceModel.SelectedInvoiceRecord.VRId);
+				trnSalesInvoiceDetailView.Closed += (ss, ee) =>
+				{
+					GetSalesInvoiceList(TextFilter);
+					InvoiceModel.SelectedInvoiceRecord = null;
+				};
+				trnSalesInvoiceDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedInvoice(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (InvoiceModel.SelectedInvoiceRecord.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					salesInvoiceRepository.DeleteRecord(id);
-					GetSalesInvoiceList(TextFilter);
-					InvoiceModel.SelectedInvoiceRecord = null;
+					if (InvoiceModel.SelectedInvoiceRecord.IsLocked == false)
+					{
+						salesInvoiceRepository.DeleteRecord(id);
+						GetSalesInvoiceList(TextFilter);
+						InvoiceModel.SelectedInvoiceRecord = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddInvoice()
 		{
-			TrnSalesInvoiceDetailView trnSalesInvoiceDetailView = new TrnSalesInvoiceDetailView(0, _customerId, _vrId);
-			trnSalesInvoiceDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetSalesInvoiceList(TextFilter);
-				InvoiceModel.SelectedInvoiceRecord = null;
-			};
-			trnSalesInvoiceDetailView.ShowDialog();
+				TrnSalesInvoiceDetailView trnSalesInvoiceDetailView = new TrnSalesInvoiceDetailView(0, _customerId, _vrId);
+				trnSalesInvoiceDetailView.Closed += (ss, ee) =>
+				{
+					GetSalesInvoiceList(TextFilter);
+					InvoiceModel.SelectedInvoiceRecord = null;
+				};
+				trnSalesInvoiceDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

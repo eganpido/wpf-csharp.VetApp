@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -16,6 +17,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordAttachmentViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         public int _vrId;
         private TrnVetRecordAttachmentRepository attachmentRepository;
         private SysCurrentRepository sysCurrentRepository;
@@ -25,6 +29,8 @@ namespace WPF.VetApp.ViewModels
         public TrnVetRecordAttachmentModel AttachmentModel { get; set; }
         public TrnVetRecordAttachmentViewModel(int vrId)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnVetRecordAttachmentListView");
             _vrId = vrId;
             attachmentRepository = new TrnVetRecordAttachmentRepository();
             sysCurrentRepository = new SysCurrentRepository();
@@ -77,37 +83,61 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelectedAttachment(int id)
         {
-            TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView = new TrnVetRecordAttachmentDetailView(id, _vrId);
-            trnVetRecordAttachmentDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetAttachmentList(_vrId);
-                AttachmentModel.SelectedVetRecordAttachment = null;
-            };
-            trnVetRecordAttachmentDetailView.ShowDialog();
+                TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView = new TrnVetRecordAttachmentDetailView(id, _vrId);
+                trnVetRecordAttachmentDetailView.Closed += (ss, ee) =>
+                {
+                    GetAttachmentList(_vrId);
+                    AttachmentModel.SelectedVetRecordAttachment = null;
+                };
+                trnVetRecordAttachmentDetailView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelectedAttachment(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                //var selected = attachmentRepository.Get(id);
-                //if (selected.AttachmentFilePath != "NA")
-                //{
-                //    DeleteAttachedImage(selected.AttachmentFilePath);
-                //}
-                attachmentRepository.DeleteRecord(id);
-                GetAttachmentList(_vrId);
-                AttachmentModel.SelectedVetRecordAttachment = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    //var selected = attachmentRepository.Get(id);
+                    //if (selected.AttachmentFilePath != "NA")
+                    //{
+                    //    DeleteAttachedImage(selected.AttachmentFilePath);
+                    //}
+                    attachmentRepository.DeleteRecord(id);
+                    GetAttachmentList(_vrId);
+                    AttachmentModel.SelectedVetRecordAttachment = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void ViewAddAttachment()
         {
-            TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView = new TrnVetRecordAttachmentDetailView(0, _vrId);
-            trnVetRecordAttachmentDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetAttachmentList(_vrId);
-                AttachmentModel.SelectedVetRecordAttachment = null;
-            };
-            trnVetRecordAttachmentDetailView.ShowDialog();
+                TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView = new TrnVetRecordAttachmentDetailView(0, _vrId);
+                trnVetRecordAttachmentDetailView.Closed += (ss, ee) =>
+                {
+                    GetAttachmentList(_vrId);
+                    AttachmentModel.SelectedVetRecordAttachment = null;
+                };
+                trnVetRecordAttachmentDetailView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         //private void DeleteAttachedImage(string path)
         //{

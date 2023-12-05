@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Reports;
@@ -15,6 +16,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnStockInViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string startDateFilter;
@@ -30,6 +34,8 @@ namespace WPF.VetApp.ViewModels
 		public TrnStockInModel StockInModel { get; set; }
 		public TrnStockInViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("TrnStockInListView");
 			stockInRepository = new TrnStockInRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			StockInModel = new TrnStockInModel();
@@ -216,43 +222,76 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedStockIn(int id)
 		{
-			TrnStockInDetailView trnStockInDetailView = new TrnStockInDetailView(id);
-			trnStockInDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
-				StockInModel.SelectedStockIn = null;
-			};
-			trnStockInDetailView.ShowDialog();
+				TrnStockInDetailView trnStockInDetailView = new TrnStockInDetailView(id);
+				trnStockInDetailView.Closed += (ss, ee) =>
+				{
+					GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
+					StockInModel.SelectedStockIn = null;
+				};
+				trnStockInDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedStockIn(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (StockInModel.SelectedStockIn.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					stockInRepository.DeleteRecord(id);
-					GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
-					StockInModel.SelectedStockIn = null;
+					if (StockInModel.SelectedStockIn.IsLocked == false)
+					{
+						stockInRepository.DeleteRecord(id);
+						GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
+						StockInModel.SelectedStockIn = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddStockIn()
 		{
-			TrnStockInDetailView trnStockInDetailView = new TrnStockInDetailView(0);
-			trnStockInDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
-				StockInModel.SelectedStockIn = null;
-			};
-			trnStockInDetailView.ShowDialog();
+				TrnStockInDetailView trnStockInDetailView = new TrnStockInDetailView(0);
+				trnStockInDetailView.Closed += (ss, ee) =>
+				{
+					GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
+					StockInModel.SelectedStockIn = null;
+				};
+				trnStockInDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void Print()
 		{
-			new RepStockInDetailPrintOut(StockInModel.SelectedStockIn.Id);
+			proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				new RepStockInDetailPrintOut(StockInModel.SelectedStockIn.Id);
+
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

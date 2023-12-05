@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnStockOutItemDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         public int _id;
         public int _inId;
         private string companyName;
@@ -31,6 +34,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand quantityTextChangedCommand;
         public TrnStockOutItemDetailViewModel(int id, int inId, TrnStockOutItemDetailView stockOutItemDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnStockOutItemDetailView");
             _id = id;
             _inId = inId;
             trnStockOutItemDetailView = stockOutItemDetailView;
@@ -108,7 +113,7 @@ namespace WPF.VetApp.ViewModels
             get
             {
                 if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                    saveCommand = new RelayCommand(param => Save(), null);
 
                 return saveCommand;
             }
@@ -192,84 +197,92 @@ namespace WPF.VetApp.ViewModels
             GetItemList();
             GetUnitList();
         }
-        private void Lock()
+        private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (StockOutItemModel.ItemId != 0
-                  && StockOutItemModel.Quantity != "")
+                if (_id != 0)
                 {
-                    bool itemIsLocked = stockOutItemRepository.CheckItemIsLocked(StockOutItemModel.ItemId);
-                    if (itemIsLocked)
+                    if (StockOutItemModel.ItemId != 0
+                      && StockOutItemModel.Quantity != "")
                     {
-                        if (Convert.ToDecimal(StockOutItemModel.Quantity) > 0)
+                        bool itemIsLocked = stockOutItemRepository.CheckItemIsLocked(StockOutItemModel.ItemId);
+                        if (itemIsLocked)
                         {
-                            Inventory inventory = new Inventory();
-                            bool isValid = inventory.CheckInventory(StockOutItemModel.ItemId, Convert.ToDecimal(StockOutItemModel.Quantity));
-                            if (isValid)
+                            if (Convert.ToDecimal(StockOutItemModel.Quantity) > 0)
                             {
-                                stockOutItemRepository.UpdateRecord(StockOutItemModel);
+                                Inventory inventory = new Inventory();
+                                bool isValid = inventory.CheckInventory(StockOutItemModel.ItemId, Convert.ToDecimal(StockOutItemModel.Quantity));
+                                if (isValid)
+                                {
+                                    stockOutItemRepository.UpdateRecord(StockOutItemModel);
 
-                                trnStockOutItemDetailView.Close();
+                                    trnStockOutItemDetailView.Close();
+                                }
+                                else
+                                {
+                                    MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                }
                             }
                             else
                             {
-                                MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         else
                         {
-                            MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else
                     {
-                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (StockOutItemModel.ItemId != 0
+                      && StockOutItemModel.Quantity != "")
+                    {
+                        bool itemIsLocked = stockOutItemRepository.CheckItemIsLocked(StockOutItemModel.ItemId);
+                        if (itemIsLocked)
+                        {
+                            if (Convert.ToDecimal(StockOutItemModel.Quantity) > 0)
+                            {
+                                Inventory inventory = new Inventory();
+                                bool isValid = inventory.CheckInventory(StockOutItemModel.ItemId, Convert.ToDecimal(StockOutItemModel.Quantity));
+                                if (isValid)
+                                {
+                                    StockOutItemModel.OTId = _inId;
+                                    stockOutItemRepository.AddRecord(StockOutItemModel);
+
+                                    trnStockOutItemDetailView.Close();
+                                }
+                                else
+                                {
+                                    MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (StockOutItemModel.ItemId != 0
-                  && StockOutItemModel.Quantity != "")
-                {
-                    bool itemIsLocked = stockOutItemRepository.CheckItemIsLocked(StockOutItemModel.ItemId);
-                    if (itemIsLocked)
-                    {
-                        if (Convert.ToDecimal(StockOutItemModel.Quantity) > 0)
-                        {
-                            Inventory inventory = new Inventory();
-                            bool isValid = inventory.CheckInventory(StockOutItemModel.ItemId, Convert.ToDecimal(StockOutItemModel.Quantity));
-                            if (isValid)
-                            {
-                                StockOutItemModel.OTId = _inId;
-                                stockOutItemRepository.AddRecord(StockOutItemModel);
-
-                                trnStockOutItemDetailView.Close();
-                            }
-                            else
-                            {
-                                MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                            }
-                        }
-                        else
-                        {
-                            MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetAutoFields()

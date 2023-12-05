@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Reports;
@@ -15,6 +16,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnDisbursementViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string startDateFilter;
@@ -30,6 +34,8 @@ namespace WPF.VetApp.ViewModels
 		public TrnDisbursementModel DisbursementModel { get; set; }
 		public TrnDisbursementViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("TrnDisbursementListView");
 			disbursementRepository = new TrnDisbursementRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			DisbursementModel = new TrnDisbursementModel();
@@ -229,43 +235,75 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedDisbursement(int id)
 		{
-			TrnDisbursementDetailView trnDibursementDetailView = new TrnDisbursementDetailView(id);
-			trnDibursementDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
-				DisbursementModel.SelectedDisbursement = null;
-			};
-			trnDibursementDetailView.ShowDialog();
+				TrnDisbursementDetailView trnDibursementDetailView = new TrnDisbursementDetailView(id);
+				trnDibursementDetailView.Closed += (ss, ee) =>
+				{
+					GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
+					DisbursementModel.SelectedDisbursement = null;
+				};
+				trnDibursementDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedDisbursement(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (DisbursementModel.SelectedDisbursement.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					disbursementRepository.DeleteRecord(id);
-					GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
-					DisbursementModel.SelectedDisbursement = null;
+					if (DisbursementModel.SelectedDisbursement.IsLocked == false)
+					{
+						disbursementRepository.DeleteRecord(id);
+						GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
+						DisbursementModel.SelectedDisbursement = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddDisbursement()
 		{
-			TrnDisbursementDetailView trnDisbursementDetailView = new TrnDisbursementDetailView(0);
-			trnDisbursementDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
-				DisbursementModel.SelectedDisbursement = null;
-			};
-			trnDisbursementDetailView.ShowDialog();
+				TrnDisbursementDetailView trnDisbursementDetailView = new TrnDisbursementDetailView(0);
+				trnDisbursementDetailView.Closed += (ss, ee) =>
+				{
+					GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
+					DisbursementModel.SelectedDisbursement = null;
+				};
+				trnDisbursementDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void Print()
 		{
-			new RepDisbursementDetailPrintOut(DisbursementModel.SelectedDisbursement.Id);
+			proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				new RepDisbursementDetailPrintOut(DisbursementModel.SelectedDisbursement.Id);
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstArticleGroupViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstArticleGroupModel ArticleGroupModel { get; set; }
 		public MstArticleGroupViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstArticleGroupListView");
 			articleGroupRepository = new MstArticleGroupRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			ArticleGroupModel = new MstArticleGroupModel();
@@ -175,39 +181,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedArticleGroup(int id)
 		{
-			MstArticleGroupDetailView mstArticleGroupDetailView = new MstArticleGroupDetailView(id);
-			mstArticleGroupDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetArticleGroupList(TextFilter);
-				ArticleGroupModel.SelectedArticleGroup = null;
-			};
-			mstArticleGroupDetailView.ShowDialog();
+				MstArticleGroupDetailView mstArticleGroupDetailView = new MstArticleGroupDetailView(id);
+				mstArticleGroupDetailView.Closed += (ss, ee) =>
+				{
+					GetArticleGroupList(TextFilter);
+					ArticleGroupModel.SelectedArticleGroup = null;
+				};
+				mstArticleGroupDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedArticleGroup(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (ArticleGroupModel.SelectedArticleGroup.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					articleGroupRepository.DeleteRecord(id);
-					GetArticleGroupList(TextFilter);
-					ArticleGroupModel.SelectedArticleGroup= null;
+					if (ArticleGroupModel.SelectedArticleGroup.IsLocked == false)
+					{
+						articleGroupRepository.DeleteRecord(id);
+						GetArticleGroupList(TextFilter);
+						ArticleGroupModel.SelectedArticleGroup = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddArticleGroup()
 		{
-			MstArticleGroupDetailView mstArticleGroupDetailView = new MstArticleGroupDetailView(0);
-			mstArticleGroupDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetArticleGroupList(TextFilter);
-				ArticleGroupModel.SelectedArticleGroup = null;
-			};
-			mstArticleGroupDetailView.ShowDialog();
+				MstArticleGroupDetailView mstArticleGroupDetailView = new MstArticleGroupDetailView(0);
+				mstArticleGroupDetailView.Closed += (ss, ee) =>
+				{
+					GetArticleGroupList(TextFilter);
+					ArticleGroupModel.SelectedArticleGroup = null;
+				};
+				mstArticleGroupDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

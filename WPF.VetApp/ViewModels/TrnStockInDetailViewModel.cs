@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnStockInDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool canAddItem;
@@ -37,6 +40,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public TrnStockInDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnStockInDetailView");
             _id = id;
             stockInRepository = new TrnStockInRepository();
             stockInItemRepository = new TrnStockInItemRepository();
@@ -256,93 +261,70 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            StockInModel.IsLocked = false;
-            StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            StockInModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            stockInRepository.UpdateIsLocked(StockInModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                StockInModel.IsLocked = false;
+                StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                StockInModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                stockInRepository.UpdateIsLocked(StockInModel.Id);
+                LockControls();
 
-            if (StockInModel.Id != 0)
-            {
-                Inventory inventory = new Inventory();
-                inventory.DeleteInventoryStockIn(StockInModel.Id);
-            }
-        }
-        private void Lock()
-        {
-            if (StockInModel.INDate != ""
-              && StockInModel.ManualINNumber != ""
-              && StockInModel.Particulars != "")
-            {
                 if (StockInModel.Id != 0)
                 {
-                    StockInModel.IsLocked = true;
-                    StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockInModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    stockInRepository.UpdateRecord(StockInModel);
-                    LockControls();
-
-                    if (StockInModel.Id != 0)
-                    {
-                        Inventory inventory = new Inventory();
-                        inventory.InsertInventoryStockIn(StockInModel.Id);
-                    }
-                }
-                else
-                {
-                    StockInModel.IsLocked = true;
-                    StockInModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockInModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockInModel.CreatedDateTime = DateTime.Now;
-                    StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockInModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = stockInRepository.AddRecord(StockInModel);
-                    StockInModel.Id = _id;
-                    LockControls();
+                    Inventory inventory = new Inventory();
+                    inventory.DeleteInventoryStockIn(StockInModel.Id);
                 }
             }
             else
             {
-                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void ViewAddItem()
+        private void Lock()
         {
-            int newId;
-            if (_id == 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
                 if (StockInModel.INDate != ""
-                  && StockInModel.ManualINNumber != ""
-                  && StockInModel.Particulars != "")
+                              && StockInModel.ManualINNumber != ""
+                              && StockInModel.Particulars != "")
                 {
-                    StockInModel.IsLocked = false;
-                    StockInModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockInModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockInModel.CreatedDateTime = DateTime.Now;
-                    StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockInModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    newId = stockInRepository.AddRecord(StockInModel);
-
-                    TrnStockInItemDetailView trnStockInItemDetailView = new TrnStockInItemDetailView(0, newId);
-                    trnStockInItemDetailView.Closed += (ss, ee) =>
+                    if (StockInModel.Id != 0)
                     {
-                        _id = newId;
+                        StockInModel.IsLocked = true;
+                        StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockInModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        stockInRepository.UpdateRecord(StockInModel);
+                        LockControls();
+
+                        if (StockInModel.Id != 0)
+                        {
+                            Inventory inventory = new Inventory();
+                            inventory.InsertInventoryStockIn(StockInModel.Id);
+                        }
+                    }
+                    else
+                    {
+                        StockInModel.IsLocked = true;
+                        StockInModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockInModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockInModel.CreatedDateTime = DateTime.Now;
+                        StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockInModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = stockInRepository.AddRecord(StockInModel);
                         StockInModel.Id = _id;
-                        GetStockInItemList(_id);
-                    };
-                    trnStockInItemDetailView.Show();
+                        LockControls();
+                    }
                 }
                 else
                 {
@@ -351,12 +333,59 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                TrnStockInItemDetailView trnStockInItemDetailView = new TrnStockInItemDetailView(0, _id);
-                trnStockInItemDetailView.Closed += (ss, ee) =>
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddItem()
+        {
+            int newId;
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (_id == 0)
                 {
-                    GetStockInItemList(_id);
-                };
-                trnStockInItemDetailView.Show();
+                    if (StockInModel.INDate != ""
+                      && StockInModel.ManualINNumber != ""
+                      && StockInModel.Particulars != "")
+                    {
+                        StockInModel.IsLocked = false;
+                        StockInModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockInModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockInModel.CreatedDateTime = DateTime.Now;
+                        StockInModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockInModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockInModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        newId = stockInRepository.AddRecord(StockInModel);
+
+                        TrnStockInItemDetailView trnStockInItemDetailView = new TrnStockInItemDetailView(0, newId);
+                        trnStockInItemDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newId;
+                            StockInModel.Id = _id;
+                            GetStockInItemList(_id);
+                        };
+                        trnStockInItemDetailView.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    TrnStockInItemDetailView trnStockInItemDetailView = new TrnStockInItemDetailView(0, _id);
+                    trnStockInItemDetailView.Closed += (ss, ee) =>
+                    {
+                        GetStockInItemList(_id);
+                    };
+                    trnStockInItemDetailView.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetStockInItemList(int inId)
@@ -398,21 +427,37 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelectedItem(int id)
         {
-            TrnStockInItemDetailView trnStockInItemDetailView = new TrnStockInItemDetailView(id, StockInItemModel.SelectedStockInItem.INId);
-            trnStockInItemDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEditLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetStockInItemList(_id);
-                StockInItemModel.SelectedStockInItem = null;
-            };
-            trnStockInItemDetailView.Show();
+                TrnStockInItemDetailView trnStockInItemDetailView = new TrnStockInItemDetailView(id, StockInItemModel.SelectedStockInItem.INId);
+                trnStockInItemDetailView.Closed += (ss, ee) =>
+                {
+                    GetStockInItemList(_id);
+                    StockInItemModel.SelectedStockInItem = null;
+                };
+                trnStockInItemDetailView.Show();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelectedItem(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDeleteLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                stockInItemRepository.DeleteRecord(id);
-                GetStockInItemList(_id);
-                StockInItemModel.SelectedStockInItem = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    stockInItemRepository.DeleteRecord(id);
+                    GetStockInItemList(_id);
+                    StockInItemModel.SelectedStockInItem = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

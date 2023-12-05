@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,7 +15,10 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountViewModel : ViewModelBase
     {
-        private string currentUser;
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
+		private string currentUser;
         private string currentBranch;
         private string textfilter;
         private MstAccountRepository accountRepository;
@@ -26,7 +30,9 @@ namespace WPF.VetApp.ViewModels
         public MstAccountModel AccountModel { get; set; }
         public MstAccountViewModel()
         {
-            accountRepository = new MstAccountRepository();
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstAccountListView");
+			accountRepository = new MstAccountRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AccountModel = new MstAccountModel();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
@@ -176,39 +182,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedAccount(int id)
 		{
-			MstAccountDetailView mstAccountDetailView = new MstAccountDetailView(id);
-			mstAccountDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountList(TextFilter);
-				AccountModel.SelectedAccount = null;
-			};
-			mstAccountDetailView.ShowDialog();
+				MstAccountDetailView mstAccountDetailView = new MstAccountDetailView(id);
+				mstAccountDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountList(TextFilter);
+					AccountModel.SelectedAccount = null;
+				};
+				mstAccountDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
         }
         private void DeleteSelectedAccount(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
-            {
-                if (AccountModel.SelectedAccount.IsLocked == false)
-                {
-                    accountRepository.DeleteRecord(id);
-                    GetAccountList(TextFilter);
-                    AccountModel.SelectedAccount = null;
-                }
-                else
-                {
-                    MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				if (YesNoDialog("Delete record?", "Delete"))
+				{
+					if (AccountModel.SelectedAccount.IsLocked == false)
+					{
+						accountRepository.DeleteRecord(id);
+						GetAccountList(TextFilter);
+						AccountModel.SelectedAccount = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
         }
 		private void ViewAddAccount()
 		{
-			MstAccountDetailView mstAccountDetailView = new MstAccountDetailView(0);
-			mstAccountDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountList(TextFilter);
-				AccountModel.SelectedAccount = null;
-			};
-			mstAccountDetailView.ShowDialog();
+				MstAccountDetailView mstAccountDetailView = new MstAccountDetailView(0);
+				mstAccountDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountList(TextFilter);
+					AccountModel.SelectedAccount = null;
+				};
+				mstAccountDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

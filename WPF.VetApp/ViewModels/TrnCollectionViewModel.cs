@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnCollectionViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string textfilter;
 		private int _vrId;
 		private int _customerId;
@@ -28,6 +32,8 @@ namespace WPF.VetApp.ViewModels
 		public TrnCollectionModel CollectionModel { get; set; }
 		public TrnCollectionViewModel(int vrId, int customerId)
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("TrnCollectionListView");
 			_vrId = vrId;
 			_customerId = customerId;
 			collectionRepository = new TrnCollectionRepository();
@@ -193,39 +199,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedCollection(int id)
 		{
-			TrnCollectionDetailView trnCollectionDetailView = new TrnCollectionDetailView(id, CollectionModel.SelectedCollection.CustomerId, CollectionModel.SelectedCollection.VRId);
-			trnCollectionDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetCollectionList(TextFilter, _vrId);
-				CollectionModel.SelectedCollection = null;
-			};
-			trnCollectionDetailView.ShowDialog();
+				TrnCollectionDetailView trnCollectionDetailView = new TrnCollectionDetailView(id, CollectionModel.SelectedCollection.CustomerId, CollectionModel.SelectedCollection.VRId);
+				trnCollectionDetailView.Closed += (ss, ee) =>
+				{
+					GetCollectionList(TextFilter, _vrId);
+					CollectionModel.SelectedCollection = null;
+				};
+				trnCollectionDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedCollection(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (CollectionModel.SelectedCollection.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					collectionRepository.DeleteRecord(id);
-					GetCollectionList(TextFilter, _vrId);
-					CollectionModel.SelectedCollection = null;
+					if (CollectionModel.SelectedCollection.IsLocked == false)
+					{
+						collectionRepository.DeleteRecord(id);
+						GetCollectionList(TextFilter, _vrId);
+						CollectionModel.SelectedCollection = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddCollection()
 		{
-			TrnCollectionDetailView trnCollectionDetailView = new TrnCollectionDetailView(0, _customerId, _vrId);
-			trnCollectionDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetCollectionList(TextFilter, _vrId);
-				CollectionModel.SelectedCollection = null;
-			};
-			trnCollectionDetailView.ShowDialog();
+				TrnCollectionDetailView trnCollectionDetailView = new TrnCollectionDetailView(0, _customerId, _vrId);
+				trnCollectionDetailView.Closed += (ss, ee) =>
+				{
+					GetCollectionList(TextFilter, _vrId);
+					CollectionModel.SelectedCollection = null;
+				};
+				trnCollectionDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		public void SetCurrent()
 		{

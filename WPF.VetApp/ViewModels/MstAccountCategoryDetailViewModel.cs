@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -12,6 +13,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountCategoryDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -27,6 +31,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         public MstAccountCategoryDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstAccountCategoryDetailView");
             _id = id;
             accountCategoryRepository = new MstAccountCategoryRepository();
             sysCurrentRepository = new SysCurrentRepository();
@@ -176,58 +182,74 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            AccountCategoryModel.IsLocked = false;
-            AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            AccountCategoryModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            accountCategoryRepository.UpdateIsLocked(AccountCategoryModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                AccountCategoryModel.IsLocked = false;
+                AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                AccountCategoryModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                accountCategoryRepository.UpdateIsLocked(AccountCategoryModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (AccountCategoryModel.AccountCategoryCode != null
-                  && AccountCategoryModel.AccountCategory != null)
+                if (_id != 0)
                 {
-                    AccountCategoryModel.IsLocked = true;
-                    AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountCategoryModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    accountCategoryRepository.UpdateRecord(AccountCategoryModel);
-                    LockControls();
+                    if (AccountCategoryModel.AccountCategoryCode != null
+                      && AccountCategoryModel.AccountCategory != null)
+                    {
+                        AccountCategoryModel.IsLocked = true;
+                        AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountCategoryModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        accountCategoryRepository.UpdateRecord(AccountCategoryModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (AccountCategoryModel.AccountCategoryCode != null
+                      && AccountCategoryModel.AccountCategory != null)
+                    {
+                        AccountCategoryModel.IsLocked = true;
+                        AccountCategoryModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountCategoryModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountCategoryModel.CreatedDateTime = DateTime.Now;
+                        AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountCategoryModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = accountCategoryRepository.AddRecord(AccountCategoryModel);
+                        AccountCategoryModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (AccountCategoryModel.AccountCategoryCode != null
-                  && AccountCategoryModel.AccountCategory != null)
-                {
-                    AccountCategoryModel.IsLocked = true;
-                    AccountCategoryModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountCategoryModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountCategoryModel.CreatedDateTime = DateTime.Now;
-                    AccountCategoryModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountCategoryModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountCategoryModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = accountCategoryRepository.AddRecord(AccountCategoryModel);
-                    AccountCategoryModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

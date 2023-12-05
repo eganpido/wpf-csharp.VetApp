@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordServiceDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private string createdBy;
         private string updatedBy;
         private string companyName;
@@ -27,6 +31,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand saveCommand;
         public TrnVetRecordServiceDetailViewModel(int id, int vrId, TrnVetRecordServiceDetailView serviceDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnVetRecordServiceDetailView");
             _id = id;
             _vrId = vrId;
             trnVetRecordServiceDetailView = serviceDetailView;
@@ -98,7 +104,7 @@ namespace WPF.VetApp.ViewModels
             get
             {
                 if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                    saveCommand = new RelayCommand(param => Save(), null);
 
                 return saveCommand;
             }
@@ -121,51 +127,59 @@ namespace WPF.VetApp.ViewModels
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
         }
-        private void Lock()
+        private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (ServiceModel.ServiceDate != null
-                  && ServiceModel.Activity != ""
-                  && ServiceModel.ScheduleDate != null)
+                if (_id != 0)
                 {
-                    ServiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ServiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ServiceModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    serviceRepository.UpdateRecord(ServiceModel);
+                    if (ServiceModel.ServiceDate != null
+                      && ServiceModel.Activity != ""
+                      && ServiceModel.ScheduleDate != null)
+                    {
+                        ServiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ServiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ServiceModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        serviceRepository.UpdateRecord(ServiceModel);
 
-                    trnVetRecordServiceDetailView.Close();
+                        trnVetRecordServiceDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (ServiceModel.ServiceDate != null
+                      && ServiceModel.Activity != ""
+                      && ServiceModel.ScheduleDate != null)
+                    {
+                        ServiceModel.VRId = _vrId;
+                        ServiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ServiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ServiceModel.CreatedDateTime = DateTime.Now;
+                        ServiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ServiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ServiceModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        serviceRepository.AddRecord(ServiceModel);
+
+                        trnVetRecordServiceDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (ServiceModel.ServiceDate != null
-                  && ServiceModel.Activity != ""
-                  && ServiceModel.ScheduleDate != null)
-                {
-                    ServiceModel.VRId = _vrId;
-                    ServiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ServiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ServiceModel.CreatedDateTime = DateTime.Now;
-                    ServiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ServiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ServiceModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    serviceRepository.AddRecord(ServiceModel);
-
-                    trnVetRecordServiceDetailView.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

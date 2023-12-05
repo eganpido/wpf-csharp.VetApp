@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,6 +14,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -30,6 +34,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         public MstAccountDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstAccountDetailView");
             _id = id;
             accountRepository = new MstAccountRepository();
             accountTypeRepository = new MstAccountTypeRepository();
@@ -209,60 +215,76 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            AccountModel.IsLocked = false;
-            AccountModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            AccountModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            AccountModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            accountRepository.UpdateIsLocked(AccountModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                AccountModel.IsLocked = false;
+                AccountModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                AccountModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                AccountModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                accountRepository.UpdateIsLocked(AccountModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (AccountModel.AccountCode != null
-                  && AccountModel.Account != null
-                  && AccountModel.AccountTypeId != 0)
+                if (_id != 0)
                 {
-                    AccountModel.IsLocked = true;
-                    AccountModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    accountRepository.UpdateRecord(AccountModel);
-                    LockControls();
+                    if (AccountModel.AccountCode != null
+                      && AccountModel.Account != null
+                      && AccountModel.AccountTypeId != 0)
+                    {
+                        AccountModel.IsLocked = true;
+                        AccountModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        accountRepository.UpdateRecord(AccountModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (AccountModel.AccountCode != null
+                      && AccountModel.Account != null
+                      && AccountModel.AccountTypeId != 0)
+                    {
+                        AccountModel.IsLocked = true;
+                        AccountModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountModel.CreatedDateTime = DateTime.Now;
+                        AccountModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        AccountModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        AccountModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = accountRepository.AddRecord(AccountModel);
+                        AccountModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (AccountModel.AccountCode != null
-                  && AccountModel.Account != null
-                  && AccountModel.AccountTypeId != 0)
-                {
-                    AccountModel.IsLocked = true;
-                    AccountModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountModel.CreatedDateTime = DateTime.Now;
-                    AccountModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    AccountModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    AccountModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = accountRepository.AddRecord(AccountModel);
-                    AccountModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

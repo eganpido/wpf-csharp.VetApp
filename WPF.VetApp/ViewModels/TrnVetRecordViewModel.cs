@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Reports;
@@ -15,6 +16,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string startDateFilter;
@@ -30,6 +34,8 @@ namespace WPF.VetApp.ViewModels
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("TrnVetRecordListView");
 			vetRecordRepository = new TrnVetRecordRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			VetRecordModel = new TrnVetRecordModel();
@@ -238,43 +244,75 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedVetRecord(int id)
 		{
-            TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(id, VetRecordModel.SelectedVetRecord.CustomerId);
-            trnVetRecordDetailView.Closed += (ss, ee) =>
-            {
-                GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
-                VetRecordModel.SelectedVetRecord = null;
-            };
-            trnVetRecordDetailView.ShowDialog();
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(id, VetRecordModel.SelectedVetRecord.CustomerId);
+				trnVetRecordDetailView.Closed += (ss, ee) =>
+				{
+					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+					VetRecordModel.SelectedVetRecord = null;
+				};
+				trnVetRecordDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
         }
 		private void DeleteSelectedVetRecord(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (VetRecordModel.SelectedVetRecord.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					vetRecordRepository.DeleteRecord(id);
-					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
-					VetRecordModel.SelectedVetRecord = null;
+					if (VetRecordModel.SelectedVetRecord.IsLocked == false)
+					{
+						vetRecordRepository.DeleteRecord(id);
+						GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+						VetRecordModel.SelectedVetRecord = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddVetRecord()
 		{
-            TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(0, 0);
-            trnVetRecordDetailView.Closed += (ss, ee) =>
-            {
-                GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
-                VetRecordModel.SelectedVetRecord = null;
-            };
-            trnVetRecordDetailView.ShowDialog();
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				TrnVetRecordDetailView trnVetRecordDetailView = new TrnVetRecordDetailView(0, 0);
+				trnVetRecordDetailView.Closed += (ss, ee) =>
+				{
+					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+					VetRecordModel.SelectedVetRecord = null;
+				};
+				trnVetRecordDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
         }
         private void Print()
 		{
-			new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
+			proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

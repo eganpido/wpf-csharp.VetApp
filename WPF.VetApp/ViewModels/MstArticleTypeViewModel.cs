@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstArticleTypeViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstArticleTypeModel ArticleTypeModel { get; set; }
 		public MstArticleTypeViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstArticleTypeListView");
 			articleTypeRepository = new MstArticleTypeRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			ArticleTypeModel = new MstArticleTypeModel();
@@ -161,39 +167,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedArticleType(int id)
 		{
-			MstArticleTypeDetailView mstArticleTypeDetailView = new MstArticleTypeDetailView(id);
-			mstArticleTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetArticleTypeList(TextFilter);
-				ArticleTypeModel.SelectedArticleType = null;
-			};
-			mstArticleTypeDetailView.ShowDialog();
+				MstArticleTypeDetailView mstArticleTypeDetailView = new MstArticleTypeDetailView(id);
+				mstArticleTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetArticleTypeList(TextFilter);
+					ArticleTypeModel.SelectedArticleType = null;
+				};
+				mstArticleTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedArticleType(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (ArticleTypeModel.SelectedArticleType.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					articleTypeRepository.DeleteRecord(id);
-					GetArticleTypeList(TextFilter);
-					ArticleTypeModel.SelectedArticleType= null;
+					if (ArticleTypeModel.SelectedArticleType.IsLocked == false)
+					{
+						articleTypeRepository.DeleteRecord(id);
+						GetArticleTypeList(TextFilter);
+						ArticleTypeModel.SelectedArticleType = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddArticleType()
 		{
-			MstArticleTypeDetailView mstArticleTypeDetailView = new MstArticleTypeDetailView(0);
-			mstArticleTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetArticleTypeList(TextFilter);
-				ArticleTypeModel.SelectedArticleType = null;
-			};
-			mstArticleTypeDetailView.ShowDialog();
+				MstArticleTypeDetailView mstArticleTypeDetailView = new MstArticleTypeDetailView(0);
+				mstArticleTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetArticleTypeList(TextFilter);
+					ArticleTypeModel.SelectedArticleType = null;
+				};
+				mstArticleTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

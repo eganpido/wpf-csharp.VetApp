@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -12,6 +13,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstUnitDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -27,6 +31,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         public MstUnitDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstUnitDetailView");
             _id = id;
             unitRepository = new MstUnitRepository();
             sysCurrentRepository = new SysCurrentRepository();
@@ -175,56 +181,72 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            UnitModel.IsLocked = false;
-            UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            UnitModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            unitRepository.UpdateIsLocked(UnitModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                UnitModel.IsLocked = false;
+                UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                UnitModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                unitRepository.UpdateIsLocked(UnitModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (UnitModel.Unit != null)
+                if (_id != 0)
                 {
-                    UnitModel.IsLocked = true;
-                    UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UnitModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    unitRepository.UpdateRecord(UnitModel);
-                    LockControls();
+                    if (UnitModel.Unit != null)
+                    {
+                        UnitModel.IsLocked = true;
+                        UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UnitModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        unitRepository.UpdateRecord(UnitModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (UnitModel.Unit != null)
+                    {
+                        UnitModel.IsLocked = true;
+                        UnitModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UnitModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UnitModel.CreatedDateTime = DateTime.Now;
+                        UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UnitModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = unitRepository.AddRecord(UnitModel);
+                        UnitModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (UnitModel.Unit != null)
-                {
-                    UnitModel.IsLocked = true;
-                    UnitModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UnitModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UnitModel.CreatedDateTime = DateTime.Now;
-                    UnitModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UnitModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UnitModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = unitRepository.AddRecord(UnitModel);
-                    UnitModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

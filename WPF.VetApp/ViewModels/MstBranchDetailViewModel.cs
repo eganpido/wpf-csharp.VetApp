@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,6 +14,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstBranchDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private ICommand unlockCommand;
         private ICommand lockCommand;
         private MstBranchRepository branchRepository;
@@ -191,60 +195,76 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            BranchModel.IsLocked = false;
-            BranchModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-            BranchModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-            BranchModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            branchRepository.UpdateIsLocked(BranchModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                BranchModel.IsLocked = false;
+                BranchModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                BranchModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                BranchModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                branchRepository.UpdateIsLocked(BranchModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (BranchModel.Branch != null
-                  && BranchModel.Address != null
-                  && BranchModel.ContactNumber != null)
+                if (_id != 0)
                 {
-                    BranchModel.IsLocked = true;
-                    BranchModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    BranchModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    BranchModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    branchRepository.UpdateRecord(BranchModel);
-                    LockControls();
+                    if (BranchModel.Branch != null
+                      && BranchModel.Address != null
+                      && BranchModel.ContactNumber != null)
+                    {
+                        BranchModel.IsLocked = true;
+                        BranchModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        BranchModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        BranchModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        branchRepository.UpdateRecord(BranchModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (BranchModel.Branch != null
+                      && BranchModel.Address != null
+                      && BranchModel.ContactNumber != null)
+                    {
+                        BranchModel.IsLocked = true;
+                        BranchModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        BranchModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        BranchModel.CreatedDateTime = DateTime.Now;
+                        BranchModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        BranchModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        BranchModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = branchRepository.AddRecord(BranchModel);
+                        BranchModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (BranchModel.Branch != null
-                  && BranchModel.Address != null
-                  && BranchModel.ContactNumber != null)
-                {
-                    BranchModel.IsLocked = true;
-                    BranchModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    BranchModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    BranchModel.CreatedDateTime = DateTime.Now;
-                    BranchModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    BranchModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    BranchModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = branchRepository.AddRecord(BranchModel);
-                    BranchModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

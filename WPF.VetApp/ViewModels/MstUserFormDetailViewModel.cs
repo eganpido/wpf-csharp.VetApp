@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstUserFormDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canSave;
         private bool canAdd;
         private string companyName;
@@ -35,6 +38,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public MstUserFormDetailViewModel(int id, int userId, MstUserFormDetailView userFormDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstUserFormDetailView");
             _id = id;
             _userId = userId;
             mstUserFormDetailView = userFormDetailView;
@@ -49,6 +54,10 @@ namespace WPF.VetApp.ViewModels
             {
                 GetUserForm(_id);
                 GetUserFormFunctionList();
+            }
+            else
+            {
+                FormModel.UserId = _userId;
             }
             GetFormList();
             SetCurrent();
@@ -184,66 +193,82 @@ namespace WPF.VetApp.ViewModels
         }
         private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (FormModel.FormId != 0)
+                if (_id != 0)
                 {
-                    userFormRepository.UpdateRecord(FormModel);
+                    if (FormModel.FormId != 0)
+                    {
+                        userFormRepository.UpdateRecord(FormModel);
 
-                    mstUserFormDetailView.Close();
+                        mstUserFormDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (FormModel.FormId != 0)
+                    {
+                        userFormRepository.AddRecord(FormModel);
+
+                        mstUserFormDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (FormModel.FormId != 0)
-                {
-                    userFormRepository.AddRecord(FormModel);
-
-                    mstUserFormDetailView.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void ViewAdd()
         {
             int newId;
-            if (_id == 0)
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (FormModel.FormId != 0)
+                if (_id == 0)
                 {
-                    FormModel.UserId = _userId;
-                    newId = userFormRepository.AddRecord(FormModel);
-
-                    MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, newId);
-                    mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+                    if (FormModel.FormId != 0)
                     {
-                        _id = newId;
-                        FormModel.Id = _id;
-                        GetUserFormFunctionList();
-                    };
-                    mstUserFormFunctionDetailView.ShowDialog();
+                        FormModel.UserId = _userId;
+                        newId = userFormRepository.AddRecord(FormModel);
+
+                        MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, newId);
+                        mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newId;
+                            FormModel.Id = _id;
+                            GetUserFormFunctionList();
+                        };
+                        mstUserFormFunctionDetailView.ShowDialog();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, _id);
+                    mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+                    {
+                        GetUserFormFunctionList();
+                        FunctionModel.SelectedFunction = null;
+                    };
+                    mstUserFormFunctionDetailView.ShowDialog();
                 }
             }
             else
             {
-                MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(0, _id);
-                mstUserFormFunctionDetailView.Closed += (ss, ee) =>
-                {
-                    GetUserFormFunctionList();
-                    FunctionModel.SelectedFunction = null;
-                };
-                mstUserFormFunctionDetailView.ShowDialog();
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetSelected(int id)
@@ -257,21 +282,37 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelected(int id)
         {
-            MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(id, FunctionModel.SelectedFunction.UserFormId);
-            mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEditLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetUserFormFunctionList();
-                FunctionModel.SelectedFunction = null;
-            };
-            mstUserFormFunctionDetailView.ShowDialog();
+                MstUserFormFunctionDetailView mstUserFormFunctionDetailView = new MstUserFormFunctionDetailView(id, FunctionModel.SelectedFunction.UserFormId);
+                mstUserFormFunctionDetailView.Closed += (ss, ee) =>
+                {
+                    GetUserFormFunctionList();
+                    FunctionModel.SelectedFunction = null;
+                };
+                mstUserFormFunctionDetailView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelected(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDeleteLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                userFormFunctionRepository.DeleteRecord(id);
-                GetUserFormFunctionList();
-                FunctionModel.SelectedFunction = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    userFormFunctionRepository.DeleteRecord(id);
+                    GetUserFormFunctionList();
+                    FunctionModel.SelectedFunction = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

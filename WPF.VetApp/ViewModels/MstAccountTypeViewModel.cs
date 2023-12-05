@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountTypeViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstAccountTypeModel AccountTypeModel { get; set; }
 		public MstAccountTypeViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstAccountTypeListView");
 			accountTypeRepository = new MstAccountTypeRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			AccountTypeModel = new MstAccountTypeModel();
@@ -173,39 +179,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedAccountType(int id)
 		{
-			MstAccountTypeDetailView mstAccountTypeDetailView = new MstAccountTypeDetailView(id);
-			mstAccountTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountTypeList(TextFilter);
-				AccountTypeModel.SelectedAccountType = null;
-			};
-			mstAccountTypeDetailView.ShowDialog();
+				MstAccountTypeDetailView mstAccountTypeDetailView = new MstAccountTypeDetailView(id);
+				mstAccountTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountTypeList(TextFilter);
+					AccountTypeModel.SelectedAccountType = null;
+				};
+				mstAccountTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedAccountType(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (AccountTypeModel.SelectedAccountType.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					accountTypeRepository.DeleteRecord(id);
-					GetAccountTypeList(TextFilter);
-					AccountTypeModel.SelectedAccountType = null;
+					if (AccountTypeModel.SelectedAccountType.IsLocked == false)
+					{
+						accountTypeRepository.DeleteRecord(id);
+						GetAccountTypeList(TextFilter);
+						AccountTypeModel.SelectedAccountType = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddAccountType()
 		{
-			MstAccountTypeDetailView mstAccountTypeDetailView = new MstAccountTypeDetailView(0);
-			mstAccountTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountTypeList(TextFilter);
-				AccountTypeModel.SelectedAccountType = null;
-			};
-			mstAccountTypeDetailView.ShowDialog();
+				MstAccountTypeDetailView mstAccountTypeDetailView = new MstAccountTypeDetailView(0);
+				mstAccountTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountTypeList(TextFilter);
+					AccountTypeModel.SelectedAccountType = null;
+				};
+				mstAccountTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

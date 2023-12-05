@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,7 +15,10 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstItemViewModel: ViewModelBase
     {
-        private MstItemRepository itemRepository;
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
+		private MstItemRepository itemRepository;
         private MstArticleInventoryRepository articleInventoryRepository;
         private SysCurrentRepository sysCurrentRepository;
         private string currentUser;
@@ -28,6 +32,8 @@ namespace WPF.VetApp.ViewModels
         public MstArticleModel ArticleModel { get; set; }
 		public MstItemViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstItemListView");
 			itemRepository = new MstItemRepository();
 			articleInventoryRepository = new MstArticleInventoryRepository();
 			sysCurrentRepository = new SysCurrentRepository();
@@ -280,39 +286,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedArticle(int id)
 		{
-			MstItemDetailView mstItemDetailView = new MstItemDetailView(id);
-			mstItemDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetItemList(TextFilter);
-				ArticleModel.SelectedArticle = null;
-			};
-			mstItemDetailView.ShowDialog();
+				MstItemDetailView mstItemDetailView = new MstItemDetailView(id);
+				mstItemDetailView.Closed += (ss, ee) =>
+				{
+					GetItemList(TextFilter);
+					ArticleModel.SelectedArticle = null;
+				};
+				mstItemDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedArticle(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (ArticleModel.SelectedArticle.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					itemRepository.DeleteRecord(id);
-					GetItemList(TextFilter);
-					ArticleModel.SelectedArticle = null;
+					if (ArticleModel.SelectedArticle.IsLocked == false)
+					{
+						itemRepository.DeleteRecord(id);
+						GetItemList(TextFilter);
+						ArticleModel.SelectedArticle = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddArticle()
 		{
-			MstItemDetailView mstItemDetailView = new MstItemDetailView(0);
-			mstItemDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetItemList(TextFilter);
-				ArticleModel.SelectedArticle = null;
-			};
-			mstItemDetailView.ShowDialog();
+				MstItemDetailView mstItemDetailView = new MstItemDetailView(0);
+				mstItemDetailView.Closed += (ss, ee) =>
+				{
+					GetItemList(TextFilter);
+					ArticleModel.SelectedArticle = null;
+				};
+				mstItemDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,6 +14,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstCompanyDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private ICommand unlockCommand;
         private ICommand lockCommand;
         private MstCompanyRepository companyRepository;
@@ -133,6 +137,8 @@ namespace WPF.VetApp.ViewModels
 
         public MstCompanyDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstCompanyDetailView");
             _id = id;
             companyRepository = new MstCompanyRepository();
             syscurrentrepository = new SysCurrentRepository();
@@ -187,62 +193,78 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            CompanyModel.IsLocked = false;
-            CompanyModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-            CompanyModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-            CompanyModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            companyRepository.UpdateIsLocked(CompanyModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                CompanyModel.IsLocked = false;
+                CompanyModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                CompanyModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                CompanyModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                companyRepository.UpdateIsLocked(CompanyModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (CompanyModel.Company != null
-                  && CompanyModel.Address != null
-                  && CompanyModel.ContactNumber != null
-                  && CompanyModel.TaxNumber != null)
+                if (_id != 0)
                 {
-                    CompanyModel.IsLocked = true;
-                    CompanyModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    CompanyModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    CompanyModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    companyRepository.UpdateRecord(CompanyModel);
-                    LockControls();
+                    if (CompanyModel.Company != null
+                      && CompanyModel.Address != null
+                      && CompanyModel.ContactNumber != null
+                      && CompanyModel.TaxNumber != null)
+                    {
+                        CompanyModel.IsLocked = true;
+                        CompanyModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        CompanyModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        CompanyModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        companyRepository.UpdateRecord(CompanyModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (CompanyModel.Company != null
+                      && CompanyModel.Address != null
+                      && CompanyModel.ContactNumber != null
+                      && CompanyModel.TaxNumber != null)
+                    {
+                        CompanyModel.IsLocked = true;
+                        CompanyModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        CompanyModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        CompanyModel.CreatedDateTime = DateTime.Now;
+                        CompanyModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+                        CompanyModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+                        CompanyModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = companyRepository.AddRecord(CompanyModel);
+                        CompanyModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (CompanyModel.Company != null
-                  && CompanyModel.Address != null
-                  && CompanyModel.ContactNumber != null
-                  && CompanyModel.TaxNumber != null)
-                {
-                    CompanyModel.IsLocked = true;
-                    CompanyModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    CompanyModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    CompanyModel.CreatedDateTime = DateTime.Now;
-                    CompanyModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-                    CompanyModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-                    CompanyModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = companyRepository.AddRecord(CompanyModel);
-                    CompanyModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnStockOutDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool canAddItem;
@@ -37,6 +40,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public TrnStockOutDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnStockOutDetailView");
             _id = id;
             stockOutRepository = new TrnStockOutRepository();
             stockOutItemRepository = new TrnStockOutItemRepository();
@@ -256,93 +261,70 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            StockOutModel.IsLocked = false;
-            StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            StockOutModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            stockOutRepository.UpdateIsLocked(StockOutModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                StockOutModel.IsLocked = false;
+                StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                StockOutModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                stockOutRepository.UpdateIsLocked(StockOutModel.Id);
+                LockControls();
 
-            if (StockOutModel.Id != 0)
-            {
-                Inventory inventory = new Inventory();
-                inventory.DeleteInventoryStockOut(StockOutModel.Id);
-            }
-        }
-        private void Lock()
-        {
-            if (StockOutModel.OTDate != ""
-              && StockOutModel.ManualOTNumber != ""
-              && StockOutModel.Particulars != "")
-            {
                 if (StockOutModel.Id != 0)
                 {
-                    StockOutModel.IsLocked = true;
-                    StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockOutModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    stockOutRepository.UpdateRecord(StockOutModel);
-                    LockControls();
-
-                    if (StockOutModel.Id != 0)
-                    {
-                        Inventory inventory = new Inventory();
-                        inventory.InsertInventoryStockOut(StockOutModel.Id);
-                    }
-                }
-                else
-                {
-                    StockOutModel.IsLocked = true;
-                    StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockOutModel.CreatedDateTime = DateTime.Now;
-                    StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockOutModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = stockOutRepository.AddRecord(StockOutModel);
-                    StockOutModel.Id = _id;
-                    LockControls();
+                    Inventory inventory = new Inventory();
+                    inventory.DeleteInventoryStockOut(StockOutModel.Id);
                 }
             }
             else
             {
-                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void ViewAddItem()
+        private void Lock()
         {
-            int newId;
-            if (_id == 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
                 if (StockOutModel.OTDate != ""
-                  && StockOutModel.ManualOTNumber != ""
-                  && StockOutModel.Particulars != "")
+                    && StockOutModel.ManualOTNumber != ""
+                    && StockOutModel.Particulars != "")
                 {
-                    StockOutModel.IsLocked = false;
-                    StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockOutModel.CreatedDateTime = DateTime.Now;
-                    StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    StockOutModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    newId = stockOutRepository.AddRecord(StockOutModel);
-
-                    TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(0, newId);
-                    trnStockOutItemDetailView.Closed += (ss, ee) =>
+                    if (StockOutModel.Id != 0)
                     {
-                        _id = newId;
+                        StockOutModel.IsLocked = true;
+                        StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockOutModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        stockOutRepository.UpdateRecord(StockOutModel);
+                        LockControls();
+
+                        if (StockOutModel.Id != 0)
+                        {
+                            Inventory inventory = new Inventory();
+                            inventory.InsertInventoryStockOut(StockOutModel.Id);
+                        }
+                    }
+                    else
+                    {
+                        StockOutModel.IsLocked = true;
+                        StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockOutModel.CreatedDateTime = DateTime.Now;
+                        StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockOutModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = stockOutRepository.AddRecord(StockOutModel);
                         StockOutModel.Id = _id;
-                        GetStockOutItemList(_id);
-                    };
-                    trnStockOutItemDetailView.Show();
+                        LockControls();
+                    }
                 }
                 else
                 {
@@ -351,12 +333,59 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(0, _id);
-                trnStockOutItemDetailView.Closed += (ss, ee) =>
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddItem()
+        {
+            int newId;
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (_id == 0)
                 {
-                    GetStockOutItemList(_id);
-                };
-                trnStockOutItemDetailView.Show();
+                    if (StockOutModel.OTDate != ""
+                      && StockOutModel.ManualOTNumber != ""
+                      && StockOutModel.Particulars != "")
+                    {
+                        StockOutModel.IsLocked = false;
+                        StockOutModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockOutModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockOutModel.CreatedDateTime = DateTime.Now;
+                        StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        StockOutModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        newId = stockOutRepository.AddRecord(StockOutModel);
+
+                        TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(0, newId);
+                        trnStockOutItemDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newId;
+                            StockOutModel.Id = _id;
+                            GetStockOutItemList(_id);
+                        };
+                        trnStockOutItemDetailView.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    TrnStockOutItemDetailView trnStockOutItemDetailView = new TrnStockOutItemDetailView(0, _id);
+                    trnStockOutItemDetailView.Closed += (ss, ee) =>
+                    {
+                        GetStockOutItemList(_id);
+                    };
+                    trnStockOutItemDetailView.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetStockOutItemList(int inId)

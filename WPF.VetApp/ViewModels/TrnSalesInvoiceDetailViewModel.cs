@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnSalesInvoiceDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool canAddItem;
@@ -40,6 +43,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public TrnSalesInvoiceDetailViewModel(int id, int customerId, int vrId)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnSalesInvoiceDetailView");
             _id = id;
             _customerId = customerId;
             _vrId = vrId;
@@ -288,94 +293,70 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            InvoiceModel.IsLocked = false;
-            InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            InvoiceModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            salesInvoiceRepository.UpdateIsLocked(InvoiceModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                InvoiceModel.IsLocked = false;
+                InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                InvoiceModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                salesInvoiceRepository.UpdateIsLocked(InvoiceModel.Id);
+                LockControls();
 
-            if (InvoiceModel.Id != 0)
-            {
-                Inventory inventory = new Inventory();
-                inventory.DeleteInventorySalesInvoice(InvoiceModel.Id);
-            }
-        }
-        private void Lock()
-        {
-            if (InvoiceModel.SIDate != ""
-              && InvoiceModel.CustomerId != 0
-              && InvoiceModel.Remarks != "")
-            {
                 if (InvoiceModel.Id != 0)
                 {
-                    InvoiceModel.IsLocked = true;
-                    InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    InvoiceModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    salesInvoiceRepository.UpdateRecord(InvoiceModel);
-                    LockControls();
-
-                    if (InvoiceModel.Id != 0)
-                    {
-                        Inventory inventory = new Inventory();
-                        inventory.InsertInventorySalesInvoice(InvoiceModel.Id);
-                    }
-                }
-                else
-                {
-                    InvoiceModel.IsLocked = true;
-                    InvoiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    InvoiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    InvoiceModel.CreatedDateTime = DateTime.Now;
-                    InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    InvoiceModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = salesInvoiceRepository.AddRecord(InvoiceModel);
-                    InvoiceModel.Id = _id;
-                    LockControls();
+                    Inventory inventory = new Inventory();
+                    inventory.DeleteInventorySalesInvoice(InvoiceModel.Id);
                 }
             }
             else
             {
-                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void ViewAddItem()
+        private void Lock()
         {
-            int newInvoiceId;
-            if (_id == 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
                 if (InvoiceModel.SIDate != ""
-                  && InvoiceModel.CustomerId != 0
-                  && InvoiceModel.Remarks != "")
+                              && InvoiceModel.CustomerId != 0
+                              && InvoiceModel.Remarks != "")
                 {
-                    InvoiceModel.IsLocked = false;
-                    InvoiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    InvoiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    InvoiceModel.CreatedDateTime = DateTime.Now;
-                    InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    InvoiceModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    newInvoiceId = salesInvoiceRepository.AddRecord(InvoiceModel);
-
-                    TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(0, newInvoiceId);
-                    trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                    if (InvoiceModel.Id != 0)
                     {
-                        _id = newInvoiceId;
+                        InvoiceModel.IsLocked = true;
+                        InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        InvoiceModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        salesInvoiceRepository.UpdateRecord(InvoiceModel);
+                        LockControls();
+
+                        if (InvoiceModel.Id != 0)
+                        {
+                            Inventory inventory = new Inventory();
+                            inventory.InsertInventorySalesInvoice(InvoiceModel.Id);
+                        }
+                    }
+                    else
+                    {
+                        InvoiceModel.IsLocked = true;
+                        InvoiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        InvoiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        InvoiceModel.CreatedDateTime = DateTime.Now;
+                        InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        InvoiceModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = salesInvoiceRepository.AddRecord(InvoiceModel);
                         InvoiceModel.Id = _id;
-                        GetSalesInvoiceItemList(_id);
-                        InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
-                    };
-                    trnSalesInvoiceItemDetailView.Show();
+                        LockControls();
+                    }
                 }
                 else
                 {
@@ -384,13 +365,61 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(0, _id);
-                trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddItem()
+        {
+            int newInvoiceId;
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (_id == 0)
                 {
-                    GetSalesInvoiceItemList(_id);
-                    InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
-                };
-                trnSalesInvoiceItemDetailView.Show();
+                    if (InvoiceModel.SIDate != ""
+                      && InvoiceModel.CustomerId != 0
+                      && InvoiceModel.Remarks != "")
+                    {
+                        InvoiceModel.IsLocked = false;
+                        InvoiceModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        InvoiceModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        InvoiceModel.CreatedDateTime = DateTime.Now;
+                        InvoiceModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        InvoiceModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        InvoiceModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        newInvoiceId = salesInvoiceRepository.AddRecord(InvoiceModel);
+
+                        TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(0, newInvoiceId);
+                        trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newInvoiceId;
+                            InvoiceModel.Id = _id;
+                            GetSalesInvoiceItemList(_id);
+                            InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                        };
+                        trnSalesInvoiceItemDetailView.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(0, _id);
+                    trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                    {
+                        GetSalesInvoiceItemList(_id);
+                        InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                    };
+                    trnSalesInvoiceItemDetailView.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetSalesInvoiceItemList(int siId)
@@ -434,23 +463,39 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelectedInvoiceItem(int id)
         {
-            TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(id, InvoiceItemModel.SelectedInvoiceItemRecord.SIId);
-            trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEditLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetSalesInvoiceItemList(_id);
-                InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
-                InvoiceItemModel.SelectedInvoiceItemRecord = null;
-            };
-            trnSalesInvoiceItemDetailView.Show();
+                TrnSalesInvoiceItemDetailView trnSalesInvoiceItemDetailView = new TrnSalesInvoiceItemDetailView(id, InvoiceItemModel.SelectedInvoiceItemRecord.SIId);
+                trnSalesInvoiceItemDetailView.Closed += (ss, ee) =>
+                {
+                    GetSalesInvoiceItemList(_id);
+                    InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                    InvoiceItemModel.SelectedInvoiceItemRecord = null;
+                };
+                trnSalesInvoiceItemDetailView.Show();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelectedInvoiceItem(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDeleteLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                salesInvoiceItemRepository.DeleteRecord(id);
-                GetSalesInvoiceItemList(_id);
-                InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
-                InvoiceItemModel.SelectedInvoiceItemRecord = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    salesInvoiceItemRepository.DeleteRecord(id);
+                    GetSalesInvoiceItemList(_id);
+                    InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                    InvoiceItemModel.SelectedInvoiceItemRecord = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

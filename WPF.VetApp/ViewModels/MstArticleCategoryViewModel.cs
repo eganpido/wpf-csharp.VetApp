@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstArticleCategoryViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstArticleCategoryModel CategoryModel { get; set; }
 		public MstArticleCategoryViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstArticleCategoryListView");
 			categoryRepository = new MstArticleCategoryRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			CategoryModel = new MstArticleCategoryModel();
@@ -161,39 +167,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedCategory(int id)
 		{
-			MstArticleCategoryDetailView mstArticleCategoryDetailView = new MstArticleCategoryDetailView(id);
-			mstArticleCategoryDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetCategoryList(TextFilter);
-				CategoryModel.SelectedCategory = null;
-			};
-			mstArticleCategoryDetailView.ShowDialog();
+				MstArticleCategoryDetailView mstArticleCategoryDetailView = new MstArticleCategoryDetailView(id);
+				mstArticleCategoryDetailView.Closed += (ss, ee) =>
+				{
+					GetCategoryList(TextFilter);
+					CategoryModel.SelectedCategory = null;
+				};
+				mstArticleCategoryDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedCategory(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (CategoryModel.SelectedCategory.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					categoryRepository.DeleteRecord(id);
-					GetCategoryList(TextFilter);
-					CategoryModel.SelectedCategory= null;
+					if (CategoryModel.SelectedCategory.IsLocked == false)
+					{
+						categoryRepository.DeleteRecord(id);
+						GetCategoryList(TextFilter);
+						CategoryModel.SelectedCategory = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddCategory()
 		{
-			MstArticleCategoryDetailView mstArticleCategoryDetailView = new MstArticleCategoryDetailView(0);
-			mstArticleCategoryDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetCategoryList(TextFilter);
-				CategoryModel.SelectedCategory = null;
-			};
-			mstArticleCategoryDetailView.ShowDialog();
+				MstArticleCategoryDetailView mstArticleCategoryDetailView = new MstArticleCategoryDetailView(0);
+				mstArticleCategoryDetailView.Closed += (ss, ee) =>
+				{
+					GetCategoryList(TextFilter);
+					CategoryModel.SelectedCategory = null;
+				};
+				mstArticleCategoryDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

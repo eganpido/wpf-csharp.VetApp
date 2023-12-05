@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnReturnItemDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         public int _id;
         public int _vrId;
         public int _returnId;
@@ -31,6 +35,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand quantityTextChangedCommand;
         public TrnReturnItemDetailViewModel(int id, int returnId, TrnReturnItemDetailView returnItemDetailView,int vrId)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnReturnItemDetailView");
             _id = id;
             _vrId = vrId;
             _returnId = returnId;
@@ -106,7 +112,7 @@ namespace WPF.VetApp.ViewModels
             get
             {
                 if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                    saveCommand = new RelayCommand(param => Save(), null);
 
                 return saveCommand;
             }
@@ -191,52 +197,60 @@ namespace WPF.VetApp.ViewModels
             GetItemList();
             GetUnitList();
         }
-        private void Lock()
+        private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (ReturnItemModel.ItemId != 0
-                  && ReturnItemModel.Quantity != null)
+                if (_id != 0)
                 {
-                    bool itemIsLocked = returnItemRepository.CheckItemIsLocked(ReturnItemModel.ItemId);
-                    if (itemIsLocked)
+                    if (ReturnItemModel.ItemId != 0
+                      && ReturnItemModel.Quantity != null)
                     {
-                        returnItemRepository.UpdateRecord(ReturnItemModel);
+                        bool itemIsLocked = returnItemRepository.CheckItemIsLocked(ReturnItemModel.ItemId);
+                        if (itemIsLocked)
+                        {
+                            returnItemRepository.UpdateRecord(ReturnItemModel);
 
-                        trnReturnItemDetailView.Close();
+                            trnReturnItemDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (ReturnItemModel.ItemId != 0
+                      && ReturnItemModel.Quantity != null)
+                    {
+                        bool itemIsLocked = returnItemRepository.CheckItemIsLocked(ReturnItemModel.ItemId);
+                        if (itemIsLocked)
+                        {
+                            ReturnItemModel.ReturnId = _returnId;
+                            returnItemRepository.AddRecord(ReturnItemModel);
+
+                            trnReturnItemDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (ReturnItemModel.ItemId != 0
-                  && ReturnItemModel.Quantity != null)
-                {
-                    bool itemIsLocked = returnItemRepository.CheckItemIsLocked(ReturnItemModel.ItemId);
-                    if (itemIsLocked)
-                    {
-                        ReturnItemModel.ReturnId = _returnId;
-                        returnItemRepository.AddRecord(ReturnItemModel);
-
-                        trnReturnItemDetailView.Close();
-                    }
-                    else
-                    {
-                        MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetAutoFields()

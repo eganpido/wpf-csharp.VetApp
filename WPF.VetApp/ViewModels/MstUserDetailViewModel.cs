@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstUserDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool canAdd;
@@ -40,6 +43,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public MstUserDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstUserDetailView");
             _id = id;
             userRepository = new MstUserRepository();
             userFormRepository = new MstUserFormRepository();
@@ -268,83 +273,59 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            UserModel.IsLocked = false;
-            UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            UserModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            userRepository.UpdateIsLocked(UserModel.Id);
-            LockControls();
-        }
-        private void Lock()
-        {
-            if (UserModel.Username != ""
-              && UserModel.Password != null
-              && UserModel.Password != ""
-              && UserModel.FullName != "")
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (UserModel.Id != 0)
-                {
-                    UserModel.IsLocked = true;
-                    UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UserModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    userRepository.UpdateRecord(UserModel);
-                    LockControls();
-                }
-                else
-                {
-                    UserModel.IsLocked = true;
-                    UserModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UserModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UserModel.CreatedDateTime = DateTime.Now;
-                    UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UserModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = userRepository.AddRecord(UserModel);
-                    UserModel.Id = _id;
-                    LockControls();
-                }
+                UserModel.IsLocked = false;
+                UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                UserModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                userRepository.UpdateIsLocked(UserModel.Id);
+                LockControls();
             }
             else
             {
-                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void ViewAdd()
+        private void Lock()
         {
-            int newId;
-            if (_id == 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
                 if (UserModel.Username != ""
-                  && UserModel.Password != null
-                  && UserModel.Password != ""
-                  && UserModel.FullName != "")
+                    && UserModel.Password != null
+                    && UserModel.Password != ""
+                    && UserModel.FullName != "")
                 {
-                    UserModel.IsLocked = false;
-                    UserModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UserModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UserModel.CreatedDateTime = DateTime.Now;
-                    UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    UserModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    newId = userRepository.AddRecord(UserModel);
-
-                    MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, newId);
-                    mstUserFormDetailView.Closed += (ss, ee) =>
+                    if (UserModel.Id != 0)
                     {
-                        _id = newId;
+                        UserModel.IsLocked = true;
+                        UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UserModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        userRepository.UpdateRecord(UserModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        UserModel.IsLocked = true;
+                        UserModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UserModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UserModel.CreatedDateTime = DateTime.Now;
+                        UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UserModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = userRepository.AddRecord(UserModel);
                         UserModel.Id = _id;
-                        GetUserFormList(TextFilter, _id);
-                    };
-                    mstUserFormDetailView.ShowDialog();
+                        LockControls();
+                    }
                 }
                 else
                 {
@@ -353,12 +334,60 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, _id);
-                mstUserFormDetailView.Closed += (ss, ee) =>
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAdd()
+        {
+            int newId;
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (_id == 0)
                 {
-                    GetUserFormList(TextFilter, _id);
-                };
-                mstUserFormDetailView.ShowDialog();
+                    if (UserModel.Username != ""
+                      && UserModel.Password != null
+                      && UserModel.Password != ""
+                      && UserModel.FullName != "")
+                    {
+                        UserModel.IsLocked = false;
+                        UserModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UserModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UserModel.CreatedDateTime = DateTime.Now;
+                        UserModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        UserModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        UserModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        newId = userRepository.AddRecord(UserModel);
+
+                        MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, newId);
+                        mstUserFormDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newId;
+                            UserModel.Id = _id;
+                            GetUserFormList(TextFilter, _id);
+                        };
+                        mstUserFormDetailView.ShowDialog();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(0, _id);
+                    mstUserFormDetailView.Closed += (ss, ee) =>
+                    {
+                        GetUserFormList(TextFilter, _id);
+                    };
+                    mstUserFormDetailView.ShowDialog();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetUserFormList(string filter, int userId)
@@ -419,23 +448,39 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelected(int id)
         {
-            MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(id, FormModel.SelectedForm.UserId);
-            mstUserFormDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEditLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetUserFormList(TextFilter, _id);
+                MstUserFormDetailView mstUserFormDetailView = new MstUserFormDetailView(id, FormModel.SelectedForm.UserId);
+                mstUserFormDetailView.Closed += (ss, ee) =>
+                {
+                    GetUserFormList(TextFilter, _id);
+                    FormModel.SelectedForm = null;
+                };
+                mstUserFormDetailView.ShowDialog();
                 FormModel.SelectedForm = null;
-            };
-            mstUserFormDetailView.ShowDialog();
-            FormModel.SelectedForm = null;
-            FunctionModel.UserFormFunctions = null;
+                FunctionModel.UserFormFunctions = null;
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelected(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDeleteLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                userFormRepository.DeleteRecord(id);
-                GetUserFormList(TextFilter, _id);
-                FormModel.SelectedForm = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    userFormRepository.DeleteRecord(id);
+                    GetUserFormList(TextFilter, _id);
+                    FormModel.SelectedForm = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

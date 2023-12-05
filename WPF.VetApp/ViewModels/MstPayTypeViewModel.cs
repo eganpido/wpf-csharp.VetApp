@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstPayTypeViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstPayTypeModel PayTypeModel { get; set; }
 		public MstPayTypeViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstPayTypeListView");
 			payTypeRepository = new MstPayTypeRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			PayTypeModel = new MstPayTypeModel();
@@ -167,39 +173,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedPayType(int id)
 		{
-			MstPayTypeDetailView mstPayTypeDetailView = new MstPayTypeDetailView(id);
-			mstPayTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetPayTypeList(TextFilter);
-				PayTypeModel.SelectedPayType = null;
-			};
-			mstPayTypeDetailView.ShowDialog();
+				MstPayTypeDetailView mstPayTypeDetailView = new MstPayTypeDetailView(id);
+				mstPayTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetPayTypeList(TextFilter);
+					PayTypeModel.SelectedPayType = null;
+				};
+				mstPayTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedPayType(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (PayTypeModel.SelectedPayType.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					payTypeRepository.DeleteRecord(id);
-					GetPayTypeList(TextFilter);
-					PayTypeModel.SelectedPayType= null;
+					if (PayTypeModel.SelectedPayType.IsLocked == false)
+					{
+						payTypeRepository.DeleteRecord(id);
+						GetPayTypeList(TextFilter);
+						PayTypeModel.SelectedPayType = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddPayType()
 		{
-			MstPayTypeDetailView mstPayTypeDetailView = new MstPayTypeDetailView(0);
-			mstPayTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetPayTypeList(TextFilter);
-				PayTypeModel.SelectedPayType = null;
-			};
-			mstPayTypeDetailView.ShowDialog();
+				MstPayTypeDetailView mstPayTypeDetailView = new MstPayTypeDetailView(0);
+				mstPayTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetPayTypeList(TextFilter);
+					PayTypeModel.SelectedPayType = null;
+				};
+				mstPayTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

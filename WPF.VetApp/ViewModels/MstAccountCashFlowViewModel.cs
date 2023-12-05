@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountCashFlowViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstAccountCashFlowModel AccountCashFlowModel { get; set; }
 		public MstAccountCashFlowViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstAccountCashFlowListView");
 			accountCashFlowRepository = new MstAccountCashFlowRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			AccountCashFlowModel = new MstAccountCashFlowModel();
@@ -164,39 +170,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedAccountCashFlow(int id)
 		{
-			MstAccountCashFlowDetailView mstAccountCashFlowDetailView = new MstAccountCashFlowDetailView(id);
-			mstAccountCashFlowDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountCashFlowList(TextFilter);
-				AccountCashFlowModel.SelectedAccountCashFlow = null;
-			};
-			mstAccountCashFlowDetailView.ShowDialog();
+				MstAccountCashFlowDetailView mstAccountCashFlowDetailView = new MstAccountCashFlowDetailView(id);
+				mstAccountCashFlowDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountCashFlowList(TextFilter);
+					AccountCashFlowModel.SelectedAccountCashFlow = null;
+				};
+				mstAccountCashFlowDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedAccountCashFlow(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (AccountCashFlowModel.SelectedAccountCashFlow.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					accountCashFlowRepository.DeleteRecord(id);
-					GetAccountCashFlowList(TextFilter);
-					AccountCashFlowModel.SelectedAccountCashFlow = null;
+					if (AccountCashFlowModel.SelectedAccountCashFlow.IsLocked == false)
+					{
+						accountCashFlowRepository.DeleteRecord(id);
+						GetAccountCashFlowList(TextFilter);
+						AccountCashFlowModel.SelectedAccountCashFlow = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddAccountCashFlow()
 		{
-			MstAccountCashFlowDetailView mstAccountCashFlowDetailView = new MstAccountCashFlowDetailView(0);
-			mstAccountCashFlowDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountCashFlowList(TextFilter);
-				AccountCashFlowModel.SelectedAccountCashFlow = null;
-			};
-			mstAccountCashFlowDetailView.ShowDialog();
+				MstAccountCashFlowDetailView mstAccountCashFlowDetailView = new MstAccountCashFlowDetailView(0);
+				mstAccountCashFlowDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountCashFlowList(TextFilter);
+					AccountCashFlowModel.SelectedAccountCashFlow = null;
+				};
+				mstAccountCashFlowDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

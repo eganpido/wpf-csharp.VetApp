@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnCollectionLineDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         public int _id;
         public int _orId;
         private string companyName;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand saveCommand;
         public TrnCollectionLineDetailViewModel(int id, int orId, TrnCollectionLineDetailView collectionLineDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnCollectionLineDetailView");
             _id = id;
             _orId = orId;
             trnCollectionLineDetailView = collectionLineDetailView;
@@ -79,7 +85,7 @@ namespace WPF.VetApp.ViewModels
             get
             {
                 if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                    saveCommand = new RelayCommand(param => Save(), null);
 
                 return saveCommand;
             }
@@ -111,42 +117,50 @@ namespace WPF.VetApp.ViewModels
         {
             GetPayTypeList();
         }
-        private void Lock()
+        private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (CollectionLineModel.PayTypeId != 0
-                  && CollectionLineModel.Amount != null
-                  && CollectionLineModel.CheckNumber != ""
-                  && CollectionLineModel.CheckDate != null
-                  && CollectionLineModel.CheckBank != "")
+                if (_id != 0)
                 {
-                    collectionLineRepository.UpdateRecord(CollectionLineModel);
+                    if (CollectionLineModel.PayTypeId != 0
+                      && CollectionLineModel.Amount != null
+                      && CollectionLineModel.CheckNumber != ""
+                      && CollectionLineModel.CheckDate != null
+                      && CollectionLineModel.CheckBank != "")
+                    {
+                        collectionLineRepository.UpdateRecord(CollectionLineModel);
 
-                    trnCollectionLineDetailView.Close();
+                        trnCollectionLineDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (CollectionLineModel.PayTypeId != 0
+                      && CollectionLineModel.Amount != null
+                      && CollectionLineModel.CheckNumber != ""
+                      && CollectionLineModel.CheckDate != null
+                      && CollectionLineModel.CheckBank != "")
+                    {
+                        CollectionLineModel.ORId = _orId;
+                        collectionLineRepository.AddRecord(CollectionLineModel);
+
+                        trnCollectionLineDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (CollectionLineModel.PayTypeId != 0
-                  && CollectionLineModel.Amount != null
-                  && CollectionLineModel.CheckNumber != ""
-                  && CollectionLineModel.CheckDate != null
-                  && CollectionLineModel.CheckBank != "")
-                {
-                    CollectionLineModel.ORId = _orId;
-                    collectionLineRepository.AddRecord(CollectionLineModel);
-
-                    trnCollectionLineDetailView.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

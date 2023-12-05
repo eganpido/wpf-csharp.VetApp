@@ -303,8 +303,7 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedVetRecord(int id)
 		{
-			int vetDetailformId = userRights.GetFormId("MstCustomerPetVetRecordDetailView");
-			proceed = userRights.CanView(sysCurrentRepository.GetCurrentSettings().CurrentUserId, vetDetailformId);
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
 			if (proceed)
 			{
 				MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView = new MstCustomerPetVetRecordDetailView(id, _customerId, _petId);

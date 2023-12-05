@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstTaxTypeViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstTaxTypeModel TaxTypeModel { get; set; }
 		public MstTaxTypeViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstTaxTypeListView");
 			taxTypeRepository = new MstTaxTypeRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			TaxTypeModel = new MstTaxTypeModel();
@@ -173,39 +179,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedTaxType(int id)
 		{
-			MstTaxTypeDetailView mstTaxTypeDetailView = new MstTaxTypeDetailView(id);
-			mstTaxTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetTaxTypeList(TextFilter);
-				TaxTypeModel.SelectedTax = null;
-			};
-			mstTaxTypeDetailView.ShowDialog();
+				MstTaxTypeDetailView mstTaxTypeDetailView = new MstTaxTypeDetailView(id);
+				mstTaxTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetTaxTypeList(TextFilter);
+					TaxTypeModel.SelectedTax = null;
+				};
+				mstTaxTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedTaxType(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (TaxTypeModel.SelectedTax.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					taxTypeRepository.DeleteRecord(id);
-					GetTaxTypeList(TextFilter);
-					TaxTypeModel.SelectedTax= null;
+					if (TaxTypeModel.SelectedTax.IsLocked == false)
+					{
+						taxTypeRepository.DeleteRecord(id);
+						GetTaxTypeList(TextFilter);
+						TaxTypeModel.SelectedTax = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddTaxType()
 		{
-			MstTaxTypeDetailView mstTaxTypeDetailView = new MstTaxTypeDetailView(0);
-			mstTaxTypeDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetTaxTypeList(TextFilter);
-				TaxTypeModel.SelectedTax = null;
-			};
-			mstTaxTypeDetailView.ShowDialog();
+				MstTaxTypeDetailView mstTaxTypeDetailView = new MstTaxTypeDetailView(0);
+				mstTaxTypeDetailView.Closed += (ss, ee) =>
+				{
+					GetTaxTypeList(TextFilter);
+					TaxTypeModel.SelectedTax = null;
+				};
+				mstTaxTypeDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

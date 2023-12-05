@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -16,6 +17,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstCompanyViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private ICommand _selectionChangedCommand;
 		private ICommand branchSelectionChangedCommand;
 		private ICommand editCommand;
@@ -137,78 +141,126 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedCompany(int id)
 		{
-			MstCompanyDetailView mstCompanyDetailView = new MstCompanyDetailView(id);
-			mstCompanyDetailView.Closed += (ss, ee) =>
-            {
-                GetCompanyList(TextFilter);
-				CompanyModel.SelectedCompany = null;
-				BranchModel.Branches = null;
-			};
-			mstCompanyDetailView.ShowDialog();
+			proceed = userRights.CanEdit(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				MstCompanyDetailView mstCompanyDetailView = new MstCompanyDetailView(id);
+				mstCompanyDetailView.Closed += (ss, ee) =>
+				{
+					GetCompanyList(TextFilter);
+					CompanyModel.SelectedCompany = null;
+					BranchModel.Branches = null;
+				};
+				mstCompanyDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void ViewAddCompany()
 		{
-			MstCompanyDetailView mstCompanyDetailView = new MstCompanyDetailView(0);
-			mstCompanyDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetCompanyList(TextFilter);
-				BranchModel.SelectedBranch = null;
-				CompanyModel.SelectedCompany = null;
-				BranchModel.Branches = null;
-			};
-			mstCompanyDetailView.ShowDialog();
+				MstCompanyDetailView mstCompanyDetailView = new MstCompanyDetailView(0);
+				mstCompanyDetailView.Closed += (ss, ee) =>
+				{
+					GetCompanyList(TextFilter);
+					BranchModel.SelectedBranch = null;
+					CompanyModel.SelectedCompany = null;
+					BranchModel.Branches = null;
+				};
+				mstCompanyDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedCompany(int id)
 		{
-			if(YesNoDialog("Delete record?", "Delete"))
-            {
-				if(CompanyModel.SelectedCompany.IsLocked == false)
-                {
-					companyRepository.DeleteRecord(id);
-					GetCompanyList(TextFilter);
-					CompanyModel.SelectedCompany = null;
-					BranchModel.SelectedBranch = null;
+			proceed = userRights.CanDelete(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				if (YesNoDialog("Delete record?", "Delete"))
+				{
+					if (CompanyModel.SelectedCompany.IsLocked == false)
+					{
+						companyRepository.DeleteRecord(id);
+						GetCompanyList(TextFilter);
+						CompanyModel.SelectedCompany = null;
+						BranchModel.SelectedBranch = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-                else
-                {
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewSelectedBranch(int branchId)
 		{
-			MstBranchDetailView mstBranchDetailView = new MstBranchDetailView(branchId, CompanyModel.SelectedCompany.Id);
-			mstBranchDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
-				BranchModel.SelectedBranch = null;
-			};
-			mstBranchDetailView.ShowDialog();
+				MstBranchDetailView mstBranchDetailView = new MstBranchDetailView(branchId, CompanyModel.SelectedCompany.Id);
+				mstBranchDetailView.Closed += (ss, ee) =>
+				{
+					GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
+					BranchModel.SelectedBranch = null;
+				};
+				mstBranchDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void ViewAddBranch()
 		{
-			MstBranchDetailView mstBranchDetailView = new MstBranchDetailView(0, CompanyModel.SelectedCompany.Id);
-			mstBranchDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
-				BranchModel.SelectedBranch = null;
-			};
-			mstBranchDetailView.ShowDialog();
+				MstBranchDetailView mstBranchDetailView = new MstBranchDetailView(0, CompanyModel.SelectedCompany.Id);
+				mstBranchDetailView.Closed += (ss, ee) =>
+				{
+					GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
+					BranchModel.SelectedBranch = null;
+				};
+				mstBranchDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedBranch(int branchId)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (BranchModel.SelectedBranch.IsLocked == false)
-                {
-					branchRepository.DeleteRecord(branchId);
-					GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
-					BranchModel.SelectedBranch = null;
+				if (YesNoDialog("Delete record?", "Delete"))
+				{
+					if (BranchModel.SelectedBranch.IsLocked == false)
+					{
+						branchRepository.DeleteRecord(branchId);
+						GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
+						BranchModel.SelectedBranch = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-                else
-                {
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private string textfilter;
@@ -243,7 +295,9 @@ namespace WPF.VetApp.ViewModels
 		}
 		public MstCompanyViewModel()
         {
-            companyRepository = new MstCompanyRepository();
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstCompanyListView");
+			companyRepository = new MstCompanyRepository();
             branchRepository = new MstBranchRepository();
             syscurrentrepository = new SysCurrentRepository();
             CompanyModel = new MstCompanyModel();

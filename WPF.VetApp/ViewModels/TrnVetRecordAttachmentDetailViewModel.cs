@@ -12,11 +12,15 @@ using WPF.VetApp.Views;
 using Microsoft.Win32;
 using System.IO;
 using System.Drawing;
+using WPF.VetApp.Business;
 
 namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordAttachmentDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private string companyName;
         private string programVersion;
         public int _id;
@@ -29,6 +33,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand browseCommand;
         public TrnVetRecordAttachmentDetailViewModel(int id, int vrId, TrnVetRecordAttachmentDetailView attachmentDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnVetRecordAttachmentDetailView");
             _id = id;
             _vrId = vrId;
             trnVetRecordAttachmentDetailView = attachmentDetailView;
@@ -77,7 +83,7 @@ namespace WPF.VetApp.ViewModels
             get
             {
                 if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                    saveCommand = new RelayCommand(param => Save(), null);
 
                 return saveCommand;
             }
@@ -103,32 +109,40 @@ namespace WPF.VetApp.ViewModels
             AttachmentModel.AttachmentFileName = edit.AttachmentFileName;
             AttachmentModel.AttachmentFilePath = edit.AttachmentFilePath;
         }
-        private void Lock()
+        private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (AttachmentModel.Remarks != "")
+                if (_id != 0)
                 {
-                    attachmentRepository.UpdateRecord(AttachmentModel);
-                    trnVetRecordAttachmentDetailView.Close();
+                    if (AttachmentModel.Remarks != "")
+                    {
+                        attachmentRepository.UpdateRecord(AttachmentModel);
+                        trnVetRecordAttachmentDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (AttachmentModel.Remarks != "")
+                    {
+                        AttachmentModel.VRId = _vrId;
+                        attachmentRepository.AddRecord(AttachmentModel);
+                        trnVetRecordAttachmentDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (AttachmentModel.Remarks != "")
-                {
-                    AttachmentModel.VRId = _vrId;
-                    attachmentRepository.AddRecord(AttachmentModel);
-                    trnVetRecordAttachmentDetailView.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

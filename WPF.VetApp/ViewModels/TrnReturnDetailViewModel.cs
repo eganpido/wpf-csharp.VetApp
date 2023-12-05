@@ -15,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnReturnDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool canAddItem;
@@ -40,6 +43,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public TrnReturnDetailViewModel(int id, int customerId, int vrId)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnReturnDetailView");
             _id = id;
             _customerId = customerId;
             _vrId = vrId;
@@ -282,94 +287,70 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            ReturnModel.IsLocked = false;
-            ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            ReturnModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            returnRepository.UpdateIsLocked(ReturnModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                ReturnModel.IsLocked = false;
+                ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                ReturnModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                returnRepository.UpdateIsLocked(ReturnModel.Id);
+                LockControls();
 
-            if (ReturnModel.Id != 0)
-            {
-                Inventory inventory = new Inventory();
-                inventory.DeleteInventoryReturn(ReturnModel.Id);
-            }
-        }
-        private void Lock()
-        {
-            if (ReturnModel.ReturnDate != ""
-              && ReturnModel.CustomerId != 0
-              && ReturnModel.Particulars != "")
-            {
                 if (ReturnModel.Id != 0)
                 {
-                    ReturnModel.IsLocked = true;
-                    ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ReturnModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    returnRepository.UpdateRecord(ReturnModel);
-                    LockControls();
-
-                    if (ReturnModel.Id != 0)
-                    {
-                        Inventory inventory = new Inventory();
-                        inventory.InsertInventoryReturn(ReturnModel.Id);
-                    }
-                }
-                else
-                {
-                    ReturnModel.IsLocked = true;
-                    ReturnModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ReturnModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ReturnModel.CreatedDateTime = DateTime.Now;
-                    ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ReturnModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = returnRepository.AddRecord(ReturnModel);
-                    ReturnModel.Id = _id;
-                    LockControls();
+                    Inventory inventory = new Inventory();
+                    inventory.DeleteInventoryReturn(ReturnModel.Id);
                 }
             }
             else
             {
-                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void ViewAddItem()
+        private void Lock()
         {
-            int newId;
-            if (_id == 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
                 if (ReturnModel.ReturnDate != ""
-                  && ReturnModel.CustomerId != 0
-                  && ReturnModel.Particulars != "")
+                              && ReturnModel.CustomerId != 0
+                              && ReturnModel.Particulars != "")
                 {
-                    ReturnModel.IsLocked = false;
-                    ReturnModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ReturnModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ReturnModel.CreatedDateTime = DateTime.Now;
-                    ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    ReturnModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    newId = returnRepository.AddRecord(ReturnModel);
-
-                    TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, newId, _vrId);
-                    trnReturnItemDetailView.Closed += (ss, ee) =>
+                    if (ReturnModel.Id != 0)
                     {
-                        _id = newId;
+                        ReturnModel.IsLocked = true;
+                        ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ReturnModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        returnRepository.UpdateRecord(ReturnModel);
+                        LockControls();
+
+                        if (ReturnModel.Id != 0)
+                        {
+                            Inventory inventory = new Inventory();
+                            inventory.InsertInventoryReturn(ReturnModel.Id);
+                        }
+                    }
+                    else
+                    {
+                        ReturnModel.IsLocked = true;
+                        ReturnModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ReturnModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ReturnModel.CreatedDateTime = DateTime.Now;
+                        ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ReturnModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = returnRepository.AddRecord(ReturnModel);
                         ReturnModel.Id = _id;
-                        GetReturnItemList(_id);
-                        ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
-                    };
-                    trnReturnItemDetailView.Show();
+                        LockControls();
+                    }
                 }
                 else
                 {
@@ -378,13 +359,61 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, _id, _vrId);
-                trnReturnItemDetailView.Closed += (ss, ee) =>
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddItem()
+        {
+            int newId;
+            proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (_id == 0)
                 {
-                    GetReturnItemList(_id);
-                    ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
-                };
-                trnReturnItemDetailView.Show();
+                    if (ReturnModel.ReturnDate != ""
+                      && ReturnModel.CustomerId != 0
+                      && ReturnModel.Particulars != "")
+                    {
+                        ReturnModel.IsLocked = false;
+                        ReturnModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ReturnModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ReturnModel.CreatedDateTime = DateTime.Now;
+                        ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        ReturnModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        newId = returnRepository.AddRecord(ReturnModel);
+
+                        TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, newId, _vrId);
+                        trnReturnItemDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newId;
+                            ReturnModel.Id = _id;
+                            GetReturnItemList(_id);
+                            ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
+                        };
+                        trnReturnItemDetailView.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    TrnReturnItemDetailView trnReturnItemDetailView = new TrnReturnItemDetailView(0, _id, _vrId);
+                    trnReturnItemDetailView.Closed += (ss, ee) =>
+                    {
+                        GetReturnItemList(_id);
+                        ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
+                    };
+                    trnReturnItemDetailView.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetReturnItemList(int returnId)

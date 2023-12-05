@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstTermViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstTermModel TermModel { get; set; }
 		public MstTermViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstTermListView");
 			termRepository = new MstTermRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			TermModel = new MstTermModel();
@@ -164,39 +170,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedTerm(int id)
 		{
-			MstTermDetailView mstTermDetailView = new MstTermDetailView(id);
-			mstTermDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetTermList(TextFilter);
-				TermModel.SelectedTerm = null;
-			};
-			mstTermDetailView.ShowDialog();
+				MstTermDetailView mstTermDetailView = new MstTermDetailView(id);
+				mstTermDetailView.Closed += (ss, ee) =>
+				{
+					GetTermList(TextFilter);
+					TermModel.SelectedTerm = null;
+				};
+				mstTermDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedTerm(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (TermModel.SelectedTerm.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					termRepository.DeleteRecord(id);
-					GetTermList(TextFilter);
-					TermModel.SelectedTerm= null;
+					if (TermModel.SelectedTerm.IsLocked == false)
+					{
+						termRepository.DeleteRecord(id);
+						GetTermList(TextFilter);
+						TermModel.SelectedTerm = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddTerm()
 		{
-			MstTermDetailView mstTermDetailView = new MstTermDetailView(0);
-			mstTermDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetTermList(TextFilter);
-				TermModel.SelectedTerm = null;
-			};
-			mstTermDetailView.ShowDialog();
+				MstTermDetailView mstTermDetailView = new MstTermDetailView(0);
+				mstTermDetailView.Closed += (ss, ee) =>
+				{
+					GetTermList(TextFilter);
+					TermModel.SelectedTerm = null;
+				};
+				mstTermDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordPrescriptionDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private string createdBy;
         private string updatedBy;
         private string companyName;
@@ -29,6 +33,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand itemSelectionChangeCommand;
         public TrnVetRecordPrescriptionDetailViewModel(int id, int vrId, TrnVetRecordPrescriptionDetailView prescriptionDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnVetRecordPrescriptionDetailView");
             _id = id;
             _vrId = vrId;
             trnVetRecordPrescriptionDetailView = prescriptionDetailView;
@@ -104,7 +110,7 @@ namespace WPF.VetApp.ViewModels
             get
             {
                 if (saveCommand == null)
-                    saveCommand = new RelayCommand(param => Lock(), null);
+                    saveCommand = new RelayCommand(param => Save(), null);
 
                 return saveCommand;
             }
@@ -165,53 +171,61 @@ namespace WPF.VetApp.ViewModels
         {
             GetItemList();
         }
-        private void Lock()
+        private void Save()
         {
-            if (_id != 0)
+            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (PrescriptionModel.ItemId != 0
-                  && PrescriptionModel.Quantity != null
-                  && PrescriptionModel.Price != null
-                  && PrescriptionModel.Remarks != "")
+                if (_id != 0)
                 {
-                    PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    PrescriptionModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    prescriptionRepository.UpdateRecord(PrescriptionModel);
+                    if (PrescriptionModel.ItemId != 0
+                      && PrescriptionModel.Quantity != null
+                      && PrescriptionModel.Price != null
+                      && PrescriptionModel.Remarks != "")
+                    {
+                        PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        PrescriptionModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        prescriptionRepository.UpdateRecord(PrescriptionModel);
 
-                    trnVetRecordPrescriptionDetailView.Close();
+                        trnVetRecordPrescriptionDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (PrescriptionModel.ItemId != 0
+                      && PrescriptionModel.Quantity != null
+                      && PrescriptionModel.Price != null
+                      && PrescriptionModel.Remarks != "")
+                    {
+                        PrescriptionModel.VRId = _vrId;
+                        PrescriptionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        PrescriptionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        PrescriptionModel.CreatedDateTime = DateTime.Now;
+                        PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        PrescriptionModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        prescriptionRepository.AddRecord(PrescriptionModel);
+
+                        trnVetRecordPrescriptionDetailView.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (PrescriptionModel.ItemId != 0
-                  && PrescriptionModel.Quantity != null
-                  && PrescriptionModel.Price != null
-                  && PrescriptionModel.Remarks != "")
-                {
-                    PrescriptionModel.VRId = _vrId;
-                    PrescriptionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    PrescriptionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    PrescriptionModel.CreatedDateTime = DateTime.Now;
-                    PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    PrescriptionModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    prescriptionRepository.AddRecord(PrescriptionModel);
-
-                    trnVetRecordPrescriptionDetailView.Close();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

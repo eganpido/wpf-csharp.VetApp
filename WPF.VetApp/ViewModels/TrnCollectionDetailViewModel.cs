@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnCollectionDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool canAddLine;
@@ -39,6 +43,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand selectionChangedCommand;
         public TrnCollectionDetailViewModel(int id, int customerId, int vrId)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnCollectionDetailView");
             _id = id;
             _customerId = customerId;
             _vrId = vrId;
@@ -286,82 +292,58 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            CollectionModel.IsLocked = false;
-            CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            CollectionModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            collectionRepository.UpdateIsLocked(CollectionModel.Id);
-            LockControls();
-        }
-        private void Lock()
-        {
-            if (CollectionModel.ORDate != ""
-              && CollectionModel.CustomerId != 0
-              && CollectionModel.Particulars != "")
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if(CollectionModel.Id != 0)
-                {
-                    CollectionModel.IsLocked = true;
-                    CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    CollectionModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    collectionRepository.UpdateRecord(CollectionModel);
-                    LockControls();
-                }
-                else
-                {
-                    CollectionModel.IsLocked = true;
-                    CollectionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    CollectionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    CollectionModel.CreatedDateTime = DateTime.Now;
-                    CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    CollectionModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = collectionRepository.AddRecord(CollectionModel);
-                    CollectionModel.Id = _id;
-                    LockControls();
-                }
+                CollectionModel.IsLocked = false;
+                CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                CollectionModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                collectionRepository.UpdateIsLocked(CollectionModel.Id);
+                LockControls();
             }
             else
             {
-                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-        private void ViewAddLine()
+        private void Lock()
         {
-            int newORId;
-            if (_id == 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
                 if (CollectionModel.ORDate != ""
-                  && CollectionModel.CustomerId != 0
-                  && CollectionModel.Particulars != "")
+                    && CollectionModel.CustomerId != 0
+                    && CollectionModel.Particulars != "")
                 {
-                    CollectionModel.IsLocked = false;
-                    CollectionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    CollectionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    CollectionModel.CreatedDateTime = DateTime.Now;
-                    CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    CollectionModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    newORId = collectionRepository.AddRecord(CollectionModel);
-
-                    TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, newORId);
-                    trnCollectionLineDetailView.Closed += (ss, ee) =>
+                    if (CollectionModel.Id != 0)
                     {
-                        _id = newORId;
+                        CollectionModel.IsLocked = true;
+                        CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        CollectionModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        collectionRepository.UpdateRecord(CollectionModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        CollectionModel.IsLocked = true;
+                        CollectionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        CollectionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        CollectionModel.CreatedDateTime = DateTime.Now;
+                        CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        CollectionModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = collectionRepository.AddRecord(CollectionModel);
                         CollectionModel.Id = _id;
-                        GetCollectionLineList(_id);
-                        CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
-                    };
-                    trnCollectionLineDetailView.Show();
+                        LockControls();
+                    }
                 }
                 else
                 {
@@ -370,13 +352,61 @@ namespace WPF.VetApp.ViewModels
             }
             else
             {
-                TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, _id);
-                trnCollectionLineDetailView.Closed += (ss, ee) =>
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddLine()
+        {
+            int newORId;
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (_id == 0)
                 {
-                    GetCollectionLineList(_id);
-                    CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
-                };
-                trnCollectionLineDetailView.Show();
+                    if (CollectionModel.ORDate != ""
+                      && CollectionModel.CustomerId != 0
+                      && CollectionModel.Particulars != "")
+                    {
+                        CollectionModel.IsLocked = false;
+                        CollectionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        CollectionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        CollectionModel.CreatedDateTime = DateTime.Now;
+                        CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        CollectionModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        newORId = collectionRepository.AddRecord(CollectionModel);
+
+                        TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, newORId);
+                        trnCollectionLineDetailView.Closed += (ss, ee) =>
+                        {
+                            _id = newORId;
+                            CollectionModel.Id = _id;
+                            GetCollectionLineList(_id);
+                            CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                        };
+                        trnCollectionLineDetailView.Show();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, _id);
+                    trnCollectionLineDetailView.Closed += (ss, ee) =>
+                    {
+                        GetCollectionLineList(_id);
+                        CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                    };
+                    trnCollectionLineDetailView.Show();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void GetCollectionLineList(int orId)
@@ -418,23 +448,39 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelectedCollectionLine(int id)
         {
-            TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(id, CollectionLineModel.SelectedCollectionLine.ORId);
-            trnCollectionLineDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEditLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetCollectionLineList(_id);
-                CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
-                CollectionLineModel.SelectedCollectionLine = null;
-            };
-            trnCollectionLineDetailView.Show();
+                TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(id, CollectionLineModel.SelectedCollectionLine.ORId);
+                trnCollectionLineDetailView.Closed += (ss, ee) =>
+                {
+                    GetCollectionLineList(_id);
+                    CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                    CollectionLineModel.SelectedCollectionLine = null;
+                };
+                trnCollectionLineDetailView.Show();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelectedCollectionLine(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDeleteLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                collectionLineRepository.DeleteRecord(id);
-                GetCollectionLineList(_id);
-                CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
-                CollectionModel.SelectedCollection = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    collectionLineRepository.DeleteRecord(id);
+                    GetCollectionLineList(_id);
+                    CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+                    CollectionModel.SelectedCollection = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

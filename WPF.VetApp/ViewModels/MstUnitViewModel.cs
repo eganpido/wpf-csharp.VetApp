@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstUnitViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstUnitModel UnitModel { get; set; }
 		public MstUnitViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstUnitListView");
 			unitRepository = new MstUnitRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			UnitModel = new MstUnitModel();
@@ -161,39 +167,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedUnit(int id)
 		{
-			MstUnitDetailView mstUnitDetailView = new MstUnitDetailView(id);
-			mstUnitDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetUnitList(TextFilter);
-				UnitModel.SelectedUnit = null;
-			};
-			mstUnitDetailView.ShowDialog();
+				MstUnitDetailView mstUnitDetailView = new MstUnitDetailView(id);
+				mstUnitDetailView.Closed += (ss, ee) =>
+				{
+					GetUnitList(TextFilter);
+					UnitModel.SelectedUnit = null;
+				};
+				mstUnitDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedUnit(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (UnitModel.SelectedUnit.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					unitRepository.DeleteRecord(id);
-					GetUnitList(TextFilter);
-					UnitModel.SelectedUnit= null;
+					if (UnitModel.SelectedUnit.IsLocked == false)
+					{
+						unitRepository.DeleteRecord(id);
+						GetUnitList(TextFilter);
+						UnitModel.SelectedUnit = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddUnit()
 		{
-			MstUnitDetailView mstUnitDetailView = new MstUnitDetailView(0);
-			mstUnitDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetUnitList(TextFilter);
-				UnitModel.SelectedUnit = null;
-			};
-			mstUnitDetailView.ShowDialog();
+				MstUnitDetailView mstUnitDetailView = new MstUnitDetailView(0);
+				mstUnitDetailView.Closed += (ss, ee) =>
+				{
+					GetUnitList(TextFilter);
+					UnitModel.SelectedUnit = null;
+				};
+				mstUnitDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 
@@ -13,6 +14,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstPayTypeDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -29,6 +33,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         public MstPayTypeDetailViewModel(int id)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstPayTypeDetailView");
             _id = id;
             payTypeRepository = new MstPayTypeRepository();
             accountRepository = new MstAccountRepository();
@@ -190,58 +196,74 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            PayTypeModel.IsLocked = false;
-            PayTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            PayTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            PayTypeModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            payTypeRepository.UpdateIsLocked(PayTypeModel.Id);
-            LockControls();
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                PayTypeModel.IsLocked = false;
+                PayTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                PayTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                PayTypeModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                payTypeRepository.UpdateIsLocked(PayTypeModel.Id);
+                LockControls();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void Lock()
         {
-            if (_id != 0)
+            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (PayTypeModel.PayType != null
-                    && PayTypeModel.AccountId != 0)
+                if (_id != 0)
                 {
-                    PayTypeModel.IsLocked = true;
-                    PayTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    PayTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    PayTypeModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    payTypeRepository.UpdateRecord(PayTypeModel);
-                    LockControls();
+                    if (PayTypeModel.PayType != null
+                        && PayTypeModel.AccountId != 0)
+                    {
+                        PayTypeModel.IsLocked = true;
+                        PayTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        PayTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        PayTypeModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        payTypeRepository.UpdateRecord(PayTypeModel);
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (PayTypeModel.PayType != null
+                        && PayTypeModel.AccountId != 0)
+                    {
+                        PayTypeModel.IsLocked = true;
+                        PayTypeModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        PayTypeModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        PayTypeModel.CreatedDateTime = DateTime.Now;
+                        PayTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                        PayTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                        PayTypeModel.UpdatedDateTime = DateTime.Now;
+                        CreatedBy = SetCreatedBy();
+                        UpdatedBy = SetUpdatedBy();
+                        _id = payTypeRepository.AddRecord(PayTypeModel);
+                        PayTypeModel.Id = _id;
+                        LockControls();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             else
             {
-                if (PayTypeModel.PayType != null
-                    && PayTypeModel.AccountId != 0)
-                {
-                    PayTypeModel.IsLocked = true;
-                    PayTypeModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    PayTypeModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    PayTypeModel.CreatedDateTime = DateTime.Now;
-                    PayTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    PayTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    PayTypeModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = payTypeRepository.AddRecord(PayTypeModel);
-                    PayTypeModel.Id = _id;
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

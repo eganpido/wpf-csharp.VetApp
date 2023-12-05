@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnVetRecordServiceViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         public int _vrId;
         private TrnVetRecordServiceRepository serviceRepository;
         private SysCurrentRepository sysCurrentRepository;
@@ -24,6 +28,8 @@ namespace WPF.VetApp.ViewModels
         public TrnVetRecordServiceModel ServiceModel { get; set; }
         public TrnVetRecordServiceViewModel(int vrId)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("TrnVetRecordServiceListView");
             _vrId = vrId;
             serviceRepository = new TrnVetRecordServiceRepository();
             sysCurrentRepository = new SysCurrentRepository();
@@ -105,32 +111,56 @@ namespace WPF.VetApp.ViewModels
         }
         private void ViewSelectedService(int id)
         {
-            TrnVetRecordServiceDetailView trnVetRecordServiceDetailView = new TrnVetRecordServiceDetailView(id, _vrId);
-            trnVetRecordServiceDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetServiceList(_vrId);
-                ServiceModel.SelectedVetRecordService = null;
-            };
-            trnVetRecordServiceDetailView.ShowDialog();
+                TrnVetRecordServiceDetailView trnVetRecordServiceDetailView = new TrnVetRecordServiceDetailView(id, _vrId);
+                trnVetRecordServiceDetailView.Closed += (ss, ee) =>
+                {
+                    GetServiceList(_vrId);
+                    ServiceModel.SelectedVetRecordService = null;
+                };
+                trnVetRecordServiceDetailView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void DeleteSelectedService(int id)
         {
-            if (YesNoDialog("Delete record?", "Delete"))
+            proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                serviceRepository.DeleteRecord(id);
-                GetServiceList(_vrId);
-                ServiceModel.SelectedVetRecordService = null;
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    serviceRepository.DeleteRecord(id);
+                    GetServiceList(_vrId);
+                    ServiceModel.SelectedVetRecordService = null;
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         private void ViewAddService()
         {
-            TrnVetRecordServiceDetailView trnVetRecordServiceDetailView = new TrnVetRecordServiceDetailView(0, _vrId);
-            trnVetRecordServiceDetailView.Closed += (ss, ee) =>
+            proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                GetServiceList(_vrId);
-                ServiceModel.SelectedVetRecordService = null;
-            };
-            trnVetRecordServiceDetailView.ShowDialog();
+                TrnVetRecordServiceDetailView trnVetRecordServiceDetailView = new TrnVetRecordServiceDetailView(0, _vrId);
+                trnVetRecordServiceDetailView.Closed += (ss, ee) =>
+                {
+                    GetServiceList(_vrId);
+                    ServiceModel.SelectedVetRecordService = null;
+                };
+                trnVetRecordServiceDetailView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

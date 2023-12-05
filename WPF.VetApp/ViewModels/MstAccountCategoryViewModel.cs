@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class MstAccountCategoryViewModel: ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string currentUser;
 		private string currentBranch;
 		private string textfilter;
@@ -26,6 +30,8 @@ namespace WPF.VetApp.ViewModels
 		public MstAccountCategoryModel AccountCategoryModel { get; set; }
 		public MstAccountCategoryViewModel()
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstAccountCategoryListView");
 			accountCategoryRepository = new MstAccountCategoryRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			AccountCategoryModel = new MstAccountCategoryModel();
@@ -164,39 +170,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedAccountCategory(int id)
 		{
-			MstAccountCategoryDetailView mstAccountCategoryDetailView = new MstAccountCategoryDetailView(id);
-			mstAccountCategoryDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountCategoryList(TextFilter);
-				AccountCategoryModel.SelectedAccountCategory = null;
-			};
-			mstAccountCategoryDetailView.ShowDialog();
+				MstAccountCategoryDetailView mstAccountCategoryDetailView = new MstAccountCategoryDetailView(id);
+				mstAccountCategoryDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountCategoryList(TextFilter);
+					AccountCategoryModel.SelectedAccountCategory = null;
+				};
+				mstAccountCategoryDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedAccountCategory(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (AccountCategoryModel.SelectedAccountCategory.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					accountCategoryRepository.DeleteRecord(id);
-					GetAccountCategoryList(TextFilter);
-					AccountCategoryModel.SelectedAccountCategory= null;
+					if (AccountCategoryModel.SelectedAccountCategory.IsLocked == false)
+					{
+						accountCategoryRepository.DeleteRecord(id);
+						GetAccountCategoryList(TextFilter);
+						AccountCategoryModel.SelectedAccountCategory = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddAccountCategory()
 		{
-			MstAccountCategoryDetailView mstAccountCategoryDetailView = new MstAccountCategoryDetailView(0);
-			mstAccountCategoryDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetAccountCategoryList(TextFilter);
-				AccountCategoryModel.SelectedAccountCategory = null;
-			};
-			mstAccountCategoryDetailView.ShowDialog();
+				MstAccountCategoryDetailView mstAccountCategoryDetailView = new MstAccountCategoryDetailView(0);
+				mstAccountCategoryDetailView.Closed += (ss, ee) =>
+				{
+					GetAccountCategoryList(TextFilter);
+					AccountCategoryModel.SelectedAccountCategory = null;
+				};
+				mstAccountCategoryDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

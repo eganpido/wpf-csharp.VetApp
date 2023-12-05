@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
@@ -14,6 +15,9 @@ namespace WPF.VetApp.ViewModels
 {
     public class TrnReturnViewModel : ViewModelBase
     {
+		public int formId;
+		public bool proceed;
+		public UserRights userRights;
 		private string textfilter;
 		private int _vrId;
 		private int _customerId;
@@ -28,6 +32,8 @@ namespace WPF.VetApp.ViewModels
 		public TrnReturnModel ReturnModel { get; set; }
 		public TrnReturnViewModel(int vrId, int customerId)
 		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("TrnReturnListView");
 			_vrId = vrId;
 			_customerId = customerId;
 			returnRepository = new TrnReturnRepository();
@@ -187,39 +193,63 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void ViewSelectedReturn(int id)
 		{
-			TrnReturnDetailView trnReturnDetailView = new TrnReturnDetailView(id, ReturnModel.SelectedReturn.CustomerId, ReturnModel.SelectedReturn.VRId);
-			trnReturnDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetReturnList(TextFilter);
-				ReturnModel.SelectedReturn = null;
-			};
-			trnReturnDetailView.ShowDialog();
+				TrnReturnDetailView trnReturnDetailView = new TrnReturnDetailView(id, ReturnModel.SelectedReturn.CustomerId, ReturnModel.SelectedReturn.VRId);
+				trnReturnDetailView.Closed += (ss, ee) =>
+				{
+					GetReturnList(TextFilter);
+					ReturnModel.SelectedReturn = null;
+				};
+				trnReturnDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		private void DeleteSelectedReturn(int id)
 		{
-			if (YesNoDialog("Delete record?", "Delete"))
+			proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				if (ReturnModel.SelectedReturn.IsLocked == false)
+				if (YesNoDialog("Delete record?", "Delete"))
 				{
-					returnRepository.DeleteRecord(id);
-					GetReturnList(TextFilter);
-					ReturnModel.SelectedReturn = null;
+					if (ReturnModel.SelectedReturn.IsLocked == false)
+					{
+						returnRepository.DeleteRecord(id);
+						GetReturnList(TextFilter);
+						ReturnModel.SelectedReturn = null;
+					}
+					else
+					{
+						MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
 				}
-				else
-				{
-					MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		private void ViewAddReturn()
 		{
-			TrnReturnDetailView trnReturnDetailView = new TrnReturnDetailView(0, _customerId, _vrId);
-			trnReturnDetailView.Closed += (ss, ee) =>
+			proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
 			{
-				GetReturnList(TextFilter);
-				ReturnModel.SelectedReturn = null;
-			};
-			trnReturnDetailView.ShowDialog();
+				TrnReturnDetailView trnReturnDetailView = new TrnReturnDetailView(0, _customerId, _vrId);
+				trnReturnDetailView.Closed += (ss, ee) =>
+				{
+					GetReturnList(TextFilter);
+					ReturnModel.SelectedReturn = null;
+				};
+				trnReturnDetailView.ShowDialog();
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 		public void SetCurrent()
 		{
