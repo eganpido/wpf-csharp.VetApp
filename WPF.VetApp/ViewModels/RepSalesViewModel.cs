@@ -8,6 +8,8 @@ using System.Windows;
 using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
+using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -21,10 +23,12 @@ namespace WPF.VetApp.ViewModels
 		private string reportName;
 		private MstCustomerRepository customerRepository;
 		private SysCurrentRepository sysCurrentRepository;
+		private RepSalesView salesView;
 		private ICommand previewCommand;
 
-		public RepSalesViewModel()
+		public RepSalesViewModel(RepSalesView repSalesView)
 		{
+			salesView = repSalesView;
 			customerRepository = new MstCustomerRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
@@ -129,11 +133,26 @@ namespace WPF.VetApp.ViewModels
 		public void Preview()
         {
 			string reportValue = ReportName.Substring(36, ReportName.Length - 36).Trim();
-			MessageBox.Show(reportValue);
+			if(reportValue == "Bill per Customer Summary")
+            {
+				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+				{
+					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
+                else
+                {
+					new RepBillingPerCustomerSummary(CustomerId, StartDate, EndDate);
+				}
+			}
         }
 		public void GetCustomerList()
 		{
 			Customers = new ObservableCollection<MstArticleModel>();
+            Customers.Add(new MstArticleModel()
+			{
+				Id = 0,
+				Article = "All"
+            });
 			customerRepository.GetAllLocked().ForEach(data => Customers.Add(new MstArticleModel()
 			{
 				Id = data.Id,

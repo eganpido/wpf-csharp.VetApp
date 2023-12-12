@@ -38,8 +38,8 @@
                      Padding="5"
                      Background="WhiteSmoke"
                      SelectedValue="{Binding Path=ReportName, Mode=TwoWay,UpdateSourceTrigger = PropertyChanged}">
-                <ListBoxItem Content="Billing per Customer Summary" Padding="5"></ListBoxItem>
-                <ListBoxItem Content= "Billing per Customer Details" Padding="5"></ListBoxItem>
+                <ListBoxItem Content="Bill per Customer Summary" Padding="5"></ListBoxItem>
+                <ListBoxItem Content= "Bill per Customer Details" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
                 <ListBoxItem Content="Customer Information w/ Pet Details" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>

@@ -132,7 +132,7 @@ namespace WPF.VetApp.Views
         private void menuItemSalesReport_Click(object sender, RoutedEventArgs e)
         {
             SetActiveUserControl(salesReportView);
-            salesReportView.DataContext = new RepSalesViewModel();
+            salesReportView.DataContext = new RepSalesViewModel(salesReportView);
         }
 
         private void menuItemInventoryReport_Click(object sender, RoutedEventArgs e)
@@ -144,7 +144,7 @@ namespace WPF.VetApp.Views
         {
             SetActiveUserControl(userView);
             userView.dgUserList.SelectedItem = null;
-            //userView.DataContext = new MstItemViewModel();
+            userView.DataContext = new MstUserViewModel();
         }
     }
 }

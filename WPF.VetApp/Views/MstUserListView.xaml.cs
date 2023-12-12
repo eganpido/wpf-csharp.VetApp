@@ -24,7 +24,6 @@ namespace WPF.VetApp.Views
         public MstUserListView()
         {
             InitializeComponent();
-            DataContext = new MstUserViewModel();
         }
 
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
