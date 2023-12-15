@@ -144,7 +144,40 @@ namespace WPF.VetApp.ViewModels
 					new RepBillingPerCustomerSummary(CustomerId, StartDate, EndDate);
 				}
 			}
-        }
+			else if (reportValue == "Bill per Customer Details")
+			{
+				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+				{
+					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
+				else
+				{
+					new RepBillingPerCustomerDetails(CustomerId, StartDate, EndDate);
+				}
+			}
+			else if (reportValue == "Customer Information with Pet Details")
+			{
+				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+				{
+					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
+				else
+				{
+					new RepSalesCustomerWithPetDetails(CustomerId);
+				}
+			}
+			else if (reportValue == "Billing Items per Category")
+			{
+				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+				{
+					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				}
+				else
+				{
+					new RepBillingItemsPerCategory(StartDate, EndDate);
+				}
+			}
+		}
 		public void GetCustomerList()
 		{
 			Customers = new ObservableCollection<MstArticleModel>();

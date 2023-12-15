@@ -51,7 +51,7 @@ namespace WPF.VetApp.Reports
             this.Controls.Add(this.label2);
             this.Name = "RepBillingPerCustomerSummary";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Billing Per Customer Summary";
+            this.Text = "Bill per Customer Summary";
             this.ResumeLayout(false);
             this.PerformLayout();
 

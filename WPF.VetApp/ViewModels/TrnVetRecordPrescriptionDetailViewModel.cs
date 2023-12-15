@@ -173,59 +173,66 @@ namespace WPF.VetApp.ViewModels
         }
         private void Save()
         {
-            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(trnVetRecordPrescriptionDetailView.cbItem.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (PrescriptionModel.ItemId != 0
-                      && PrescriptionModel.Quantity != null
-                      && PrescriptionModel.Price != null
-                      && PrescriptionModel.Remarks != "")
+                    if (_id != 0)
                     {
-                        PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        PrescriptionModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        prescriptionRepository.UpdateRecord(PrescriptionModel);
+                        if (PrescriptionModel.ItemId != 0
+                          && PrescriptionModel.Quantity != null
+                          && PrescriptionModel.Price != null
+                          && PrescriptionModel.Remarks != "")
+                        {
+                            PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            PrescriptionModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            prescriptionRepository.UpdateRecord(PrescriptionModel);
 
-                        trnVetRecordPrescriptionDetailView.Close();
+                            trnVetRecordPrescriptionDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (PrescriptionModel.ItemId != 0
+                          && PrescriptionModel.Quantity != null
+                          && PrescriptionModel.Price != null
+                          && PrescriptionModel.Remarks != "")
+                        {
+                            PrescriptionModel.VRId = _vrId;
+                            PrescriptionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            PrescriptionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            PrescriptionModel.CreatedDateTime = DateTime.Now;
+                            PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            PrescriptionModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            prescriptionRepository.AddRecord(PrescriptionModel);
+
+                            trnVetRecordPrescriptionDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (PrescriptionModel.ItemId != 0
-                      && PrescriptionModel.Quantity != null
-                      && PrescriptionModel.Price != null
-                      && PrescriptionModel.Remarks != "")
-                    {
-                        PrescriptionModel.VRId = _vrId;
-                        PrescriptionModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        PrescriptionModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        PrescriptionModel.CreatedDateTime = DateTime.Now;
-                        PrescriptionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        PrescriptionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        PrescriptionModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        prescriptionRepository.AddRecord(PrescriptionModel);
-
-                        trnVetRecordPrescriptionDetailView.Close();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

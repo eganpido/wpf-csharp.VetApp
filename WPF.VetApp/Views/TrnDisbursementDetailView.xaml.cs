@@ -23,7 +23,7 @@ namespace WPF.VetApp.Views
         public TrnDisbursementDetailView(int id)
         {
             InitializeComponent();
-            DataContext = new TrnDisbursementDetailViewModel(id);
+            DataContext = new TrnDisbursementDetailViewModel(id, this);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)

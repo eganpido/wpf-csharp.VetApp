@@ -23,7 +23,7 @@ namespace WPF.VetApp.Views
         public MstArticleGroupDetailView(int id)
         {
             InitializeComponent();
-            DataContext = new MstArticleGroupDetailViewModel(id);
+            DataContext = new MstArticleGroupDetailViewModel(id, this);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)

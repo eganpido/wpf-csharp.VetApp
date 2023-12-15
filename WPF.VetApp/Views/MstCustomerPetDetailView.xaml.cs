@@ -23,7 +23,7 @@ namespace WPF.VetApp.Views
         public MstCustomerPetDetailView(int id, int customerId)
         {
             InitializeComponent();
-            DataContext = new MstCustomerPetDetailViewModel(id, customerId);
+            DataContext = new MstCustomerPetDetailViewModel(id, customerId, this);
             txtPetName.Focus();
         }
 

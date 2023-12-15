@@ -56,22 +56,22 @@
                                 Background="WhiteSmoke"
                                 Width="300">
                         <ComboBox Width="292"
-                                      Height="30"
-                                      ItemsSource="{Binding Path=VetRecordModel.Customers}"
-                                      DisplayMemberPath="Article"   
-                                      SelectedValuePath="Id"
-                                      SelectedValue="{Binding VetRecordModel.CustomerId, Mode=TwoWay}"
-                                      FontSize="12"
-                                      VerticalContentAlignment="Center"
-                                      FontFamily="Segoe UI"
-                                      FontWeight="Regular"
-                                      x:Name="cbCustomer"
-                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                      Opacity="0.6" 
-                                      IsEditable="True" 
-                                      BorderBrush="Transparent"
-                                      BorderThickness="0"
-                                      IsEnabled="False">
+                                Height="30"
+                                ItemsSource="{Binding Path=VetRecordModel.Customers}"
+                                DisplayMemberPath="Article"   
+                                SelectedValuePath="Id"
+                                SelectedValue="{Binding VetRecordModel.CustomerId, Mode=TwoWay}"
+                                FontSize="12"
+                                VerticalContentAlignment="Center"
+                                FontFamily="Segoe UI"
+                                FontWeight="Regular"
+                                x:Name="cbCustomer"
+                                ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
+                                Opacity="0.6" 
+                                IsEditable="True" 
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                IsEnabled="False">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding CustomerSelectectionChangeCommand}" />

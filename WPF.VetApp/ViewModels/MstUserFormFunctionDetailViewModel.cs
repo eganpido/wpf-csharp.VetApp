@@ -114,42 +114,49 @@ namespace WPF.VetApp.ViewModels
         }
         private void Save()
         {
-            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(mstUserFormFunctionDetailView.cbFunction.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (FunctionModel.FunctionId != 0)
+                    if (_id != 0)
                     {
-                        userFormFunctionRepository.UpdateRecord(FunctionModel);
+                        if (FunctionModel.FunctionId != 0)
+                        {
+                            userFormFunctionRepository.UpdateRecord(FunctionModel);
 
-                        mstUserFormFunctionDetailView.Close();
+                            mstUserFormFunctionDetailView.Close();
 
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (FunctionModel.FunctionId != 0)
+                        {
+                            FunctionModel.Id = _id;
+                            FunctionModel.UserFormId = _userFormId;
+                            userFormFunctionRepository.AddRecord(FunctionModel);
+
+                            mstUserFormFunctionDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (FunctionModel.FunctionId != 0)
-                    {
-                        FunctionModel.Id = _id;
-                        FunctionModel.UserFormId = _userFormId;
-                        userFormFunctionRepository.AddRecord(FunctionModel);
-
-                        mstUserFormFunctionDetailView.Close();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

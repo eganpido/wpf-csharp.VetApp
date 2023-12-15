@@ -9,6 +9,7 @@ using System.Windows.Input;
 using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -29,10 +30,11 @@ namespace WPF.VetApp.ViewModels
         private MstArticleTypeRepository articleTypeRepository;
         private MstAccountRepository accountRepository;
         private SysCurrentRepository sysCurrentRepository;
+        private MstArticleGroupDetailView articleGroupDetailView;
         public MstArticleGroupModel ArticleGroupModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
-        public MstArticleGroupDetailViewModel(int id)
+        public MstArticleGroupDetailViewModel(int id, MstArticleGroupDetailView mstArticleGroupDetailView)
         {
             userRights = new UserRights();
             formId = userRights.GetFormId("MstArticleGroupDetailView");
@@ -41,6 +43,7 @@ namespace WPF.VetApp.ViewModels
             articleTypeRepository = new MstArticleTypeRepository();
             accountRepository = new MstAccountRepository();
             sysCurrentRepository = new SysCurrentRepository();
+            articleGroupDetailView = mstArticleGroupDetailView;
             ArticleGroupModel = new MstArticleGroupModel();
             if (_id != 0)
             {
@@ -241,65 +244,77 @@ namespace WPF.VetApp.ViewModels
         }
         private void Lock()
         {
-            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(articleGroupDetailView.cbAccount.Text)
+                || string.IsNullOrEmpty(articleGroupDetailView.cbArticleType.Text)
+                || string.IsNullOrEmpty(articleGroupDetailView.cbAssetAccount.Text)
+                || string.IsNullOrEmpty(articleGroupDetailView.cbCostAccount.Text)
+                || string.IsNullOrEmpty(articleGroupDetailView.cbExpenseAccount.Text)
+                || string.IsNullOrEmpty(articleGroupDetailView.cbSalesAccount.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (ArticleGroupModel.ArticleGroup != null
-                      && ArticleGroupModel.ArticleTypeId != 0
-                      && ArticleGroupModel.AccountId != 0
-                      && ArticleGroupModel.SalesAccountId != 0
-                      && ArticleGroupModel.CostAccountId != 0
-                      && ArticleGroupModel.AssetAccountId != 0
-                      && ArticleGroupModel.ExpenseAccountId != 0)
+                    if (_id != 0)
                     {
-                        ArticleGroupModel.IsLocked = true;
-                        ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        ArticleGroupModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        articleGroupRepository.UpdateRecord(ArticleGroupModel);
-                        LockControls();
+                        if (ArticleGroupModel.ArticleGroup != null
+                          && ArticleGroupModel.ArticleTypeId != 0
+                          && ArticleGroupModel.AccountId != 0
+                          && ArticleGroupModel.SalesAccountId != 0
+                          && ArticleGroupModel.CostAccountId != 0
+                          && ArticleGroupModel.AssetAccountId != 0
+                          && ArticleGroupModel.ExpenseAccountId != 0)
+                        {
+                            ArticleGroupModel.IsLocked = true;
+                            ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            ArticleGroupModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            articleGroupRepository.UpdateRecord(ArticleGroupModel);
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (ArticleGroupModel.ArticleGroup != null
+                            && ArticleGroupModel.ArticleTypeId != 0
+                            && ArticleGroupModel.AccountId != 0
+                            && ArticleGroupModel.SalesAccountId != 0
+                            && ArticleGroupModel.CostAccountId != 0
+                            && ArticleGroupModel.AssetAccountId != 0
+                            && ArticleGroupModel.ExpenseAccountId != 0)
+                        {
+                            ArticleGroupModel.IsLocked = true;
+                            ArticleGroupModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            ArticleGroupModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            ArticleGroupModel.CreatedDateTime = DateTime.Now;
+                            ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            ArticleGroupModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            _id = articleGroupRepository.AddRecord(ArticleGroupModel);
+                            ArticleGroupModel.Id = _id;
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (ArticleGroupModel.ArticleGroup != null
-                        && ArticleGroupModel.ArticleTypeId != 0
-                        && ArticleGroupModel.AccountId != 0
-                        && ArticleGroupModel.SalesAccountId != 0
-                        && ArticleGroupModel.CostAccountId != 0
-                        && ArticleGroupModel.AssetAccountId != 0
-                        && ArticleGroupModel.ExpenseAccountId != 0)
-                    {
-                        ArticleGroupModel.IsLocked = true;
-                        ArticleGroupModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        ArticleGroupModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        ArticleGroupModel.CreatedDateTime = DateTime.Now;
-                        ArticleGroupModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        ArticleGroupModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        ArticleGroupModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        _id = articleGroupRepository.AddRecord(ArticleGroupModel);
-                        ArticleGroupModel.Id = _id;
-                        LockControls();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

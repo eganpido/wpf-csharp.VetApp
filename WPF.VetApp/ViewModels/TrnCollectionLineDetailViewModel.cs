@@ -119,48 +119,55 @@ namespace WPF.VetApp.ViewModels
         }
         private void Save()
         {
-            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(trnCollectionLineDetailView.cbPayType.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (CollectionLineModel.PayTypeId != 0
-                      && CollectionLineModel.Amount != null
-                      && CollectionLineModel.CheckNumber != ""
-                      && CollectionLineModel.CheckDate != null
-                      && CollectionLineModel.CheckBank != "")
+                    if (_id != 0)
                     {
-                        collectionLineRepository.UpdateRecord(CollectionLineModel);
+                        if (CollectionLineModel.PayTypeId != 0
+                          && CollectionLineModel.Amount != null
+                          && CollectionLineModel.CheckNumber != ""
+                          && CollectionLineModel.CheckDate != null
+                          && CollectionLineModel.CheckBank != "")
+                        {
+                            collectionLineRepository.UpdateRecord(CollectionLineModel);
 
-                        trnCollectionLineDetailView.Close();
+                            trnCollectionLineDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (CollectionLineModel.PayTypeId != 0
+                          && CollectionLineModel.Amount != null
+                          && CollectionLineModel.CheckNumber != ""
+                          && CollectionLineModel.CheckDate != null
+                          && CollectionLineModel.CheckBank != "")
+                        {
+                            CollectionLineModel.ORId = _orId;
+                            collectionLineRepository.AddRecord(CollectionLineModel);
+
+                            trnCollectionLineDetailView.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (CollectionLineModel.PayTypeId != 0
-                      && CollectionLineModel.Amount != null
-                      && CollectionLineModel.CheckNumber != ""
-                      && CollectionLineModel.CheckDate != null
-                      && CollectionLineModel.CheckBank != "")
-                    {
-                        CollectionLineModel.ORId = _orId;
-                        collectionLineRepository.AddRecord(CollectionLineModel);
-
-                        trnCollectionLineDetailView.Close();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetCurrent()

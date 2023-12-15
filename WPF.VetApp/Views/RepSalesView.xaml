@@ -34,14 +34,14 @@
                      BorderThickness="1"
                      FontFamily="Segoe UI"
                      FontSize="15"
-                     FontWeight="Regular"
+                     FontWeight="DemiBold"
                      Padding="5"
                      Background="WhiteSmoke"
                      SelectedValue="{Binding Path=ReportName, Mode=TwoWay,UpdateSourceTrigger = PropertyChanged}">
                 <ListBoxItem Content="Bill per Customer Summary" Padding="5"></ListBoxItem>
                 <ListBoxItem Content= "Bill per Customer Details" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
-                <ListBoxItem Content="Customer Information w/ Pet Details" Padding="5"></ListBoxItem>
+                <ListBoxItem Content="Customer Information with Pet Details" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
                 <ListBoxItem Content="Billing Audit Trail" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>

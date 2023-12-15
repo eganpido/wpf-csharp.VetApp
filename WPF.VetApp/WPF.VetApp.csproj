@@ -153,6 +153,7 @@
     <Compile Include="DataAccess\MstCustomerPetRepository.cs" />
     <Compile Include="DataAccess\MstCustomerRepository.cs" />
     <Compile Include="DataAccess\MstDoctorRepository.cs" />
+    <Compile Include="Business\AuditTrail.cs" />
     <Compile Include="DataAccess\MstUserFormFunctionRepository.cs" />
     <Compile Include="DataAccess\MstUserFormRepository.cs" />
     <Compile Include="DataAccess\RepSalesRepository.cs" />
@@ -206,6 +207,10 @@
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstDoctorModel.cs" />
     <Compile Include="Models\MstDisbursementTypeModel.cs" />
+    <Compile Include="Models\RepSalesBillingItemsPerCategoryModel.cs" />
+    <Compile Include="Models\RepSalesBillPerCustomerDetailPaymentsModel.cs" />
+    <Compile Include="Models\RepSalesBillPerCustomerDetailClinicItemsModel.cs" />
+    <Compile Include="Models\SysAuditTrailModel.cs" />
     <Compile Include="Models\SysFormModel.cs" />
     <Compile Include="Models\MstGenderModel.cs" />
     <Compile Include="Models\MstPayTypeModel.cs" />
@@ -237,6 +242,18 @@
     <Compile Include="Models\TrnVetRecordAttachmentModel.cs" />
     <Compile Include="Models\TrnVetRecordServiceModel.cs" />
     <Compile Include="Models\TrnVetRecordPrescriptionModel.cs" />
+    <Compile Include="Reports\RepBillingItemsPerCategory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepBillingItemsPerCategory.Designer.cs">
+      <DependentUpon>RepBillingItemsPerCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepBillingPerCustomerDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepBillingPerCustomerDetails.Designer.cs">
+      <DependentUpon>RepBillingPerCustomerDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\RepBillingPerCustomerSummary.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -248,6 +265,12 @@
     </Compile>
     <Compile Include="Reports\RepDisbursementDetailPrintOut.Designer.cs">
       <DependentUpon>RepDisbursementDetailPrintOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepSalesCustomerWithPetDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepSalesCustomerWithPetDetails.Designer.cs">
+      <DependentUpon>RepSalesCustomerWithPetDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\RepSalesDetailPrintOut.cs">
       <SubType>Form</SubType>
@@ -900,11 +923,20 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepBillingItemsPerCategory.resx">
+      <DependentUpon>RepBillingItemsPerCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepBillingPerCustomerDetails.resx">
+      <DependentUpon>RepBillingPerCustomerDetails.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepBillingPerCustomerSummary.resx">
       <DependentUpon>RepBillingPerCustomerSummary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepDisbursementDetailPrintOut.resx">
       <DependentUpon>RepDisbursementDetailPrintOut.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepSalesCustomerWithPetDetails.resx">
+      <DependentUpon>RepSalesCustomerWithPetDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepSalesDetailPrintOut.resx">
       <DependentUpon>RepSalesDetailPrintOut.cs</DependentUpon>

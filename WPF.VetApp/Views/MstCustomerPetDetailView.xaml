@@ -135,7 +135,7 @@
                                       VerticalContentAlignment="Center"
                                       FontFamily="Segoe UI"
                                       FontWeight="Regular"
-                                      x:Name="cbTerm"
+                                      x:Name="cbGender"
                                       ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
                                       Opacity="0.6" 
                                       IsEditable="True" 

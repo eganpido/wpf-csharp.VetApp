@@ -203,90 +203,99 @@ namespace WPF.VetApp.ViewModels
         }
         private void Save()
         {
-            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(trnSalesInvoiceItemDetailView.cbBarcode.Text)
+                || string.IsNullOrEmpty(trnSalesInvoiceItemDetailView.cbItem.Text)
+                || string.IsNullOrEmpty(trnSalesInvoiceItemDetailView.cbUnit.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (InvoiceItemModel.ItemId != 0
-                      && InvoiceItemModel.Quantity != "")
+                    if (_id != 0)
                     {
-                        bool itemIsLocked = invoiceItemRepository.CheckItemIsLocked(InvoiceItemModel.ItemId);
-                        if (itemIsLocked)
+                        if (InvoiceItemModel.ItemId != 0
+                          && InvoiceItemModel.Quantity != "")
                         {
-                            if (Convert.ToDecimal(InvoiceItemModel.Quantity) > 0)
+                            bool itemIsLocked = invoiceItemRepository.CheckItemIsLocked(InvoiceItemModel.ItemId);
+                            if (itemIsLocked)
                             {
-                                Inventory inventory = new Inventory();
-                                bool isValid = inventory.CheckInventory(InvoiceItemModel.ItemId, Convert.ToDecimal(InvoiceItemModel.Quantity));
-                                if (isValid)
+                                if (Convert.ToDecimal(InvoiceItemModel.Quantity) > 0)
                                 {
-                                    invoiceItemRepository.UpdateRecord(InvoiceItemModel);
+                                    Inventory inventory = new Inventory();
+                                    bool isValid = inventory.CheckInventory(InvoiceItemModel.ItemId, Convert.ToDecimal(InvoiceItemModel.Quantity));
+                                    if (isValid)
+                                    {
+                                        invoiceItemRepository.UpdateRecord(InvoiceItemModel);
 
-                                    trnSalesInvoiceItemDetailView.Close();
+                                        trnSalesInvoiceItemDetailView.Close();
+                                    }
+                                    else
+                                    {
+                                        MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    }
                                 }
                                 else
                                 {
-                                    MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                                 }
                             }
                             else
                             {
-                                MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                         else
                         {
-                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (InvoiceItemModel.ItemId != 0
+                          && InvoiceItemModel.Quantity != "")
+                        {
+                            bool itemIsLocked = invoiceItemRepository.CheckItemIsLocked(InvoiceItemModel.ItemId);
+                            if (itemIsLocked)
+                            {
+                                if (Convert.ToDecimal(InvoiceItemModel.Quantity) > 0)
+                                {
+                                    Inventory inventory = new Inventory();
+                                    bool isValid = inventory.CheckInventory(InvoiceItemModel.ItemId, Convert.ToDecimal(InvoiceItemModel.Quantity));
+                                    if (isValid)
+                                    {
+                                        InvoiceItemModel.SIId = _siId;
+                                        invoiceItemRepository.AddRecord(InvoiceItemModel);
+
+                                        trnSalesInvoiceItemDetailView.Close();
+                                    }
+                                    else
+                                    {
+                                        MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                    }
+                                }
+                                else
+                                {
+                                    MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (InvoiceItemModel.ItemId != 0
-                      && InvoiceItemModel.Quantity != "")
-                    {
-                        bool itemIsLocked = invoiceItemRepository.CheckItemIsLocked(InvoiceItemModel.ItemId);
-                        if (itemIsLocked)
-                        {
-                            if (Convert.ToDecimal(InvoiceItemModel.Quantity) > 0)
-                            {
-                                Inventory inventory = new Inventory();
-                                bool isValid = inventory.CheckInventory(InvoiceItemModel.ItemId, Convert.ToDecimal(InvoiceItemModel.Quantity));
-                                if (isValid)
-                                {
-                                    InvoiceItemModel.SIId = _siId;
-                                    invoiceItemRepository.AddRecord(InvoiceItemModel);
-
-                                    trnSalesInvoiceItemDetailView.Close();
-                                }
-                                else
-                                {
-                                    MessageBox.Show("Execution will result to negative inventory!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                                }
-                            }
-                            else
-                            {
-                                MessageBox.Show("Quantity should be greater than zero!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                            }
-                        }
-                        else
-                        {
-                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetAutoFields()

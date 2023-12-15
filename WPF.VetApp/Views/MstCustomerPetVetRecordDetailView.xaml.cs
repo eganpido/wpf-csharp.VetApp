@@ -32,7 +32,7 @@ namespace WPF.VetApp.Views
             SetActiveUserControl(detailView);
             SetBackGroundColor(detailView);
             DataContext = new MstCustomerPetVetRecordDetailMainViewModel();
-            detailView.DataContext = new MstCustomerPetVetRecordDetailViewModel(id, customerId, petId, this);
+            detailView.DataContext = new MstCustomerPetVetRecordDetailViewModel(id, customerId, petId, this, detailView);
         }
         public void SetActiveUserControl(UserControl control)
         {

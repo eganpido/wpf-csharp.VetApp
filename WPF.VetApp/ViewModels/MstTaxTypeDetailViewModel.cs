@@ -6,13 +6,18 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
 {
     public class MstTaxTypeDetailViewModel : ViewModelBase
     {
+        public int formId;
+        public bool proceed;
+        public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -24,15 +29,19 @@ namespace WPF.VetApp.ViewModels
         private MstTaxTypeRepository taxTypeRepository;
         private MstAccountRepository accountRepository;
         private SysCurrentRepository sysCurrentRepository;
+        private MstTaxTypeDetailView taxTypeDetailView;
         public MstTaxTypeModel TaxTypeModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
-        public MstTaxTypeDetailViewModel(int id)
+        public MstTaxTypeDetailViewModel(int id, MstTaxTypeDetailView mstTaxTypeDetailView)
         {
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstTaxTypeDetailView");
             _id = id;
             taxTypeRepository = new MstTaxTypeRepository();
             accountRepository = new MstAccountRepository();
             sysCurrentRepository = new SysCurrentRepository();
+            taxTypeDetailView = mstTaxTypeDetailView;
             TaxTypeModel = new MstTaxTypeModel();
             if (_id != 0)
             {
@@ -198,59 +207,82 @@ namespace WPF.VetApp.ViewModels
         }
         private void Unlock()
         {
-            TaxTypeModel.IsLocked = false;
-            TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-            TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-            TaxTypeModel.UpdatedDateTime = DateTime.Now;
-            CreatedBy = SetCreatedBy();
-            UpdatedBy = SetUpdatedBy();
-            taxTypeRepository.UpdateIsLocked(TaxTypeModel.Id);
-            LockControls();
-        }
-        private void Lock()
-        {
-            if (_id != 0)
+            proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
             {
-                if (TaxTypeModel.TaxType != null
-                    && TaxTypeModel.TaxRate != null
-                    && TaxTypeModel.AccountId != 0)
-                {
-                    TaxTypeModel.IsLocked = true;
-                    TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    TaxTypeModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    taxTypeRepository.UpdateRecord(TaxTypeModel);
-                    LockControls();
-                }
-                else
-                {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                TaxTypeModel.IsLocked = false;
+                TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                TaxTypeModel.UpdatedDateTime = DateTime.Now;
+                CreatedBy = SetCreatedBy();
+                UpdatedBy = SetUpdatedBy();
+                taxTypeRepository.UpdateIsLocked(TaxTypeModel.Id);
+                LockControls();
             }
             else
             {
-                if (TaxTypeModel.TaxType != null
-                    && TaxTypeModel.TaxRate != null
-                    && TaxTypeModel.AccountId != 0)
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void Lock()
+        {
+            if (string.IsNullOrEmpty(taxTypeDetailView.cbAccount.Text))
+            {
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    TaxTypeModel.IsLocked = true;
-                    TaxTypeModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    TaxTypeModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    TaxTypeModel.CreatedDateTime = DateTime.Now;
-                    TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                    TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                    TaxTypeModel.UpdatedDateTime = DateTime.Now;
-                    CreatedBy = SetCreatedBy();
-                    UpdatedBy = SetUpdatedBy();
-                    _id = taxTypeRepository.AddRecord(TaxTypeModel);
-                    TaxTypeModel.Id = _id;
-                    LockControls();
+                    if (_id != 0)
+                    {
+                        if (TaxTypeModel.TaxType != null
+                            && TaxTypeModel.TaxRate != null
+                            && TaxTypeModel.AccountId != 0)
+                        {
+                            TaxTypeModel.IsLocked = true;
+                            TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            TaxTypeModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            taxTypeRepository.UpdateRecord(TaxTypeModel);
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        if (TaxTypeModel.TaxType != null
+                            && TaxTypeModel.TaxRate != null
+                            && TaxTypeModel.AccountId != 0)
+                        {
+                            TaxTypeModel.IsLocked = true;
+                            TaxTypeModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            TaxTypeModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            TaxTypeModel.CreatedDateTime = DateTime.Now;
+                            TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            TaxTypeModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            _id = taxTypeRepository.AddRecord(TaxTypeModel);
+                            TaxTypeModel.Id = _id;
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

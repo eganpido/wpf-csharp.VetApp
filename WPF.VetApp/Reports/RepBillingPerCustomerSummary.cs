@@ -12,6 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WPF.VetApp.DataAccess;
+
 namespace WPF.VetApp.Reports
 {
     public partial class RepBillingPerCustomerSummary : Form
@@ -19,14 +20,12 @@ namespace WPF.VetApp.Reports
         public int _customerId;
         public string _startDate;
         public string _endDate;
-        public SysCurrentRepository sysCurrentRepository;
         public RepSalesRepository repSalesRepository;
         public RepBillingPerCustomerSummary(int customerId, string startDate, string endDate)
         {
             _customerId = customerId;
             _startDate = startDate;
             _endDate = endDate;
-            sysCurrentRepository = new SysCurrentRepository();
             repSalesRepository = new RepSalesRepository();
             InitializeComponent();
             PrintReport();
@@ -47,7 +46,7 @@ namespace WPF.VetApp.Reports
                 Paragraph line = new Paragraph(new Chunk(new iTextSharp.text.pdf.draw.LineSeparator(0.5F, 100.0F, BaseColor.DARK_GRAY, Element.ALIGN_MIDDLE, 10F)));
 
                 Encoding utf8 = Encoding.UTF8;
-                var fileName = "BillingPerCustomerSummary" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
+                var fileName = "BillperCustomerSummary" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
 
                 Document document = new Document(PageSize.A4);
                 document.SetMargins(15f, 15f, 180f, 30f);
@@ -155,15 +154,13 @@ namespace WPF.VetApp.Reports
             public int _customerId;
             public string _startDate;
             public string _endDate;
-            public SysCurrentRepository sysCurrentRepository;
-            public TrnVetRecordRepository vetRecordRepository;
+            public RepSalesRepository repSalesRepository;
             public ConfigureHeaderFooter(int customerId, string startDate, string endDate)
             {
                 _customerId = customerId;
                 _startDate = startDate;
                 _endDate = endDate;
-                sysCurrentRepository = new SysCurrentRepository();
-                vetRecordRepository = new TrnVetRecordRepository();
+                repSalesRepository = new RepSalesRepository();
             }
             public override void OnEndPage(PdfWriter writer, Document document)
             {

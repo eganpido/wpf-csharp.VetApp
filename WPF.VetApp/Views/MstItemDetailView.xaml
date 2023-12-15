@@ -203,7 +203,7 @@
                                       VerticalContentAlignment="Center"
                                       FontFamily="Segoe UI"
                                       FontWeight="Regular"
-                                      x:Name="cbCustomerGroup"
+                                      x:Name="cbItemGroup"
                                       ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
                                       Opacity="0.6" 
                                       IsEditable="True" 

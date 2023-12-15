@@ -13281,11 +13281,13 @@ namespace WPF.VetApp.Data
 		
 		private string _TableInformation;
 		
-		private string _RecordInformation;
-		
 		private string _FormInformation;
 		
 		private string _ActionInformation;
+		
+		private string _PreviousRecordInformation;
+		
+		private string _NewRecordInformation;
 		
 		private EntityRef<MstUser> _MstUser;
 		
@@ -13301,12 +13303,14 @@ namespace WPF.VetApp.Data
     partial void OnAuditDateChanged();
     partial void OnTableInformationChanging(string value);
     partial void OnTableInformationChanged();
-    partial void OnRecordInformationChanging(string value);
-    partial void OnRecordInformationChanged();
     partial void OnFormInformationChanging(string value);
     partial void OnFormInformationChanged();
     partial void OnActionInformationChanging(string value);
     partial void OnActionInformationChanged();
+    partial void OnPreviousRecordInformationChanging(string value);
+    partial void OnPreviousRecordInformationChanged();
+    partial void OnNewRecordInformationChanging(string value);
+    partial void OnNewRecordInformationChanged();
     #endregion
 		
 		public SysAuditTrail()
@@ -13399,26 +13403,6 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordInformation", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
-		public string RecordInformation
-		{
-			get
-			{
-				return this._RecordInformation;
-			}
-			set
-			{
-				if ((this._RecordInformation != value))
-				{
-					this.OnRecordInformationChanging(value);
-					this.SendPropertyChanging();
-					this._RecordInformation = value;
-					this.SendPropertyChanged("RecordInformation");
-					this.OnRecordInformationChanged();
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FormInformation", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
 		public string FormInformation
 		{
@@ -13455,6 +13439,46 @@ namespace WPF.VetApp.Data
 					this._ActionInformation = value;
 					this.SendPropertyChanged("ActionInformation");
 					this.OnActionInformationChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PreviousRecordInformation", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string PreviousRecordInformation
+		{
+			get
+			{
+				return this._PreviousRecordInformation;
+			}
+			set
+			{
+				if ((this._PreviousRecordInformation != value))
+				{
+					this.OnPreviousRecordInformationChanging(value);
+					this.SendPropertyChanging();
+					this._PreviousRecordInformation = value;
+					this.SendPropertyChanged("PreviousRecordInformation");
+					this.OnPreviousRecordInformationChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NewRecordInformation", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string NewRecordInformation
+		{
+			get
+			{
+				return this._NewRecordInformation;
+			}
+			set
+			{
+				if ((this._NewRecordInformation != value))
+				{
+					this.OnNewRecordInformationChanging(value);
+					this.SendPropertyChanging();
+					this._NewRecordInformation = value;
+					this.SendPropertyChanged("NewRecordInformation");
+					this.OnNewRecordInformationChanged();
 				}
 			}
 		}

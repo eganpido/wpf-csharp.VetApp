@@ -9,6 +9,7 @@ using System.Windows.Input;
 using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -21,6 +22,7 @@ namespace WPF.VetApp.ViewModels
         private ICommand lockCommand;
         private MstCustomerPetRepository petrepository;
         private SysCurrentRepository syscurrentrepository;
+		private MstCustomerPetDetailView customerPetDetailView;
 		public MstArticlePetModel ArticlePetModel { get; set; }
 		private bool canLock;
 		private bool canUnlock;
@@ -137,7 +139,7 @@ namespace WPF.VetApp.ViewModels
 			}
 		}
 
-		public MstCustomerPetDetailViewModel(int id, int customerId)
+		public MstCustomerPetDetailViewModel(int id, int customerId, MstCustomerPetDetailView mstCustomerPetDetailView)
 		{
 			userRights = new UserRights();
 			formId = userRights.GetFormId("MstCustomerPetDetailView");
@@ -145,6 +147,7 @@ namespace WPF.VetApp.ViewModels
 			_customerId = customerId;
 			petrepository = new MstCustomerPetRepository();
 			syscurrentrepository = new SysCurrentRepository();
+			customerPetDetailView = mstCustomerPetDetailView;
 			ArticlePetModel = new MstArticlePetModel();
 			if (_id != 0)
 			{
@@ -217,60 +220,67 @@ namespace WPF.VetApp.ViewModels
 		}
 		private void Lock()
 		{
-			proceed = userRights.CanLock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
-			if (proceed)
-			{
-				if (_id != 0)
+			if (string.IsNullOrEmpty(customerPetDetailView.cbGender.Text))
+            {
+				MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
+            else
+            {
+				proceed = userRights.CanLock(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+				if (proceed)
 				{
-					if (ArticlePetModel.PetName != null
-					  && ArticlePetModel.Species != null
-					  && ArticlePetModel.Breed != null
-					  && ArticlePetModel.Gender != null)
+					if (_id != 0)
 					{
-						ArticlePetModel.IsLocked = true;
-						ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-						ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-						ArticlePetModel.UpdatedDateTime = DateTime.Now;
-						CreatedBy = SetCreatedBy();
-						UpdatedBy = SetUpdatedBy();
-						petrepository.UpdateRecord(ArticlePetModel);
-						LockControls();
+						if (ArticlePetModel.PetName != null
+						  && ArticlePetModel.Species != null
+						  && ArticlePetModel.Breed != null
+						  && ArticlePetModel.Gender != null)
+						{
+							ArticlePetModel.IsLocked = true;
+							ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+							ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+							ArticlePetModel.UpdatedDateTime = DateTime.Now;
+							CreatedBy = SetCreatedBy();
+							UpdatedBy = SetUpdatedBy();
+							petrepository.UpdateRecord(ArticlePetModel);
+							LockControls();
+						}
+						else
+						{
+							MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+						}
 					}
 					else
 					{
-						MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+						if (ArticlePetModel.PetName != null
+						  && ArticlePetModel.Species != null
+						  && ArticlePetModel.Breed != null
+						  && ArticlePetModel.Gender != null)
+						{
+							ArticlePetModel.CustomerId = _customerId;
+							ArticlePetModel.IsLocked = true;
+							ArticlePetModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+							ArticlePetModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+							ArticlePetModel.CreatedDateTime = DateTime.Now;
+							ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
+							ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
+							ArticlePetModel.UpdatedDateTime = DateTime.Now;
+							CreatedBy = SetCreatedBy();
+							UpdatedBy = SetUpdatedBy();
+							_id = petrepository.AddRecord(ArticlePetModel);
+							ArticlePetModel.Id = _id;
+							LockControls();
+						}
+						else
+						{
+							MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+						}
 					}
 				}
 				else
 				{
-					if (ArticlePetModel.PetName != null
-					  && ArticlePetModel.Species != null
-					  && ArticlePetModel.Breed != null
-					  && ArticlePetModel.Gender != null)
-					{
-						ArticlePetModel.CustomerId = _customerId;
-						ArticlePetModel.IsLocked = true;
-						ArticlePetModel.CreatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-						ArticlePetModel.CreatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-						ArticlePetModel.CreatedDateTime = DateTime.Now;
-						ArticlePetModel.UpdatedById = syscurrentrepository.GetCurrentSettings().CurrentUserId;
-						ArticlePetModel.UpdatedByUsername = syscurrentrepository.GetCurrentSettings().CurrentUserName;
-						ArticlePetModel.UpdatedDateTime = DateTime.Now;
-						CreatedBy = SetCreatedBy();
-						UpdatedBy = SetUpdatedBy();
-						_id = petrepository.AddRecord(ArticlePetModel);
-						ArticlePetModel.Id = _id;
-						LockControls();
-					}
-					else
-					{
-						MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-					}
+					MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
-			}
-			else
-			{
-				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		public string SetCreatedBy()

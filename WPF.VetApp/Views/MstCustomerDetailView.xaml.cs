@@ -21,7 +21,7 @@ namespace WPF.VetApp.Views
         public MstCustomerDetailView(int id)
         {
             InitializeComponent();
-            DataContext = new MstCustomerDetailViewModel(id);
+            DataContext = new MstCustomerDetailViewModel(id, this);
         }
 
         private void btnClose_Click(object sender, RoutedEventArgs e)

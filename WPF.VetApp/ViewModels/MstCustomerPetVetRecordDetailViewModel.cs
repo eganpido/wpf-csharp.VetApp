@@ -31,12 +31,13 @@ namespace WPF.VetApp.ViewModels
         private MstCustomerPetRepository petRepository;
         private MstDoctorRepository doctorRepository;
         private SysCurrentRepository sysCurrentRepository;
+        private MstCustomerPetVetRecordDetailInformationView mstCustomerPetVetRecordDetailInformationView;
         private MstCustomerPetVetRecordDetailView mstCustomerPetVetRecordDetailView;
         public TrnVetRecordModel VetRecordModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
         private ICommand customerSelectectionChangeCommand;
-        public MstCustomerPetVetRecordDetailViewModel(int id, int customerId, int petId, MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView)
+        public MstCustomerPetVetRecordDetailViewModel(int id, int customerId, int petId, MstCustomerPetVetRecordDetailView customerPetVetRecordDetailView, MstCustomerPetVetRecordDetailInformationView customerPetVetRecordDetailInformationView)
         {
             userRights = new UserRights();
             formId = userRights.GetFormId("MstCustomerPetVetRecordDetailView");
@@ -48,6 +49,7 @@ namespace WPF.VetApp.ViewModels
             petRepository = new MstCustomerPetRepository();
             doctorRepository = new MstDoctorRepository();
             sysCurrentRepository = new SysCurrentRepository();
+            mstCustomerPetVetRecordDetailInformationView = customerPetVetRecordDetailInformationView;
             mstCustomerPetVetRecordDetailView = customerPetVetRecordDetailView;
             VetRecordModel = new TrnVetRecordModel();
             if (_id != 0)
@@ -284,70 +286,77 @@ namespace WPF.VetApp.ViewModels
         }
         private void Lock()
         {
-            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(mstCustomerPetVetRecordDetailInformationView.cbDoctor.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (VetRecordModel.VetRecordDate != ""
-                      && VetRecordModel.CustomerId != 0
-                      && VetRecordModel.PetId != 0
-                      && VetRecordModel.Weight != ""
-                      && VetRecordModel.Temperature != ""
-                      && VetRecordModel.Note != ""
-                      && VetRecordModel.DoctorId != 0
-                      && VetRecordModel.DoctorNotes != ""
-                      && VetRecordModel.Diagnosis != "")
+                    if (_id != 0)
                     {
-                        VetRecordModel.IsLocked = true;
-                        VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        VetRecordModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        vetRecordRepository.UpdateRecord(VetRecordModel);
-                        LockControls();
+                        if (VetRecordModel.VetRecordDate != ""
+                          && VetRecordModel.CustomerId != 0
+                          && VetRecordModel.PetId != 0
+                          && VetRecordModel.Weight != ""
+                          && VetRecordModel.Temperature != ""
+                          && VetRecordModel.Note != ""
+                          && VetRecordModel.DoctorId != 0
+                          && VetRecordModel.DoctorNotes != ""
+                          && VetRecordModel.Diagnosis != "")
+                        {
+                            VetRecordModel.IsLocked = true;
+                            VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            VetRecordModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            vetRecordRepository.UpdateRecord(VetRecordModel);
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        int newId;
+                        if (VetRecordModel.VetRecordDate != ""
+                          && VetRecordModel.CustomerId != 0
+                          && VetRecordModel.PetId != 0
+                          && VetRecordModel.Weight != ""
+                          && VetRecordModel.Temperature != ""
+                          && VetRecordModel.Note != ""
+                          && VetRecordModel.DoctorId != 0
+                          && VetRecordModel.DoctorNotes != ""
+                          && VetRecordModel.Diagnosis != "")
+                        {
+                            VetRecordModel.IsLocked = true;
+                            VetRecordModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            VetRecordModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            VetRecordModel.CreatedDateTime = DateTime.Now;
+                            VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            VetRecordModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            newId = vetRecordRepository.AddRecord(VetRecordModel);
+                            mstCustomerPetVetRecordDetailView._id = newId;
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    int newId;
-                    if (VetRecordModel.VetRecordDate != ""
-                      && VetRecordModel.CustomerId != 0
-                      && VetRecordModel.PetId != 0
-                      && VetRecordModel.Weight != ""
-                      && VetRecordModel.Temperature != ""
-                      && VetRecordModel.Note != ""
-                      && VetRecordModel.DoctorId != 0
-                      && VetRecordModel.DoctorNotes != ""
-                      && VetRecordModel.Diagnosis != "")
-                    {
-                        VetRecordModel.IsLocked = true;
-                        VetRecordModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        VetRecordModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        VetRecordModel.CreatedDateTime = DateTime.Now;
-                        VetRecordModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        VetRecordModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        VetRecordModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        newId = vetRecordRepository.AddRecord(VetRecordModel);
-                        mstCustomerPetVetRecordDetailView._id = newId;
-                        LockControls();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

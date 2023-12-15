@@ -195,58 +195,67 @@ namespace WPF.VetApp.ViewModels
         }
         private void Save()
         {
-            proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(trnStockInItemDetailView.cbBarcode.Text)
+                || string.IsNullOrEmpty(trnStockInItemDetailView.cbItem.Text)
+                || string.IsNullOrEmpty(trnStockInItemDetailView.cbUnit.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanSave(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (StockInItemModel.ItemId != 0
-                      && StockInItemModel.Quantity != null)
+                    if (_id != 0)
                     {
-                        bool itemIsLocked = stockInItemRepository.CheckItemIsLocked(StockInItemModel.ItemId);
-                        if (itemIsLocked)
+                        if (StockInItemModel.ItemId != 0
+                          && StockInItemModel.Quantity != null)
                         {
-                            stockInItemRepository.UpdateRecord(StockInItemModel);
+                            bool itemIsLocked = stockInItemRepository.CheckItemIsLocked(StockInItemModel.ItemId);
+                            if (itemIsLocked)
+                            {
+                                stockInItemRepository.UpdateRecord(StockInItemModel);
 
-                            trnStockInItemDetailView.Close();
+                                trnStockInItemDetailView.Close();
+                            }
+                            else
+                            {
+                                MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            }
                         }
                         else
                         {
-                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (StockInItemModel.ItemId != 0
+                          && StockInItemModel.Quantity != null)
+                        {
+                            bool itemIsLocked = stockInItemRepository.CheckItemIsLocked(StockInItemModel.ItemId);
+                            if (itemIsLocked)
+                            {
+                                StockInItemModel.INId = _inId;
+                                stockInItemRepository.AddRecord(StockInItemModel);
+
+                                trnStockInItemDetailView.Close();
+                            }
+                            else
+                            {
+                                MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (StockInItemModel.ItemId != 0
-                      && StockInItemModel.Quantity != null)
-                    {
-                        bool itemIsLocked = stockInItemRepository.CheckItemIsLocked(StockInItemModel.ItemId);
-                        if (itemIsLocked)
-                        {
-                            StockInItemModel.INId = _inId;
-                            stockInItemRepository.AddRecord(StockInItemModel);
-
-                            trnStockInItemDetailView.Close();
-                        }
-                        else
-                        {
-                            MessageBox.Show("This item is already not active/saved!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public void SetAutoFields()

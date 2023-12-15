@@ -43,10 +43,11 @@ namespace WPF.VetApp.ViewModels
         private MstOtherArticleRepository otherArticleRepository;
         private MstPayTypeRepository payTypeRepository;
         private SysCurrentRepository sysCurrentRepository;
+        private TrnDisbursementDetailView disbursementDetailView;
         public TrnDisbursementModel DisbursementModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
-        public TrnDisbursementDetailViewModel(int id)
+        public TrnDisbursementDetailViewModel(int id, TrnDisbursementDetailView trnDisbursementDetailView)
         {
             userRights = new UserRights();
             formId = userRights.GetFormId("TrnDisbursementDetailView");
@@ -55,6 +56,7 @@ namespace WPF.VetApp.ViewModels
             otherArticleRepository = new MstOtherArticleRepository();
             payTypeRepository = new MstPayTypeRepository();
             sysCurrentRepository = new SysCurrentRepository();
+            disbursementDetailView = trnDisbursementDetailView;
             DisbursementModel = new TrnDisbursementModel();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
@@ -543,60 +545,69 @@ namespace WPF.VetApp.ViewModels
         }
         private void Lock()
         {
-            proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
-            if (proceed)
+            if (string.IsNullOrEmpty(disbursementDetailView.cbArticle.Text)
+                || string.IsNullOrEmpty(disbursementDetailView.cbDisbursementType.Text)
+                || string.IsNullOrEmpty(disbursementDetailView.cbPayType.Text))
             {
-                if (_id != 0)
+                MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else
+            {
+                proceed = userRights.CanLock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+                if (proceed)
                 {
-                    if (DisbursementModel.DisbursementDate != ""
-                         && DisbursementModel.ArticleId != 0
-                         && DisbursementModel.PayTypeId != 0
-                         && DisbursementModel.DisbursementType != ""
-                         && DisbursementModel.Remarks != "")
+                    if (_id != 0)
                     {
-                        DisbursementModel.IsLocked = true;
-                        DisbursementModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        DisbursementModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        DisbursementModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        disbursementRepository.UpdateRecord(DisbursementModel);
-                        LockControls();
+                        if (DisbursementModel.DisbursementDate != ""
+                             && DisbursementModel.ArticleId != 0
+                             && DisbursementModel.PayTypeId != 0
+                             && DisbursementModel.DisbursementType != ""
+                             && DisbursementModel.Remarks != "")
+                        {
+                            DisbursementModel.IsLocked = true;
+                            DisbursementModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            DisbursementModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            DisbursementModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            disbursementRepository.UpdateRecord(DisbursementModel);
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        if (DisbursementModel.DisbursementDate != ""
+                            && DisbursementModel.ArticleId != 0
+                            && DisbursementModel.PayTypeId != 0
+                            && DisbursementModel.DisbursementType != null
+                            && DisbursementModel.Remarks != "")
+                        {
+                            DisbursementModel.IsLocked = true;
+                            DisbursementModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            DisbursementModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            DisbursementModel.CreatedDateTime = DateTime.Now;
+                            DisbursementModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
+                            DisbursementModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
+                            DisbursementModel.UpdatedDateTime = DateTime.Now;
+                            CreatedBy = SetCreatedBy();
+                            UpdatedBy = SetUpdatedBy();
+                            disbursementRepository.AddRecord(DisbursementModel);
+                            LockControls();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                 }
                 else
                 {
-                    if (DisbursementModel.DisbursementDate != ""
-                        && DisbursementModel.ArticleId != 0
-                        && DisbursementModel.PayTypeId != 0
-                        && DisbursementModel.DisbursementType != null
-                        && DisbursementModel.Remarks != "")
-                    {
-                        DisbursementModel.IsLocked = true;
-                        DisbursementModel.CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        DisbursementModel.CreatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        DisbursementModel.CreatedDateTime = DateTime.Now;
-                        DisbursementModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
-                        DisbursementModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
-                        DisbursementModel.UpdatedDateTime = DateTime.Now;
-                        CreatedBy = SetCreatedBy();
-                        UpdatedBy = SetUpdatedBy();
-                        disbursementRepository.AddRecord(DisbursementModel);
-                        LockControls();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Please fill in all fields!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
+                    MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-            }
-            else
-            {
-                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()

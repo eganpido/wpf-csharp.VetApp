@@ -23,7 +23,7 @@ namespace WPF.VetApp.Views
         public MstTaxTypeDetailView(int id)
         {
             InitializeComponent();
-            DataContext = new MstTaxTypeDetailViewModel(id);
+            DataContext = new MstTaxTypeDetailViewModel(id, this);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
