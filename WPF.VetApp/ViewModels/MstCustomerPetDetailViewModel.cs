@@ -34,6 +34,8 @@ namespace WPF.VetApp.ViewModels
 		public int _id;
 		public int _customerId;
 		public DateTime DefaulDate = DateTime.Now;
+		AuditTrail auditTrail;
+		private string oldRecord;
 		public bool CanLock
 		{
 			get
@@ -149,6 +151,7 @@ namespace WPF.VetApp.ViewModels
 			syscurrentrepository = new SysCurrentRepository();
 			customerPetDetailView = mstCustomerPetDetailView;
 			ArticlePetModel = new MstArticlePetModel();
+			auditTrail = new AuditTrail();
 			if (_id != 0)
 			{
 				GetArticlePet(_id);
@@ -177,6 +180,8 @@ namespace WPF.VetApp.ViewModels
 			ArticlePetModel.UpdatedDateTime = edit.UpdatedDateTime;
 			CreatedBy = SetCreatedBy();
 			UpdatedBy = SetUpdatedBy();
+
+			oldRecord = auditTrail.GetObjectString(ArticlePetModel);
 		}
 		public void GetGenderList()
         {
@@ -211,6 +216,21 @@ namespace WPF.VetApp.ViewModels
 				CreatedBy = SetCreatedBy();
 				UpdatedBy = SetUpdatedBy();
 				petrepository.UpdateIsLocked(ArticlePetModel.Id);
+
+				string newRecord = auditTrail.GetObjectString(ArticlePetModel);
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+					Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstArticlePet",
+					FormInformation = "MstCustomerPetDetailView",
+					ActionInformation = "Unlock",
+					PreviousRecordInformation = oldRecord,
+					NewRecordInformation = newRecord,
+				};
+				auditTrail.AddRecord(auditEntity);
+
 				LockControls();
 			}
             else
@@ -243,6 +263,21 @@ namespace WPF.VetApp.ViewModels
 							CreatedBy = SetCreatedBy();
 							UpdatedBy = SetUpdatedBy();
 							petrepository.UpdateRecord(ArticlePetModel);
+
+							string newRecord = auditTrail.GetObjectString(ArticlePetModel);
+							SysAuditTrailModel auditEntity = new SysAuditTrailModel
+							{
+								UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+								Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+								AuditDateTime = DateTime.Now,
+								TableInformation = "MstArticlePet",
+								FormInformation = "MstCustomerPetDetailView",
+								ActionInformation = "Lock",
+								PreviousRecordInformation = oldRecord,
+								NewRecordInformation = newRecord,
+							};
+							auditTrail.AddRecord(auditEntity);
+
 							LockControls();
 						}
 						else

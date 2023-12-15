@@ -1,6 +1,9 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using WPF.VetApp.Data;
@@ -51,12 +54,11 @@ namespace WPF.VetApp.DataAccess
 		}
 		public void AddRecord(SysAuditTrailModel record)
 		{
-			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
 			if (record != null)
 			{
 				SysAuditTrail newRecord = new SysAuditTrail()
 				{
-					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					UserId = record.UserId,
 					AuditDate = record.AuditDateTime,
 					TableInformation = record.TableInformation,
 					FormInformation = record.FormInformation,
@@ -67,6 +69,31 @@ namespace WPF.VetApp.DataAccess
 				db.SysAuditTrails.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
 			}
+		}
+		// =================
+		// Get Object String
+		// =================
+		public string GetObjectString<T>(T obj)
+		{
+			String json = "";
+
+			var properties = obj.GetType().GetProperties().Where(p => p.PropertyType.IsSerializable == true);
+			if (properties.Any())
+			{
+				dynamic flexible = new ExpandoObject();
+				var dictionary = (IDictionary<string, object>)flexible;
+
+				foreach (PropertyInfo property in properties)
+				{
+					dictionary.Add(property.Name, property.GetValue(obj));
+				}
+
+				var serialized = JsonConvert.SerializeObject(dictionary);
+
+				json = serialized;
+			}
+
+			return json;
 		}
 	}
 }

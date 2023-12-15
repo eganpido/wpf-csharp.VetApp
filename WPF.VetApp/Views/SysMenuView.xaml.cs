@@ -69,7 +69,7 @@ namespace WPF.VetApp.Views
             {
                 SetActiveUserControl(customerView);
                 customerView.dgCustomerList.SelectedItem = null;
-                customerView.DataContext = new MstCustomerViewModel();
+                customerView.DataContext = new MstCustomerViewModel(customerView);
             }
             else
             {

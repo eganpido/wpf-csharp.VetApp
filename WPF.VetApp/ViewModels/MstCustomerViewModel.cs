@@ -32,10 +32,26 @@ namespace WPF.VetApp.ViewModels
 		private MstCustomerRepository _repository;
 		private MstCustomerPetRepository petrepository;
 		private SysCurrentRepository syscurrentrepository;
+		AuditTrail auditTrail;
 		private string currentUser;
 		private string currentBranch;
 		public MstArticleModel ArticleModel { get; set; }
         public MstArticlePetModel ArticlePetModel { get; set; }
+		private string textfilter;
+		public MstCustomerViewModel(MstCustomerListView mstCustomerListView)
+		{
+			userRights = new UserRights();
+			formId = userRights.GetFormId("MstCustomerListView");
+			_repository = new MstCustomerRepository();
+			petrepository = new MstCustomerPetRepository();
+			syscurrentrepository = new SysCurrentRepository();
+			auditTrail = new AuditTrail();
+			ArticleModel = new MstArticleModel();
+			ArticlePetModel = new MstArticlePetModel();
+			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+			GetCustomerList(TextFilter);
+			SetCurrent();
+		}
 		public string CurrentUser
 		{
 			get
@@ -58,6 +74,19 @@ namespace WPF.VetApp.ViewModels
 			{
 				currentBranch = value;
 				OnPropertyChanged("CurrentBranch");
+			}
+		}
+		public string TextFilter
+		{
+			get
+			{
+				return textfilter;
+			}
+			set
+			{
+				textfilter = value;
+				OnPropertyChanged("TextFilter");
+				GetCustomerList(TextFilter);
 			}
 		}
 		public ICommand SelectionChangedCommand
@@ -182,6 +211,19 @@ namespace WPF.VetApp.ViewModels
 					ArticlePetModel.ArticlePetRecords = null;
 				};
 				mstCustomerDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+					Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstArticle - Customer",
+					FormInformation = "MstCustomerListView",
+					ActionInformation = "Add Customer",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
             else
             {
@@ -199,6 +241,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						_repository.DeleteRecord(id);
 						GetCustomerList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(ArticleModel.SelectedArticle);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+							Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstArticle - Customer",
+							FormInformation = "MstCustomerListView",
+							ActionInformation = "Delete Customer",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+                        };
+						auditTrail.AddRecord(auditEntity);
+
 						ArticleModel.SelectedArticle = null;
 						ArticlePetModel.ArticlePetRecords = null;
 					}
@@ -243,6 +300,19 @@ namespace WPF.VetApp.ViewModels
 					ArticlePetModel.SelectedArticlePet = null;
 				};
 				mstCustomerPetDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+					Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstArticlePet",
+					FormInformation = "MstCustomerListView",
+					ActionInformation = "Add Pet",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
             else
             {
@@ -274,6 +344,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						petrepository.DeleteRecord(petId);
 						GetPetList(ArticleModel.SelectedArticle.Id);
+
+						string oldRecord = auditTrail.GetObjectString(ArticlePetModel.SelectedArticlePet);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+							Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstArticlePet",
+							FormInformation = "MstCustomerListView",
+							ActionInformation = "Delete Pet",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						ArticlePetModel.SelectedArticlePet = null;
 					}
 					else
@@ -286,33 +371,6 @@ namespace WPF.VetApp.ViewModels
             {
 				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
-		}
-		private string textfilter;
-		public string TextFilter
-		{
-			get
-			{
-				return textfilter;
-			}
-			set
-			{
-				textfilter = value;
-				OnPropertyChanged("TextFilter");
-				GetCustomerList(TextFilter);
-			}
-		}
-		public MstCustomerViewModel()
-        {
-			userRights = new UserRights();
-			formId = userRights.GetFormId("MstCustomerListView");
-			_repository = new MstCustomerRepository();
-            petrepository = new MstCustomerPetRepository();
-            syscurrentrepository = new SysCurrentRepository();
-            ArticleModel = new MstArticleModel();
-            ArticlePetModel = new MstArticlePetModel();
-			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo,MessageBoxImage.Question) == MessageBoxResult.Yes;
-			GetCustomerList(TextFilter);
-			SetCurrent();
 		}
 		public void GetCustomerList(string filter)
         {

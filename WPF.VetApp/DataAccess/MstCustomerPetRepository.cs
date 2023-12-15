@@ -67,6 +67,11 @@ namespace WPF.VetApp.DataAccess
             SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
             if (record != null)
             {
+                DateTime? dateOfBirth = null;
+                if(record.DateOfBirth != null)
+                {
+                    dateOfBirth = Convert.ToDateTime(record.DateOfBirth);
+                }
                 MstArticlePet newRecord = new MstArticlePet()
                 {
                     Id = record.Id,
@@ -74,7 +79,7 @@ namespace WPF.VetApp.DataAccess
                     PetName = record.PetName,
                     Species = record.Species,
                     Breed = record.Breed,
-                    DateOfBirth = Convert.ToDateTime(record.DateOfBirth),
+                    DateOfBirth = dateOfBirth,
                     Gender = record.Gender,
                     IsLocked = true,
                     CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
