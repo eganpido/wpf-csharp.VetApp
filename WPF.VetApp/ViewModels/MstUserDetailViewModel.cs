@@ -41,6 +41,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand editCommand;
         private ICommand deleteCommand;
         private ICommand selectionChangedCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public MstUserDetailViewModel(int id)
         {
             userRights = new UserRights();
@@ -53,6 +55,7 @@ namespace WPF.VetApp.ViewModels
             UserModel = new MstUserModel();
             FormModel = new MstUserFormModel();
             FunctionModel = new MstUserFormFunctionModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
             {
@@ -253,6 +256,8 @@ namespace WPF.VetApp.ViewModels
             UserModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(UserModel);
         }
         public void LockControls()
         {
@@ -283,6 +288,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 userRepository.UpdateIsLocked(UserModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(UserModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstUser",
+                    FormInformation = "MstUserDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -309,6 +329,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         userRepository.UpdateRecord(UserModel);
+
+                        string newRecord = auditTrail.GetObjectString(UserModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstUser",
+                            FormInformation = "MstUserDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else
@@ -324,6 +359,21 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = userRepository.AddRecord(UserModel);
                         UserModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(UserModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstUser",
+                            FormInformation = "MstUserDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                 }
@@ -369,6 +419,19 @@ namespace WPF.VetApp.ViewModels
                             GetUserFormList(TextFilter, _id);
                         };
                         mstUserFormDetailView.ShowDialog();
+
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstUser",
+                            FormInformation = "MstUserDetailView",
+                            ActionInformation = "Add User Form",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = "NA",
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -475,6 +538,21 @@ namespace WPF.VetApp.ViewModels
                 {
                     userFormRepository.DeleteRecord(id);
                     GetUserFormList(TextFilter, _id);
+
+                    string oldRecord = auditTrail.GetObjectString(FormModel.SelectedForm);
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "MstUser",
+                        FormInformation = "MstUserDetailView",
+                        ActionInformation = "Delete User Form",
+                        PreviousRecordInformation = oldRecord,
+                        NewRecordInformation = "",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+
                     FormModel.SelectedForm = null;
                 }
             }

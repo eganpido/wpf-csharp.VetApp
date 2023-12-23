@@ -31,6 +31,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand addCommand;
 		private ICommand deleteCommand;
 		private ICommand printCommand;
+		AuditTrail auditTrail;
 		public TrnDisbursementModel DisbursementModel { get; set; }
 		public TrnDisbursementViewModel()
 		{
@@ -44,6 +45,7 @@ namespace WPF.VetApp.ViewModels
 			endDateFilter = DateTime.Now.ToShortDateString();
 			GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -262,6 +264,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						disbursementRepository.DeleteRecord(id);
 						GetDisbursementList(TextFilter, StartDateFilter, EndDateFilter);
+
+						string oldRecord = auditTrail.GetObjectString(DisbursementModel.SelectedDisbursement);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "TrnDisbursement",
+							FormInformation = "TrnCashInOutListView",
+							ActionInformation = "Delete Cash In / Out",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						DisbursementModel.SelectedDisbursement = null;
 					}
 					else
@@ -287,6 +304,19 @@ namespace WPF.VetApp.ViewModels
 					DisbursementModel.SelectedDisbursement = null;
 				};
 				trnDisbursementDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnDisbursement",
+					FormInformation = "TrnCashInOutListView",
+					ActionInformation = "Add Cash In / Out",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{
@@ -299,6 +329,19 @@ namespace WPF.VetApp.ViewModels
 			if (proceed)
 			{
 				new RepDisbursementDetailPrintOut(DisbursementModel.SelectedDisbursement.Id);
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnDisbursement",
+					FormInformation = "TrnCashInOutListView",
+					ActionInformation = "Print Cash In / Out",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

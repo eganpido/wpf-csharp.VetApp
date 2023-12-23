@@ -32,6 +32,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand barcodeSelectionChangeCommand;
         private ICommand itemSelectionChangeCommand;
         private ICommand quantityTextChangedCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnSalesInvoiceItemDetailViewModel(int id, int siId, TrnSalesInvoiceItemDetailView salesInvoiceItemDetailView)
         {
             userRights = new UserRights();
@@ -44,6 +46,7 @@ namespace WPF.VetApp.ViewModels
             unitRepository = new MstUnitRepository();
             sysCurrentRepository = new SysCurrentRepository();
             InvoiceItemModel = new TrnSalesInvoiceItemModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetInvoiceItem(_id);
@@ -167,6 +170,8 @@ namespace WPF.VetApp.ViewModels
             InvoiceItemModel.Amount = edit.Amount;
             InvoiceItemModel.Particulars = edit.Particulars;
             ItemQuantity = edit.Quantity;
+
+            oldRecord = auditTrail.GetObjectString(InvoiceItemModel);
         }
         public void GetItemBarcodeList()
         {
@@ -231,6 +236,20 @@ namespace WPF.VetApp.ViewModels
                                         invoiceItemRepository.UpdateRecord(InvoiceItemModel);
 
                                         trnSalesInvoiceItemDetailView.Close();
+
+                                        string newRecord = auditTrail.GetObjectString(InvoiceItemModel);
+                                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                                        {
+                                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                            AuditDateTime = DateTime.Now,
+                                            TableInformation = "TrnSalesInvoiceItem",
+                                            FormInformation = "TrnChargeItemDetailView",
+                                            ActionInformation = "Save",
+                                            PreviousRecordInformation = oldRecord,
+                                            NewRecordInformation = newRecord,
+                                        };
+                                        auditTrail.AddRecord(auditEntity);
                                     }
                                     else
                                     {
@@ -270,6 +289,20 @@ namespace WPF.VetApp.ViewModels
                                         invoiceItemRepository.AddRecord(InvoiceItemModel);
 
                                         trnSalesInvoiceItemDetailView.Close();
+
+                                        string newRecord = auditTrail.GetObjectString(InvoiceItemModel);
+                                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                                        {
+                                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                            AuditDateTime = DateTime.Now,
+                                            TableInformation = "TrnSalesInvoiceItem",
+                                            FormInformation = "TrnChargeItemDetailView",
+                                            ActionInformation = "Save",
+                                            PreviousRecordInformation = "NA",
+                                            NewRecordInformation = newRecord,
+                                        };
+                                        auditTrail.AddRecord(auditEntity);
                                     }
                                     else
                                     {

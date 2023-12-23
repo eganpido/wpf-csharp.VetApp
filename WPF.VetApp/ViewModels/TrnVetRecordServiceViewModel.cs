@@ -25,6 +25,7 @@ namespace WPF.VetApp.ViewModels
         private ICommand editCommand;
         private ICommand addCommand;
         private ICommand deleteCommand;
+        AuditTrail auditTrail;
         public TrnVetRecordServiceModel ServiceModel { get; set; }
         public TrnVetRecordServiceViewModel(int vrId)
         {
@@ -34,6 +35,7 @@ namespace WPF.VetApp.ViewModels
             serviceRepository = new TrnVetRecordServiceRepository();
             sysCurrentRepository = new SysCurrentRepository();
             ServiceModel = new TrnVetRecordServiceModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             GetServiceList(_vrId);
         }
@@ -136,6 +138,21 @@ namespace WPF.VetApp.ViewModels
                 {
                     serviceRepository.DeleteRecord(id);
                     GetServiceList(_vrId);
+
+                    string oldRecord = auditTrail.GetObjectString(ServiceModel.SelectedVetRecordService);
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnVetRecordService",
+                        FormInformation = "TrnVetRecordServiceListView",
+                        ActionInformation = "Delete Service",
+                        PreviousRecordInformation = oldRecord,
+                        NewRecordInformation = "NA",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+
                     ServiceModel.SelectedVetRecordService = null;
                 }
             }
@@ -156,6 +173,19 @@ namespace WPF.VetApp.ViewModels
                     ServiceModel.SelectedVetRecordService = null;
                 };
                 trnVetRecordServiceDetailView.ShowDialog();
+
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnVetRecordService",
+                    FormInformation = "TrnVetRecordServiceListView",
+                    ActionInformation = "Add Service",
+                    PreviousRecordInformation = "NA",
+                    NewRecordInformation = "NA",
+                };
+                auditTrail.AddRecord(auditEntity);
             }
             else
             {

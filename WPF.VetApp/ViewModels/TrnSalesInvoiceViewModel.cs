@@ -28,6 +28,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public TrnSalesInvoiceModel InvoiceModel { get; set; }
 		public TrnSalesInvoiceViewModel(int vrId, int customerId)
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			sysCurrentRepository = new SysCurrentRepository();
 			salesInvoiceRepository = new TrnSalesInvoiceRepository();
 			InvoiceModel = new TrnSalesInvoiceModel();
+			auditTrail = new AuditTrail();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetSalesInvoiceList(TextFilter);
 		}
@@ -203,6 +205,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						salesInvoiceRepository.DeleteRecord(id);
 						GetSalesInvoiceList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(InvoiceModel.SelectedInvoiceRecord);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "TrnSalesInvoice",
+							FormInformation = "TrnChargeListView",
+							ActionInformation = "Delete Charges",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						InvoiceModel.SelectedInvoiceRecord = null;
 					}
 					else
@@ -225,6 +242,20 @@ namespace WPF.VetApp.ViewModels
 				trnSalesInvoiceDetailView.Closed += (ss, ee) =>
 				{
 					GetSalesInvoiceList(TextFilter);
+
+					SysAuditTrailModel auditEntity = new SysAuditTrailModel
+					{
+						UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+						Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+						AuditDateTime = DateTime.Now,
+						TableInformation = "TrnSalesInvoice",
+						FormInformation = "TrnChargeListView",
+						ActionInformation = "Add Charges",
+						PreviousRecordInformation = "NA",
+						NewRecordInformation = "NA",
+					};
+					auditTrail.AddRecord(auditEntity);
+
 					InvoiceModel.SelectedInvoiceRecord = null;
 				};
 				trnSalesInvoiceDetailView.ShowDialog();

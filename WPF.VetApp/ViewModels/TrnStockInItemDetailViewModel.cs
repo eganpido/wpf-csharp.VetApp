@@ -27,6 +27,8 @@ namespace WPF.VetApp.ViewModels
         private SysCurrentRepository sysCurrentRepository;
         private MstItemRepository itemRepository;
         private MstUnitRepository unitRepository;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnStockInItemModel StockInItemModel { get; set; }
         private ICommand saveCommand;
         private ICommand barcodeSelectionChangeCommand;
@@ -44,6 +46,7 @@ namespace WPF.VetApp.ViewModels
             unitRepository = new MstUnitRepository();
             sysCurrentRepository = new SysCurrentRepository();
             StockInItemModel = new TrnStockInItemModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetStockInItem(_id);
@@ -159,6 +162,8 @@ namespace WPF.VetApp.ViewModels
             StockInItemModel.Cost = edit.Cost;
             StockInItemModel.Amount = edit.Amount;
             ItemQuantity = edit.Quantity;
+
+            oldRecord = auditTrail.GetObjectString(StockInItemModel);
         }
         public void GetItemBarcodeList()
         {
@@ -217,6 +222,20 @@ namespace WPF.VetApp.ViewModels
                                 stockInItemRepository.UpdateRecord(StockInItemModel);
 
                                 trnStockInItemDetailView.Close();
+
+                                string newRecord = auditTrail.GetObjectString(StockInItemModel);
+                                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                                {
+                                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                    AuditDateTime = DateTime.Now,
+                                    TableInformation = "TrnStockInItem",
+                                    FormInformation = "TrnStockInItemDetailView",
+                                    ActionInformation = "Save",
+                                    PreviousRecordInformation = oldRecord,
+                                    NewRecordInformation = newRecord,
+                                };
+                                auditTrail.AddRecord(auditEntity);
                             }
                             else
                             {
@@ -240,6 +259,20 @@ namespace WPF.VetApp.ViewModels
                                 stockInItemRepository.AddRecord(StockInItemModel);
 
                                 trnStockInItemDetailView.Close();
+
+                                string newRecord = auditTrail.GetObjectString(StockInItemModel);
+                                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                                {
+                                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                    AuditDateTime = DateTime.Now,
+                                    TableInformation = "TrnStockInItem",
+                                    FormInformation = "TrnStockInItemDetailView",
+                                    ActionInformation = "Save",
+                                    PreviousRecordInformation = "NA",
+                                    NewRecordInformation = newRecord,
+                                };
+                                auditTrail.AddRecord(auditEntity);
                             }
                             else
                             {

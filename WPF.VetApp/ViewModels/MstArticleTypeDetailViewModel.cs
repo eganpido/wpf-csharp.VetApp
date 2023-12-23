@@ -29,6 +29,8 @@ namespace WPF.VetApp.ViewModels
         public MstArticleTypeModel ArticleTypeModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public MstArticleTypeDetailViewModel(int id)
         {
             userRights = new UserRights();
@@ -43,6 +45,7 @@ namespace WPF.VetApp.ViewModels
             }
             LockControls();
             SetCurrent();
+            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {
@@ -163,6 +166,8 @@ namespace WPF.VetApp.ViewModels
             ArticleTypeModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(ArticleTypeModel);
         }
         public void LockControls()
         {
@@ -191,6 +196,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 articleTypeRepository.UpdateIsLocked(ArticleTypeModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(ArticleTypeModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstArticleType",
+                    FormInformation = "MstArticleTypeDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -214,6 +234,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         articleTypeRepository.UpdateRecord(ArticleTypeModel);
+
+                        string newRecord = auditTrail.GetObjectString(ArticleTypeModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstArticleType",
+                            FormInformation = "MstArticleTypeDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else
@@ -236,6 +271,21 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = articleTypeRepository.AddRecord(ArticleTypeModel);
                         ArticleTypeModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(ArticleTypeModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstArticleType",
+                            FormInformation = "MstArticleTypeDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else

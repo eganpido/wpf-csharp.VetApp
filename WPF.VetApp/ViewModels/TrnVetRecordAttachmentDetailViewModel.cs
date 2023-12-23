@@ -28,6 +28,8 @@ namespace WPF.VetApp.ViewModels
         public TrnVetRecordAttachmentDetailView trnVetRecordAttachmentDetailView;
         private TrnVetRecordAttachmentRepository attachmentRepository;
         private SysCurrentRepository sysCurrentRepository;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnVetRecordAttachmentModel AttachmentModel { get; set; }
         private ICommand saveCommand;
         private ICommand browseCommand;
@@ -41,6 +43,7 @@ namespace WPF.VetApp.ViewModels
             attachmentRepository = new TrnVetRecordAttachmentRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AttachmentModel = new TrnVetRecordAttachmentModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetAttachment(_id);
@@ -108,6 +111,8 @@ namespace WPF.VetApp.ViewModels
             AttachmentModel.Remarks = edit.Remarks;
             AttachmentModel.AttachmentFileName = edit.AttachmentFileName;
             AttachmentModel.AttachmentFilePath = edit.AttachmentFilePath;
+
+            oldRecord = auditTrail.GetObjectString(AttachmentModel);
         }
         private void Save()
         {
@@ -120,6 +125,20 @@ namespace WPF.VetApp.ViewModels
                     {
                         attachmentRepository.UpdateRecord(AttachmentModel);
                         trnVetRecordAttachmentDetailView.Close();
+
+                        string newRecord = auditTrail.GetObjectString(AttachmentModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnVetRecordAttachment",
+                            FormInformation = "TrnVetRecordAttachmentDetailView",
+                            ActionInformation = "Save",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -133,6 +152,20 @@ namespace WPF.VetApp.ViewModels
                         AttachmentModel.VRId = _vrId;
                         attachmentRepository.AddRecord(AttachmentModel);
                         trnVetRecordAttachmentDetailView.Close();
+
+                        string newRecord = auditTrail.GetObjectString(AttachmentModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnVetRecordAttachment",
+                            FormInformation = "TrnVetRecordAttachmentDetailView",
+                            ActionInformation = "Save",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {

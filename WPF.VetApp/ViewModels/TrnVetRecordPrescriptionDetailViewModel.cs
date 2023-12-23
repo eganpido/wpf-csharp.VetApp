@@ -28,6 +28,8 @@ namespace WPF.VetApp.ViewModels
         private TrnVetRecordPrescriptionRepository prescriptionRepository;
         private MstItemRepository itemRepository;
         private SysCurrentRepository sysCurrentRepository;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnVetRecordPrescriptionModel PrescriptionModel { get; set; }
         private ICommand saveCommand;
         private ICommand itemSelectionChangeCommand;
@@ -42,6 +44,7 @@ namespace WPF.VetApp.ViewModels
             itemRepository = new MstItemRepository();
             sysCurrentRepository = new SysCurrentRepository();
             PrescriptionModel = new TrnVetRecordPrescriptionModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetPrescription(_id);
@@ -157,6 +160,8 @@ namespace WPF.VetApp.ViewModels
             PrescriptionModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(PrescriptionModel);
         }
         public void GetItemList()
         {
@@ -197,6 +202,20 @@ namespace WPF.VetApp.ViewModels
                             prescriptionRepository.UpdateRecord(PrescriptionModel);
 
                             trnVetRecordPrescriptionDetailView.Close();
+
+                            string newRecord = auditTrail.GetObjectString(PrescriptionModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "TrnVetRecordPrescription",
+                                FormInformation = "TrnVetRecordPrescriptionDetailView",
+                                ActionInformation = "Save",
+                                PreviousRecordInformation = oldRecord,
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
                         }
                         else
                         {
@@ -222,6 +241,20 @@ namespace WPF.VetApp.ViewModels
                             prescriptionRepository.AddRecord(PrescriptionModel);
 
                             trnVetRecordPrescriptionDetailView.Close();
+
+                            string newRecord = auditTrail.GetObjectString(PrescriptionModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "TrnVetRecordPrescription",
+                                FormInformation = "TrnVetRecordPrescriptionDetailView",
+                                ActionInformation = "Save",
+                                PreviousRecordInformation = "NA",
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
                         }
                         else
                         {

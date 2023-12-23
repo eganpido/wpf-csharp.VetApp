@@ -41,6 +41,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand editLineCommand;
         private ICommand deleteCommand;
         private ICommand selectionChangedCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnCollectionDetailViewModel(int id, int customerId, int vrId)
         {
             userRights = new UserRights();
@@ -54,6 +56,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             CollectionModel = new TrnCollectionModel();
             CollectionLineModel = new TrnCollectionLineModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
             {
@@ -259,6 +262,8 @@ namespace WPF.VetApp.ViewModels
             CollectionModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(CollectionModel);
         }
         public void GetCustomerList()
         {
@@ -302,6 +307,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 collectionRepository.UpdateIsLocked(CollectionModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(CollectionModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnCollection",
+                    FormInformation = "TrnCollectionDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -327,6 +347,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         collectionRepository.UpdateRecord(CollectionModel);
+
+                        string newRecord = auditTrail.GetObjectString(CollectionModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnCollection",
+                            FormInformation = "TrnCollectionDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else
@@ -342,6 +377,21 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = collectionRepository.AddRecord(CollectionModel);
                         CollectionModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(CollectionModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnCollection",
+                            FormInformation = "TrnCollectionDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                 }
@@ -387,6 +437,20 @@ namespace WPF.VetApp.ViewModels
                             CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
                         };
                         trnCollectionLineDetailView.Show();
+
+                        string newRecord = auditTrail.GetObjectString(CollectionModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnCollection",
+                            FormInformation = "TrnCollectionDetailView",
+                            ActionInformation = "Add Payment Line",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = "NA",
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -475,6 +539,21 @@ namespace WPF.VetApp.ViewModels
                     collectionLineRepository.DeleteRecord(id);
                     GetCollectionLineList(_id);
                     CollectionModel.Amount = collectionLineRepository.TotalAmount(_id);
+
+                    string oldRecord = auditTrail.GetObjectString(CollectionLineModel.SelectedCollectionLine);
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnCollection",
+                        FormInformation = "TrnCollectionDetailView",
+                        ActionInformation = "Delete Payment Line",
+                        PreviousRecordInformation = oldRecord,
+                        NewRecordInformation = "",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+
                     CollectionModel.SelectedCollection = null;
                 }
             }

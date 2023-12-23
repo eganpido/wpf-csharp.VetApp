@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public MstAccountTypeModel AccountTypeModel { get; set; }
 		public MstAccountTypeViewModel()
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetAccountTypeList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -206,6 +208,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						accountTypeRepository.DeleteRecord(id);
 						GetAccountTypeList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(AccountTypeModel.SelectedAccountType);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstAccountType",
+							FormInformation = "MstAccountTypeListView",
+							ActionInformation = "Delete Account Type",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						AccountTypeModel.SelectedAccountType = null;
 					}
 					else
@@ -231,6 +248,19 @@ namespace WPF.VetApp.ViewModels
 					AccountTypeModel.SelectedAccountType = null;
 				};
 				mstAccountTypeDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstAccountType",
+					FormInformation = "MstAccountTypeListView",
+					ActionInformation = "Add Account Type",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

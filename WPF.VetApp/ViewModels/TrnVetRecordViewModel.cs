@@ -31,6 +31,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand addCommand;
 		private ICommand deleteCommand;
 		private ICommand printCommand;
+		AuditTrail auditTrail;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public TrnVetRecordViewModel()
 		{
@@ -44,6 +45,7 @@ namespace WPF.VetApp.ViewModels
 			endDateFilter = DateTime.Now.ToShortDateString();
 			GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -271,6 +273,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						vetRecordRepository.DeleteRecord(id);
 						GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+
+						string oldRecord = auditTrail.GetObjectString(VetRecordModel.SelectedVetRecord);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "TrnVetRecord",
+							FormInformation = "TrnVetRecordListView",
+							ActionInformation = "Delete Vet Record",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						VetRecordModel.SelectedVetRecord = null;
 					}
 					else
@@ -293,6 +310,20 @@ namespace WPF.VetApp.ViewModels
 				trnVetRecordDetailView.Closed += (ss, ee) =>
 				{
 					GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter);
+
+					SysAuditTrailModel auditEntity = new SysAuditTrailModel
+					{
+						UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+						Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+						AuditDateTime = DateTime.Now,
+						TableInformation = "TrnVetRecord",
+						FormInformation = "TrnVetRecordListView",
+						ActionInformation = "Add Vet Record",
+						PreviousRecordInformation = "NA",
+						NewRecordInformation = "NA",
+					};
+					auditTrail.AddRecord(auditEntity);
+
 					VetRecordModel.SelectedVetRecord = null;
 				};
 				trnVetRecordDetailView.ShowDialog();

@@ -31,6 +31,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand addCommand;
 		private ICommand deleteCommand;
 		private ICommand printCommand;
+		AuditTrail auditTrail;
 		public TrnStockInModel StockInModel { get; set; }
 		public TrnStockInViewModel()
 		{
@@ -44,6 +45,7 @@ namespace WPF.VetApp.ViewModels
 			endDateFilter = DateTime.Now.ToShortDateString();
 			GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -249,6 +251,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						stockInRepository.DeleteRecord(id);
 						GetStockInList(TextFilter, StartDateFilter, EndDateFilter);
+
+						string oldRecord = auditTrail.GetObjectString(StockInModel.SelectedStockIn);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "TrnStockIn",
+							FormInformation = "TrnStockInListView",
+							ActionInformation = "Delete Stock - In",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						StockInModel.SelectedStockIn = null;
 					}
 					else
@@ -274,6 +291,19 @@ namespace WPF.VetApp.ViewModels
 					StockInModel.SelectedStockIn = null;
 				};
 				trnStockInDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnStockIn",
+					FormInformation = "TrnStockInListView",
+					ActionInformation = "Add Stock- In",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{
@@ -286,6 +316,19 @@ namespace WPF.VetApp.ViewModels
 			if (proceed)
 			{
 				new RepStockInDetailPrintOut(StockInModel.SelectedStockIn.Id);
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnStockIn",
+					FormInformation = "TrnStockInListView",
+					ActionInformation = "Print Stock- In",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 
 			}
 			else

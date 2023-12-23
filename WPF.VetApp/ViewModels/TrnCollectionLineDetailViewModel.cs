@@ -28,6 +28,8 @@ namespace WPF.VetApp.ViewModels
         private MstPayTypeRepository payTypeRepository;
         public TrnCollectionLineModel CollectionLineModel { get; set; }
         private ICommand saveCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnCollectionLineDetailViewModel(int id, int orId, TrnCollectionLineDetailView collectionLineDetailView)
         {
             userRights = new UserRights();
@@ -39,6 +41,7 @@ namespace WPF.VetApp.ViewModels
             payTypeRepository = new MstPayTypeRepository();
             sysCurrentRepository = new SysCurrentRepository();
             CollectionLineModel = new TrnCollectionLineModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetCollectionLine(_id);
@@ -103,6 +106,8 @@ namespace WPF.VetApp.ViewModels
             CollectionLineModel.CheckNumber = edit.CheckNumber;
             CollectionLineModel.CheckDate = edit.CheckDate;
             CollectionLineModel.CheckBank = edit.CheckBank;
+
+            oldRecord = auditTrail.GetObjectString(CollectionLineModel);
         }
         public void GetPayTypeList()
         {
@@ -139,6 +144,20 @@ namespace WPF.VetApp.ViewModels
                             collectionLineRepository.UpdateRecord(CollectionLineModel);
 
                             trnCollectionLineDetailView.Close();
+
+                            string newRecord = auditTrail.GetObjectString(CollectionLineModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "TrnCollectionLine",
+                                FormInformation = "TrnCollectionLineDetailView",
+                                ActionInformation = "Save",
+                                PreviousRecordInformation = oldRecord,
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
                         }
                         else
                         {
@@ -157,6 +176,20 @@ namespace WPF.VetApp.ViewModels
                             collectionLineRepository.AddRecord(CollectionLineModel);
 
                             trnCollectionLineDetailView.Close();
+
+                            string newRecord = auditTrail.GetObjectString(CollectionLineModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "TrnCollectionLine",
+                                FormInformation = "TrnCollectionLineDetailView",
+                                ActionInformation = "Save",
+                                PreviousRecordInformation = "NA",
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
                         }
                         else
                         {

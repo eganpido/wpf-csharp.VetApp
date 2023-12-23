@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public MstAccountCashFlowModel AccountCashFlowModel { get; set; }
 		public MstAccountCashFlowViewModel()
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetAccountCashFlowList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -197,6 +199,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						accountCashFlowRepository.DeleteRecord(id);
 						GetAccountCashFlowList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(AccountCashFlowModel.SelectedAccountCashFlow);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstAccountCashFlow",
+							FormInformation = "MstAccountCashFlowListView",
+							ActionInformation = "Delete Account Cash Flow",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						AccountCashFlowModel.SelectedAccountCashFlow = null;
 					}
 					else
@@ -222,6 +239,19 @@ namespace WPF.VetApp.ViewModels
 					AccountCashFlowModel.SelectedAccountCashFlow = null;
 				};
 				mstAccountCashFlowDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstAccountCashFlow",
+					FormInformation = "MstAccountCashFlowListView",
+					ActionInformation = "Delete Account Cash Flow",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

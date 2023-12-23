@@ -33,6 +33,7 @@ namespace WPF.VetApp.ViewModels
 		private SysCurrentRepository syscurrentrepository;
 		private string currentUser;
 		private string currentBranch;
+		AuditTrail auditTrail;
 		public MstCompanyModel CompanyModel { get; set; }
         public MstBranchModel BranchModel { get; set; }
 		public string CurrentUser
@@ -172,6 +173,19 @@ namespace WPF.VetApp.ViewModels
 					BranchModel.Branches = null;
 				};
 				mstCompanyDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+					Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstCompany",
+					FormInformation = "MstCompanyListView",
+					ActionInformation = "Add Company",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{
@@ -189,6 +203,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						companyRepository.DeleteRecord(id);
 						GetCompanyList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(CompanyModel.SelectedCompany);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+							Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstCompany",
+							FormInformation = "MstCompanyListView",
+							ActionInformation = "Delete Company",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						CompanyModel.SelectedCompany = null;
 						BranchModel.SelectedBranch = null;
 					}
@@ -233,6 +262,19 @@ namespace WPF.VetApp.ViewModels
 					BranchModel.SelectedBranch = null;
 				};
 				mstBranchDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+					Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstCompany",
+					FormInformation = "MstCompanyListView",
+					ActionInformation = "Add Branch",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{
@@ -250,6 +292,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						branchRepository.DeleteRecord(branchId);
 						GetBranchList(TextBranchFilter, CompanyModel.SelectedCompany.Id);
+
+						string oldRecord = auditTrail.GetObjectString(BranchModel.SelectedBranch);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+							Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstBranch",
+							FormInformation = "MstCompanyListView",
+							ActionInformation = "Delete Branch",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						BranchModel.SelectedBranch = null;
 					}
 					else
@@ -305,6 +362,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo,MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetCompanyList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public void GetCompanyList(string filter)
         {

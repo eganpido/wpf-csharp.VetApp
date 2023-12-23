@@ -29,6 +29,8 @@ namespace WPF.VetApp.ViewModels
         public int _id;
         public int _customerId;
         public int _vrId;
+        AuditTrail auditTrail;
+        private string oldRecord;
         private TrnReturnRepository returnRepository;
         private TrnReturnItemRepository returnItemRepository;
         private MstCustomerRepository customerRepository;
@@ -54,6 +56,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             ReturnModel = new TrnReturnModel();
             ReturnItemModel = new TrnReturnItemModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
             {
@@ -254,6 +257,8 @@ namespace WPF.VetApp.ViewModels
             ReturnModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(ReturnModel);
         }
         public void GetCustomerList()
         {
@@ -297,6 +302,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 returnRepository.UpdateIsLocked(ReturnModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(ReturnModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnReturn",
+                    FormInformation = "TrnTrnReturnDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
 
                 if (ReturnModel.Id != 0)
@@ -328,6 +348,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         returnRepository.UpdateRecord(ReturnModel);
+
+                        string newRecord = auditTrail.GetObjectString(ReturnModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnReturn",
+                            FormInformation = "TrnReturnDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
 
                         if (ReturnModel.Id != 0)
@@ -349,7 +384,28 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = returnRepository.AddRecord(ReturnModel);
                         ReturnModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(ReturnModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnReturn",
+                            FormInformation = "TrnReturnDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
+
+                        if (ReturnModel.Id != 0)
+                        {
+                            Inventory inventory = new Inventory();
+                            inventory.InsertInventoryReturn(ReturnModel.Id);
+                        }
                     }
                 }
                 else
@@ -394,6 +450,19 @@ namespace WPF.VetApp.ViewModels
                             ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
                         };
                         trnReturnItemDetailView.Show();
+
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnReturn",
+                            FormInformation = "TrnReturnDetailView",
+                            ActionInformation = "Add Return Item",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = "NA",
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -473,6 +542,21 @@ namespace WPF.VetApp.ViewModels
                 returnItemRepository.DeleteRecord(id);
                 GetReturnItemList(_id);
                 ReturnModel.Amount = returnItemRepository.TotalAmount(_id);
+
+                string oldRecord = auditTrail.GetObjectString(ReturnItemModel.SelectedReturnItem);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnReturnItem",
+                    FormInformation = "TrnReturnDetailView",
+                    ActionInformation = "Delete Return Item",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = "",
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 ReturnItemModel.SelectedReturnItem = null;
             }
         }

@@ -27,6 +27,8 @@ namespace WPF.VetApp.ViewModels
         private string companyName;
         private string programVersion;
         public int _id;
+        AuditTrail auditTrail;
+        private string oldRecord;
         private TrnStockOutRepository stockOutRepository;
         private TrnStockOutItemRepository stockOutItemRepository;
         private SysCurrentRepository sysCurrentRepository;
@@ -48,6 +50,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             StockOutModel = new TrnStockOutModel();
             StockOutItemModel = new TrnStockOutItemModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
             {
@@ -241,6 +244,8 @@ namespace WPF.VetApp.ViewModels
             StockOutModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(StockOutModel);
         }
         public void LockControls()
         {
@@ -271,6 +276,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 stockOutRepository.UpdateIsLocked(StockOutModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(StockOutModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnStockOut",
+                    FormInformation = "TrnStockOutDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
 
                 if (StockOutModel.Id != 0)
@@ -302,6 +322,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         stockOutRepository.UpdateRecord(StockOutModel);
+
+                        string newRecord = auditTrail.GetObjectString(StockOutModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnStockOut",
+                            FormInformation = "TrnStockOutDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
 
                         if (StockOutModel.Id != 0)
@@ -323,7 +358,29 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = stockOutRepository.AddRecord(StockOutModel);
                         StockOutModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(StockOutModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnStockOut",
+                            FormInformation = "TrnStockOutDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
+
                         LockControls();
+
+                        if (StockOutModel.Id != 0)
+                        {
+                            Inventory inventory = new Inventory();
+                            inventory.InsertInventoryStockOut(StockOutModel.Id);
+                        }
                     }
                 }
                 else
@@ -367,6 +424,19 @@ namespace WPF.VetApp.ViewModels
                             GetStockOutItemList(_id);
                         };
                         trnStockOutItemDetailView.Show();
+
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnStockOut",
+                            FormInformation = "TrnStockOutDetailView",
+                            ActionInformation = "Add Stock - Out Item",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = "NA",
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -441,6 +511,21 @@ namespace WPF.VetApp.ViewModels
             {
                 stockOutItemRepository.DeleteRecord(id);
                 GetStockOutItemList(_id);
+
+                string oldRecord = auditTrail.GetObjectString(StockOutItemModel.SelectedStockOutItem);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnStockOutItem",
+                    FormInformation = "TrnStockOutDetailView",
+                    ActionInformation = "Delete Stock - Out Item",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = "",
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 StockOutItemModel.SelectedStockOutItem = null;
             }
         }

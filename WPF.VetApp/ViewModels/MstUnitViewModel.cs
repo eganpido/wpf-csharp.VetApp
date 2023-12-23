@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public MstUnitModel UnitModel { get; set; }
 		public MstUnitViewModel()
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetUnitList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -194,6 +196,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						unitRepository.DeleteRecord(id);
 						GetUnitList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(UnitModel.SelectedUnit);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstUnit",
+							FormInformation = "MstUnitListView",
+							ActionInformation = "Delete Unit",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						UnitModel.SelectedUnit = null;
 					}
 					else
@@ -219,6 +236,19 @@ namespace WPF.VetApp.ViewModels
 					UnitModel.SelectedUnit = null;
 				};
 				mstUnitDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstUnit",
+					FormInformation = "MstUnitListView",
+					ActionInformation = "Add Unit",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

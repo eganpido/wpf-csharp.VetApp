@@ -38,6 +38,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand editItemCommand;
         private ICommand deleteCommand;
         private ICommand selectionChangedCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnStockInDetailViewModel(int id)
         {
             userRights = new UserRights();
@@ -48,6 +50,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             StockInModel = new TrnStockInModel();
             StockInItemModel = new TrnStockInItemModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
             {
@@ -241,6 +244,8 @@ namespace WPF.VetApp.ViewModels
             StockInModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(StockInModel);
         }
         public void LockControls()
         {
@@ -271,6 +276,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 stockInRepository.UpdateIsLocked(StockInModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(StockInModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnStockIn",
+                    FormInformation = "TrnStockInDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
 
                 if (StockInModel.Id != 0)
@@ -302,6 +322,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         stockInRepository.UpdateRecord(StockInModel);
+
+                        string newRecord = auditTrail.GetObjectString(StockInModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnStockIn",
+                            FormInformation = "TrnStockInDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
 
                         if (StockInModel.Id != 0)
@@ -323,6 +358,21 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = stockInRepository.AddRecord(StockInModel);
                         StockInModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(StockInModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnStockIn",
+                            FormInformation = "TrnStockInDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                 }
@@ -367,6 +417,19 @@ namespace WPF.VetApp.ViewModels
                             GetStockInItemList(_id);
                         };
                         trnStockInItemDetailView.Show();
+
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnStockIn",
+                            FormInformation = "TrnStockInDetailView",
+                            ActionInformation = "Add Stock - In Item",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = "NA",
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -452,6 +515,21 @@ namespace WPF.VetApp.ViewModels
                 {
                     stockInItemRepository.DeleteRecord(id);
                     GetStockInItemList(_id);
+
+                    string oldRecord = auditTrail.GetObjectString(StockInItemModel.SelectedStockInItem);
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnStockInItem",
+                        FormInformation = "TrnStockInDetailView",
+                        ActionInformation = "Delete Stock - In Item",
+                        PreviousRecordInformation = oldRecord,
+                        NewRecordInformation = "",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+
                     StockInItemModel.SelectedStockInItem = null;
                 }
             }

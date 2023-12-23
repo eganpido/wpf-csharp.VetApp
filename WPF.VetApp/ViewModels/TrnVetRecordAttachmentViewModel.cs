@@ -23,6 +23,7 @@ namespace WPF.VetApp.ViewModels
         public int _vrId;
         private TrnVetRecordAttachmentRepository attachmentRepository;
         private SysCurrentRepository sysCurrentRepository;
+        AuditTrail auditTrail;
         private ICommand editCommand;
         private ICommand addCommand;
         private ICommand deleteCommand;
@@ -35,6 +36,7 @@ namespace WPF.VetApp.ViewModels
             attachmentRepository = new TrnVetRecordAttachmentRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AttachmentModel = new TrnVetRecordAttachmentModel();
+            auditTrail = new AuditTrail();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             GetAttachmentList(_vrId);
         }
@@ -113,6 +115,21 @@ namespace WPF.VetApp.ViewModels
                     //}
                     attachmentRepository.DeleteRecord(id);
                     GetAttachmentList(_vrId);
+
+                    string oldRecord = auditTrail.GetObjectString(AttachmentModel.SelectedVetRecordAttachment);
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnVetRecordAttachment",
+                        FormInformation = "TrnVetRecordAttachmentView",
+                        ActionInformation = "Delete Attachment",
+                        PreviousRecordInformation = oldRecord,
+                        NewRecordInformation = "NA",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+
                     AttachmentModel.SelectedVetRecordAttachment = null;
                 }
             }
@@ -133,6 +150,20 @@ namespace WPF.VetApp.ViewModels
                     AttachmentModel.SelectedVetRecordAttachment = null;
                 };
                 trnVetRecordAttachmentDetailView.ShowDialog();
+
+                string oldRecord = auditTrail.GetObjectString(AttachmentModel.SelectedVetRecordAttachment);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnVetRecordAttachment",
+                    FormInformation = "TrnVetRecordAttachmentView",
+                    ActionInformation = "Add Attachment",
+                    PreviousRecordInformation = "NA",
+                    NewRecordInformation = "NA",
+                };
+                auditTrail.AddRecord(auditEntity);
             }
             else
             {

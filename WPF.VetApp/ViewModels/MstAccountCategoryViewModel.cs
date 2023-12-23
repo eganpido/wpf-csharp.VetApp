@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public MstAccountCategoryModel AccountCategoryModel { get; set; }
 		public MstAccountCategoryViewModel()
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetAccountCategoryList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -197,6 +199,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						accountCategoryRepository.DeleteRecord(id);
 						GetAccountCategoryList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(AccountCategoryModel.SelectedAccountCategory);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstAccountCategory",
+							FormInformation = "MstAccountCategoryListView",
+							ActionInformation = "Delete Account Category",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						AccountCategoryModel.SelectedAccountCategory = null;
 					}
 					else
@@ -222,6 +239,19 @@ namespace WPF.VetApp.ViewModels
 					AccountCategoryModel.SelectedAccountCategory = null;
 				};
 				mstAccountCategoryDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstAccountCategory",
+					FormInformation = "MstAccountCategoryListView",
+					ActionInformation = "Add Account Category",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

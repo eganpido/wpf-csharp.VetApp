@@ -25,12 +25,14 @@ namespace WPF.VetApp.ViewModels
         private ICommand editCommand;
         private ICommand addCommand;
         private ICommand deleteCommand;
+        AuditTrail auditTrail;
         public TrnVetRecordPrescriptionModel PrescriptionModel { get; set; }
         public TrnVetRecordPrescriptionViewModel(int vrId)
         {
             userRights = new UserRights();
             formId = userRights.GetFormId("TrnVetRecordPrescriptionListView");
             _vrId = vrId;
+            auditTrail = new AuditTrail();
             prescriptionRepository = new TrnVetRecordPrescriptionRepository();
             sysCurrentRepository = new SysCurrentRepository();
             PrescriptionModel = new TrnVetRecordPrescriptionModel();
@@ -138,6 +140,21 @@ namespace WPF.VetApp.ViewModels
                 {
                     prescriptionRepository.DeleteRecord(id);
                     GetPrescriptionList(_vrId);
+
+                    string oldRecord = auditTrail.GetObjectString(PrescriptionModel.SelectedVetRecordPrescription);
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnVetRecordPrescription",
+                        FormInformation = "TrnVetRecordPrescriptionListView",
+                        ActionInformation = "Delete Prescription",
+                        PreviousRecordInformation = oldRecord,
+                        NewRecordInformation = "NA",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+
                     PrescriptionModel.SelectedVetRecordPrescription = null;
                 }
             }
@@ -158,6 +175,20 @@ namespace WPF.VetApp.ViewModels
                     PrescriptionModel.SelectedVetRecordPrescription = null;
                 };
                 trnVetRecordPrescriptionDetailView.ShowDialog();
+
+                string oldRecord = auditTrail.GetObjectString(PrescriptionModel.SelectedVetRecordPrescription);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnVetRecordPrescription",
+                    FormInformation = "TrnVetRecordPrescriptionListView",
+                    ActionInformation = "Delete Prescription",
+                    PreviousRecordInformation = "NA",
+                    NewRecordInformation = "NA",
+                };
+                auditTrail.AddRecord(auditEntity);
             }
             else
             {

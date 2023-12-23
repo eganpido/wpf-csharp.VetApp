@@ -33,6 +33,8 @@ namespace WPF.VetApp.ViewModels
         private ICommand barcodeSelectionChangeCommand;
         private ICommand itemSelectionChangeCommand;
         private ICommand quantityTextChangedCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnReturnItemDetailViewModel(int id, int returnId, TrnReturnItemDetailView returnItemDetailView,int vrId)
         {
             userRights = new UserRights();
@@ -46,6 +48,7 @@ namespace WPF.VetApp.ViewModels
             unitRepository = new MstUnitRepository();
             sysCurrentRepository = new SysCurrentRepository();
             ReturnItemModel = new TrnReturnItemModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetReturnItem(_id);
@@ -163,6 +166,8 @@ namespace WPF.VetApp.ViewModels
             ReturnItemModel.Amount = edit.Amount;
             ReturnItemModel.Particulars = edit.Particulars;
             ItemQuantity = edit.Quantity;
+
+            oldRecord = auditTrail.GetObjectString(ReturnItemModel);
         }
         public void GetItemBarcodeList()
         {
@@ -221,6 +226,20 @@ namespace WPF.VetApp.ViewModels
                                 returnItemRepository.UpdateRecord(ReturnItemModel);
 
                                 trnReturnItemDetailView.Close();
+
+                                string newRecord = auditTrail.GetObjectString(ReturnItemModel);
+                                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                                {
+                                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                    AuditDateTime = DateTime.Now,
+                                    TableInformation = "TrnReturnItem",
+                                    FormInformation = "TrnReturnItemDetailView",
+                                    ActionInformation = "Save",
+                                    PreviousRecordInformation = oldRecord,
+                                    NewRecordInformation = newRecord,
+                                };
+                                auditTrail.AddRecord(auditEntity);
                             }
                             else
                             {
@@ -244,6 +263,20 @@ namespace WPF.VetApp.ViewModels
                                 returnItemRepository.AddRecord(ReturnItemModel);
 
                                 trnReturnItemDetailView.Close();
+
+                                string newRecord = auditTrail.GetObjectString(ReturnItemModel);
+                                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                                {
+                                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                    AuditDateTime = DateTime.Now,
+                                    TableInformation = "TrnReturnItem",
+                                    FormInformation = "TrnReturnItemDetailView",
+                                    ActionInformation = "Save",
+                                    PreviousRecordInformation = "NA",
+                                    NewRecordInformation = newRecord,
+                                };
+                                auditTrail.AddRecord(auditEntity);
                             }
                             else
                             {

@@ -31,6 +31,8 @@ namespace WPF.VetApp.ViewModels
         private string programVersion;
         public int _id;
         public int _companyId;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public bool CanLock
         {
             get
@@ -157,6 +159,7 @@ namespace WPF.VetApp.ViewModels
             }
             LockControls();
             SetCurrent();
+            auditTrail = new AuditTrail();
         }
         public void GetBranch(int id)
         {
@@ -177,6 +180,8 @@ namespace WPF.VetApp.ViewModels
             BranchModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(BranchModel);
         }
         public void LockControls()
         {
@@ -205,6 +210,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 branchRepository.UpdateIsLocked(BranchModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(BranchModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+                    Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstBranch",
+                    FormInformation = "MstBranchDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -230,6 +250,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         branchRepository.UpdateRecord(BranchModel);
+
+                        string newRecord = auditTrail.GetObjectString(BranchModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+                            Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstBranch",
+                            FormInformation = "MstBranchDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else
@@ -254,6 +289,21 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = branchRepository.AddRecord(BranchModel);
                         BranchModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(BranchModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+                            Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstBranch",
+                            FormInformation = "MstBranchDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else

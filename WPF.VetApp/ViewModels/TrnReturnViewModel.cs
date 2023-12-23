@@ -29,6 +29,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public TrnReturnModel ReturnModel { get; set; }
 		public TrnReturnViewModel(int vrId, int customerId)
 		{
@@ -42,6 +43,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetReturnList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string TextFilter
 		{
@@ -220,6 +222,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						returnRepository.DeleteRecord(id);
 						GetReturnList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(ReturnModel.SelectedReturn);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "TrnReturn",
+							FormInformation = "TrnReturnListView",
+							ActionInformation = "Delete Return",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						ReturnModel.SelectedReturn = null;
 					}
 					else
@@ -245,6 +262,19 @@ namespace WPF.VetApp.ViewModels
 					ReturnModel.SelectedReturn = null;
 				};
 				trnReturnDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnReturn",
+					FormInformation = "TrnReturnListView",
+					ActionInformation = "Add Return",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

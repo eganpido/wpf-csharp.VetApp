@@ -39,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand addCommand;
 		private ICommand deleteCommand;
 		private ICommand printCommand;
+		AuditTrail auditTrail;
 		public TrnVetRecordModel VetRecordModel { get; set; }
 		public MstCustomerPetVetRecordViewModel(int customerId, int petId)
 		{
@@ -51,6 +52,7 @@ namespace WPF.VetApp.ViewModels
 			customerPetRepository = new MstCustomerPetRepository();
 			sysCurrentRepository = new SysCurrentRepository();
 			VetRecordModel = new TrnVetRecordModel();
+			auditTrail = new AuditTrail();
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			startDateFilter = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToShortDateString();
 			endDateFilter = DateTime.Now.ToShortDateString();
@@ -330,6 +332,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						vetRecordRepository.DeleteRecord(id);
 						GetVetRecordList(TextFilter, StartDateFilter, EndDateFilter, _customerId, _petId);
+
+						string oldRecord = auditTrail.GetObjectString(VetRecordModel.SelectedVetRecord);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "TrnVetRecord",
+							FormInformation = "MstCustomerPetVetRecordView",
+							ActionInformation = "Delete Vet Record",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						VetRecordModel.SelectedVetRecord = null;
 					}
 					else
@@ -355,6 +372,19 @@ namespace WPF.VetApp.ViewModels
 					VetRecordModel.SelectedVetRecord = null;
 				};
 				customerPetVetRecordDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnVetRecord",
+					FormInformation = "MstCustomerPetVetRecordView",
+					ActionInformation = "Add Vet Record",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{
@@ -367,6 +397,19 @@ namespace WPF.VetApp.ViewModels
 			if (proceed)
             {
 				new RepSalesDetailPrintOut(VetRecordModel.SelectedVetRecord.Id);
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnVetRecord",
+					FormInformation = "MstCustomerPetVetRecordView",
+					ActionInformation = "Print Vet Record",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
             else
             {

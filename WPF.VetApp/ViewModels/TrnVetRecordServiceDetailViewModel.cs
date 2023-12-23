@@ -27,6 +27,8 @@ namespace WPF.VetApp.ViewModels
         public TrnVetRecordServiceDetailView trnVetRecordServiceDetailView;
         private TrnVetRecordServiceRepository serviceRepository;
         private SysCurrentRepository sysCurrentRepository;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public TrnVetRecordServiceModel ServiceModel { get; set; }
         private ICommand saveCommand;
         public TrnVetRecordServiceDetailViewModel(int id, int vrId, TrnVetRecordServiceDetailView serviceDetailView)
@@ -39,6 +41,7 @@ namespace WPF.VetApp.ViewModels
             serviceRepository = new TrnVetRecordServiceRepository();
             sysCurrentRepository = new SysCurrentRepository();
             ServiceModel = new TrnVetRecordServiceModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetService(_id);
@@ -126,6 +129,8 @@ namespace WPF.VetApp.ViewModels
             ServiceModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(ServiceModel);
         }
         private void Save()
         {
@@ -146,6 +151,20 @@ namespace WPF.VetApp.ViewModels
                         serviceRepository.UpdateRecord(ServiceModel);
 
                         trnVetRecordServiceDetailView.Close();
+
+                        string newRecord = auditTrail.GetObjectString(ServiceModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnVetRecordService",
+                            FormInformation = "TrnVetRecordServiceDetailView",
+                            ActionInformation = "Save",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
@@ -170,6 +189,20 @@ namespace WPF.VetApp.ViewModels
                         serviceRepository.AddRecord(ServiceModel);
 
                         trnVetRecordServiceDetailView.Close();
+
+                        string newRecord = auditTrail.GetObjectString(ServiceModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "TrnVetRecordService",
+                            FormInformation = "TrnVetRecordServiceDetailView",
+                            ActionInformation = "Save",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
                     }
                     else
                     {
