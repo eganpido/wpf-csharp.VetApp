@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public MstTermModel TermModel { get; set; }
 		public MstTermViewModel()
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetTermList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -197,6 +199,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						termRepository.DeleteRecord(id);
 						GetTermList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(TermModel.SelectedTerm);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstTerm",
+							FormInformation = "MstTermListView",
+							ActionInformation = "Delete Term",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						TermModel.SelectedTerm = null;
 					}
 					else
@@ -222,6 +239,20 @@ namespace WPF.VetApp.ViewModels
 					TermModel.SelectedTerm = null;
 				};
 				mstTermDetailView.ShowDialog();
+
+				string oldRecord = auditTrail.GetObjectString(TermModel.SelectedTerm);
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstTerm",
+					FormInformation = "MstTermListView",
+					ActionInformation = "Add Term",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
 			}
 			else
 			{

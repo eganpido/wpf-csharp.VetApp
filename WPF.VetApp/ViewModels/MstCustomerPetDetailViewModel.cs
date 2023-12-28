@@ -304,6 +304,21 @@ namespace WPF.VetApp.ViewModels
 							UpdatedBy = SetUpdatedBy();
 							_id = petrepository.AddRecord(ArticlePetModel);
 							ArticlePetModel.Id = _id;
+
+							string newRecord = auditTrail.GetObjectString(ArticlePetModel);
+							SysAuditTrailModel auditEntity = new SysAuditTrailModel
+							{
+								UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+								Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+								AuditDateTime = DateTime.Now,
+								TableInformation = "MstArticlePet",
+								FormInformation = "MstCustomerPetDetailView",
+								ActionInformation = "Lock",
+								PreviousRecordInformation = "NA",
+								NewRecordInformation = newRecord,
+							};
+							auditTrail.AddRecord(auditEntity);
+
 							LockControls();
 						}
 						else

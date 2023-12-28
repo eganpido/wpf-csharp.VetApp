@@ -33,6 +33,8 @@ namespace WPF.VetApp.ViewModels
         public MstPayTypeModel PayTypeModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public MstPayTypeDetailViewModel(int id, MstPayTypeDetailView mstPayTypeDetailView)
         {
             userRights = new UserRights();
@@ -172,6 +174,8 @@ namespace WPF.VetApp.ViewModels
             PayTypeModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(PayTypeModel);
         }
         public void GetAccountList()
         {
@@ -209,6 +213,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 payTypeRepository.UpdateIsLocked(PayTypeModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(PayTypeModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstPayType",
+                    FormInformation = "MstPayTypeDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -239,6 +258,21 @@ namespace WPF.VetApp.ViewModels
                             CreatedBy = SetCreatedBy();
                             UpdatedBy = SetUpdatedBy();
                             payTypeRepository.UpdateRecord(PayTypeModel);
+
+                            string newRecord = auditTrail.GetObjectString(PayTypeModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "MstPayType",
+                                FormInformation = "MstPayTypeDetailView",
+                                ActionInformation = "Lock",
+                                PreviousRecordInformation = oldRecord,
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
+
                             LockControls();
                         }
                         else
@@ -262,6 +296,21 @@ namespace WPF.VetApp.ViewModels
                             UpdatedBy = SetUpdatedBy();
                             _id = payTypeRepository.AddRecord(PayTypeModel);
                             PayTypeModel.Id = _id;
+
+                            string newRecord = auditTrail.GetObjectString(PayTypeModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "MstPayType",
+                                FormInformation = "MstPayTypeDetailView",
+                                ActionInformation = "Lock",
+                                PreviousRecordInformation = "NA",
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
+
                             LockControls();
                         }
                         else

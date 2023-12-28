@@ -29,6 +29,8 @@ namespace WPF.VetApp.ViewModels
         public MstTermModel TermModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public MstTermDetailViewModel(int id)
         {
             userRights = new UserRights();
@@ -37,6 +39,7 @@ namespace WPF.VetApp.ViewModels
             termRepository = new MstTermRepository();
             sysCurrentRepository = new SysCurrentRepository();
             TermModel = new MstTermModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetTerm(_id);
@@ -169,6 +172,8 @@ namespace WPF.VetApp.ViewModels
             TermModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(TermModel);
         }
         public void LockControls()
         {
@@ -197,6 +202,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 termRepository.UpdateIsLocked(TermModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(TermModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstTerm",
+                    FormInformation = "MstTermDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -220,6 +240,21 @@ namespace WPF.VetApp.ViewModels
                         CreatedBy = SetCreatedBy();
                         UpdatedBy = SetUpdatedBy();
                         termRepository.UpdateRecord(TermModel);
+
+                        string newRecord = auditTrail.GetObjectString(TermModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstTerm",
+                            FormInformation = "MstTermDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else
@@ -242,6 +277,21 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         _id = termRepository.AddRecord(TermModel);
                         TermModel.Id = _id;
+
+                        string newRecord = auditTrail.GetObjectString(TermModel);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                            Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstTerm",
+                            FormInformation = "MstTermDetailView",
+                            ActionInformation = "Lock",
+                            PreviousRecordInformation = "NA",
+                            NewRecordInformation = newRecord,
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
                         LockControls();
                     }
                     else

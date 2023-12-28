@@ -33,6 +33,8 @@ namespace WPF.VetApp.ViewModels
         public MstTaxTypeModel TaxTypeModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
+        AuditTrail auditTrail;
+        private string oldRecord;
         public MstTaxTypeDetailViewModel(int id, MstTaxTypeDetailView mstTaxTypeDetailView)
         {
             userRights = new UserRights();
@@ -43,6 +45,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             taxTypeDetailView = mstTaxTypeDetailView;
             TaxTypeModel = new MstTaxTypeModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetTaxType(_id);
@@ -180,6 +183,8 @@ namespace WPF.VetApp.ViewModels
             TaxTypeModel.UpdatedDateTime = edit.UpdatedDateTime;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
+
+            oldRecord = auditTrail.GetObjectString(TaxTypeModel);
         }
         public void GetAccountList()
         {
@@ -217,6 +222,21 @@ namespace WPF.VetApp.ViewModels
                 CreatedBy = SetCreatedBy();
                 UpdatedBy = SetUpdatedBy();
                 taxTypeRepository.UpdateIsLocked(TaxTypeModel.Id);
+
+                string newRecord = auditTrail.GetObjectString(TaxTypeModel);
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstTaxType",
+                    FormInformation = "MstTaxTypeDetailView",
+                    ActionInformation = "Unlock",
+                    PreviousRecordInformation = oldRecord,
+                    NewRecordInformation = newRecord,
+                };
+                auditTrail.AddRecord(auditEntity);
+
                 LockControls();
             }
             else
@@ -248,6 +268,21 @@ namespace WPF.VetApp.ViewModels
                             CreatedBy = SetCreatedBy();
                             UpdatedBy = SetUpdatedBy();
                             taxTypeRepository.UpdateRecord(TaxTypeModel);
+
+                            string newRecord = auditTrail.GetObjectString(TaxTypeModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "MstTaxType",
+                                FormInformation = "MstTaxTypeDetailView",
+                                ActionInformation = "Lock",
+                                PreviousRecordInformation = oldRecord,
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
+
                             LockControls();
                         }
                         else
@@ -272,6 +307,21 @@ namespace WPF.VetApp.ViewModels
                             UpdatedBy = SetUpdatedBy();
                             _id = taxTypeRepository.AddRecord(TaxTypeModel);
                             TaxTypeModel.Id = _id;
+
+                            string newRecord = auditTrail.GetObjectString(TaxTypeModel);
+                            SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                            {
+                                UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                                Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                                AuditDateTime = DateTime.Now,
+                                TableInformation = "MstTaxType",
+                                FormInformation = "MstTaxTypeDetailView",
+                                ActionInformation = "Lock",
+                                PreviousRecordInformation = "NA",
+                                NewRecordInformation = newRecord,
+                            };
+                            auditTrail.AddRecord(auditEntity);
+
                             LockControls();
                         }
                         else

@@ -27,6 +27,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		AuditTrail auditTrail;
 		public MstPayTypeModel PayTypeModel { get; set; }
 		public MstPayTypeViewModel()
 		{
@@ -38,6 +39,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetPayTypeList(TextFilter);
 			SetCurrent();
+			auditTrail = new AuditTrail();
 		}
 		public string CurrentUser
 		{
@@ -200,6 +202,21 @@ namespace WPF.VetApp.ViewModels
 					{
 						payTypeRepository.DeleteRecord(id);
 						GetPayTypeList(TextFilter);
+
+						string oldRecord = auditTrail.GetObjectString(PayTypeModel.SelectedPayType);
+						SysAuditTrailModel auditEntity = new SysAuditTrailModel
+						{
+							UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+							Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+							AuditDateTime = DateTime.Now,
+							TableInformation = "MstPayType",
+							FormInformation = "MstPayTypeListView",
+							ActionInformation = "Delete Pay Type",
+							PreviousRecordInformation = oldRecord,
+							NewRecordInformation = "NA",
+						};
+						auditTrail.AddRecord(auditEntity);
+
 						PayTypeModel.SelectedPayType = null;
 					}
 					else
@@ -225,6 +242,20 @@ namespace WPF.VetApp.ViewModels
 					PayTypeModel.SelectedPayType = null;
 				};
 				mstPayTypeDetailView.ShowDialog();
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "MstPayType",
+					FormInformation = "MstPayTypeListView",
+					ActionInformation = "Add Pay Type",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
+
 			}
 			else
 			{
