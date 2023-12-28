@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:WPF.VetApp.Views"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
     <Border Background="WhiteSmoke">
@@ -128,7 +129,7 @@
                             Width="300">
                         <ComboBox Width="292"
                                 Height="30"
-                                ItemsSource="{Binding Path=BranchModel.Branches}"
+                                ItemsSource="{Binding Path=Branches}"
                                 DisplayMemberPath="Branch"   
                                 SelectedValuePath="Id"
                                 SelectedValue="{Binding BranchId, Mode=TwoWay}"
@@ -158,7 +159,7 @@
                             Width="200">
                         <ComboBox Width="192"
                                 Height="30"
-                                ItemsSource="{Binding Path=ArticleModel.Articles}"
+                                ItemsSource="{Binding Path=ItemCodes}"
                                 DisplayMemberPath="ManualArticleCode"   
                                 SelectedValuePath="Id"
                                 SelectedValue="{Binding ItemId, Mode=TwoWay}"
@@ -172,6 +173,11 @@
                                 IsEditable="True" 
                                 BorderBrush="Transparent"
                                 BorderThickness="0">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding BarcodeSelectionChangeCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                         </ComboBox>
                     </Border>
                 </StackPanel>
@@ -188,7 +194,7 @@
                             Width="300">
                         <ComboBox Width="292"
                                 Height="30"
-                                ItemsSource="{Binding Path=ArticleModel.Articles}"
+                                ItemsSource="{Binding Path=Items}"
                                 DisplayMemberPath="Article"   
                                 SelectedValuePath="Id"
                                 SelectedValue="{Binding ItemId, Mode=TwoWay}"
@@ -202,6 +208,11 @@
                                 IsEditable="True" 
                                 BorderBrush="Transparent"
                                 BorderThickness="0">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding ItemSelectionChangeCommand}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                         </ComboBox>
                     </Border>
                 </StackPanel>
@@ -218,10 +229,10 @@
                             Width="300">
                         <ComboBox Width="292"
                                 Height="30"
-                                ItemsSource="{Binding Path=ArticleGroupModel.ArticleGroups}"
+                                ItemsSource="{Binding Path=ItemGroups}"
                                 DisplayMemberPath="ArticleGroup"   
                                 SelectedValuePath="Id"
-                                SelectedValue="{Binding ArticleGroupId, Mode=TwoWay}"
+                                SelectedValue="{Binding ItemGroupId, Mode=TwoWay}"
                                 FontSize="12"
                                 VerticalContentAlignment="Center"
                                 FontFamily="Segoe UI"

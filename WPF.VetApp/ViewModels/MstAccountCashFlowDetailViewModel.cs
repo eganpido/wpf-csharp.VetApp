@@ -285,7 +285,7 @@ namespace WPF.VetApp.ViewModels
                             TableInformation = "MstAccountCashFlow",
                             FormInformation = "MstAccountCashFlowDetailView",
                             ActionInformation = "Lock",
-                            PreviousRecordInformation = oldRecord,
+                            PreviousRecordInformation = "NA",
                             NewRecordInformation = newRecord,
                         };
                         auditTrail.AddRecord(auditEntity);

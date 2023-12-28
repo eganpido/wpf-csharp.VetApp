@@ -224,7 +224,7 @@ namespace WPF.VetApp.ViewModels
                                 TableInformation = "MstUserForm",
                                 FormInformation = "MstUserFormDetailView",
                                 ActionInformation = "Save",
-                                PreviousRecordInformation = oldRecord,
+                                PreviousRecordInformation = oldRecord != null ? oldRecord : "NA" ,
                                 NewRecordInformation = newRecord,
                             };
                             auditTrail.AddRecord(auditEntity);

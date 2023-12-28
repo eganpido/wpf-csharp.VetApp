@@ -39,6 +39,7 @@ namespace WPF.VetApp.ViewModels
             categoryRepository = new MstArticleCategoryRepository();
             sysCurrentRepository = new SysCurrentRepository();
             CategoryModel = new MstArticleCategoryModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetCategory(_id);

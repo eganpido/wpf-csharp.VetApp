@@ -301,6 +301,7 @@
     <Compile Include="ViewModels\MstUserFormFunctionDetailViewModel.cs" />
     <Compile Include="ViewModels\MstUserFormDetailViewModel.cs" />
     <Compile Include="ViewModels\MstUserViewModel.cs" />
+    <Compile Include="ViewModels\RepInventoryViewModel.cs" />
     <Compile Include="ViewModels\RepSalesViewModel.cs" />
     <Compile Include="ViewModels\MstUserDetailViewModel.cs" />
     <Compile Include="ViewModels\TrnVetRecordDetailMainViewModel.cs" />

@@ -81,6 +81,29 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.Where(d => d.BranchCode.ToUpper().Contains(filter.ToUpper()) || d.Branch.ToUpper().Contains(filter.ToUpper()) || d.Address.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
+		public List<MstBranchModel> GetAllLocked(int companyId)
+		{
+			var records = from d in db.MstBranches
+						  where d.CompanyId == companyId
+						  && d.IsLocked == true
+						  select new MstBranchModel
+						  {
+							  Id = d.Id,
+							  CompanyId = d.CompanyId,
+							  BranchCode = d.BranchCode,
+							  Branch = d.Branch,
+							  Address = d.Address,
+							  ContactNumber = d.ContactNumber,
+							  IsLocked = d.IsLocked,
+							  CreatedById = d.CreatedById,
+							  CreatedByUsername = d.MstUser.UserName,
+							  CreatedDateTime = d.CreatedDateTime,
+							  UpdatedById = d.UpdatedById,
+							  UpdatedByUsername = d.MstUser1.UserName,
+							  UpdatedDateTime = d.UpdatedDateTime
+						  };
+			return records.ToList();
+		}
 		public int AddRecord(MstBranchModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
