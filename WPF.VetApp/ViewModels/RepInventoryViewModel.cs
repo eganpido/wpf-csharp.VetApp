@@ -283,10 +283,10 @@ namespace WPF.VetApp.ViewModels
 				}
 				else
 				{
-					//new RepBillingItemsPerCategory(StartDate, EndDate);
+					new RepInventoryReportItemList(ItemGroupId);
 				}
 			}
-			else if (reportValue == "Inventory Count")
+			else if (reportValue == "Inventory Physical Count")
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
@@ -297,7 +297,7 @@ namespace WPF.VetApp.ViewModels
 				}
 				else
 				{
-					//new RepBillingItemsPerCategory(StartDate, EndDate);
+					new RepInventoryReportPhysicalCount(StartDate, EndDate, BranchId, ItemId);
 				}
 			}
             else

@@ -278,6 +278,18 @@
     <Compile Include="Reports\RepInventoryReportCost.Designer.cs">
       <DependentUpon>RepInventoryReportCost.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\RepInventoryReportItemList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportItemList.Designer.cs">
+      <DependentUpon>RepInventoryReportItemList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportPhysicalCount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportPhysicalCount.Designer.cs">
+      <DependentUpon>RepInventoryReportPhysicalCount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\RepInventoryReportPrice.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -956,6 +968,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepInventoryReportCost.resx">
       <DependentUpon>RepInventoryReportCost.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportItemList.resx">
+      <DependentUpon>RepInventoryReportItemList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportPhysicalCount.resx">
+      <DependentUpon>RepInventoryReportPhysicalCount.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepInventoryReportPrice.resx">
       <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>

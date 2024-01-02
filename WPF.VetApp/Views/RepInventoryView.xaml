@@ -47,7 +47,7 @@
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
                 <ListBoxItem Content="Item List" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
-                <ListBoxItem Content="Inventory Quantity" Padding="5"></ListBoxItem>
+                <ListBoxItem Content="Inventory Physical Count" Padding="5"></ListBoxItem>
             </ListBox>
             <!--#endregion-->
 
