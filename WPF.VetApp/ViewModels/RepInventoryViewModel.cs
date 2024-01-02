@@ -206,35 +206,38 @@ namespace WPF.VetApp.ViewModels
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
                 else
                 {
-					//new RepBillingPerCustomerSummary(CustomerId, StartDate, EndDate);
+					new RepInventoryReportCost(StartDate, EndDate, BranchId, ItemId);
 				}
 			}
 			else if (reportValue == "Inventory Report (Price)")
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
-					//new RepBillingPerCustomerDetails(CustomerId, StartDate, EndDate);
+					new RepInventoryReportPrice(StartDate, EndDate, BranchId, ItemId);
 				}
 			}
 			else if (reportValue == "Stock Card")
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
@@ -245,9 +248,10 @@ namespace WPF.VetApp.ViewModels
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
@@ -258,9 +262,10 @@ namespace WPF.VetApp.ViewModels
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
@@ -271,9 +276,10 @@ namespace WPF.VetApp.ViewModels
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
@@ -284,14 +290,19 @@ namespace WPF.VetApp.ViewModels
 			{
 				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
 					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
+					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 				else
 				{
 					//new RepBillingItemsPerCategory(StartDate, EndDate);
 				}
+			}
+            else
+            {
+				MessageBox.Show("Please select report!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		public void GetBranchList()

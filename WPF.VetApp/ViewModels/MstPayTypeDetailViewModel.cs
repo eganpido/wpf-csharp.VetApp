@@ -52,6 +52,7 @@ namespace WPF.VetApp.ViewModels
             GetAccountList();
             LockControls();
             SetCurrent();
+            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

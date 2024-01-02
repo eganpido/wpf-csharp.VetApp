@@ -281,7 +281,7 @@ namespace WPF.VetApp.ViewModels
                             TableInformation = "MstUnit",
                             FormInformation = "MstUnitDetailView",
                             ActionInformation = "Lock",
-                            PreviousRecordInformation = oldRecord,
+                            PreviousRecordInformation = "NA",
                             NewRecordInformation = newRecord,
                         };
                         auditTrail.AddRecord(auditEntity);

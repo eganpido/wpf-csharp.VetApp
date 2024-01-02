@@ -400,7 +400,7 @@ namespace WPF.VetApp.ViewModels
                             TableInformation = "TrnSalesInvoice",
                             FormInformation = "TrnChargeDetailView",
                             ActionInformation = "Lock",
-                            PreviousRecordInformation = oldRecord,
+                            PreviousRecordInformation = "NA",
                             NewRecordInformation = newRecord,
                         };
                         auditTrail.AddRecord(auditEntity);

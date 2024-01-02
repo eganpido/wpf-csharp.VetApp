@@ -83,7 +83,7 @@ namespace WPF.VetApp.Reports
                                         select d;
                         if (billItems.Any())
                         {
-                            item.AddCell(new PdfPCell(new Phrase(" ", fontHelvetica10)) { Colspan = 6, HorizontalAlignment = 0, Border = 0, PaddingTop = 1f, PaddingBottom = 3f });
+                            item.AddCell(new PdfPCell(new Phrase(" ", fontHelvetica10)) { Colspan = 4, HorizontalAlignment = 0, Border = 0, PaddingTop = 1f, PaddingBottom = 3f });
 
                             item.AddCell(new PdfPCell(new Phrase("Barcode", fontHelvetica9Bold)) { HorizontalAlignment = 1, PaddingTop = 2f, PaddingBottom = 5f });
                             item.AddCell(new PdfPCell(new Phrase("Item Description", fontHelvetica9Bold)) { HorizontalAlignment = 1, PaddingTop = 2f, PaddingBottom = 5f });

@@ -162,7 +162,7 @@ namespace WPF.VetApp.ViewModels
                             TableInformation = "TrnVetRecordAttachment",
                             FormInformation = "TrnVetRecordAttachmentDetailView",
                             ActionInformation = "Save",
-                            PreviousRecordInformation = oldRecord,
+                            PreviousRecordInformation = "NA",
                             NewRecordInformation = newRecord,
                         };
                         auditTrail.AddRecord(auditEntity);

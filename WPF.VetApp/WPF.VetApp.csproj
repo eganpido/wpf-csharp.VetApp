@@ -159,6 +159,7 @@
     <Compile Include="Business\AuditTrail.cs" />
     <Compile Include="DataAccess\MstUserFormFunctionRepository.cs" />
     <Compile Include="DataAccess\MstUserFormRepository.cs" />
+    <Compile Include="DataAccess\RepInventoryRepository.cs" />
     <Compile Include="DataAccess\RepSalesRepository.cs" />
     <Compile Include="DataAccess\SysFormRepository.cs" />
     <Compile Include="DataAccess\MstOtherArticleRepository.cs" />
@@ -210,6 +211,8 @@
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstDoctorModel.cs" />
     <Compile Include="Models\MstDisbursementTypeModel.cs" />
+    <Compile Include="Models\RepInventoryReportPriceModel.cs" />
+    <Compile Include="Models\RepInventoryReportCostModel.cs" />
     <Compile Include="Models\RepSalesBillingItemsPerCategoryModel.cs" />
     <Compile Include="Models\RepSalesBillPerCustomerDetailPaymentsModel.cs" />
     <Compile Include="Models\RepSalesBillPerCustomerDetailClinicItemsModel.cs" />
@@ -268,6 +271,18 @@
     </Compile>
     <Compile Include="Reports\RepDisbursementDetailPrintOut.Designer.cs">
       <DependentUpon>RepDisbursementDetailPrintOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportCost.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportCost.Designer.cs">
+      <DependentUpon>RepInventoryReportCost.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportPrice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportPrice.Designer.cs">
+      <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\RepSalesCustomerWithPetDetails.cs">
       <SubType>Form</SubType>
@@ -938,6 +953,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepDisbursementDetailPrintOut.resx">
       <DependentUpon>RepDisbursementDetailPrintOut.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportCost.resx">
+      <DependentUpon>RepInventoryReportCost.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportPrice.resx">
+      <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepSalesCustomerWithPetDetails.resx">
       <DependentUpon>RepSalesCustomerWithPetDetails.cs</DependentUpon>

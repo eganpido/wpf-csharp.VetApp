@@ -36,7 +36,8 @@
                      FontFamily="Segoe UI"
                      FontSize="15"
                      FontWeight="DemiBold"
-                     Padding="5">
+                     Padding="5"
+                     SelectedValue="{Binding Path=ReportName, Mode=TwoWay,UpdateSourceTrigger = PropertyChanged}">
                 <ListBoxItem Content="Inventory Report (Cost)" Padding="5"></ListBoxItem>
                 <ListBoxItem Content="Inventory Report (Price)" Padding="5"></ListBoxItem>
                 <ListBoxItem Content= "Stock Card" Padding="5"></ListBoxItem>
