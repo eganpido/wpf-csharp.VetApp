@@ -39,13 +39,13 @@ namespace WPF.VetApp.ViewModels
             accountCategoryRepository = new MstAccountCategoryRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AccountCategoryModel = new MstAccountCategoryModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetAccountCategory(_id);
             }
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

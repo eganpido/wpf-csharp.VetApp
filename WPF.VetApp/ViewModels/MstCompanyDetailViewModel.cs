@@ -145,6 +145,7 @@ namespace WPF.VetApp.ViewModels
             companyRepository = new MstCompanyRepository();
             syscurrentrepository = new SysCurrentRepository();
             CompanyModel = new MstCompanyModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetCompany(_id);
@@ -158,7 +159,6 @@ namespace WPF.VetApp.ViewModels
             }
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public void GetCompany(int id)
         {

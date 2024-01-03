@@ -47,6 +47,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             articleGroupDetailView = mstArticleGroupDetailView;
             ArticleGroupModel = new MstArticleGroupModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetArticleGroup(_id);
@@ -54,7 +55,6 @@ namespace WPF.VetApp.ViewModels
             SetDropdown();
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

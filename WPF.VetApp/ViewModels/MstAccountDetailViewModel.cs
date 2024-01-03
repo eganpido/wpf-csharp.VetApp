@@ -44,6 +44,7 @@ namespace WPF.VetApp.ViewModels
             accountCashFlowRepository = new MstAccountCashFlowRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AccountModel = new MstAccountModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetAccount(_id);
@@ -51,7 +52,6 @@ namespace WPF.VetApp.ViewModels
             SetDropdown();
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

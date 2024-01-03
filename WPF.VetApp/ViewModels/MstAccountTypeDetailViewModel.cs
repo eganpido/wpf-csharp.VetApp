@@ -42,6 +42,7 @@ namespace WPF.VetApp.ViewModels
             accountCategoryRepository = new MstAccountCategoryRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AccountTypeModel = new MstAccountTypeModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetAccountType(_id);
@@ -49,7 +50,6 @@ namespace WPF.VetApp.ViewModels
             SetDropdown();
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

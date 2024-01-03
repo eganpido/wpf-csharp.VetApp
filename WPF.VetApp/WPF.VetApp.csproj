@@ -211,6 +211,9 @@
     <Compile Include="Models\MstBranchModel.cs" />
     <Compile Include="Models\MstDoctorModel.cs" />
     <Compile Include="Models\MstDisbursementTypeModel.cs" />
+    <Compile Include="Models\RepInventoryReportStockCardModel.cs" />
+    <Compile Include="Models\RepInventoryReportStockOutDetailReportModel.cs" />
+    <Compile Include="Models\RepInventoryReportStockInDetailReportModel.cs" />
     <Compile Include="Models\RepInventoryReportPriceModel.cs" />
     <Compile Include="Models\RepInventoryReportCostModel.cs" />
     <Compile Include="Models\RepSalesBillingItemsPerCategoryModel.cs" />
@@ -295,6 +298,18 @@
     </Compile>
     <Compile Include="Reports\RepInventoryReportPrice.Designer.cs">
       <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportStockInDetailReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportStockInDetailReport.Designer.cs">
+      <DependentUpon>RepInventoryReportStockInDetailReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportStockOutDetailReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportStockOutDetailReport.Designer.cs">
+      <DependentUpon>RepInventoryReportStockOutDetailReport.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\RepSalesCustomerWithPetDetails.cs">
       <SubType>Form</SubType>
@@ -977,6 +992,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepInventoryReportPrice.resx">
       <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportStockInDetailReport.resx">
+      <DependentUpon>RepInventoryReportStockInDetailReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportStockOutDetailReport.resx">
+      <DependentUpon>RepInventoryReportStockOutDetailReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepSalesCustomerWithPetDetails.resx">
       <DependentUpon>RepSalesCustomerWithPetDetails.cs</DependentUpon>

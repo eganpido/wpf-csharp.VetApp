@@ -28,17 +28,19 @@ namespace WPF.VetApp.Views
 
         private void txtSearch_GotFocus(object sender, RoutedEventArgs e)
         {
-            dgCompanyList.SelectedItem = null;
             dgBranchList.SelectedItem = null;
+            dgCompanyList.SelectedItem = null;
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
+            dgBranchList.SelectedItem = null;
             dgCompanyList.SelectedItem = null;
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
+            dgBranchList.SelectedItem = null;
             dgCompanyList.SelectedItem = null;
         }
 

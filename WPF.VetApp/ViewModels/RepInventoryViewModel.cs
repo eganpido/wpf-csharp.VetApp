@@ -23,6 +23,9 @@ namespace WPF.VetApp.ViewModels
         private int itemId;
         private int itemGroupId;
 		private string reportName;
+		private Visibility branchFilterVisible;
+		private Visibility itemFilterVisible;
+		private Visibility itemGroupFilterVisible;
 		private MstBranchRepository branchRepository;
 		private MstItemRepository itemRepository;
 		private MstArticleGroupRepository itemGroupRepository;
@@ -40,6 +43,7 @@ namespace WPF.VetApp.ViewModels
 			YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 			GetBranchList();
 			SetCurrent();
+			SetFilterVisibility();
 		}
 		public string CurrentUser
 		{
@@ -99,6 +103,7 @@ namespace WPF.VetApp.ViewModels
 			{
 				reportName = value;
 				OnPropertyChanged("ReportName");
+				SetFilterVisibility();
 			}
 		}
 		public int BranchId
@@ -135,6 +140,42 @@ namespace WPF.VetApp.ViewModels
 			{
 				itemGroupId = value;
 				OnPropertyChanged("ItemGroupId");
+			}
+		}
+		public Visibility BranchFilterVisible
+		{
+			get
+			{
+				return branchFilterVisible;
+			}
+			set
+			{
+				branchFilterVisible = value;
+				OnPropertyChanged("BranchFilterVisible");
+			}
+		}
+		public Visibility ItemFilterVisible
+		{
+			get
+			{
+				return itemFilterVisible;
+			}
+			set
+			{
+				itemFilterVisible = value;
+				OnPropertyChanged("ItemFilterVisible");
+			}
+		}
+		public Visibility ItemGroupFilterVisible
+		{
+			get
+			{
+				return itemGroupFilterVisible;
+			}
+			set
+			{
+				itemGroupFilterVisible = value;
+				OnPropertyChanged("ItemGroupFilterVisible");
 			}
 		}
 		public ICommand PreviewCommand
@@ -201,103 +242,97 @@ namespace WPF.VetApp.ViewModels
 		}
 		public void Preview()
         {
-			string reportValue = ReportName.Substring(36, ReportName.Length - 36).Trim();
-			if (reportValue == "Inventory Report (Cost)")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
+			if (ReportName != null)
+            {
+				string reportValue = ReportName.Substring(36, ReportName.Length - 36).Trim();
+				if (reportValue == "Inventory Report (Cost)")
 				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepInventoryReportCost(StartDate, EndDate, BranchId, ItemId);
+					}
 				}
-                else
-                {
-					new RepInventoryReportCost(StartDate, EndDate, BranchId, ItemId);
-				}
-			}
-			else if (reportValue == "Inventory Report (Price)")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
+				else if (reportValue == "Inventory Report (Price)")
 				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepInventoryReportPrice(StartDate, EndDate, BranchId, ItemId);
+					}
 				}
-				else
+				else if (reportValue == "Stock Card")
 				{
-					new RepInventoryReportPrice(StartDate, EndDate, BranchId, ItemId);
+					if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						//new RepSalesCustomerWithPetDetails(CustomerId);
+					}
 				}
-			}
-			else if (reportValue == "Stock Card")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
+				else if (reportValue == "Stock - In Detail Report")
 				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					if (string.IsNullOrEmpty(inventoryView.cbBranch.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepInventoryReportStockInDetailReport(StartDate, EndDate, branchId);
+					}
 				}
-				else
+				else if (reportValue == "Stock - Out Detail Report")
 				{
-					//new RepSalesCustomerWithPetDetails(CustomerId);
+					if (string.IsNullOrEmpty(inventoryView.cbBranch.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepInventoryReportStockOutDetailReport(StartDate, EndDate, branchId);
+					}
 				}
-			}
-			else if (reportValue == "Stock - In Detail Report")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
+				else if (reportValue == "Item List")
 				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					if (string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepInventoryReportItemList(ItemGroupId);
+					}
 				}
-				else
-				{
-					//new RepBillingItemsPerCategory(StartDate, EndDate);
-				}
-			}
-			else if (reportValue == "Stock - Out Detail Report")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
-				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
-				else
-				{
-					//new RepBillingItemsPerCategory(StartDate, EndDate);
-				}
-			}
-			else if (reportValue == "Item List")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
-				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
-				else
-				{
-					new RepInventoryReportItemList(ItemGroupId);
-				}
-			}
-			else if (reportValue == "Inventory Physical Count")
-			{
-				if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItem.Text)
-					|| string.IsNullOrEmpty(inventoryView.cbItemGroup.Text))
-				{
-					MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+				else if (reportValue == "Inventory Physical Count")
+				{;
+					if (string.IsNullOrEmpty(inventoryView.cbBranch.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbBarcode.Text)
+						|| string.IsNullOrEmpty(inventoryView.cbItem.Text))
+					{
+						MessageBox.Show("Cannot accept null filter!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepInventoryReportPhysicalCount(StartDate, EndDate, BranchId, ItemId);
+					}
 				}
 				else
 				{
-					new RepInventoryReportPhysicalCount(StartDate, EndDate, BranchId, ItemId);
+					MessageBox.Show("Please select report!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 			}
             else
@@ -374,6 +409,67 @@ namespace WPF.VetApp.ViewModels
 			EndDate = DateTime.Now.ToShortDateString();
 			CurrentUser = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
 			CurrentBranch = sysCurrentRepository.GetCurrentSettings().CurrentBranchName;
+		}
+		public void SetFilterVisibility()
+		{
+			if(ReportName != null)
+            {
+				string reportValue = ReportName.Substring(36, ReportName.Length - 36).Trim();
+				if (reportValue == "Inventory Report (Cost)")
+				{
+					BranchFilterVisible = Visibility.Visible;
+					ItemFilterVisible = Visibility.Visible;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+				else if (reportValue == "Inventory Report (Price)")
+				{
+					BranchFilterVisible = Visibility.Visible;
+					ItemFilterVisible = Visibility.Visible;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+				else if (reportValue == "Stock Card")
+				{
+					BranchFilterVisible = Visibility.Visible;
+					ItemFilterVisible = Visibility.Visible;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+				else if (reportValue == "Stock - In Detail Report")
+				{
+					BranchFilterVisible = Visibility.Visible;
+					ItemFilterVisible = Visibility.Hidden;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+				else if (reportValue == "Stock - Out Detail Report")
+				{
+					BranchFilterVisible = Visibility.Visible;
+					ItemFilterVisible = Visibility.Hidden;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+				else if (reportValue == "Item List")
+				{
+					BranchFilterVisible = Visibility.Hidden;
+					ItemFilterVisible = Visibility.Hidden;
+					ItemGroupFilterVisible = Visibility.Visible;
+				}
+				else if (reportValue == "Inventory Physical Count")
+				{
+					BranchFilterVisible = Visibility.Visible;
+					ItemFilterVisible = Visibility.Visible;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+                else
+				{
+					BranchFilterVisible = Visibility.Hidden;
+					ItemFilterVisible = Visibility.Hidden;
+					ItemGroupFilterVisible = Visibility.Hidden;
+				}
+			}
+			else
+			{
+				BranchFilterVisible = Visibility.Hidden;
+				ItemFilterVisible = Visibility.Hidden;
+				ItemGroupFilterVisible = Visibility.Hidden;
+			}
 		}
 	}
 }

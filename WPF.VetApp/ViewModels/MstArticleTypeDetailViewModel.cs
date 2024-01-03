@@ -39,13 +39,13 @@ namespace WPF.VetApp.ViewModels
             articleTypeRepository = new MstArticleTypeRepository();
             sysCurrentRepository = new SysCurrentRepository();
             ArticleTypeModel = new MstArticleTypeModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetArticleType(_id);
             }
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

@@ -40,13 +40,13 @@ namespace WPF.VetApp.ViewModels
             accountCashFlowRepository = new MstAccountCashFlowRepository();
             sysCurrentRepository = new SysCurrentRepository();
             AccountCashFlowModel = new MstAccountCashFlowModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetAccountCashFlow(_id);
             }
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

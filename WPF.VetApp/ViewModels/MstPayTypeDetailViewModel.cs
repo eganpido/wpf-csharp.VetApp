@@ -45,6 +45,7 @@ namespace WPF.VetApp.ViewModels
             sysCurrentRepository = new SysCurrentRepository();
             payTypeDetailView = mstPayTypeDetailView;
             PayTypeModel = new MstPayTypeModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetPayType(_id);
@@ -52,7 +53,6 @@ namespace WPF.VetApp.ViewModels
             GetAccountList();
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public bool CanLock
         {

@@ -1259,5 +1259,109 @@ namespace WPF.VetApp.DataAccess
                 return items.ToList();
             }
         }
+        public List<RepInventoryReportStockInDetailReportModel> StockInDetailReport(string startDate, string endDate, int branchId)
+        {
+            if(branchId != 0)
+            {
+                var stockInItems = from d in db.TrnStockInItems
+                                   where d.TrnStockIn.IsLocked == true
+                                   && d.TrnStockIn.INDate >= Convert.ToDateTime(startDate)
+                                   && d.TrnStockIn.INDate <= Convert.ToDateTime(endDate)
+                                   && d.TrnStockIn.BranchId == branchId
+                                   select new RepInventoryReportStockInDetailReportModel
+                                   {
+                                       BranchId = d.TrnStockIn.BranchId,
+                                       Branch = d.TrnStockIn.MstBranch.Branch,
+                                       INId = d.INId,
+                                       INNumber = d.TrnStockIn.INNumber,
+                                       INDate = d.TrnStockIn.INDate.ToShortDateString(),
+                                       ItemId = d.ItemId,
+                                       Barcode = d.MstArticle.ManualArticleCode,
+                                       ItemDescription = d.MstArticle.Article,
+                                       Quantity = d.Quantity,
+                                       UnitId = d.UnitId,
+                                       Unit = d.MstUnit.Unit,
+                                       Cost = d.Cost,
+                                       TotalAmount = d.Amount
+                                   };
+                return stockInItems.OrderBy(a => a.INNumber).ToList();
+            }
+            else
+            {
+                var stockInItems = from d in db.TrnStockInItems
+                                   where d.TrnStockIn.IsLocked == true
+                                   && d.TrnStockIn.INDate >= Convert.ToDateTime(startDate)
+                                   && d.TrnStockIn.INDate <= Convert.ToDateTime(endDate)
+                                   select new RepInventoryReportStockInDetailReportModel
+                                   {
+                                       BranchId = d.TrnStockIn.BranchId,
+                                       Branch = d.TrnStockIn.MstBranch.Branch,
+                                       INId = d.INId,
+                                       INNumber = d.TrnStockIn.INNumber,
+                                       INDate = d.TrnStockIn.INDate.ToShortDateString(),
+                                       ItemId = d.ItemId,
+                                       Barcode = d.MstArticle.ManualArticleCode,
+                                       ItemDescription = d.MstArticle.Article,
+                                       Quantity = d.Quantity,
+                                       UnitId = d.UnitId,
+                                       Unit = d.MstUnit.Unit,
+                                       Cost = d.Cost,
+                                       TotalAmount = d.Amount
+                                   };
+                return stockInItems.OrderBy(a => a.INNumber).ToList();
+            }
+        }
+        public List<RepInventoryReportStockOutDetailReportModel> StockOutDetailReport(string startDate, string endDate, int branchId)
+        {
+            if (branchId != 0)
+            {
+                var stockOutItems = from d in db.TrnStockOutItems
+                                   where d.TrnStockOut.IsLocked == true
+                                   && d.TrnStockOut.OTDate >= Convert.ToDateTime(startDate)
+                                   && d.TrnStockOut.OTDate <= Convert.ToDateTime(endDate)
+                                   && d.TrnStockOut.BranchId == branchId
+                                   select new RepInventoryReportStockOutDetailReportModel
+                                   {
+                                       BranchId = d.TrnStockOut.BranchId,
+                                       Branch = d.TrnStockOut.MstBranch.Branch,
+                                       OTId = d.OTId,
+                                       OTNumber = d.TrnStockOut.OTNumber,
+                                       OTDate = d.TrnStockOut.OTDate.ToShortDateString(),
+                                       ItemId = d.ItemId,
+                                       Barcode = d.MstArticle.ManualArticleCode,
+                                       ItemDescription = d.MstArticle.Article,
+                                       Quantity = d.Quantity,
+                                       UnitId = d.UnitId,
+                                       Unit = d.MstUnit.Unit,
+                                       Cost = d.Cost,
+                                       TotalAmount = d.Amount
+                                   };
+                return stockOutItems.OrderBy(a => a.OTNumber).ToList();
+            }
+            else
+            {
+                var stockOutItems = from d in db.TrnStockOutItems
+                                    where d.TrnStockOut.IsLocked == true
+                                    && d.TrnStockOut.OTDate >= Convert.ToDateTime(startDate)
+                                    && d.TrnStockOut.OTDate <= Convert.ToDateTime(endDate)
+                                    select new RepInventoryReportStockOutDetailReportModel
+                                    {
+                                        BranchId = d.TrnStockOut.BranchId,
+                                        Branch = d.TrnStockOut.MstBranch.Branch,
+                                        OTId = d.OTId,
+                                        OTNumber = d.TrnStockOut.OTNumber,
+                                        OTDate = d.TrnStockOut.OTDate.ToShortDateString(),
+                                        ItemId = d.ItemId,
+                                        Barcode = d.MstArticle.ManualArticleCode,
+                                        ItemDescription = d.MstArticle.Article,
+                                        Quantity = d.Quantity,
+                                        UnitId = d.UnitId,
+                                        Unit = d.MstUnit.Unit,
+                                        Cost = d.Cost,
+                                        TotalAmount = d.Amount
+                                    };
+                return stockOutItems.OrderBy(a => a.OTNumber).ToList();
+            }
+        }
     }
 }

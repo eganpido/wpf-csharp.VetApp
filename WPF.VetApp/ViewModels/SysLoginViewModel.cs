@@ -42,26 +42,33 @@ namespace WPF.VetApp.ViewModels
         }
         public void AuthenticateUser()
         {
-            var user = userRepository.GetUser(UserModel.Username, UserModel.Password);
-            if(user != null)
+            if (string.IsNullOrEmpty(sysLoginView.cbBranch.Text))
             {
-                if(user.IsLocked == true)
-                {
-                    UserModel.Id = user.Id;
-                    UserModel.Username = user.Username;
-                    UpdateSysCurrentLogin();
-                    SysMenuView sysMenuView = new SysMenuView();
-                    sysMenuView.Show();
-                    sysLoginView.Hide();
-                }
-                else
-                {
-                    MessageBox.Show("User is not active!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show("Please select branch!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             else
             {
-                MessageBox.Show("Invalid username/password", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                var user = userRepository.GetUser(UserModel.Username, UserModel.Password);
+                if (user != null)
+                {
+                    if (user.IsLocked == true)
+                    {
+                        UserModel.Id = user.Id;
+                        UserModel.Username = user.Username;
+                        UpdateSysCurrentLogin();
+                        SysMenuView sysMenuView = new SysMenuView();
+                        sysMenuView.Show();
+                        sysLoginView.Hide();
+                    }
+                    else
+                    {
+                        MessageBox.Show("User is not active!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Invalid username/password", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
         public void GetBranchList()

@@ -145,6 +145,7 @@ namespace WPF.VetApp.ViewModels
             branchRepository = new MstBranchRepository();
             syscurrentrepository = new SysCurrentRepository();
             BranchModel = new MstBranchModel();
+            auditTrail = new AuditTrail();
             if (_id != 0)
             {
                 GetBranch(_id);
@@ -159,7 +160,6 @@ namespace WPF.VetApp.ViewModels
             }
             LockControls();
             SetCurrent();
-            auditTrail = new AuditTrail();
         }
         public void GetBranch(int id)
         {

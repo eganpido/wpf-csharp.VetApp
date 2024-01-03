@@ -132,50 +132,61 @@ namespace WPF.VetApp.ViewModels
 		}
 		public void Preview()
         {
-			string reportValue = ReportName.Substring(36, ReportName.Length - 36).Trim();
-			if(reportValue == "Bill per Customer Summary")
+			if (ReportName != null)
             {
-				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+				string reportValue = ReportName.Substring(36, ReportName.Length - 36).Trim();
+				if (reportValue == "Bill per Customer Summary")
 				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+					{
+						MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepBillingPerCustomerSummary(CustomerId, StartDate, EndDate);
+					}
+				}
+				else if (reportValue == "Bill per Customer Details")
+				{
+					if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+					{
+						MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepBillingPerCustomerDetails(CustomerId, StartDate, EndDate);
+					}
+				}
+				else if (reportValue == "Customer Information with Pet Details")
+				{
+					if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+					{
+						MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepSalesCustomerWithPetDetails(CustomerId);
+					}
+				}
+				else if (reportValue == "Billing Items per Category")
+				{
+					if (string.IsNullOrEmpty(salesView.cbArticle.Text))
+					{
+						MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+					}
+					else
+					{
+						new RepBillingItemsPerCategory(StartDate, EndDate);
+					}
 				}
                 else
                 {
-					new RepBillingPerCustomerSummary(CustomerId, StartDate, EndDate);
+					MessageBox.Show("Please select a report!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 				}
 			}
-			else if (reportValue == "Bill per Customer Details")
-			{
-				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
-				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
-				else
-				{
-					new RepBillingPerCustomerDetails(CustomerId, StartDate, EndDate);
-				}
-			}
-			else if (reportValue == "Customer Information with Pet Details")
-			{
-				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
-				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
-				else
-				{
-					new RepSalesCustomerWithPetDetails(CustomerId);
-				}
-			}
-			else if (reportValue == "Billing Items per Category")
-			{
-				if (string.IsNullOrEmpty(salesView.cbArticle.Text))
-				{
-					MessageBox.Show("Please select customer!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-				}
-				else
-				{
-					new RepBillingItemsPerCategory(StartDate, EndDate);
-				}
+            else
+            {
+				MessageBox.Show("Please select a report!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
 			}
 		}
 		public void GetCustomerList()
