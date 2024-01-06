@@ -17,11 +17,13 @@ namespace WPF.VetApp.DataAccess
         }
         public List<RepInventoryReportCostModel> InventoryReportCost(string startDate, string endDate, int branchId, int itemId)
         {
+            DateTime dateStart = Convert.ToDateTime(startDate + " " + "12:00:00 am");
+            DateTime dateEnd = Convert.ToDateTime(endDate + " " + "11:59:59 pm");
             List<RepInventoryReportCostModel> repInventoryReportCostModels = new List<RepInventoryReportCostModel>();
             if (branchId != 0 && itemId != 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.BranchId == branchId
                                          && d.ItemId == itemId
                                          && d.MstArticle.IsInventory == true
@@ -77,8 +79,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.BranchId == branchId
                                        && d.ItemId == itemId
                                        && d.MstArticle.IsInventory == true
@@ -171,7 +173,7 @@ namespace WPF.VetApp.DataAccess
             else if (branchId != 0 && itemId == 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.BranchId == branchId
                                          && d.MstArticle.IsInventory == true
                                          && d.MstArticle.IsLocked == true
@@ -226,8 +228,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.BranchId == branchId
                                        && d.MstArticle.IsInventory == true
                                        && d.MstArticle.IsLocked == true
@@ -319,7 +321,7 @@ namespace WPF.VetApp.DataAccess
             else if (branchId == 0 && itemId == 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.MstArticle.IsInventory == true
                                          && d.MstArticle.IsLocked == true
                                          group d by new
@@ -373,8 +375,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.MstArticle.IsInventory == true
                                        && d.MstArticle.IsLocked == true
                                        group d by new
@@ -465,7 +467,7 @@ namespace WPF.VetApp.DataAccess
             else if (branchId == 0 && itemId != 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.ItemId == itemId
                                          && d.MstArticle.IsInventory == true
                                          && d.MstArticle.IsLocked == true
@@ -520,8 +522,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.ItemId == itemId
                                        && d.MstArticle.IsInventory == true
                                        && d.MstArticle.IsLocked == true
@@ -617,11 +619,13 @@ namespace WPF.VetApp.DataAccess
         }
         public List<RepInventoryReportPriceModel> InventoryReportPrice(string startDate, string endDate, int branchId, int itemId)
         {
+            DateTime dateStart = Convert.ToDateTime(startDate + " " + "12:00:00 am");
+            DateTime dateEnd = Convert.ToDateTime(endDate + " " + "11:59:59 pm");
             List<RepInventoryReportPriceModel> repInventoryReportPriceModels = new List<RepInventoryReportPriceModel>();
             if (branchId != 0 && itemId != 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.BranchId == branchId
                                          && d.ItemId == itemId
                                          && d.MstArticle.IsInventory == true
@@ -677,8 +681,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.BranchId == branchId
                                        && d.ItemId == itemId
                                        && d.MstArticle.IsInventory == true
@@ -771,7 +775,7 @@ namespace WPF.VetApp.DataAccess
             else if (branchId != 0 && itemId == 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.BranchId == branchId
                                          && d.MstArticle.IsInventory == true
                                          && d.MstArticle.IsLocked == true
@@ -826,8 +830,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.BranchId == branchId
                                        && d.MstArticle.IsInventory == true
                                        && d.MstArticle.IsLocked == true
@@ -919,7 +923,7 @@ namespace WPF.VetApp.DataAccess
             else if (branchId == 0 && itemId == 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.MstArticle.IsInventory == true
                                          && d.MstArticle.IsLocked == true
                                          group d by new
@@ -973,8 +977,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.MstArticle.IsInventory == true
                                        && d.MstArticle.IsLocked == true
                                        group d by new
@@ -1065,7 +1069,7 @@ namespace WPF.VetApp.DataAccess
             else if (branchId == 0 && itemId != 0)
             {
                 var beginningInventory = from d in db.TrnInventories
-                                         where d.InventoryDate < Convert.ToDateTime(startDate)
+                                         where d.InventoryDate < dateStart
                                          && d.ItemId == itemId
                                          && d.MstArticle.IsInventory == true
                                          && d.MstArticle.IsLocked == true
@@ -1120,8 +1124,8 @@ namespace WPF.VetApp.DataAccess
                 }
 
                 var currentInventory = from d in db.TrnInventories
-                                       where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                       where d.InventoryDate <= Convert.ToDateTime(endDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
                                        && d.ItemId == itemId
                                        && d.MstArticle.IsInventory == true
                                        && d.MstArticle.IsLocked == true
@@ -1365,96 +1369,203 @@ namespace WPF.VetApp.DataAccess
         }
         public List<RepInventoryReportStockCardModel> StockCardReport(string startDate, string endDate, int branchId, int itemId)
         {
+            DateTime dateStart = Convert.ToDateTime(startDate + " " + "12:00:00 am");
+            DateTime dateEnd = Convert.ToDateTime(endDate + " " + "11:59:59 pm");
             List<RepInventoryReportStockCardModel> listStockCardReport = new List<RepInventoryReportStockCardModel>();
-            var beginningInventory = from d in db.TrnInventories
-                                     where d.InventoryDate < Convert.ToDateTime(startDate)
-                                     && d.ItemId == itemId
-                                     && d.MstArticle.IsInventory == true
-                                     && d.MstArticle.IsLocked == true
-                                     group d by new
-                                     {
-                                         d.ItemId,
-                                         d.MstArticle.ManualArticleCode,
-                                         d.MstArticle.Article,
-                                         d.MstArticle.UnitId,
-                                         d.MstArticle.MstUnit.Unit
-                                     }
+            if(branchId != 0)
+            {
+                var beginningInventory = from d in db.TrnInventories
+                                         where d.InventoryDate < dateStart
+                                         && d.ItemId == itemId
+                                         && d.MstArticle.IsInventory == true
+                                         && d.MstArticle.IsLocked == true
+                                         && d.BranchId == branchId
+                                         group d by new
+                                         {
+                                             d.ItemId,
+                                             d.MstArticle.ManualArticleCode,
+                                             d.MstArticle.Article,
+                                             d.MstArticle.UnitId,
+                                             d.MstArticle.MstUnit.Unit
+                                         }
                                      into g
-                                     select new RepInventoryReportStockCardModel
-                                     {
-                                         InventoryDate = Convert.ToDateTime(startDate),
-                                         Document = "Beginning",
-                                         ItemId = g.Key.ItemId,
-                                         Barcode = g.Key.ManualArticleCode,
-                                         ItemDescription = g.Key.Article,
-                                         UnitId = g.Key.UnitId,
-                                         Unit = g.Key.Unit,
-                                         BeginningQty = g.Sum(a => a.Quantity),
-                                         InQty = 0,
-                                         OutQty = 0,
-                                         EndingQty = g.Sum(a => a.Quantity)
-                                     };
-            if (beginningInventory.Any())
-            {
-                foreach (var beginning in beginningInventory)
+                                         select new RepInventoryReportStockCardModel
+                                         {
+                                             InventoryDate = Convert.ToDateTime(startDate),
+                                             Document = "Beginning",
+                                             DocumentNo = "NA",
+                                             ItemId = g.Key.ItemId,
+                                             Barcode = g.Key.ManualArticleCode,
+                                             ItemDescription = g.Key.Article,
+                                             UnitId = g.Key.UnitId,
+                                             Unit = g.Key.Unit,
+                                             BeginningQty = g.Sum(a => a.Quantity),
+                                             InQty = 0,
+                                             OutQty = 0,
+                                             EndingQty = g.Sum(a => a.Quantity)
+                                         };
+                if (beginningInventory.Any())
                 {
-                    listStockCardReport.Add(new RepInventoryReportStockCardModel
+                    foreach (var beginning in beginningInventory)
                     {
-                        InventoryDate = beginning.InventoryDate,
-                        Document = beginning.Document,
-                        ItemId = beginning.ItemId,
-                        Barcode = beginning.Barcode,
-                        ItemDescription = beginning.ItemDescription,
-                        UnitId = beginning.UnitId,
-                        Unit = beginning.Unit,
-                        BeginningQty = beginning.BeginningQty,
-                        InQty = 0,
-                        OutQty = 0,
-                        EndingQty = beginning.EndingQty
-                    });
+                        listStockCardReport.Add(new RepInventoryReportStockCardModel
+                        {
+                            InventoryDate = beginning.InventoryDate,
+                            Document = beginning.Document,
+                            DocumentNo = beginning.DocumentNo,
+                            ItemId = beginning.ItemId,
+                            Barcode = beginning.Barcode,
+                            ItemDescription = beginning.ItemDescription,
+                            UnitId = beginning.UnitId,
+                            Unit = beginning.Unit,
+                            BeginningQty = beginning.BeginningQty,
+                            InQty = 0,
+                            OutQty = 0,
+                            EndingQty = beginning.EndingQty
+                        });
+                    }
                 }
-            }
-            var currentInventory = from d in db.TrnInventories.OrderBy(a => a.InventoryDate)
-                                   where d.InventoryDate >= Convert.ToDateTime(startDate)
-                                   && d.InventoryDate <= Convert.ToDateTime(endDate)
-                                   && d.ItemId == itemId
-                                   && d.MstArticle.IsInventory == true
-                                   && d.MstArticle.IsLocked == true
-                                   select new RepInventoryReportStockCardModel
-                                   {
-                                       InventoryDate = d.InventoryDate,
-                                       Document = d.SIId != null ? "CHARGE-" + d.TrnSalesInvoice.SINumber : d.INId != null ? "IN-" + d.TrnStockIn.INNumber : d.OTId != null ? "OT-" + d.TrnStockOut.OTNumber : "RETURN-" + d.TrnReturn.ReturnNumber,
-                                       ItemId = d.ItemId,
-                                       Barcode = d.MstArticle.ManualArticleCode,
-                                       ItemDescription = d.MstArticle.Article,
-                                       UnitId = d.MstArticle.UnitId,
-                                       Unit = d.MstArticle.MstUnit.Unit,
-                                       BeginningQty = 0,
-                                       InQty = d.QuantityIn,
-                                       OutQty = d.QuantityOut,
-                                       EndingQty = d.Quantity
-                                   };
-            if (currentInventory.Any())
-            {
-                foreach (var current in currentInventory)
+                var currentInventory = from d in db.TrnInventories.OrderBy(a => a.InventoryDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
+                                       && d.ItemId == itemId
+                                       && d.MstArticle.IsInventory == true
+                                       && d.MstArticle.IsLocked == true
+                                       && d.BranchId == branchId
+                                       select new RepInventoryReportStockCardModel
+                                       {
+                                           InventoryDate = d.InventoryDate,
+                                           Document = d.SIId != null ? "Charge" : d.INId != null ? "Stock-In" : d.OTId != null ? "Stock-Out" : "Return",
+                                           DocumentNo = d.SIId != null ? d.TrnSalesInvoice.SINumber : d.INId != null ? d.TrnStockIn.INNumber : d.OTId != null ? d.TrnStockOut.OTNumber : d.TrnReturn.ReturnNumber,
+                                           ItemId = d.ItemId,
+                                           Barcode = d.MstArticle.ManualArticleCode,
+                                           ItemDescription = d.MstArticle.Article,
+                                           UnitId = d.MstArticle.UnitId,
+                                           Unit = d.MstArticle.MstUnit.Unit,
+                                           BeginningQty = 0,
+                                           InQty = d.QuantityIn,
+                                           OutQty = d.QuantityOut,
+                                           EndingQty = d.Quantity
+                                       };
+                if (currentInventory.Any())
                 {
-                    listStockCardReport.Add(new RepInventoryReportStockCardModel
+                    foreach (var current in currentInventory)
                     {
-                        InventoryDate = current.InventoryDate,
-                        Document = current.Document,
-                        ItemId = current.ItemId,
-                        Barcode = current.Barcode,
-                        ItemDescription = current.ItemDescription,
-                        UnitId = current.UnitId,
-                        Unit = current.Unit,
-                        BeginningQty = current.BeginningQty,
-                        InQty = current.InQty,
-                        OutQty = current.OutQty,
-                        EndingQty = current.EndingQty
-                    });
+                        listStockCardReport.Add(new RepInventoryReportStockCardModel
+                        {
+                            InventoryDate = current.InventoryDate,
+                            Document = current.Document,
+                            DocumentNo = current.DocumentNo,
+                            ItemId = current.ItemId,
+                            Barcode = current.Barcode,
+                            ItemDescription = current.ItemDescription,
+                            UnitId = current.UnitId,
+                            Unit = current.Unit,
+                            BeginningQty = current.BeginningQty,
+                            InQty = current.InQty,
+                            OutQty = current.OutQty,
+                            EndingQty = current.EndingQty
+                        });
+                    }
                 }
+                return listStockCardReport.ToList();
             }
-            return listStockCardReport.ToList();
+            else
+            {
+                var beginningInventory = from d in db.TrnInventories
+                                         where d.InventoryDate < dateStart
+                                         && d.ItemId == itemId
+                                         && d.MstArticle.IsInventory == true
+                                         && d.MstArticle.IsLocked == true
+                                         group d by new
+                                         {
+                                             d.ItemId,
+                                             d.MstArticle.ManualArticleCode,
+                                             d.MstArticle.Article,
+                                             d.MstArticle.UnitId,
+                                             d.MstArticle.MstUnit.Unit
+                                         }
+                                     into g
+                                         select new RepInventoryReportStockCardModel
+                                         {
+                                             InventoryDate = Convert.ToDateTime(startDate),
+                                             Document = "Beginning",
+                                             DocumentNo = "NA",
+                                             ItemId = g.Key.ItemId,
+                                             Barcode = g.Key.ManualArticleCode,
+                                             ItemDescription = g.Key.Article,
+                                             UnitId = g.Key.UnitId,
+                                             Unit = g.Key.Unit,
+                                             BeginningQty = g.Sum(a => a.Quantity),
+                                             InQty = 0,
+                                             OutQty = 0,
+                                             EndingQty = g.Sum(a => a.Quantity)
+                                         };
+                if (beginningInventory.Any())
+                {
+                    foreach (var beginning in beginningInventory)
+                    {
+                        listStockCardReport.Add(new RepInventoryReportStockCardModel
+                        {
+                            InventoryDate = beginning.InventoryDate,
+                            Document = beginning.Document,
+                            DocumentNo = beginning.DocumentNo,
+                            ItemId = beginning.ItemId,
+                            Barcode = beginning.Barcode,
+                            ItemDescription = beginning.ItemDescription,
+                            UnitId = beginning.UnitId,
+                            Unit = beginning.Unit,
+                            BeginningQty = beginning.BeginningQty,
+                            InQty = 0,
+                            OutQty = 0,
+                            EndingQty = beginning.EndingQty
+                        });
+                    }
+                }
+                var currentInventory = from d in db.TrnInventories.OrderBy(a => a.InventoryDate)
+                                       where d.InventoryDate >= dateStart
+                                       && d.InventoryDate <= dateEnd
+                                       && d.ItemId == itemId
+                                       && d.MstArticle.IsInventory == true
+                                       && d.MstArticle.IsLocked == true
+                                       select new RepInventoryReportStockCardModel
+                                       {
+                                           InventoryDate = d.InventoryDate,
+                                           Document = d.SIId != null ? "Charge" : d.INId != null ? "Stock-In" : d.OTId != null ? "Stock-Out" : "Return",
+                                           DocumentNo = d.SIId != null ? d.TrnSalesInvoice.SINumber : d.INId != null ? d.TrnStockIn.INNumber : d.OTId != null ? d.TrnStockOut.OTNumber : d.TrnReturn.ReturnNumber,
+                                           ItemId = d.ItemId,
+                                           Barcode = d.MstArticle.ManualArticleCode,
+                                           ItemDescription = d.MstArticle.Article,
+                                           UnitId = d.MstArticle.UnitId,
+                                           Unit = d.MstArticle.MstUnit.Unit,
+                                           BeginningQty = 0,
+                                           InQty = d.QuantityIn,
+                                           OutQty = d.QuantityOut,
+                                           EndingQty = d.Quantity
+                                       };
+                if (currentInventory.Any())
+                {
+                    foreach (var current in currentInventory)
+                    {
+                        listStockCardReport.Add(new RepInventoryReportStockCardModel
+                        {
+                            InventoryDate = current.InventoryDate,
+                            Document = current.Document,
+                            DocumentNo = current.DocumentNo,
+                            ItemId = current.ItemId,
+                            Barcode = current.Barcode,
+                            ItemDescription = current.ItemDescription,
+                            UnitId = current.UnitId,
+                            Unit = current.Unit,
+                            BeginningQty = current.BeginningQty,
+                            InQty = current.InQty,
+                            OutQty = current.OutQty,
+                            EndingQty = current.EndingQty
+                        });
+                    }
+                }
+                return listStockCardReport.ToList();
+            }
         }
     }
 }

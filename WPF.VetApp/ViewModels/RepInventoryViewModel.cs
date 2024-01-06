@@ -255,7 +255,7 @@ namespace WPF.VetApp.ViewModels
 					}
 					else
 					{
-						new RepInventoryReportCost(StartDate, EndDate, BranchId, ItemId);
+						new RepInventoryReportCost(Convert.ToDateTime(StartDate).ToShortDateString(), Convert.ToDateTime(EndDate).ToShortDateString(), BranchId, ItemId);
 					}
 				}
 				else if (reportValue == "Inventory Report (Price)")
@@ -268,7 +268,7 @@ namespace WPF.VetApp.ViewModels
 					}
 					else
 					{
-						new RepInventoryReportPrice(StartDate, EndDate, BranchId, ItemId);
+						new RepInventoryReportPrice(Convert.ToDateTime(StartDate).ToShortDateString(), Convert.ToDateTime(EndDate).ToShortDateString(), BranchId, ItemId);
 					}
 				}
 				else if (reportValue == "Stock Card")
@@ -281,7 +281,14 @@ namespace WPF.VetApp.ViewModels
 					}
 					else
 					{
-						//new RepSalesCustomerWithPetDetails(CustomerId);
+						if(inventoryView.cbBarcode.Text == "All" || inventoryView.cbItem.Text == "All")
+                        {
+							MessageBox.Show("Please select item!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+						}
+                        else
+                        {
+							new RepInventoryReportStockCard(Convert.ToDateTime(StartDate).ToShortDateString(), Convert.ToDateTime(EndDate).ToShortDateString(), BranchId, ItemId);
+						}
 					}
 				}
 				else if (reportValue == "Stock - In Detail Report")
@@ -327,7 +334,7 @@ namespace WPF.VetApp.ViewModels
 					}
 					else
 					{
-						new RepInventoryReportPhysicalCount(StartDate, EndDate, BranchId, ItemId);
+						new RepInventoryReportPhysicalCount(Convert.ToDateTime(StartDate).ToShortDateString(), Convert.ToDateTime(EndDate).ToShortDateString(), BranchId, ItemId);
 					}
 				}
 				else

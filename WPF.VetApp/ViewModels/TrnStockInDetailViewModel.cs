@@ -430,6 +430,8 @@ namespace WPF.VetApp.ViewModels
                             NewRecordInformation = "NA",
                         };
                         auditTrail.AddRecord(auditEntity);
+
+                        oldRecord = auditTrail.GetObjectString(StockInModel);
                     }
                     else
                     {
@@ -444,6 +446,19 @@ namespace WPF.VetApp.ViewModels
                         GetStockInItemList(_id);
                     };
                     trnStockInItemDetailView.Show();
+
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnStockIn",
+                        FormInformation = "TrnStockInDetailView",
+                        ActionInformation = "Add Stock - In Item",
+                        PreviousRecordInformation = "NA",
+                        NewRecordInformation = "NA",
+                    };
+                    auditTrail.AddRecord(auditEntity);
                 }
             }
             else

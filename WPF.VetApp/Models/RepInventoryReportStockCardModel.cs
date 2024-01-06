@@ -10,6 +10,7 @@ namespace WPF.VetApp.Models
     {
         public DateTime InventoryDate;
         public string Document;
+        public string DocumentNo;
         public int ItemId;
         public string Barcode;
         public string ItemDescription;

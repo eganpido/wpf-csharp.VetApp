@@ -299,6 +299,12 @@
     <Compile Include="Reports\RepInventoryReportPrice.Designer.cs">
       <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\RepInventoryReportStockCard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepInventoryReportStockCard.Designer.cs">
+      <DependentUpon>RepInventoryReportStockCard.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\RepInventoryReportStockInDetailReport.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -992,6 +998,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepInventoryReportPrice.resx">
       <DependentUpon>RepInventoryReportPrice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepInventoryReportStockCard.resx">
+      <DependentUpon>RepInventoryReportStockCard.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepInventoryReportStockInDetailReport.resx">
       <DependentUpon>RepInventoryReportStockInDetailReport.cs</DependentUpon>
