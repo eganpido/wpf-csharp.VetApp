@@ -428,7 +428,7 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         newORId = collectionRepository.AddRecord(CollectionModel);
 
-                        TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, newORId);
+                        TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, newORId, Convert.ToDecimal(CollectionModel.BalanceAmount) - Convert.ToDecimal(CollectionModel.Amount));
                         trnCollectionLineDetailView.Closed += (ss, ee) =>
                         {
                             _id = newORId;
@@ -459,7 +459,7 @@ namespace WPF.VetApp.ViewModels
                 }
                 else
                 {
-                    TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, _id);
+                    TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(0, _id, Convert.ToDecimal(CollectionModel.BalanceAmount) - Convert.ToDecimal(CollectionModel.Amount));
                     trnCollectionLineDetailView.Closed += (ss, ee) =>
                     {
                         GetCollectionLineList(_id);
@@ -484,6 +484,7 @@ namespace WPF.VetApp.ViewModels
                 PayTypeId = data.PayTypeId,
                 PayType = data.PayType,
                 Amount = data.Amount,
+                ChangeAmount = data.ChangeAmount,
                 CheckNumber = data.CheckNumber,
                 CheckDate = data.CheckDate,
                 CheckBank = data.CheckBank
@@ -515,7 +516,7 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanEditLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
-                TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(id, CollectionLineModel.SelectedCollectionLine.ORId);
+                TrnCollectionLineDetailView trnCollectionLineDetailView = new TrnCollectionLineDetailView(id, CollectionLineModel.SelectedCollectionLine.ORId, Convert.ToDecimal(CollectionModel.BalanceAmount) - Convert.ToDecimal(CollectionModel.Amount));
                 trnCollectionLineDetailView.Closed += (ss, ee) =>
                 {
                     GetCollectionLineList(_id);

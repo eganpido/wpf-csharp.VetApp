@@ -113,12 +113,7 @@ namespace WPF.VetApp.DataAccess
             {
 				amount = records.Sum(a => a.Amount);
 			}
-			var record = (from d in db.TrnSalesInvoices where d.Id == siId select d).Single();
-			if (record != null)
-			{
-				record.Amount = amount;
-				db.SubmitChanges();
-			}
+
 			return string.Format("{0:#,0.00}", amount);
 		}
 		public bool CheckItemIsLocked(int itemId)

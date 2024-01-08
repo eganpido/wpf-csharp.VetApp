@@ -27,6 +27,7 @@ namespace WPF.VetApp.DataAccess
 							 ORId = d.ORId,
 							 Particulars = d.Particulars,
 							 Amount = string.Format("{0:#,0.00}", d.Amount),
+							 ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
 							 PayTypeId = d.PayTypeId,
 							 PayType = d.MstPayType.PayType,
 							 CheckNumber = d.CheckNumber,
@@ -45,6 +46,7 @@ namespace WPF.VetApp.DataAccess
 							  ORId = d.ORId,
 							  Particulars = d.Particulars,
 							  Amount = string.Format("{0:#,0.00}", d.Amount),
+							  ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
 							  PayTypeId = d.PayTypeId,
 							  PayType = d.MstPayType.PayType,
 							  CheckNumber = d.CheckNumber,
@@ -64,6 +66,7 @@ namespace WPF.VetApp.DataAccess
 					ORId = record.ORId,
 					Particulars = record.Particulars,
 					Amount = Convert.ToDecimal(record.Amount),
+					ChangeAmount = Convert.ToDecimal(record.ChangeAmount),
 					PayTypeId = record.PayTypeId,
 					CheckNumber = record.CheckNumber,
 					CheckDate = Convert.ToDateTime(record.CheckDate),
@@ -81,6 +84,7 @@ namespace WPF.VetApp.DataAccess
 				record.Particulars = data.Particulars;
 				record.PayTypeId = data.PayTypeId;
 				record.Amount = Convert.ToDecimal(data.Amount);
+				record.ChangeAmount = Convert.ToDecimal(data.ChangeAmount);
 				record.CheckNumber = data.CheckNumber;
 				record.CheckDate = Convert.ToDateTime(data.CheckDate);
 				record.CheckBank = data.CheckBank;
@@ -107,12 +111,6 @@ namespace WPF.VetApp.DataAccess
 				amount = records.Sum(a => a.Amount);
 			}
 
-			var record = (from d in db.TrnCollections where d.Id == orId select d).Single();
-			if (record != null)
-            {
-				record.Amount = amount;
-				db.SubmitChanges();
-            }
 		    return string.Format("{0:#,0.00}", amount);
 		}
 	}

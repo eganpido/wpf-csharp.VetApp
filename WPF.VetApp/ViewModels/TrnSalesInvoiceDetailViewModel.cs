@@ -355,6 +355,7 @@ namespace WPF.VetApp.ViewModels
                         UpdatedBy = SetUpdatedBy();
                         salesInvoiceRepository.UpdateRecord(InvoiceModel);
 
+                        oldRecord = auditTrail.GetObjectString(InvoiceModel);
                         string newRecord = auditTrail.GetObjectString(InvoiceModel);
                         SysAuditTrailModel auditEntity = new SysAuditTrailModel
                         {
@@ -560,7 +561,7 @@ namespace WPF.VetApp.ViewModels
                     GetSalesInvoiceItemList(_id);
                     InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
 
-                    string oldRecord = auditTrail.GetObjectString(InvoiceModel.SelectedInvoiceRecord);
+                    string oldRecord = auditTrail.GetObjectString(InvoiceItemModel.SelectedInvoiceItemRecord);
                     SysAuditTrailModel auditEntity = new SysAuditTrailModel
                     {
                         UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,

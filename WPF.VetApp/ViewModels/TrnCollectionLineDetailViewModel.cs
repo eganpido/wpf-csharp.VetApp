@@ -20,6 +20,8 @@ namespace WPF.VetApp.ViewModels
         public UserRights userRights;
         public int _id;
         public int _orId;
+        public decimal balanceAmount;
+        public decimal paidAmount;
         private string companyName;
         private string programVersion;
         public TrnCollectionLineDetailView trnCollectionLineDetailView;
@@ -30,12 +32,13 @@ namespace WPF.VetApp.ViewModels
         private ICommand saveCommand;
         AuditTrail auditTrail;
         private string oldRecord;
-        public TrnCollectionLineDetailViewModel(int id, int orId, TrnCollectionLineDetailView collectionLineDetailView)
+        public TrnCollectionLineDetailViewModel(int id, int orId, TrnCollectionLineDetailView collectionLineDetailView, decimal salesBalanceAmount)
         {
             userRights = new UserRights();
             formId = userRights.GetFormId("TrnCollectionLineDetailView");
             _id = id;
             _orId = orId;
+            balanceAmount = salesBalanceAmount;
             trnCollectionLineDetailView = collectionLineDetailView;
             collectionLineRepository = new TrnCollectionLineRepository();
             payTypeRepository = new MstPayTypeRepository();
@@ -49,8 +52,10 @@ namespace WPF.VetApp.ViewModels
             else
             {
                 decimal amount = 0;
+                decimal changeAmount = 0;
                 CollectionLineModel.PayTypeId = 1;
                 CollectionLineModel.Amount = string.Format("{0:#,0.00}", amount);
+                CollectionLineModel.ChangeAmount = string.Format("{0:#,0.00}", changeAmount);
                 CollectionLineModel.Particulars = "NA";
                 CollectionLineModel.CheckNumber = "NA";
                 CollectionLineModel.CheckDate = DateTime.Now.ToShortDateString();
@@ -83,6 +88,19 @@ namespace WPF.VetApp.ViewModels
                 OnPropertyChanged("ProgramVersion");
             }
         }
+        public decimal PaidAmount
+        {
+            get
+            {
+                return paidAmount;
+            }
+            set
+            {
+                paidAmount = value;
+                OnPropertyChanged("PaidAmount");
+                ComputeChangeAmount();
+            }
+        }
         public ICommand SaveCommand
         {
             get
@@ -102,6 +120,8 @@ namespace WPF.VetApp.ViewModels
             CollectionLineModel.PayTypeId = edit.PayTypeId;
             CollectionLineModel.PayType = edit.PayType;
             CollectionLineModel.Amount = edit.Amount;
+            PaidAmount = Convert.ToDecimal(edit.Amount);
+            CollectionLineModel.ChangeAmount = edit.ChangeAmount;
             CollectionLineModel.Particulars = edit.Particulars;
             CollectionLineModel.CheckNumber = edit.CheckNumber;
             CollectionLineModel.CheckDate = edit.CheckDate;
@@ -207,6 +227,22 @@ namespace WPF.VetApp.ViewModels
         {
             CompanyName = sysCurrentRepository.GetCurrentSettings().companyName;
             ProgramVersion = sysCurrentRepository.GetCurrentSettings().programVersion;
+        }
+        public void ComputeChangeAmount()
+        {
+            decimal changeAmount;
+            decimal _balanceAmount;
+            _balanceAmount = balanceAmount;
+            if(PaidAmount < _balanceAmount)
+            {
+                changeAmount = 0;
+            }
+            else
+            {
+                changeAmount = PaidAmount - _balanceAmount;
+            }
+            CollectionLineModel.Amount = string.Format("{0:#,0.00}", PaidAmount);
+            CollectionLineModel.ChangeAmount = string.Format("{0:#,0.00}", changeAmount);
         }
     }
 }

@@ -6,7 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="TrnCollectionDetailView" Height="660" Width="900"
+        Title="TrnCollectionDetailView" Height="660" Width="1200"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
@@ -245,10 +245,14 @@
                                             IsReadOnly="True"
                                             Width="150"
                                             Binding="{Binding Path=PayType}"/>
-                        <DataGridTextColumn Header="Amount"
+                        <DataGridTextColumn Header="Received Amount"
                                             IsReadOnly="True"
                                             Width="140"
                                             Binding="{Binding Path=Amount}"/>
+                        <DataGridTextColumn Header="Change"
+                                            IsReadOnly="True"
+                                            Width="140"
+                                            Binding="{Binding Path=ChangeAmount}"/>
                         <DataGridTextColumn Header="Particulars"
                                             IsReadOnly="True"
                                             Width="*"

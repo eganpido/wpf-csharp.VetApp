@@ -6,7 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="TrnCollectionLineDetailView" Height="480" Width="550"
+        Title="TrnCollectionLineDetailView" Height="550" Width="550"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
@@ -145,12 +145,29 @@
                              Style="{StaticResource TextboxDefaultStyle}"
                              Width="150"
                              Height="35"
-                             Text="{Binding Path=CollectionLineModel.Amount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             Text="{Binding Path=PaidAmount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              IsEnabled="True"
                              FontWeight="DemiBold"
-                             HorizontalContentAlignment="Center"
+                             HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"
                              GotFocus="txtAmount_GotFocus">
+                </TextBox>
+            </StackPanel>
+            <StackPanel Orientation="Vertical"
+                            Margin="10 312 10 10"
+                            Grid.Row="1">
+                <TextBlock Text="Change Amount"
+                               FontFamily="Segoe UI"/>
+                <TextBox x:Name="txtChangeAmount"
+                             Style="{StaticResource TextboxDefaultStyle}"
+                             Width="150"
+                             Height="35"
+                             Text="{Binding Path=CollectionLineModel.ChangeAmount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="false"
+                             FontWeight="DemiBold"
+                             HorizontalContentAlignment="Right"
+                             VerticalContentAlignment="Center"
+                             GotFocus="txtChangeAmount_GotFocus">
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Vertical"

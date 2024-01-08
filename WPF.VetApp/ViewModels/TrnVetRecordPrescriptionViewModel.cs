@@ -176,7 +176,6 @@ namespace WPF.VetApp.ViewModels
                 };
                 trnVetRecordPrescriptionDetailView.ShowDialog();
 
-                string oldRecord = auditTrail.GetObjectString(PrescriptionModel.SelectedVetRecordPrescription);
                 SysAuditTrailModel auditEntity = new SysAuditTrailModel
                 {
                     UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,

@@ -20,10 +20,10 @@ namespace WPF.VetApp.Views
     /// </summary>
     public partial class TrnCollectionLineDetailView : Window
     {
-        public TrnCollectionLineDetailView(int id, int orId)
+        public TrnCollectionLineDetailView(int id, int orId, decimal salesBalanceAmount)
         {
             InitializeComponent();
-            DataContext = new TrnCollectionLineDetailViewModel(id, orId, this);
+            DataContext = new TrnCollectionLineDetailViewModel(id, orId, this, salesBalanceAmount);
         }
 
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
@@ -55,6 +55,11 @@ namespace WPF.VetApp.Views
         private void txtAmount_GotFocus(object sender, RoutedEventArgs e)
         {
             txtAmount.SelectAll();
+        }
+
+        private void txtChangeAmount_GotFocus(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
