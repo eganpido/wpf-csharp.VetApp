@@ -249,7 +249,6 @@ namespace WPF.VetApp.ViewModels
 				};
 				mstTaxTypeDetailView.ShowDialog();
 
-				string oldRecord = auditTrail.GetObjectString(TaxTypeModel.SelectedTax);
 				SysAuditTrailModel auditEntity = new SysAuditTrailModel
 				{
 					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,

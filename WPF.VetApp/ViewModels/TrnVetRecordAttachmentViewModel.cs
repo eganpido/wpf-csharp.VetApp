@@ -101,6 +101,17 @@ namespace WPF.VetApp.ViewModels
                 MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+        public void GetAttachment(int id)
+        {
+            var edit = attachmentRepository.Get(id);
+            AttachmentModel.SelectedVetRecordAttachment = new TrnVetRecordAttachmentModel();
+            AttachmentModel.SelectedVetRecordAttachment.Id = edit.Id;
+            AttachmentModel.SelectedVetRecordAttachment.VRId = edit.VRId;
+            AttachmentModel.SelectedVetRecordAttachment.AttachmentDate = edit.AttachmentDate;
+            AttachmentModel.SelectedVetRecordAttachment.Remarks = edit.Remarks;
+            AttachmentModel.SelectedVetRecordAttachment.AttachmentFileName = edit.AttachmentFileName;
+            AttachmentModel.SelectedVetRecordAttachment.AttachmentFilePath = edit.AttachmentFilePath;
+        }
         private void DeleteSelectedAttachment(int id)
         {
             proceed = userRights.CanDelete(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
@@ -113,6 +124,7 @@ namespace WPF.VetApp.ViewModels
                     //{
                     //    DeleteAttachedImage(selected.AttachmentFilePath);
                     //}
+                    GetAttachment(id);
                     attachmentRepository.DeleteRecord(id);
                     GetAttachmentList(_vrId);
 
@@ -151,7 +163,6 @@ namespace WPF.VetApp.ViewModels
                 };
                 trnVetRecordAttachmentDetailView.ShowDialog();
 
-                string oldRecord = auditTrail.GetObjectString(AttachmentModel.SelectedVetRecordAttachment);
                 SysAuditTrailModel auditEntity = new SysAuditTrailModel
                 {
                     UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,

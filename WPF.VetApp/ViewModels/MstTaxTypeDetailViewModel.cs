@@ -215,6 +215,8 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
+                oldRecord = auditTrail.GetObjectString(TaxTypeModel);
+
                 TaxTypeModel.IsLocked = false;
                 TaxTypeModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 TaxTypeModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;

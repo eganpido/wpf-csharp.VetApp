@@ -300,6 +300,8 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
+                oldRecord = auditTrail.GetObjectString(CollectionModel);
+
                 CollectionModel.IsLocked = false;
                 CollectionModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 CollectionModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
@@ -451,6 +453,8 @@ namespace WPF.VetApp.ViewModels
                             NewRecordInformation = "NA",
                         };
                         auditTrail.AddRecord(auditEntity);
+
+                        oldRecord = auditTrail.GetObjectString(CollectionModel);
                     }
                     else
                     {

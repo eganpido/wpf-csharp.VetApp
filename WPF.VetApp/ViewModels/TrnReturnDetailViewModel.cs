@@ -295,6 +295,8 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
+                oldRecord = auditTrail.GetObjectString(ReturnModel);
+
                 ReturnModel.IsLocked = false;
                 ReturnModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 ReturnModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
@@ -421,7 +423,7 @@ namespace WPF.VetApp.ViewModels
         private void ViewAddItem()
         {
             int newId;
-            proceed = userRights.CanAdd(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            proceed = userRights.CanAddLine(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
                 if (_id == 0)
@@ -463,6 +465,8 @@ namespace WPF.VetApp.ViewModels
                             NewRecordInformation = "NA",
                         };
                         auditTrail.AddRecord(auditEntity);
+
+                        oldRecord = auditTrail.GetObjectString(ReturnModel);
                     }
                     else
                     {

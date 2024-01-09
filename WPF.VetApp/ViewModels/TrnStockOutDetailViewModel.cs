@@ -269,6 +269,8 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
+                oldRecord = auditTrail.GetObjectString(StockOutModel);
+
                 StockOutModel.IsLocked = false;
                 StockOutModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 StockOutModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
@@ -437,6 +439,8 @@ namespace WPF.VetApp.ViewModels
                             NewRecordInformation = "NA",
                         };
                         auditTrail.AddRecord(auditEntity);
+
+                        oldRecord = auditTrail.GetObjectString(StockOutModel);
                     }
                     else
                     {

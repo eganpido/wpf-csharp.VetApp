@@ -240,7 +240,6 @@ namespace WPF.VetApp.ViewModels
 				};
 				mstTermDetailView.ShowDialog();
 
-				string oldRecord = auditTrail.GetObjectString(TermModel.SelectedTerm);
 				SysAuditTrailModel auditEntity = new SysAuditTrailModel
 				{
 					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,

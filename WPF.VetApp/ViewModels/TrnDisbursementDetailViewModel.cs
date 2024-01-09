@@ -534,6 +534,8 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanUnlock(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
+                oldRecord = auditTrail.GetObjectString(DisbursementModel);
+
                 DisbursementModel.IsLocked = false;
                 DisbursementModel.UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId;
                 DisbursementModel.UpdatedByUsername = sysCurrentRepository.GetCurrentSettings().CurrentUserName;
@@ -630,7 +632,8 @@ namespace WPF.VetApp.ViewModels
                             DisbursementModel.UpdatedDateTime = DateTime.Now;
                             CreatedBy = SetCreatedBy();
                             UpdatedBy = SetUpdatedBy();
-                            disbursementRepository.AddRecord(DisbursementModel);
+                            _id = disbursementRepository.AddRecord(DisbursementModel);
+                            DisbursementModel.Id = _id;
 
                             string newRecord = auditTrail.GetObjectString(DisbursementModel);
                             SysAuditTrailModel auditEntity = new SysAuditTrailModel
