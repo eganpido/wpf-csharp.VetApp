@@ -21,6 +21,7 @@ namespace WPF.VetApp.ViewModels
         public UserRights userRights;
         private bool canLock;
         private bool canUnlock;
+        private bool canRemittance;
         private bool enableInputs;
         private string createdBy;
         private string updatedBy;
@@ -129,6 +130,18 @@ namespace WPF.VetApp.ViewModels
             {
                 canUnlock = value;
                 OnPropertyChanged("CanUnlock");
+            }
+        }
+        public bool CanRemittance
+        {
+            get
+            {
+                return canRemittance;
+            }
+            set
+            {
+                canRemittance = value;
+                OnPropertyChanged("CanRemittance");
             }
         }
         public bool EnableInputs
@@ -532,12 +545,14 @@ namespace WPF.VetApp.ViewModels
             {
                 CanLock = false;
                 CanUnlock = true;
+                CanRemittance = true;
                 EnableInputs = false;
             }
             else
             {
                 CanLock = true;
                 CanUnlock = false;
+                CanRemittance = false;
                 EnableInputs = true;
             }
         }
@@ -710,20 +725,27 @@ namespace WPF.VetApp.ViewModels
             proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
             if (proceed)
             {
-                new RepRemittanceReport(DisbursementModel.Id);
-
-                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                if(DisbursementModel.ArticleId == 17)
                 {
-                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
-                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
-                    AuditDateTime = DateTime.Now,
-                    TableInformation = "TrnDisbursement",
-                    FormInformation = "TrnCashInOutDetailView",
-                    ActionInformation = "Print Remittance",
-                    PreviousRecordInformation = "NA",
-                    NewRecordInformation = "NA",
-                };
-                auditTrail.AddRecord(auditEntity);
+                    new RepRemittanceReport(DisbursementModel.Id);
+
+                    SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                    {
+                        UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                        Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                        AuditDateTime = DateTime.Now,
+                        TableInformation = "TrnDisbursement",
+                        FormInformation = "TrnCashInOutDetailView",
+                        ActionInformation = "Print Remittance",
+                        PreviousRecordInformation = "NA",
+                        NewRecordInformation = "NA",
+                    };
+                    auditTrail.AddRecord(auditEntity);
+                }
+                else
+                {
+                    MessageBox.Show("Cannot proceed. Wrong Article!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
             else
             {
