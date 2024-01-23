@@ -98,13 +98,18 @@ namespace WPF.VetApp.DataAccess
         }
         public void UpdateRecord(MstArticlePetModel data)
         {
+            DateTime? dateOfBirth = null;
             var record = (from d in db.MstArticlePets where d.Id == data.Id select d).Single();
             if (record != null)
             {
+                if (record.DateOfBirth != null)
+                {
+                    dateOfBirth = Convert.ToDateTime(record.DateOfBirth);
+                }
                 record.PetName = data.PetName;
                 record.Species = data.Species;
                 record.Breed = data.Breed;
-                record.DateOfBirth = Convert.ToDateTime(data.DateOfBirth);
+                record.DateOfBirth = dateOfBirth;
                 record.Gender = data.Gender;
                 record.IsLocked = true;
                 record.UpdatedById = data.UpdatedById;
