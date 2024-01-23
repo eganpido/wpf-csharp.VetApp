@@ -119,9 +119,10 @@ namespace WPF.VetApp.ViewModels
             CollectionLineModel.ORId = edit.ORId;
             CollectionLineModel.PayTypeId = edit.PayTypeId;
             CollectionLineModel.PayType = edit.PayType;
-            CollectionLineModel.Amount = edit.Amount;
-            PaidAmount = Convert.ToDecimal(edit.Amount);
+            CollectionLineModel.ReceivedAmount = edit.ReceivedAmount;
+            PaidAmount = Convert.ToDecimal(edit.ReceivedAmount);
             CollectionLineModel.ChangeAmount = edit.ChangeAmount;
+            CollectionLineModel.Amount = edit.Amount;
             CollectionLineModel.Particulars = edit.Particulars;
             CollectionLineModel.CheckNumber = edit.CheckNumber;
             CollectionLineModel.CheckDate = edit.CheckDate;
@@ -241,8 +242,10 @@ namespace WPF.VetApp.ViewModels
             {
                 changeAmount = PaidAmount - _balanceAmount;
             }
-            CollectionLineModel.Amount = string.Format("{0:#,0.00}", PaidAmount);
+            CollectionLineModel.ReceivedAmount = string.Format("{0:#,0.00}", PaidAmount);
             CollectionLineModel.ChangeAmount = string.Format("{0:#,0.00}", changeAmount);
+            decimal amount = Convert.ToDecimal(CollectionLineModel.ReceivedAmount) - Convert.ToDecimal(CollectionLineModel.ChangeAmount);
+            CollectionLineModel.Amount = string.Format("{0:#,0.00}", amount);
         }
     }
 }

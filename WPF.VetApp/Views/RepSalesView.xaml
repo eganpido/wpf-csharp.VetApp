@@ -43,7 +43,7 @@
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
                 <ListBoxItem Content="Customer Information with Pet Details" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
-                <ListBoxItem Content="Billing Audit Trail" Padding="5"></ListBoxItem>
+                <ListBoxItem Content="Audit Trail" Padding="5"></ListBoxItem>
                 <ListBoxItem Content=" " Padding="5"></ListBoxItem>
                 <ListBoxItem Content="Billing Items per Category" Padding="5"></ListBoxItem>
             </ListBox>

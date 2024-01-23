@@ -141,6 +141,40 @@ namespace WPF.VetApp.DataAccess
                           };
             return records.Where(d => d.DisbursementNumber.ToUpper().Contains(filter.ToUpper()) || d.Article.ToUpper().Contains(filter.ToUpper())).ToList();
         }
+        public List<TrnDisbursementModel> GetAllCashInOut(string disbursementDate, int disbursementId, int branchId)
+        {
+            var records = from d in db.TrnDisbursements
+                          where d.DisbursementDate == Convert.ToDateTime(disbursementDate)
+                          && d.BranchId == branchId
+                          && d.Id != disbursementId
+                          select new TrnDisbursementModel
+                          {
+                              Id = d.Id,
+                              Amount = string.Format("{0:#,0}", d.Amount)
+                          };
+            return records.ToList();
+        }
+        public List<TrnCollectionLineModel> GetAllCollectionExceptCash(string disbursementDate)
+        {
+            var records = from d in db.TrnCollectionLines
+                          where d.TrnCollection.ORDate == Convert.ToDateTime(disbursementDate)
+                          && d.PayTypeId != 1
+                          select new TrnCollectionLineModel
+                          {
+                              Id = d.Id,
+                              ORId = d.ORId,
+                              Particulars = d.Particulars,
+                              ReceivedAmount = string.Format("{0:#,0.00}", d.ReceivedAmount),
+                              ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
+                              Amount = string.Format("{0:#,0.00}", d.Amount),
+                              PayTypeId = d.PayTypeId,
+                              PayType = d.MstPayType.PayType,
+                              CheckNumber = d.CheckNumber,
+                              CheckDate = d.CheckDate.ToShortDateString(),
+                              CheckBank = d.CheckBank
+                          };
+            return records.ToList();
+        }
         public int AddRecord(TrnDisbursementModel record)
         {
             SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
@@ -266,6 +300,24 @@ namespace WPF.VetApp.DataAccess
                 code = FillLeadingZeroes(newCode, 10);
             }
             return code;
+        }
+        public List<TrnCollectionLineModel> GetPaymentsGroupByPayType(string remittanceDate)
+        {
+            var records = from d in db.TrnCollectionLines
+                          where d.TrnCollection.ORDate == Convert.ToDateTime(remittanceDate)
+                          group d by new
+                          {
+                              d.PayTypeId,
+                              d.MstPayType.PayType
+                          }
+                          into g
+                          select new TrnCollectionLineModel
+                          {
+                              PayTypeId = g.Key.PayTypeId,
+                              PayType = g.Key.PayType,
+                              Amount = string.Format("{0:#,0.00}", g.Sum(a => a.Amount)),
+                          };
+            return records.ToList();
         }
     }
 }

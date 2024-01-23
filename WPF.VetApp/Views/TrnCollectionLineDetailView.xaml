@@ -6,7 +6,7 @@
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="TrnCollectionLineDetailView" Height="550" Width="550"
+        Title="TrnCollectionLineDetailView" Height="600" Width="550"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
@@ -139,7 +139,7 @@
             <StackPanel Orientation="Vertical"
                             Margin="10 250 10 10"
                             Grid.Row="1">
-                <TextBlock Text="Paid Amount"
+                <TextBlock Text="Received Amount"
                                FontFamily="Segoe UI"/>
                 <TextBox x:Name="txtAmount"
                              Style="{StaticResource TextboxDefaultStyle}"
@@ -168,6 +168,19 @@
                              HorizontalContentAlignment="Right"
                              VerticalContentAlignment="Center"
                              GotFocus="txtChangeAmount_GotFocus">
+                </TextBox>
+                <TextBlock Text="Amount"
+                               FontFamily="Segoe UI"/>
+                <TextBox x:Name="txtTotalAmount"
+                             Style="{StaticResource TextboxDefaultStyle}"
+                             Width="150"
+                             Height="35"
+                             Text="{Binding Path=CollectionLineModel.Amount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="false"
+                             FontWeight="DemiBold"
+                             HorizontalContentAlignment="Right"
+                             VerticalContentAlignment="Center"
+                             GotFocus="txtTotalAmount_GotFocus">
                 </TextBox>
             </StackPanel>
             <StackPanel Orientation="Vertical"

@@ -26,8 +26,9 @@ namespace WPF.VetApp.DataAccess
 							 Id = d.Id,
 							 ORId = d.ORId,
 							 Particulars = d.Particulars,
-							 Amount = string.Format("{0:#,0.00}", d.Amount),
+							 ReceivedAmount = string.Format("{0:#,0.00}", d.ReceivedAmount),
 							 ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
+							 Amount = string.Format("{0:#,0.00}", d.Amount),
 							 PayTypeId = d.PayTypeId,
 							 PayType = d.MstPayType.PayType,
 							 CheckNumber = d.CheckNumber,
@@ -45,8 +46,9 @@ namespace WPF.VetApp.DataAccess
 							  Id = d.Id,
 							  ORId = d.ORId,
 							  Particulars = d.Particulars,
-							  Amount = string.Format("{0:#,0.00}", d.Amount),
+							  ReceivedAmount = string.Format("{0:#,0.00}", d.ReceivedAmount),
 							  ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
+							  Amount = string.Format("{0:#,0.00}", d.Amount),
 							  PayTypeId = d.PayTypeId,
 							  PayType = d.MstPayType.PayType,
 							  CheckNumber = d.CheckNumber,
@@ -64,8 +66,9 @@ namespace WPF.VetApp.DataAccess
 							  Id = d.Id,
 							  ORId = d.ORId,
 							  Particulars = d.Particulars,
-							  Amount = string.Format("{0:#,0.00}", d.Amount),
+							  ReceivedAmount = string.Format("{0:#,0.00}", d.ReceivedAmount),
 							  ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
+							  Amount = string.Format("{0:#,0.00}", d.Amount),
 							  PayTypeId = d.PayTypeId,
 							  PayType = d.MstPayType.PayType,
 							  CheckNumber = d.CheckNumber,
@@ -74,6 +77,7 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.ToList();
 		}
+		
 		public void AddRecord(TrnCollectionLineModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();
@@ -84,8 +88,9 @@ namespace WPF.VetApp.DataAccess
 					Id = record.Id,
 					ORId = record.ORId,
 					Particulars = record.Particulars,
-					Amount = Convert.ToDecimal(record.Amount),
+					ReceivedAmount = Convert.ToDecimal(record.ReceivedAmount),
 					ChangeAmount = Convert.ToDecimal(record.ChangeAmount),
+					Amount = Convert.ToDecimal(record.Amount),
 					PayTypeId = record.PayTypeId,
 					CheckNumber = record.CheckNumber,
 					CheckDate = Convert.ToDateTime(record.CheckDate),
@@ -102,8 +107,9 @@ namespace WPF.VetApp.DataAccess
 			{
 				record.Particulars = data.Particulars;
 				record.PayTypeId = data.PayTypeId;
-				record.Amount = Convert.ToDecimal(data.Amount);
+				record.ReceivedAmount = Convert.ToDecimal(data.ReceivedAmount);
 				record.ChangeAmount = Convert.ToDecimal(data.ChangeAmount);
+				record.Amount = Convert.ToDecimal(data.Amount);
 				record.CheckNumber = data.CheckNumber;
 				record.CheckDate = Convert.ToDateTime(data.CheckDate);
 				record.CheckBank = data.CheckBank;

@@ -248,11 +248,15 @@
                         <DataGridTextColumn Header="Received Amount"
                                             IsReadOnly="True"
                                             Width="140"
-                                            Binding="{Binding Path=Amount}"/>
+                                            Binding="{Binding Path=ReceivedAmount}"/>
                         <DataGridTextColumn Header="Change"
                                             IsReadOnly="True"
                                             Width="140"
                                             Binding="{Binding Path=ChangeAmount}"/>
+                        <DataGridTextColumn Header="Amount"
+                                            IsReadOnly="True"
+                                            Width="140"
+                                            Binding="{Binding Path=Amount}"/>
                         <DataGridTextColumn Header="Particulars"
                                             IsReadOnly="True"
                                             Width="*"

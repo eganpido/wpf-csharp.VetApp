@@ -487,8 +487,9 @@ namespace WPF.VetApp.ViewModels
                 Particulars = data.Particulars,
                 PayTypeId = data.PayTypeId,
                 PayType = data.PayType,
-                Amount = data.Amount,
+                ReceivedAmount = data.ReceivedAmount,
                 ChangeAmount = data.ChangeAmount,
+                Amount = data.Amount,
                 CheckNumber = data.CheckNumber,
                 CheckDate = data.CheckDate,
                 CheckBank = data.CheckBank

@@ -486,6 +486,14 @@
             <StackPanel Grid.Row="2" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">
+                <Button Content="Remittance"
+                            Style="{StaticResource ButtonDefaultGreenStyle}"
+                            Width="120"
+                            Margin="5"
+                            x:Name="btnRemittance"
+                            IsEnabled="{Binding Path=CanRemittance}"
+                            Command="{Binding RemittanceCommand}"
+                            Click="btnRemittance_Click"/>
                 <Button Content="Unlock"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"

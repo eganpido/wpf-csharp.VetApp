@@ -120,5 +120,10 @@ namespace WPF.VetApp.Views
         {
 
         }
+
+        private void btnRemittance_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

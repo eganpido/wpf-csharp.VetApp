@@ -154,7 +154,7 @@ namespace WPF.VetApp.Reports
                 {
                     foreach (var collectionLine in collectionLines)
                     {
-                        totalTenderAmount += Convert.ToDecimal(collectionLine.Amount);
+                        totalTenderAmount += Convert.ToDecimal(collectionLine.ReceivedAmount);
                         totalChangeAmount += Convert.ToDecimal(collectionLine.ChangeAmount);
                     }
                 }

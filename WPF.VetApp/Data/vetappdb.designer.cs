@@ -21803,9 +21803,11 @@ namespace WPF.VetApp.Data
 		
 		private string _CheckBank;
 		
-		private decimal _Amount;
+		private decimal _ReceivedAmount;
 		
 		private decimal _ChangeAmount;
+		
+		private decimal _Amount;
 		
 		private EntityRef<MstPayType> _MstPayType;
 		
@@ -21829,10 +21831,12 @@ namespace WPF.VetApp.Data
     partial void OnCheckDateChanged();
     partial void OnCheckBankChanging(string value);
     partial void OnCheckBankChanged();
-    partial void OnAmountChanging(decimal value);
-    partial void OnAmountChanged();
+    partial void OnReceivedAmountChanging(decimal value);
+    partial void OnReceivedAmountChanged();
     partial void OnChangeAmountChanging(decimal value);
     partial void OnChangeAmountChanged();
+    partial void OnAmountChanging(decimal value);
+    partial void OnAmountChanged();
     #endregion
 		
 		public TrnCollectionLine()
@@ -21990,22 +21994,22 @@ namespace WPF.VetApp.Data
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
-		public decimal Amount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReceivedAmount", DbType="Decimal(18,5) NOT NULL")]
+		public decimal ReceivedAmount
 		{
 			get
 			{
-				return this._Amount;
+				return this._ReceivedAmount;
 			}
 			set
 			{
-				if ((this._Amount != value))
+				if ((this._ReceivedAmount != value))
 				{
-					this.OnAmountChanging(value);
+					this.OnReceivedAmountChanging(value);
 					this.SendPropertyChanging();
-					this._Amount = value;
-					this.SendPropertyChanged("Amount");
-					this.OnAmountChanged();
+					this._ReceivedAmount = value;
+					this.SendPropertyChanged("ReceivedAmount");
+					this.OnReceivedAmountChanged();
 				}
 			}
 		}
@@ -22026,6 +22030,26 @@ namespace WPF.VetApp.Data
 					this._ChangeAmount = value;
 					this.SendPropertyChanged("ChangeAmount");
 					this.OnChangeAmountChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,5) NOT NULL")]
+		public decimal Amount
+		{
+			get
+			{
+				return this._Amount;
+			}
+			set
+			{
+				if ((this._Amount != value))
+				{
+					this.OnAmountChanging(value);
+					this.SendPropertyChanging();
+					this._Amount = value;
+					this.SendPropertyChanged("Amount");
+					this.OnAmountChanged();
 				}
 			}
 		}

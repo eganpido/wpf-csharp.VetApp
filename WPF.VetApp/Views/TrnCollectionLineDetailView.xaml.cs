@@ -61,5 +61,10 @@ namespace WPF.VetApp.Views
         {
 
         }
+
+        private void txtTotalAmount_GotFocus(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

@@ -19,10 +19,10 @@ namespace WPF.VetApp.Models
 		private string checkNumber;
 		private string checkDate;
 		private string checkBank;
+		private string receivedAmount;
 		private string amount;
 		private string changeAmount;
 		private TrnCollectionLineModel selectedCollectionLine;
-
 		public int Id
 		{
 			get
@@ -117,6 +117,18 @@ namespace WPF.VetApp.Models
 			{
 				checkBank = value;
 				OnPropertyChanged("CheckBank");
+			}
+		}
+		public string ReceivedAmount
+		{
+			get
+			{
+				return receivedAmount;
+			}
+			set
+			{
+				receivedAmount = value;
+				OnPropertyChanged("ReceivedAmount");
 			}
 		}
 		public string Amount

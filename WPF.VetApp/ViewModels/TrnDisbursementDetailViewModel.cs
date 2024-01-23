@@ -9,6 +9,7 @@ using System.Windows.Input;
 using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -47,6 +48,7 @@ namespace WPF.VetApp.ViewModels
         public TrnDisbursementModel DisbursementModel { get; set; }
         private ICommand unlockCommand;
         private ICommand lockCommand;
+        private ICommand remittanceCommand;
         AuditTrail auditTrail;
         private string oldRecord;
         public TrnDisbursementDetailViewModel(int id, TrnDisbursementDetailView trnDisbursementDetailView)
@@ -430,6 +432,16 @@ namespace WPF.VetApp.ViewModels
                 return lockCommand;
             }
         }
+        public ICommand RemittanceCommand
+        {
+            get
+            {
+                if (remittanceCommand == null)
+                    remittanceCommand = new RelayCommand(param => Remittance(), null);
+
+                return remittanceCommand;
+            }
+        }
         public void GetDisbursement(int id)
         {
             var edit = disbursementRepository.Get(id);
@@ -692,6 +704,31 @@ namespace WPF.VetApp.ViewModels
             DisbursementModel.Amount = string.Format("{0:#,0.00}", Convert.ToDecimal(DisbursementModel.Amount) + (Convert.ToInt32(DisbursementModel.Amount200) * 200));
             DisbursementModel.Amount = string.Format("{0:#,0.00}", Convert.ToDecimal(DisbursementModel.Amount) + (Convert.ToInt32(DisbursementModel.Amount500) * 500));
             DisbursementModel.Amount = string.Format("{0:#,0.00}", Convert.ToDecimal(DisbursementModel.Amount) + (Convert.ToInt32(DisbursementModel.Amount1000) * 1000));
+        }
+        private void Remittance()
+        {
+            proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                new RepRemittanceReport(DisbursementModel.Id);
+
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnDisbursement",
+                    FormInformation = "TrnCashInOutDetailView",
+                    ActionInformation = "Print Remittance",
+                    PreviousRecordInformation = "NA",
+                    NewRecordInformation = "NA",
+                };
+                auditTrail.AddRecord(auditEntity);
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
