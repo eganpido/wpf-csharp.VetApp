@@ -94,7 +94,7 @@
                             Style="{StaticResource ButtonTabStyle}"
                             Width="110"
                             Height="40"
-                            Content="Services"
+                            Content="Schedule"
                             Margin="0 5 2 5"
                             Click="btnServices_Click"
                             FontFamily="Segoe UI"

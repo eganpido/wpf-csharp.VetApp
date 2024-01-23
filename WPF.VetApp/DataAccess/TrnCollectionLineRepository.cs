@@ -55,6 +55,25 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.ToList();
 		}
+		public List<TrnCollectionLineModel> GetAllPerVetRecord(int vrId)
+		{
+			var records = from d in db.TrnCollectionLines
+						  where d.TrnCollection.VRId == vrId
+						  select new TrnCollectionLineModel
+						  {
+							  Id = d.Id,
+							  ORId = d.ORId,
+							  Particulars = d.Particulars,
+							  Amount = string.Format("{0:#,0.00}", d.Amount),
+							  ChangeAmount = string.Format("{0:#,0.00}", d.ChangeAmount),
+							  PayTypeId = d.PayTypeId,
+							  PayType = d.MstPayType.PayType,
+							  CheckNumber = d.CheckNumber,
+							  CheckDate = d.CheckDate.ToShortDateString(),
+							  CheckBank = d.CheckBank
+						  };
+			return records.ToList();
+		}
 		public void AddRecord(TrnCollectionLineModel record)
 		{
 			SysCurrentRepository sysCurrentRepository = new SysCurrentRepository();

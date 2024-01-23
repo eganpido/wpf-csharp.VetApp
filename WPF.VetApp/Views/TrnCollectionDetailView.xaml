@@ -159,7 +159,7 @@
                             Margin="170 70 10 10"
                             Grid.Column="1"
                             Grid.ColumnSpan="2">
-                    <TextBlock Text="Amount"
+                    <TextBlock Text="Paid Amount"
                                FontFamily="Segoe UI"/>
                     <TextBox x:Name="txtAmount"
                              Style="{StaticResource TextboxDefaultStyle}"

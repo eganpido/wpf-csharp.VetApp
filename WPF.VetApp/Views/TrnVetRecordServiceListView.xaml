@@ -11,7 +11,7 @@
         <Grid>
             <!--#region  Title-->
             <StackPanel>
-                <TextBlock Text="Service List"
+                <TextBlock Text="Schedule List"
                            FontSize="18"
                            FontWeight="DemiBold"
                            Padding="10"
@@ -92,7 +92,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
                 <Button Style="{StaticResource ButtonDefaultStyle}"
-                            Content="Add Service "
+                            Content="Add Schedule"
                             Width="170"
                             Height="40"
                             Margin="0 0 10 10"

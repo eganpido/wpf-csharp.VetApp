@@ -9,6 +9,7 @@ using System.Windows.Input;
 using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -29,6 +30,7 @@ namespace WPF.VetApp.ViewModels
 		private ICommand editCommand;
 		private ICommand addCommand;
 		private ICommand deleteCommand;
+		private ICommand printCommand;
 		AuditTrail auditTrail;
 		public TrnCollectionModel CollectionModel { get; set; }
 		public TrnCollectionViewModel(int vrId, int customerId)
@@ -120,6 +122,16 @@ namespace WPF.VetApp.ViewModels
 					addCommand = new RelayCommand(param => ViewAddCollection(), null);
 
 				return addCommand;
+			}
+		}
+		public ICommand PrintCommand
+		{
+			get
+			{
+				if (printCommand == null)
+					printCommand = new RelayCommand(param => Print(), null);
+
+				return printCommand;
 			}
 		}
 		public void GetCollectionList(string filter, int vrId)
@@ -291,6 +303,38 @@ namespace WPF.VetApp.ViewModels
 		{
 			CompanyName = sysCurrentRepository.GetCurrentSettings().CompanyName;
 			ProgramVersion = sysCurrentRepository.GetCurrentSettings().ProgramVersion;
+		}
+		private void Print()
+		{
+			proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+			if (proceed)
+			{
+				if (YesNoDialog("Press [Yes] for AR and [No] for AR with Payment Summary?", "Print"))
+                {
+					new RepCollectionPaymentSummaryPrintOut(CollectionModel.SelectedCollection.Id);
+				}
+                else
+                {
+					new RepCollectionPaymentSummaryPrintOut(CollectionModel.SelectedCollection.Id);
+				}
+
+				SysAuditTrailModel auditEntity = new SysAuditTrailModel
+				{
+					UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+					Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+					AuditDateTime = DateTime.Now,
+					TableInformation = "TrnCollection",
+					FormInformation = "TrnCollectionListView",
+					ActionInformation = "Print Acknowledge Receipt",
+					PreviousRecordInformation = "NA",
+					NewRecordInformation = "NA",
+				};
+				auditTrail.AddRecord(auditEntity);
+			}
+			else
+			{
+				MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 	}
 }

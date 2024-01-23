@@ -44,5 +44,10 @@ namespace WPF.VetApp.Views
         {
             dgCollectionList.SelectedItem = null;
         }
+
+        private void btnPrint_Click(object sender, RoutedEventArgs e)
+        {
+            dgCollectionList.SelectedItem = null;
+        }
     }
 }

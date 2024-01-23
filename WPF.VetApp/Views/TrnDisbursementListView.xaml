@@ -128,7 +128,7 @@
                                             <ColumnDefinition Width="30"/>
                                         </Grid.ColumnDefinitions>
                                         <Button x:Name="btnPrint"
-                                                Content="Select"
+                                                Content="Print"
                                                 Cursor="Hand"
                                                 Grid.Column="0"
                                                 Style="{StaticResource ButtonPrintDGStyle}"
