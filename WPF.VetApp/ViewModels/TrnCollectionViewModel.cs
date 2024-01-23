@@ -311,7 +311,7 @@ namespace WPF.VetApp.ViewModels
 			{
 				if (YesNoDialog("Press [Yes] for AR and [No] for AR with Payment Summary?", "Print"))
                 {
-					new RepCollectionPaymentSummaryPrintOut(CollectionModel.SelectedCollection.Id);
+					new RepCollectionPaymentDetailPrintOut(CollectionModel.SelectedCollection.Id);
 				}
                 else
                 {

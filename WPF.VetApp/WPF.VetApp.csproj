@@ -269,6 +269,12 @@
     <Compile Include="Reports\RepBillingPerCustomerSummary.Designer.cs">
       <DependentUpon>RepBillingPerCustomerSummary.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\RepCollectionPaymentDetailPrintOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepCollectionPaymentDetailPrintOut.Designer.cs">
+      <DependentUpon>RepCollectionPaymentDetailPrintOut.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\RepCollectionPaymentSummaryPrintOut.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -989,6 +995,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepBillingPerCustomerSummary.resx">
       <DependentUpon>RepBillingPerCustomerSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepCollectionPaymentDetailPrintOut.resx">
+      <DependentUpon>RepCollectionPaymentDetailPrintOut.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepCollectionPaymentSummaryPrintOut.resx">
       <DependentUpon>RepCollectionPaymentSummaryPrintOut.cs</DependentUpon>
