@@ -142,6 +142,8 @@ namespace WPF.VetApp.ViewModels
         {
             _id = id;
             _companyId = companyId;
+            userRights = new UserRights();
+            formId = userRights.GetFormId("MstBranchDetailView");
             branchRepository = new MstBranchRepository();
             syscurrentrepository = new SysCurrentRepository();
             BranchModel = new MstBranchModel();

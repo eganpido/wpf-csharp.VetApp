@@ -116,10 +116,6 @@
                                             IsReadOnly="True"
                                             Width="100"
                                             Binding="{Binding Path=BalanceAmount}"/>
-                        <DataGridCheckBoxColumn Header="Printed"
-                                            IsReadOnly="True"
-                                            Width="60"
-                                            Binding="{Binding Path=IsPrinted}"/>
                         <DataGridCheckBoxColumn Header="Locked"
                                             IsReadOnly="True"
                                             Width="50"

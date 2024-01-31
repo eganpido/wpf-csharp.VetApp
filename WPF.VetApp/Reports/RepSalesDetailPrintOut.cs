@@ -49,7 +49,7 @@ namespace WPF.VetApp.Reports
                 var fileName = "BillingStatement" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
 
                 Document document = new Document(PageSize.LEGAL);
-                document.SetMargins(15f, 15f, 250f, 30f);
+                document.SetMargins(15f, 15f, 270f, 30f);
 
                 PdfWriter pdfWriter = PdfWriter.GetInstance(document, new FileStream(fileName, FileMode.Create));
                 pdfWriter.PageEvent = new ConfigureHeaderFooter(_vrId);
@@ -256,7 +256,7 @@ namespace WPF.VetApp.Reports
                 string patientName = vetRecord.PetName;
                 string address = vetRecord.Address;
                 string phone = vetRecord.ContactNumber;
-                string imagePath = "/Images/CADImage.png";
+                string imagePath = "/Images/StreetSmartLogo.png";
 
                 PdfPTable header = new PdfPTable(4);
                 header.SetWidths(new float[] { 20f, 30f, 20f, 50f });
@@ -299,7 +299,7 @@ namespace WPF.VetApp.Reports
                 item.AddCell(new PdfPCell(new Phrase("Amount", fontHelvetica9Bold)) { HorizontalAlignment = 1, PaddingTop = 2f, PaddingBottom = 5f });
 
                 header.AddCell(new PdfPCell(item) { Border = 0, Colspan = 4, PaddingBottom = -5f, PaddingLeft = 0f, PaddingRight = 0f });
-                header.WriteSelectedRows(0, -1, document.LeftMargin, writer.PageSize.GetTop(document.TopMargin) + 225f, writer.DirectContent);
+                header.WriteSelectedRows(0, -1, document.LeftMargin, writer.PageSize.GetTop(document.TopMargin) + 250f, writer.DirectContent);
             }
         }
     }
