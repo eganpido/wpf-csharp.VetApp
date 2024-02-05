@@ -302,7 +302,7 @@
                                    VerticalAlignment="Top"
                                    Grid.RowSpan="2"/>
                             <TextBlock Grid.Row="6"
-                                   Text="Doctor : "
+                                   Text="Assigned Vet : "
                                    FontSize="13"
                                    FontWeight="DemiBold"
                                    VerticalAlignment="Center"/>
@@ -413,7 +413,7 @@
                                     Height="60"
                                     Grid.RowSpan="2"/>
                             <TextBlock  Grid.Row="6"
-                                    Text="{Binding Path=VetRecordModel.SelectedVetRecord.Doctor, Mode=OneWay}"
+                                    Text="{Binding Path=VetRecordModel.SelectedVetRecord.AssignedVet, Mode=OneWay}"
                                     FontSize="13"
                                     x:Name="txtDoctor"
                                     VerticalAlignment="Center"/>

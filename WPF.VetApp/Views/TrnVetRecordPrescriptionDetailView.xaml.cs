@@ -51,5 +51,10 @@ namespace WPF.VetApp.Views
         {
             Close();
         }
+
+        private void txtSortNumber_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtSortNumber.SelectAll();
+        }
     }
 }

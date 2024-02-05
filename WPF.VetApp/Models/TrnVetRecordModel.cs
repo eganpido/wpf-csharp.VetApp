@@ -27,8 +27,8 @@ namespace WPF.VetApp.Models
 		private string note;
 		private string doctorNotes;
 		private string diagnosis;
-		private int doctorId;
-		private string doctor;
+		private int assignedVetId;
+		private string assignedVet;
 		private bool isPrinted;
 		private bool isLocked;
 		private int createdById;
@@ -41,6 +41,9 @@ namespace WPF.VetApp.Models
 		private string paidAmount;
 		private string returnAmount;
 		private string balanceAmount;
+		private int? doctorId;
+		private string doctor;
+		private DateTime? returnOn;
 		private TrnVetRecordModel selectedVetRecord;
 
 		public int Id
@@ -235,28 +238,28 @@ namespace WPF.VetApp.Models
 				OnPropertyChanged("Diagnosis");
 			}
 		}
-		public int DoctorId
+		public int AssignedVetId
 		{
 			get
 			{
-				return doctorId;
+				return assignedVetId;
 			}
 			set
 			{
-				doctorId = value;
-				OnPropertyChanged("DoctorId");
+				assignedVetId = value;
+				OnPropertyChanged("AssignedVetId");
 			}
 		}
-		public string Doctor
+		public string AssignedVet
 		{
 			get
 			{
-				return doctor;
+				return assignedVet;
 			}
 			set
 			{
-				doctor = value;
-				OnPropertyChanged("Doctor");
+				assignedVet = value;
+				OnPropertyChanged("AssignedVet");
 			}
 		}
 		public bool IsPrinted
@@ -401,6 +404,43 @@ namespace WPF.VetApp.Models
 			{
 				balanceAmount = value;
 				OnPropertyChanged("BalanceAmount");
+			}
+		}
+
+		public int? DoctorId
+		{
+			get
+			{
+				return doctorId;
+			}
+			set
+			{
+				doctorId = value;
+				OnPropertyChanged("DoctorId");
+			}
+		}
+		public string Doctor
+		{
+			get
+			{
+				return doctor;
+			}
+			set
+			{
+				doctor = value;
+				OnPropertyChanged("Doctor");
+			}
+		}
+		public DateTime? ReturnOn
+		{
+			get
+			{
+				return returnOn;
+			}
+			set
+			{
+				returnOn = value;
+				OnPropertyChanged("ReturnOn");
 			}
 		}
 		public TrnVetRecordModel SelectedVetRecord

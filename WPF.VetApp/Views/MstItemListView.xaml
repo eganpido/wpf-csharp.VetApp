@@ -62,6 +62,10 @@
                                             IsReadOnly="True"
                                             Width="*"
                                             Binding="{Binding Path=Article}"/>
+                        <DataGridTextColumn Header="Category"
+                                            IsReadOnly="True"
+                                            Width="170"
+                                            Binding="{Binding Path=Category}"/>
                         <DataGridCheckBoxColumn Header="Inventory"
                                             IsReadOnly="True"
                                             Width="70"

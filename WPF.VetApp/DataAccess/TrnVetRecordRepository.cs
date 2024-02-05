@@ -37,8 +37,8 @@ namespace WPF.VetApp.DataAccess
                              Note = d.Note,
                              DoctorNotes = d.DoctorNotes,
                              Diagnosis = d.Diagnosis,
-                             DoctorId = d.DoctorId,
-                             Doctor = d.MstDoctor.DoctorName,
+                             AssignedVetId = d.AssignedVetId,
+                             AssignedVet = d.MstUser2.FullName,
                              IsPrinted = d.IsPrinted,
                              IsLocked = d.IsLocked,
                              CreatedById = d.CreatedById,
@@ -50,8 +50,10 @@ namespace WPF.VetApp.DataAccess
                              BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
                              PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
                              ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
-                             BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
-
+                             BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount),
+                             ReturnOn = d.ReturnOn,
+                             DoctorId = d.DoctorId,
+                             Doctor = d.MstDoctor.DoctorName
                          };
             return record.Single();
         }
@@ -76,8 +78,8 @@ namespace WPF.VetApp.DataAccess
                               Note = d.Note,
                               DoctorNotes = d.DoctorNotes,
                               Diagnosis = d.Diagnosis,
-                              DoctorId = d.DoctorId,
-                              Doctor = d.MstDoctor.DoctorName,
+                              AssignedVetId = d.AssignedVetId,
+                              AssignedVet = d.MstUser2.FullName,
                               IsPrinted = d.IsPrinted,
                               IsLocked = d.IsLocked,
                               CreatedById = d.CreatedById,
@@ -89,7 +91,7 @@ namespace WPF.VetApp.DataAccess
                               BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
                               PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
                               ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
-                              BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
+                              BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount),
                           };
             return records.ToList();
         }
@@ -114,8 +116,8 @@ namespace WPF.VetApp.DataAccess
                               Note = d.Note,
                               DoctorNotes = d.DoctorNotes,
                               Diagnosis = d.Diagnosis,
-                              DoctorId = d.DoctorId,
-                              Doctor = d.MstDoctor.DoctorName,
+                              AssignedVetId = d.AssignedVetId,
+                              AssignedVet = d.MstUser2.FullName,
                               IsPrinted = d.IsPrinted,
                               IsLocked = d.IsLocked,
                               CreatedById = d.CreatedById,
@@ -127,7 +129,7 @@ namespace WPF.VetApp.DataAccess
                               BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
                               PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
                               ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
-                              BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
+                              BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount),
                           };
             return records.Where(d => d.VetRecordNumber.ToUpper().Contains(filter.ToUpper()) || d.Customer.ToUpper().Contains(filter.ToUpper()) || d.PetName.ToUpper().Contains(filter.ToUpper())).ToList();
         }
@@ -148,7 +150,7 @@ namespace WPF.VetApp.DataAccess
                     Note = record.Note,
                     DoctorNotes = record.DoctorNotes,
                     Diagnosis = record.Diagnosis,
-                    DoctorId = record.DoctorId,
+                    AssignedVetId = record.AssignedVetId,
                     IsPrinted = record.IsPrinted,
                     IsLocked = true,
                     CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
@@ -158,7 +160,7 @@ namespace WPF.VetApp.DataAccess
                     BilledAmount = 0,
                     PaidAmount = 0,
                     ReturnAmount = 0,
-                    BalanceAmount = 0
+                    BalanceAmount = 0,
                 };
                 db.TrnVetRecords.InsertOnSubmit(newRecord);
                 db.SubmitChanges();
@@ -184,11 +186,21 @@ namespace WPF.VetApp.DataAccess
                 record.Note = data.Note;
                 record.DoctorNotes = data.DoctorNotes;
                 record.Diagnosis = data.Diagnosis;
-                record.DoctorId = data.DoctorId;
+                record.AssignedVetId = data.AssignedVetId;
                 record.IsPrinted = data.IsPrinted;
                 record.IsLocked = true;
                 record.UpdatedById = data.UpdatedById;
                 record.UpdatedDateTime = DateTime.Now;
+                db.SubmitChanges();
+            }
+        }
+        public void UpdateRecordReturnDateDoctor(TrnVetRecordModel data)
+        {
+            var record = (from d in db.TrnVetRecords where d.Id == data.Id select d).Single();
+            if (record != null)
+            {
+                record.ReturnOn = data.ReturnOn;
+                record.DoctorId = data.DoctorId;
                 db.SubmitChanges();
             }
         }

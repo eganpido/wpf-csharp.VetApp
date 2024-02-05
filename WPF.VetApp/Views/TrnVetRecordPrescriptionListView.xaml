@@ -21,8 +21,50 @@
 
             <!--#region Datagrid Prescription List-->
             <Grid x:Name="dgPrescriptionListContainer" Grid.Row="2">
+                <StackPanel Orientation="Vertical"
+                                Margin="10 55 10 10"
+                                HorizontalAlignment="Left">
+                    <TextBlock Text="Return Date"
+                                   FontFamily="Segoe UI"/>
+                    <Border CornerRadius="5"
+                                BorderBrush="#36454F"
+                                BorderThickness="1"
+                                Background="Transparent"
+                                Width="200"
+                                Height="30"
+                                Margin="0 2 0 0">
+                        <DatePicker x:Name="txtReturnOn"
+                                    Style="{StaticResource DatePickerStyle}"
+                                    SelectedDate="{Binding Path=ReturnOn, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    IsEnabled="False"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Vertical"
+                            Margin="220 53 10 10"
+                            Grid.Column="1">
+                    <TextBlock Text="Doctor"
+                               FontFamily="Segoe UI"/>
+                    <TextBox x:Name="txtDoctor"
+                            Style="{StaticResource TextboxDefaultStyle}"
+                            Width="200"
+                            Height="30"
+                            Text="{Binding Path=Doctor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="False"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical"
+                            Margin="420 70 10 10"
+                            HorizontalAlignment="Left">
+                    <Button Style="{StaticResource ButtonDefaultStyle}"
+                            Content="Edit Return Date / Doctor"
+                            Width="200"
+                            Height="33"
+                            Margin="10 0 0 0"
+                            x:Name="btnSelect"
+                            Command="{Binding SelectReturnDateDoctorCommand}"
+                            Click="btnSelect_Click"/>
+                </StackPanel>
                 <DataGrid Style="{StaticResource DatagridStyle}"
-                          Margin="5,50,5,64.6" x:Name="dgPrescriptionList"
+                          Margin="5,110,5,64.6" x:Name="dgPrescriptionList"
                           x:FieldModifier="public"
                           AutoGenerateColumns="false"
                           CanUserAddRows="False"
@@ -35,6 +77,14 @@
                                             IsReadOnly="True"
                                             Binding="{Binding Path=Id}"
                                             Visibility="Hidden"/>
+                        <DataGridTextColumn Header="Sort No."
+                                            IsReadOnly="True"
+                                            Width="100"
+                                            Binding="{Binding Path=SortNumber}"/>
+                        <DataGridTextColumn Header="Date"
+                                            IsReadOnly="True"
+                                            Width="160"
+                                            Binding="{Binding Path=PrescriptionDate}"/>
                         <DataGridTextColumn Header="Prescribed Item"
                                             IsReadOnly="True"
                                             Width="*"

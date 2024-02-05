@@ -32,7 +32,9 @@ namespace WPF.VetApp.DataAccess
 							 CreatedDateTime = d.CreatedDateTime,
 							 UpdatedById = d.UpdatedById,
 							 UpdatedByUsername = d.MstUser1.UserName,
-							 UpdatedDateTime = d.UpdatedDateTime
+							 UpdatedDateTime = d.UpdatedDateTime,
+							 PrescriptionDate = d.PrescriptionDate,
+							 SortNumber = d.SortNumber
 						 };
 			return record.Single();
 		}
@@ -53,9 +55,11 @@ namespace WPF.VetApp.DataAccess
 							  CreatedDateTime = d.CreatedDateTime,
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
-							  UpdatedDateTime = d.UpdatedDateTime
+							  UpdatedDateTime = d.UpdatedDateTime,
+							  PrescriptionDate = d.PrescriptionDate,
+							  SortNumber = d.SortNumber
 						  };
-			return records.ToList();
+			return records.OrderBy(a => a.SortNumber).ToList();
 		}
 		public void AddRecord(TrnVetRecordPrescriptionModel record)
 		{
@@ -73,6 +77,8 @@ namespace WPF.VetApp.DataAccess
 					CreatedDateTime = DateTime.Now,
 					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					UpdatedDateTime = DateTime.Now,
+					PrescriptionDate = record.PrescriptionDate,
+					SortNumber = record.SortNumber
 				};
 				db.TrnVetRecordPrescriptions.InsertOnSubmit(newRecord);
 				db.SubmitChanges();
@@ -89,6 +95,8 @@ namespace WPF.VetApp.DataAccess
 				record.Remarks = data.Remarks;
 				record.UpdatedById = data.UpdatedById;
 				record.UpdatedDateTime = DateTime.Now;
+				record.PrescriptionDate = data.PrescriptionDate;
+				record.SortNumber = data.SortNumber;
 				db.SubmitChanges();
 			}
 		}

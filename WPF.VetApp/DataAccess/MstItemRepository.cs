@@ -132,7 +132,7 @@ namespace WPF.VetApp.DataAccess
 							  UpdatedDateTime = d.UpdatedDateTime,
 						  };
 
-			return records.Where(d => d.Article.ToUpper().Contains(filter.ToUpper()) || d.ManualArticleCode.ToUpper().Contains(filter.ToUpper())).ToList();
+			return records.Where(d => d.Article.ToUpper().Contains(filter.ToUpper()) || d.ManualArticleCode.ToUpper().Contains(filter.ToUpper()) || d.Category.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
 		public List<MstArticleModel> GetAll()
 		{

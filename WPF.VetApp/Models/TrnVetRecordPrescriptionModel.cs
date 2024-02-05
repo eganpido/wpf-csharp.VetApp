@@ -24,6 +24,9 @@ namespace WPF.VetApp.Models
 		private int updatedById;
 		private string updatedByUsername;
 		private DateTime updateDateTime;
+		private DateTime prescriptionDate;
+		private int sortNumber;
+
 		private TrnVetRecordPrescriptionModel selectedVetRecordPrescription;
 
 		public int Id
@@ -180,6 +183,30 @@ namespace WPF.VetApp.Models
 			{
 				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
+			}
+		}
+		public DateTime PrescriptionDate
+		{
+			get
+			{
+				return prescriptionDate;
+			}
+			set
+			{
+				prescriptionDate = value;
+				OnPropertyChanged("PrescriptionDate");
+			}
+		}
+		public int SortNumber
+		{
+			get
+			{
+				return sortNumber;
+			}
+			set
+			{
+				sortNumber = value;
+				OnPropertyChanged("SortNumber");
 			}
 		}
 		public TrnVetRecordPrescriptionModel SelectedVetRecordPrescription

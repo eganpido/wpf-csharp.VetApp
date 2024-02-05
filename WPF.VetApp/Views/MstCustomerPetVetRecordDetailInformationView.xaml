@@ -6,7 +6,8 @@
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:local="clr-namespace:WPF.VetApp.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="1000">
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Loaded="UserControl_Loaded">
     <Grid Background="WhiteSmoke">
         <!--#region Body-->
         <Grid Grid.Row="1">
@@ -20,11 +21,12 @@
                     <TextBlock Text="Record Number"
                                    FontFamily="Segoe UI"/>
                     <TextBox x:Name="txtVetRecordNumber"
-                                 Style="{StaticResource TextboxDefaultStyle}"
-                                 Width="200"
-                                 Height="30"
-                                 Text="{Binding Path=VetRecordModel.VetRecordNumber, Mode=TwoWay}"
-                                 IsEnabled="false"/>
+                            Style="{StaticResource TextboxDefaultStyle}"
+                            Width="200"
+                            Height="30"
+                            Text="{Binding Path=VetRecordModel.VetRecordNumber, Mode=TwoWay}"
+                            IsEnabled="false"
+                            KeyboardNavigation.IsTabStop="False"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                                 Margin="10 70 10 10"
@@ -39,9 +41,10 @@
                                 Height="30"
                                 Margin="0 2 0 0">
                         <DatePicker x:Name="txtVetRecordDate"
-                                        Style="{StaticResource DatePickerStyle}"
-                                        SelectedDate="{Binding VetRecordModel.VetRecordDate, Mode=TwoWay}"
-                                        IsEnabled="{Binding Path=EnableInputs}"/>
+                                    Style="{StaticResource DatePickerStyle}"
+                                    SelectedDate="{Binding VetRecordModel.VetRecordDate, Mode=TwoWay}"
+                                    IsEnabled="{Binding Path=EnableInputs}"
+                                    KeyboardNavigation.IsTabStop="False"/>
                     </Border>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
@@ -71,7 +74,8 @@
                                 IsEditable="True" 
                                 BorderBrush="Transparent"
                                 BorderThickness="0"
-                                IsEnabled="False">
+                                IsEnabled="False"
+                                KeyboardNavigation.IsTabStop="False">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding CustomerSelectectionChangeCommand}" />
@@ -107,7 +111,8 @@
                                       IsEditable="True"
                                       BorderBrush="Transparent"
                                       BorderThickness="0"
-                                      IsEnabled="False">
+                                      IsEnabled="False"
+                                  KeyboardNavigation.IsTabStop="False">
                         </ComboBox>
                     </Border>
                 </StackPanel>
@@ -116,12 +121,13 @@
                     <TextBlock Text="Weight"
                                    FontFamily="Segoe UI"/>
                     <TextBox x:Name="txtWeight"
-                                 Style="{StaticResource TextboxDefaultStyle}"
-                                 Width="80"
-                                 Height="30"
-                                 Text="{Binding Path=VetRecordModel.Weight, Mode=TwoWay}"
-                                 IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtWeight_GotFocus"/>
+                            Style="{StaticResource TextboxDefaultStyle}"
+                            Width="80"
+                            Height="30"
+                            Text="{Binding Path=VetRecordModel.Weight, Mode=TwoWay}"
+                            IsEnabled="{Binding Path=EnableInputs}"
+                            GotFocus="txtWeight_GotFocus"
+                            KeyboardNavigation.TabIndex="0"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                                 Margin="100 250 10 10">
@@ -133,7 +139,8 @@
                                  Height="30"
                                  Text="{Binding Path=VetRecordModel.Temperature, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtTemperature_GotFocus"/>
+                                 GotFocus="txtTemperature_GotFocus"
+                             KeyboardNavigation.TabIndex="1"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                                 Margin="10 310 10 10">
@@ -145,12 +152,13 @@
                                  Height="150"
                                  Text="{Binding Path=VetRecordModel.Note, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtNote_GotFocus"/>
+                                 GotFocus="txtNote_GotFocus"
+                             KeyboardNavigation.TabIndex="2"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                                 Margin="370 10 10 10"
                                 HorizontalAlignment="Left">
-                    <TextBlock Text="Assigned Doctor"
+                    <TextBlock Text="Assigned Vet"
                                    FontFamily="Segoe UI"
                                    Padding="0 0 0 2"/>
                     <Border CornerRadius="5"
@@ -159,22 +167,23 @@
                                 Background="WhiteSmoke"
                                 Width="300">
                         <ComboBox Width="292"
-                                      Height="30"
-                                      ItemsSource="{Binding Path=VetRecordModel.Doctors}"
-                                      DisplayMemberPath="DoctorName"   
-                                      SelectedValuePath="Id"
-                                      SelectedValue="{Binding VetRecordModel.DoctorId, Mode=TwoWay}"
-                                      FontSize="12"
-                                      VerticalContentAlignment="Center"
-                                      FontFamily="Segoe UI"
-                                      FontWeight="Regular"
-                                      x:Name="cbDoctor"
-                                      ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
-                                      Opacity="0.6" 
-                                      IsEditable="True" 
-                                      BorderBrush="Transparent"
-                                      BorderThickness="0"
-                                      IsEnabled="{Binding Path=EnableInputs}">
+                                    Height="30"
+                                    ItemsSource="{Binding Path=VetRecordModel.Users}"
+                                    DisplayMemberPath="FullName"   
+                                    SelectedValuePath="Id"
+                                    SelectedValue="{Binding VetRecordModel.AssignedVetId, Mode=TwoWay}"
+                                    FontSize="12"
+                                    VerticalContentAlignment="Center"
+                                    FontFamily="Segoe UI"
+                                    FontWeight="Regular"
+                                    x:Name="cbDoctor"
+                                    ItemContainerStyle="{StaticResource ComboBoxItemStyle}"
+                                    Opacity="0.6" 
+                                    IsEditable="True" 
+                                    BorderBrush="Transparent"
+                                    BorderThickness="0"
+                                    IsEnabled="{Binding Path=EnableInputs}"
+                                  KeyboardNavigation.TabIndex="3">
                         </ComboBox>
                     </Border>
                 </StackPanel>
@@ -188,7 +197,8 @@
                                  Height="120"
                                  Text="{Binding Path=VetRecordModel.DoctorNotes, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtDoctorNotes_GotFocus"/>
+                                 GotFocus="txtDoctorNotes_GotFocus"
+                             KeyboardNavigation.TabIndex="4"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                                 Margin="370 220 10 10">
@@ -200,7 +210,8 @@
                                  Height="120"
                                  Text="{Binding Path=VetRecordModel.Diagnosis, Mode=TwoWay}"
                                  IsEnabled="{Binding Path=EnableInputs}"
-                                 GotFocus="txtDiagnosis_GotFocus"/>
+                                 GotFocus="txtDiagnosis_GotFocus"
+                             KeyboardNavigation.TabIndex="5"/>
                 </StackPanel>
                 <StackPanel Orientation="Vertical"
                             Height="50"
@@ -231,14 +242,16 @@
                             x:Name="btnUnlock"
                             IsEnabled="{Binding Path=CanUnlock}"
                             Command="{Binding UnlockCommand}"
-                            Click="btnEdit_Click"/>
+                            Click="btnEdit_Click"
+                            KeyboardNavigation.IsTabStop="False"/>
                     <Button Content="Lock"
                             Style="{StaticResource ButtonDefaultStyle}"
                             Width="120"
                             Margin="5"
                             x:Name="btnLock"
                             IsEnabled="{Binding Path=CanLock}"
-                            Command="{Binding LockCommand}"/>
+                            Command="{Binding LockCommand}"
+                            KeyboardNavigation.IsTabStop="False"/>
                 </StackPanel>
             </Grid>
             <!--#endregion-->

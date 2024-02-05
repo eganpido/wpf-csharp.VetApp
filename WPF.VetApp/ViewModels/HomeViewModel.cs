@@ -9,6 +9,9 @@ using System.Windows.Input;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
 using WPF.VetApp.Views;
+using System.Net.Http;
+using Twilio;
+using Twilio.Rest.Api.V2010.Account;
 
 namespace WPF.VetApp.ViewModels
 {
@@ -20,6 +23,7 @@ namespace WPF.VetApp.ViewModels
         private TrnVetRecordServiceRepository serviceRepository;
         private SysCurrentRepository sysCurrentRepository;
         private ICommand selectionChangedCommand;
+        private ICommand notifyCommand;
         public TrnVetRecordServiceModel ServiceModel { get; set; }
         public HomeViewModel(DateTime filterDate)
         {
@@ -77,6 +81,16 @@ namespace WPF.VetApp.ViewModels
                     selectionChangedCommand = new RelayCommand(param => GetSelectedService((int)param), null);
 
                 return selectionChangedCommand;
+            }
+        }
+        public ICommand NotifyCommand
+        {
+            get
+            {
+                if (notifyCommand == null)
+                    notifyCommand = new RelayCommand(param => SendText((int)param), null);
+
+                return notifyCommand;
             }
         }
         public void GetServiceList(DateTime filterDate, string filter)
@@ -149,6 +163,29 @@ namespace WPF.VetApp.ViewModels
 
             HomeActivityDetailView homeActivityDetailView = new HomeActivityDetailView(id);
             homeActivityDetailView.ShowDialog();
+        }
+        public async Task SendText(int id)
+        {
+            try
+            {
+                // Your Twilio account SID and auth token, which can be found in your Twilio Console
+                string accountSid = "ACdd699519dde4bf3b0f25ed22989bd3ca";
+                string authToken = "745e5734ab8a1d74479234025573059c";
+
+                TwilioClient.Init(accountSid, authToken);
+
+                var message = await MessageResource.CreateAsync(
+                    body: "The FUCK !!!! JOOOOUUUEEEEELLLLLLLL !!!! ",
+                    from: new Twilio.Types.PhoneNumber("+19045169920"),
+                    to: new Twilio.Types.PhoneNumber("+639263043140")
+                );
+
+                MessageBox.Show(message.Sid);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

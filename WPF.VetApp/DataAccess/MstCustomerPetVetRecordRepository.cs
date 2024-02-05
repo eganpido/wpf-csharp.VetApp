@@ -35,8 +35,8 @@ namespace WPF.VetApp.DataAccess
 							 Note = d.Note,
 							 DoctorNotes = d.DoctorNotes,
 							 Diagnosis = d.Diagnosis,
-							 DoctorId = d.DoctorId,
-							 Doctor = d.MstDoctor.DoctorName,
+							 AssignedVetId = d.AssignedVetId,
+							 AssignedVet = d.MstUser2.FullName,
 							 IsPrinted = d.IsPrinted,
 							 IsLocked = d.IsLocked,
 							 CreatedById = d.CreatedById,
@@ -76,8 +76,8 @@ namespace WPF.VetApp.DataAccess
 							  Note = d.Note,
 							  DoctorNotes = d.DoctorNotes,
 							  Diagnosis = d.Diagnosis,
-							  DoctorId = d.DoctorId,
-							  Doctor = d.MstDoctor.DoctorName,
+							  AssignedVetId = d.AssignedVetId,
+							  AssignedVet = d.MstUser2.FullName,
 							  IsPrinted = d.IsPrinted,
 							  IsLocked = d.IsLocked,
 							  CreatedById = d.CreatedById,
@@ -116,8 +116,8 @@ namespace WPF.VetApp.DataAccess
 							  Note = d.Note,
 							  DoctorNotes = d.DoctorNotes,
 							  Diagnosis = d.Diagnosis,
-							  DoctorId = d.DoctorId,
-							  Doctor = d.MstDoctor.DoctorName,
+							  AssignedVetId = d.AssignedVetId,
+							  AssignedVet = d.MstUser2.FullName,
 							  IsPrinted = d.IsPrinted,
 							  IsLocked = d.IsLocked,
 							  CreatedById = d.CreatedById,
@@ -151,7 +151,7 @@ namespace WPF.VetApp.DataAccess
 					Note = record.Note,
 					DoctorNotes = record.DoctorNotes,
 					Diagnosis = record.Diagnosis,
-					DoctorId = record.DoctorId,
+					AssignedVetId = record.AssignedVetId,
 					IsPrinted = record.IsPrinted,
 					IsLocked = true,
 					CreatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
@@ -186,7 +186,7 @@ namespace WPF.VetApp.DataAccess
 				record.Note = data.Note;
 				record.DoctorNotes = data.DoctorNotes;
 				record.Diagnosis = data.Diagnosis;
-				record.DoctorId = data.DoctorId;
+				record.AssignedVetId = data.AssignedVetId;
 				record.IsPrinted = data.IsPrinted;
 				record.IsLocked = true;
 				record.UpdatedById = data.UpdatedById;

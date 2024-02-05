@@ -20,13 +20,16 @@ namespace WPF.VetApp.ViewModels
         public UserRights userRights;
         public int _vrId;
         private TrnVetRecordPrescriptionRepository prescriptionRepository;
+        private TrnVetRecordRepository vetRecordRepository;
         private SysCurrentRepository sysCurrentRepository;
         private ICommand selectionChangedCommand;
         private ICommand editCommand;
         private ICommand addCommand;
         private ICommand deleteCommand;
+        private ICommand selectReturnDateDoctorCommand;
         AuditTrail auditTrail;
         public TrnVetRecordPrescriptionModel PrescriptionModel { get; set; }
+        public TrnVetRecordModel VetRecordModel { get; set; }
         public TrnVetRecordPrescriptionViewModel(int vrId)
         {
             userRights = new UserRights();
@@ -34,10 +37,15 @@ namespace WPF.VetApp.ViewModels
             _vrId = vrId;
             auditTrail = new AuditTrail();
             prescriptionRepository = new TrnVetRecordPrescriptionRepository();
+            vetRecordRepository = new TrnVetRecordRepository();
             sysCurrentRepository = new SysCurrentRepository();
             PrescriptionModel = new TrnVetRecordPrescriptionModel();
+            VetRecordModel = new TrnVetRecordModel();
             YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             GetPrescriptionList(_vrId);
+            GetVetRecord(_vrId);
+            ReturnOn = VetRecordModel.ReturnOn;
+            Doctor = VetRecordModel.Doctor;
         }
         public ICommand SelectionChangedCommand
         {
@@ -79,6 +87,49 @@ namespace WPF.VetApp.ViewModels
                 return addCommand;
             }
         }
+        public ICommand SelectReturnDateDoctorCommand
+        {
+            get
+            {
+                if (selectReturnDateDoctorCommand == null)
+                    selectReturnDateDoctorCommand = new RelayCommand(param => ViewSelectReturnDateDoctor(), null);
+
+                return selectReturnDateDoctorCommand;
+            }
+        }
+        public DateTime? returnOn;
+        public DateTime? ReturnOn
+        {
+            get
+            {
+                return returnOn;
+            }
+            set
+            {
+                returnOn = value;
+                OnPropertyChanged("ReturnOn");
+            }
+        }
+        public string doctor;
+        public string Doctor
+        {
+            get
+            {
+                return doctor;
+            }
+            set
+            {
+                doctor = value;
+                OnPropertyChanged("Doctor");
+            }
+        }
+        public void GetVetRecord(int vrId)
+        {
+            VetRecordModel = new TrnVetRecordModel();
+            var data = vetRecordRepository.Get(vrId);
+            VetRecordModel.ReturnOn = data.ReturnOn;
+            VetRecordModel.Doctor = data.Doctor;
+        }
         public void GetPrescriptionList(int vrId)
         {
             PrescriptionModel.VetRecordPrescriptions = new ObservableCollection<TrnVetRecordPrescriptionModel>();
@@ -93,7 +144,9 @@ namespace WPF.VetApp.ViewModels
                 CreatedById = data.CreatedById,
                 CreatedDateTime = data.CreatedDateTime,
                 UpdatedById = data.UpdatedById,
-                UpdatedDateTime = data.UpdatedDateTime
+                UpdatedDateTime = data.UpdatedDateTime,
+                PrescriptionDate = data.PrescriptionDate,
+                SortNumber = data.SortNumber
             }));
         }
         public void GetSelectedPrescription(int id)
@@ -112,6 +165,25 @@ namespace WPF.VetApp.ViewModels
             PrescriptionModel.SelectedVetRecordPrescription.UpdatedById = selected.UpdatedById;
             PrescriptionModel.SelectedVetRecordPrescription.UpdatedByUsername = selected.UpdatedByUsername;
             PrescriptionModel.SelectedVetRecordPrescription.UpdatedDateTime = selected.UpdatedDateTime;
+            PrescriptionModel.SelectedVetRecordPrescription.PrescriptionDate = selected.PrescriptionDate;
+            PrescriptionModel.SelectedVetRecordPrescription.SortNumber = selected.SortNumber;
+        }
+        private void ViewSelectReturnDateDoctor()
+        {
+            proceed = userRights.CanEdit(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                TrnVetRecordPrescriptionListSelectReturnDateDoctorView trnVetRecordPrescriptionListSelectReturnDateDoctorView = new TrnVetRecordPrescriptionListSelectReturnDateDoctorView(_vrId, this);
+                trnVetRecordPrescriptionListSelectReturnDateDoctorView.Closed += (ss, ee) =>
+                {
+                    PrescriptionModel.SelectedVetRecordPrescription = null;
+                };
+                trnVetRecordPrescriptionListSelectReturnDateDoctorView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void ViewSelectedPrescription(int id)
         {

@@ -288,8 +288,8 @@ namespace WPF.VetApp.ViewModels
 			VetRecordModel.SelectedVetRecord.Note = selected.Note;
 			VetRecordModel.SelectedVetRecord.DoctorNotes = selected.DoctorNotes;
 			VetRecordModel.SelectedVetRecord.Diagnosis = selected.Diagnosis;
-			VetRecordModel.SelectedVetRecord.DoctorId = selected.DoctorId;
-			VetRecordModel.SelectedVetRecord.Doctor = selected.Doctor;
+			VetRecordModel.SelectedVetRecord.AssignedVetId = selected.AssignedVetId;
+			VetRecordModel.SelectedVetRecord.AssignedVet = selected.AssignedVet;
 			VetRecordModel.SelectedVetRecord.IsPrinted = selected.IsPrinted;
 			VetRecordModel.SelectedVetRecord.IsLocked = selected.IsLocked;
 			VetRecordModel.SelectedVetRecord.CreatedById = selected.CreatedById;

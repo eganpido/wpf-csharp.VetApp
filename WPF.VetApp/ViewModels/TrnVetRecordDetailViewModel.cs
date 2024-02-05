@@ -30,7 +30,7 @@ namespace WPF.VetApp.ViewModels
         private TrnVetRecordRepository vetRecordRepository;
         private MstCustomerRepository customerRepository;
         private MstCustomerPetRepository petRepository;
-        private MstDoctorRepository doctorRepository;
+        private MstUserRepository userRepository;
         private SysCurrentRepository sysCurrentRepository;
         private TrnVetRecordDetailView trnVetRecordDetailView;
         private TrnVetRecordDetailInformationView trnVetRecordDetailInformationView;
@@ -46,7 +46,7 @@ namespace WPF.VetApp.ViewModels
             vetRecordRepository = new TrnVetRecordRepository();
             customerRepository = new MstCustomerRepository();
             petRepository = new MstCustomerPetRepository();
-            doctorRepository = new MstDoctorRepository();
+            userRepository = new MstUserRepository();
             sysCurrentRepository = new SysCurrentRepository();
             VetRecordModel = new TrnVetRecordModel();
             trnVetRecordDetailView = vetRecordDetailView;
@@ -200,7 +200,7 @@ namespace WPF.VetApp.ViewModels
             VetRecordModel.Weight = edit.Weight;
             VetRecordModel.Temperature = edit.Temperature;
             VetRecordModel.Note = edit.Note;
-            VetRecordModel.DoctorId = edit.DoctorId;
+            VetRecordModel.AssignedVetId = edit.AssignedVetId;
             VetRecordModel.DoctorNotes = edit.DoctorNotes;
             VetRecordModel.Diagnosis = edit.Diagnosis;
             VetRecordModel.IsPrinted = edit.IsPrinted;
@@ -234,20 +234,20 @@ namespace WPF.VetApp.ViewModels
                 PetName = data.PetName
             }));
         }
-        public void GetDoctorList()
+        public void GetUserList()
         {
-            VetRecordModel.Doctors = new ObservableCollection<MstDoctorModel>();
-            doctorRepository.GetAll().ForEach(data => VetRecordModel.Doctors.Add(new MstDoctorModel()
+            VetRecordModel.Users = new ObservableCollection<MstUserModel>();
+            userRepository.GetAll().ForEach(data => VetRecordModel.Users.Add(new MstUserModel()
             {
                 Id = data.Id,
-                DoctorName = data.DoctorName
+                FullName = data.FullName
             }));
         }
         public void SetDropdown()
         {
             GetCustomerList();
             GetPetList();
-            GetDoctorList();
+            GetUserList();
         }
         public void LockControls()
         {
@@ -322,7 +322,7 @@ namespace WPF.VetApp.ViewModels
                           && VetRecordModel.Weight != ""
                           && VetRecordModel.Temperature != ""
                           && VetRecordModel.Note != ""
-                          && VetRecordModel.DoctorId != 0
+                          && VetRecordModel.AssignedVetId != 0
                           && VetRecordModel.DoctorNotes != ""
                           && VetRecordModel.Diagnosis != "")
                         {
@@ -372,7 +372,7 @@ namespace WPF.VetApp.ViewModels
                           && VetRecordModel.Weight != ""
                           && VetRecordModel.Temperature != ""
                           && VetRecordModel.Note != ""
-                          && VetRecordModel.DoctorId != 0
+                          && VetRecordModel.AssignedVetId != 0
                           && VetRecordModel.DoctorNotes != ""
                           && VetRecordModel.Diagnosis != "")
                         {

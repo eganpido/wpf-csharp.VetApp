@@ -182,7 +182,7 @@ namespace WPF.VetApp.ViewModels
 					BilledAmount = data.BilledAmount,
 					PaidAmount = data.PaidAmount,
 					ReturnAmount = data.ReturnAmount,
-					BalanceAmount = data.BalanceAmount
+					BalanceAmount = data.BalanceAmount,
 				}));
 			}
 			else
@@ -229,8 +229,8 @@ namespace WPF.VetApp.ViewModels
 			VetRecordModel.SelectedVetRecord.Note = selected.Note;
 			VetRecordModel.SelectedVetRecord.DoctorNotes = selected.DoctorNotes;
 			VetRecordModel.SelectedVetRecord.Diagnosis = selected.Diagnosis;
-			VetRecordModel.SelectedVetRecord.DoctorId = selected.DoctorId;
-			VetRecordModel.SelectedVetRecord.Doctor = selected.Doctor;
+			VetRecordModel.SelectedVetRecord.AssignedVetId = selected.AssignedVetId;
+			VetRecordModel.SelectedVetRecord.AssignedVet = selected.AssignedVet;
 			VetRecordModel.SelectedVetRecord.IsPrinted = selected.IsPrinted;
 			VetRecordModel.SelectedVetRecord.IsLocked = selected.IsLocked;
 			VetRecordModel.SelectedVetRecord.CreatedById = selected.CreatedById;
@@ -243,6 +243,9 @@ namespace WPF.VetApp.ViewModels
 			VetRecordModel.SelectedVetRecord.PaidAmount = selected.PaidAmount;
 			VetRecordModel.SelectedVetRecord.ReturnAmount = selected.ReturnAmount;
 			VetRecordModel.SelectedVetRecord.BalanceAmount = selected.BalanceAmount;
+			VetRecordModel.SelectedVetRecord.ReturnOn = selected.ReturnOn;
+			VetRecordModel.SelectedVetRecord.DoctorId = selected.DoctorId;
+			VetRecordModel.SelectedVetRecord.Doctor = selected.Doctor;
 		}
 		private void ViewSelectedVetRecord(int id)
 		{

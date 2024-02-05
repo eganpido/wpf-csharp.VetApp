@@ -53,6 +53,8 @@ namespace WPF.VetApp.ViewModels
             {
                 decimal quantity = 1;
                 decimal price = 0;
+                PrescriptionModel.SortNumber = 1;
+                PrescriptionModel.PrescriptionDate = DateTime.Now;
                 PrescriptionModel.Quantity = string.Format("{0:#,0.00}", quantity);
                 PrescriptionModel.Price = string.Format("{0:#,0.00}", price);
                 PrescriptionModel.Remarks = "NA";
@@ -158,6 +160,8 @@ namespace WPF.VetApp.ViewModels
             PrescriptionModel.UpdatedById = edit.UpdatedById;
             PrescriptionModel.UpdatedByUsername = edit.UpdatedByUsername;
             PrescriptionModel.UpdatedDateTime = edit.UpdatedDateTime;
+            PrescriptionModel.PrescriptionDate = edit.PrescriptionDate;
+            PrescriptionModel.SortNumber = edit.SortNumber;
             CreatedBy = SetCreatedBy();
             UpdatedBy = SetUpdatedBy();
 

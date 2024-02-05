@@ -167,6 +167,8 @@ namespace WPF.VetApp.ViewModels
                 ArticleModel.ContactPerson = "NA";
                 ArticleModel.TaxNumber = "NA";
                 ArticleModel.Particulars = "NA";
+                ArticleModel.TermId = 1;
+                ArticleModel.ArticleGroupId = 1;
             }
             SetDropdown();
             LockControls();

@@ -23,36 +23,43 @@ namespace WPF.VetApp.Views
         public MstCustomerPetVetRecordDetailInformationView()
         {
             InitializeComponent();
+
         }
 
         private void txtWeight_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtWeight.SelectAll();
         }
 
         private void txtTemperature_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtTemperature.SelectAll();
         }
 
         private void txtNote_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtNote.SelectAll();
         }
 
         private void txtDoctorNotes_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtDoctorNotes.SelectAll();
         }
 
         private void txtDiagnosis_GotFocus(object sender, RoutedEventArgs e)
         {
-
+            txtDiagnosis.SelectAll();
         }
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            Keyboard.Focus(txtWeight);
+            txtWeight.SelectAll();
         }
     }
 }
