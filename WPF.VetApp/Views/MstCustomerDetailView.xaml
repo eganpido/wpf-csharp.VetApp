@@ -255,7 +255,7 @@
                             Width="120"
                             Margin="5"
                             x:Name="btnLock"
-                            IsEnabled="{Binding Path=CanSave}"
+                            IsEnabled="{Binding Path=CanLock}"
                             Command="{Binding LockCommand}"
                             KeyboardNavigation.IsTabStop="False"/>
                 </StackPanel>

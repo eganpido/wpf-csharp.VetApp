@@ -9,6 +9,7 @@ using System.Windows.Input;
 using WPF.VetApp.Business;
 using WPF.VetApp.DataAccess;
 using WPF.VetApp.Models;
+using WPF.VetApp.Reports;
 using WPF.VetApp.Views;
 
 namespace WPF.VetApp.ViewModels
@@ -27,6 +28,7 @@ namespace WPF.VetApp.ViewModels
         private ICommand addCommand;
         private ICommand deleteCommand;
         private ICommand selectReturnDateDoctorCommand;
+        private ICommand previewCommand;
         AuditTrail auditTrail;
         public TrnVetRecordPrescriptionModel PrescriptionModel { get; set; }
         public TrnVetRecordModel VetRecordModel { get; set; }
@@ -95,6 +97,16 @@ namespace WPF.VetApp.ViewModels
                     selectReturnDateDoctorCommand = new RelayCommand(param => ViewSelectReturnDateDoctor(), null);
 
                 return selectReturnDateDoctorCommand;
+            }
+        }
+        public ICommand PreviewCommand
+        {
+            get
+            {
+                if (previewCommand == null)
+                    previewCommand = new RelayCommand(param => Print(), null);
+
+                return previewCommand;
             }
         }
         public DateTime? returnOn;
@@ -256,6 +268,31 @@ namespace WPF.VetApp.ViewModels
                     TableInformation = "TrnVetRecordPrescription",
                     FormInformation = "TrnVetRecordPrescriptionListView",
                     ActionInformation = "Delete Prescription",
+                    PreviousRecordInformation = "NA",
+                    NewRecordInformation = "NA",
+                };
+                auditTrail.AddRecord(auditEntity);
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void Print()
+        {
+            proceed = userRights.CanPrint(sysCurrentRepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                new RepPrescriptionPrintOut(_vrId);
+
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
+                    Username = sysCurrentRepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "TrnVetRecordPrescription",
+                    FormInformation = "TrnVetRecordPrescriptionListView",
+                    ActionInformation = "Print Prescription",
                     PreviousRecordInformation = "NA",
                     NewRecordInformation = "NA",
                 };

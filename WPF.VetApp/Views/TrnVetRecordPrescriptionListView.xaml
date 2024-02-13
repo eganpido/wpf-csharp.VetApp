@@ -141,10 +141,18 @@
             </Grid>
             <!--#endregion-->
             
-            <!--#region Add Button-->
+            <!--#region Add / Preview Button-->
             <StackPanel Grid.Row="1" Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom">
+                <Button Style="{StaticResource ButtonDefaultGreenStyle}"
+                            Content="Preview Prescription "
+                            Width="170"
+                            Height="40"
+                            Margin="0 0 10 10"
+                            x:Name="btnPreview"
+                            Command="{Binding PreviewCommand}"
+                            Click="btnPreview_Click"/>
                 <Button Style="{StaticResource ButtonDefaultStyle}"
                             Content="Add Prescription "
                             Width="170"
@@ -155,7 +163,6 @@
                             Click="btnAdd_Click"/>
             </StackPanel>
             <!--#endregion-->
-
         </Grid>
     </Border>
 </UserControl>

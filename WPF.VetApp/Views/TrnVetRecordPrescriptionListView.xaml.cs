@@ -42,7 +42,12 @@ namespace WPF.VetApp.Views
 
         private void btnSelect_Click(object sender, RoutedEventArgs e)
         {
+            dgPrescriptionList.SelectedItem = null;
+        }
 
+        private void btnPreview_Click(object sender, RoutedEventArgs e)
+        {
+            dgPrescriptionList.SelectedItem = null;
         }
     }
 }

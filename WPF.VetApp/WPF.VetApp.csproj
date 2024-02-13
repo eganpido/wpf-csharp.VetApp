@@ -343,6 +343,12 @@
     <Compile Include="Reports\RepInventoryReportStockOutDetailReport.Designer.cs">
       <DependentUpon>RepInventoryReportStockOutDetailReport.cs</DependentUpon>
     </Compile>
+    <Compile Include="Reports\RepPrescriptionPrintOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\RepPrescriptionPrintOut.Designer.cs">
+      <DependentUpon>RepPrescriptionPrintOut.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\RepRemittanceReport.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1054,6 +1060,9 @@
     <EmbeddedResource Include="Reports\RepInventoryReportStockOutDetailReport.resx">
       <DependentUpon>RepInventoryReportStockOutDetailReport.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RepPrescriptionPrintOut.resx">
+      <DependentUpon>RepPrescriptionPrintOut.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\RepRemittanceReport.resx">
       <DependentUpon>RepRemittanceReport.cs</DependentUpon>
     </EmbeddedResource>
@@ -1197,6 +1206,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\StreetSmartLogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\RX.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
