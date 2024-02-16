@@ -41,6 +41,13 @@ namespace WPF.VetApp.Reports
                 iTextSharp.text.Font fontHelvetica12Bold = FontFactory.GetFont(BaseFont.HELVETICA, 12, iTextSharp.text.Font.BOLD);
                 iTextSharp.text.Font fontHelvetica14Bold = FontFactory.GetFont(BaseFont.HELVETICA, 14, iTextSharp.text.Font.BOLD);
 
+                string watermarkPath = "/Images/Health.png";
+                iTextSharp.text.Image watermark = iTextSharp.text.Image.GetInstance(Application.StartupPath + watermarkPath);
+                watermark.ScaleToFit(400, 400);
+                watermark.Alignment = iTextSharp.text.Image.UNDERLYING;
+                watermark.SetAbsolutePosition((PageSize.LETTER.Width - watermark.ScaledWidth) / 2, (PageSize.LETTER.Height - watermark.ScaledHeight) / 2);
+
+
                 Paragraph line = new Paragraph(new Chunk(new iTextSharp.text.pdf.draw.LineSeparator(0.5F, 100.0F, BaseColor.DARK_GRAY, Element.ALIGN_MIDDLE, 10F)));
 
                 Encoding utf8 = Encoding.UTF8;
@@ -59,6 +66,8 @@ namespace WPF.VetApp.Reports
                 item.WidthPercentage = 100;
 
                 document.Open();
+
+                document.Add(watermark);
 
                 if (prescriptions.Any())
                 {
@@ -121,16 +130,20 @@ namespace WPF.VetApp.Reports
                 string branchContact = branchRecord.ContactNumber;
                 string imagePath = "/Images/StreetSmartLogo.png";
                 string rxPath = "/Images/RX.png";
+                string esignaturePath = "/Images/ESignature.png";
+                
 
                 PdfPTable header = new PdfPTable(2);
                 header.SetWidths(new float[] { 10f, 50f });
                 header.TotalWidth = document.PageSize.Width - document.LeftMargin - document.RightMargin;
 
-
                 iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(Application.StartupPath + imagePath);
                 iTextSharp.text.Image rx = iTextSharp.text.Image.GetInstance(Application.StartupPath + rxPath);
+                iTextSharp.text.Image esignature = iTextSharp.text.Image.GetInstance(Application.StartupPath + esignaturePath);
                 img.ScaleToFit(200f, 200f);
                 rx.ScaleToFit(40f, 40f);
+                esignature.ScaleToFit(100f, 50f);
+
                 header.AddCell(new PdfPCell(img) { Border = 0, Colspan = 2, HorizontalAlignment = 0 });
 
                 header.AddCell(new PdfPCell(new Phrase(" ", fontHelvetica10Bold)) { Colspan = 2, Border = 0, PaddingLeft = 1f, PaddingRight = 1f, PaddingTop = 3f, PaddingBottom = 3f });
@@ -158,9 +171,9 @@ namespace WPF.VetApp.Reports
                 footer.SetWidths(new float[] { 10f, 100f });
                 footer.TotalWidth = document.PageSize.Width - document.LeftMargin - document.RightMargin;
                 footer.AddCell(new PdfPCell(new Phrase("PRC No.", fontHelvetica10Bold)) { Border = 0, PaddingTop = 0f });
-                footer.AddCell(new PdfPCell(new Phrase(" ", fontHelvetica10Bold)) { Rowspan = 2, Border = 0, PaddingTop = 0f });
+                footer.AddCell(new PdfPCell(esignature) { Rowspan = 2, HorizontalAlignment = 1, Border = 0, PaddingTop = 0f, PaddingLeft = -45f });
                 footer.AddCell(new PdfPCell(new Phrase("PTR No. ", fontHelvetica10Bold)) {Border = 0, PaddingTop = 0f });
-                footer.AddCell(new PdfPCell(new Phrase(line)) { HorizontalAlignment = 0, Colspan = 2, Border = 0, PaddingTop = 0f });
+                footer.AddCell(new PdfPCell(new Phrase(line)) { HorizontalAlignment = 0, Colspan = 2, Border = 0, PaddingTop = -15f });
                 footer.AddCell(new PdfPCell(new Phrase(branchAddress, fontHelvetica10BoldRed)) { HorizontalAlignment = 1, Border = 0, Colspan = 2, PaddingBottom = 5f });
                 footer.AddCell(new PdfPCell(new Phrase(branchContact, fontHelvetica10BoldRed)) { HorizontalAlignment = 1, Border = 0, Colspan = 2, PaddingTop = 0f });
                 footer.WriteSelectedRows(0, -1, document.LeftMargin, writer.PageSize.GetBottom(document.BottomMargin) + 60f, writer.DirectContent);

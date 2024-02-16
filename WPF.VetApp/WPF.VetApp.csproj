@@ -1210,6 +1210,12 @@
   <ItemGroup>
     <Resource Include="Images\RX.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Health.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\ESignature.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
