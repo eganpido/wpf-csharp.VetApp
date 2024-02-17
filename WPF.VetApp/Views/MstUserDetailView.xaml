@@ -91,19 +91,6 @@
                             IsEnabled="{Binding Path=EnableInputs}"
                             GotFocus="txtFullName_GotFocus"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Height="50"
-                            Width="450"
-                            HorizontalAlignment="Right"
-                            Margin="10 10 20 40">
-                    <TextBlock Text="{Binding Path=CreatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"/>
-                    <TextBlock Text="{Binding Path=UpdatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"
-                                   Padding="0 10 0 0"/>
-                </StackPanel>
                 <StackPanel>
                     <TextBox x:Name="txtSearch"
                             Style="{StaticResource SearchBarStyle}"
@@ -191,14 +178,18 @@
                                                                 Style="{StaticResource ButtonEditDGStyle}"
                                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
                                                                 CommandParameter="{Binding Path=Id}"
-                                                                Click="btnEdit_Click"/>
+                                                                Click="btnEdit_Click">
+                                                            <Button.ToolTip>Edit Record</Button.ToolTip>
+                                                        </Button>
                                                         <Button x:Name="btnDelete"
                                                                 Cursor="Hand"
                                                                 Style="{StaticResource ButtonDeleteDGStyle}"
                                                                 Grid.Column="1"
                                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
                                                                 CommandParameter="{Binding Path=Id}"
-                                                                Click="btnDelete_Click"/>
+                                                                Click="btnDelete_Click">
+                                                            <Button.ToolTip>Delete Record</Button.ToolTip>
+                                                        </Button>
                                                     </Grid>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>
@@ -251,6 +242,10 @@
                     Background="#17709a"
                     CornerRadius="0 0 10 10">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
                        Grid.Row="2"
                        Text="{Binding Path=CompanyName}"
@@ -271,6 +266,20 @@
                        HorizontalAlignment="Left"
                        Margin="10,0,0,15"
                        FontWeight="Light"/>
+                    <TextBlock Grid.Column="1" 
+                               Grid.Row="2" 
+                               Text="{Binding Path=CreatedBy}"
+                               FontFamily="Segoe UI"
+                               FontStyle="Italic"
+                               Foreground="WhiteSmoke"
+                               Padding="0 5 0 0"/>
+                    <TextBlock Grid.Column="1" 
+                               Grid.Row="2" 
+                               Text="{Binding Path=UpdatedBy}"
+                               FontFamily="Segoe UI"
+                               FontStyle="Italic"
+                               Padding="0 20 0 0"
+                               Foreground="WhiteSmoke"/>
                 </Grid>
             </Border>
             <!--#endregion-->

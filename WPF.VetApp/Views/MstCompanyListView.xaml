@@ -89,14 +89,18 @@
                                                 Style="{StaticResource ButtonEditDGStyle}"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
                                                 CommandParameter="{Binding Path=Id}"
-                                                Click="btnEdit_Click"/>
+                                                Click="btnEdit_Click">
+                                            <Button.ToolTip>Edit Company Info</Button.ToolTip>
+                                        </Button>
                                         <Button x:Name="btnDelete"
                                                 Cursor="Hand"
                                                 Style="{StaticResource ButtonDeleteDGStyle}"
                                                 Grid.Column="1"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
                                                 CommandParameter="{Binding Path=Id}"
-                                                Click="btnDelete_Click"/>
+                                                Click="btnDelete_Click">
+                                            <Button.ToolTip>Delete Company Record</Button.ToolTip>
+                                        </Button>
                                     </Grid>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -352,14 +356,18 @@
                                                     Grid.Column="0"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditBranchCommand}"
                                                     CommandParameter="{Binding Path=Id}"
-                                                    Click="btnEditBranch_Click"/>
+                                                    Click="btnEditBranch_Click">
+                                                <Button.ToolTip>Edit Branch Info</Button.ToolTip>
+                                            </Button>
                                             <Button x:Name="btnDeleteBranch"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonDeleteDGStyle}"
                                                     Grid.Column="1"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteBranchCommand}"
                                                     CommandParameter="{Binding Path=Id}"
-                                                    Click="btnDeleteBranch_Click"/>
+                                                    Click="btnDeleteBranch_Click">
+                                                <Button.ToolTip>Delete Company Record</Button.ToolTip>
+                                            </Button>
                                         </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

@@ -86,14 +86,18 @@
                                                 Style="{StaticResource ButtonEditDGStyle}"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
                                                 CommandParameter="{Binding Path=Id}"
-                                                Click="btnEdit_Click"/>
+                                                Click="btnEdit_Click">
+                                            <Button.ToolTip>Edit Customer Info</Button.ToolTip>
+                                        </Button>
                                         <Button x:Name="btnDelete"
                                                 Cursor="Hand"
                                                 Style="{StaticResource ButtonDeleteDGStyle}"
                                                 Grid.Column="1"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
                                                 CommandParameter="{Binding Path=Id}"
-                                                Click="btnDelete_Click"/>
+                                                Click="btnDelete_Click">
+                                            <Button.ToolTip>Delete Customer Record</Button.ToolTip>
+                                        </Button>
                                     </Grid>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -401,21 +405,27 @@
                                                     Grid.Column="0"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.AddVetRecordCommand}"
                                                     CommandParameter="{Binding Path=Id}"
-                                                    Click="btnAddVetRecord_Click"/>
+                                                    Click="btnAddVetRecord_Click">
+                                                <Button.ToolTip>View / Add Vet Record</Button.ToolTip>
+                                            </Button>
                                             <Button x:Name="btnEditPet"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonEditDGStyle}"
                                                     Grid.Column="1"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditPetCommand}"
                                                     CommandParameter="{Binding Path=Id}"
-                                                    Click="btnEditPet_Click"/>
+                                                    Click="btnEditPet_Click">
+                                                <Button.ToolTip>Edit Pet Info</Button.ToolTip>
+                                            </Button>
                                             <Button x:Name="btnDeletePet"
                                                     Cursor="Hand"
                                                     Style="{StaticResource ButtonDeleteDGStyle}"
                                                     Grid.Column="2"
                                                     Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeletePetCommand}"
                                                     CommandParameter="{Binding Path=Id}"
-                                                    Click="btnDeletePet_Click"/>
+                                                    Click="btnDeletePet_Click">
+                                                <Button.ToolTip>Delete Pet Record</Button.ToolTip>
+                                            </Button>
                                         </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

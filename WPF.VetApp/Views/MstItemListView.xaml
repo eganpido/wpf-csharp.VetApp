@@ -91,14 +91,18 @@
                                                 Style="{StaticResource ButtonEditDGStyle}"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditCommand}"
                                                 CommandParameter="{Binding Path=Id}"
-                                                Click="btnEdit_Click"/>
+                                                Click="btnEdit_Click">
+                                            <Button.ToolTip>Edit Item Info</Button.ToolTip>
+                                        </Button>
                                         <Button x:Name="btnDelete"
                                                 Cursor="Hand"
                                                 Style="{StaticResource ButtonDeleteDGStyle}"
                                                 Grid.Column="1"
                                                 Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeleteCommand}"
                                                 CommandParameter="{Binding Path=Id}"
-                                                Click="btnDelete_Click"/>
+                                                Click="btnDelete_Click">
+                                            <Button.ToolTip>Delete Item Record</Button.ToolTip>
+                                        </Button>
                                     </Grid>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
