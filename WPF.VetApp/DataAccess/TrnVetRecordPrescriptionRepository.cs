@@ -77,7 +77,7 @@ namespace WPF.VetApp.DataAccess
 					CreatedDateTime = DateTime.Now,
 					UpdatedById = sysCurrentRepository.GetCurrentSettings().CurrentUserId,
 					UpdatedDateTime = DateTime.Now,
-					PrescriptionDate = record.PrescriptionDate,
+					PrescriptionDate = Convert.ToDateTime(record.PrescriptionDate.ToShortDateString()),
 					SortNumber = record.SortNumber
 				};
 				db.TrnVetRecordPrescriptions.InsertOnSubmit(newRecord);

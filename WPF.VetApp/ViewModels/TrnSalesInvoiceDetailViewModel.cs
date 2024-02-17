@@ -76,6 +76,33 @@ namespace WPF.VetApp.ViewModels
                 InvoiceModel.ManualSINumber = "NA";
                 InvoiceModel.Remarks = "NA";
                 InvoiceModel.Amount = string.Format("{0:#,0.00}", amount);
+
+                var prescriptions = salesInvoiceItemRepository.GetAllPrescriptionItemsPerDate(_vrId, DateTime.Today.ToShortDateString());
+                if (prescriptions.Any())
+                {
+                    int newInvoiceId;
+                    newInvoiceId = salesInvoiceRepository.AddRecord(InvoiceModel);
+                    _id = newInvoiceId;
+                    InvoiceModel.Id = _id;
+                    foreach (var prescription in prescriptions)
+                    {
+                        TrnSalesInvoiceItemModel newInvoiceItem = new TrnSalesInvoiceItemModel()
+                        {
+                            SIId = newInvoiceId,
+                            ItemId = prescription.ItemId,
+                            Particulars = prescription.Particulars,
+                            UnitId = prescription.UnitId,
+                            Quantity = prescription.Quantity,
+                            Cost = prescription.Cost,
+                            Price = prescription.Price,
+                            Amount = prescription.Amount
+                        };
+                        salesInvoiceItemRepository.AddRecord(newInvoiceItem);
+                    }
+
+                    GetSalesInvoiceItemList(_id);
+                    InvoiceModel.Amount = salesInvoiceItemRepository.TotalAmount(_id);
+                }
             }
             SetDropdown();
             LockControls();

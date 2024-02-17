@@ -59,6 +59,27 @@ namespace WPF.VetApp.DataAccess
 						  };
 			return records.ToList();
 		}
+		public List<TrnSalesInvoiceItemModel> GetAllPrescriptionItemsPerDate(int vrId, string currentDate)
+		{
+			var records = from d in db.TrnVetRecordPrescriptions
+						  where d.VRId == vrId
+						  && d.PrescriptionDate == Convert.ToDateTime(currentDate)
+						  select new TrnSalesInvoiceItemModel
+						  {
+							  Id = d.Id,
+							  ItemId = d.ItemId,
+							  Item = d.MstArticle.Article,
+							  Barcode = d.MstArticle.ManualArticleCode,
+							  Particulars = "NA",
+							  UnitId = d.MstArticle.UnitId,
+							  Unit = d.MstArticle.MstUnit.Unit,
+							  Quantity = string.Format("{0:#,0.00}", d.Quantity),
+							  Cost = string.Format("{0:#,0.00}", d.MstArticle.Cost),
+							  Price = string.Format("{0:#,0.00}", d.Price),
+							  Amount = string.Format("{0:#,0.00}", d.Price * d.Quantity)
+						  };
+			return records.ToList();
+		}
 		public List<TrnSalesInvoiceItemModel> GetAllPerVetRecord(int vrId, DateTime collectionDate)
 		{
 			var records = from d in db.TrnSalesInvoiceItems
