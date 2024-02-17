@@ -22,6 +22,8 @@ namespace WPF.VetApp.Models
 		private int updatedById;
 		private string updatedByUsername;
 		private DateTime updateDateTime;
+		private string signatureAttachmentFilePath;
+		private string signatureAttachmentFileName;
 		private MstDoctorModel selectedDoctor;
 
 		public int Id
@@ -154,6 +156,30 @@ namespace WPF.VetApp.Models
 			{
 				updateDateTime = value;
 				OnPropertyChanged("UpdatedDateTime");
+			}
+		}
+		public string SignatureAttachmentFilePath
+		{
+			get
+			{
+				return signatureAttachmentFilePath;
+			}
+			set
+			{
+				signatureAttachmentFilePath = value;
+				OnPropertyChanged("SignatureAttachmentFilePath");
+			}
+		}
+		public string SignatureAttachmentFileName
+		{
+			get
+			{
+				return signatureAttachmentFileName;
+			}
+			set
+			{
+				signatureAttachmentFileName = value;
+				OnPropertyChanged("SignatureAttachmentFileName");
 			}
 		}
 		public MstDoctorModel SelectedDoctor

@@ -122,6 +122,16 @@
                             FontFamily="Segoe UI"
                             FontSize="13"
                             FontWeight="DemiBold"/>
+                    <Button x:Name="btnDoctor"
+                            Style="{StaticResource ButtonTabStyle}"
+                            Width="110"
+                            Height="40"
+                            Content="Doctor"
+                            Margin="0 5 2 5"
+                            Click="btnDoctor_Click"
+                            FontFamily="Segoe UI"
+                            FontSize="13"
+                            FontWeight="DemiBold"/>
                 </StackPanel>
             </Border>
             <!--#endregion-->
@@ -136,6 +146,7 @@
                 <local:MstUnitListView x:Name="unitListView"/>
                 <local:MstTaxTypeListView x:Name="taxTypeListView"/>
                 <local:MstTermListView x:Name="termListView"/>
+                <local:MstDoctorListView x:Name="doctorListView"/>
             </Grid>
             <!--#endregion-->
             

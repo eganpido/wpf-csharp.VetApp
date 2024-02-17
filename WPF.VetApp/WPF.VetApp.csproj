@@ -384,6 +384,8 @@
     <Compile Include="ViewModels\MstAccountCashFlowViewModel.cs" />
     <Compile Include="ViewModels\MstArticleGroupDetailViewModel.cs" />
     <Compile Include="ViewModels\MstArticleCategoryDetailViewModel.cs" />
+    <Compile Include="ViewModels\MstDoctorViewModel.cs" />
+    <Compile Include="ViewModels\MstDoctorDetailViewModel.cs" />
     <Compile Include="ViewModels\MstUserFormFunctionDetailViewModel.cs" />
     <Compile Include="ViewModels\MstUserFormDetailViewModel.cs" />
     <Compile Include="ViewModels\MstUserViewModel.cs" />
@@ -526,6 +528,12 @@
     </Compile>
     <Compile Include="Views\MstCustomerPetVetRecordListView.xaml.cs">
       <DependentUpon>MstCustomerPetVetRecordListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstDoctorDetailView.xaml.cs">
+      <DependentUpon>MstDoctorDetailView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MstDoctorListView.xaml.cs">
+      <DependentUpon>MstDoctorListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MstItemDetailView.xaml.cs">
       <DependentUpon>MstItemDetailView.xaml</DependentUpon>
@@ -814,6 +822,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MstCustomerPetVetRecordListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstDoctorDetailView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MstDoctorListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1200,6 +1216,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Attachments\" />
+    <Folder Include="ESignature\" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\UserSubMenu.png" />

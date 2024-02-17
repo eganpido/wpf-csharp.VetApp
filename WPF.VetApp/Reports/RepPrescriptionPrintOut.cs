@@ -97,12 +97,14 @@ namespace WPF.VetApp.Reports
             public SysCurrentRepository sysCurrentRepository;
             public TrnVetRecordRepository vetRecordRepository;
             public MstBranchRepository branchRepository;
+            public MstDoctorRepository doctorRepository;
             public ConfigureHeaderFooter(int _vrId)
             {
                 vrId = _vrId;
                 sysCurrentRepository = new SysCurrentRepository();
                 vetRecordRepository = new TrnVetRecordRepository();
                 branchRepository = new MstBranchRepository();
+                doctorRepository = new MstDoctorRepository();
             }
             public override void OnEndPage(PdfWriter writer, Document document)
             {
@@ -121,6 +123,13 @@ namespace WPF.VetApp.Reports
                 int branchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
                 var record = vetRecordRepository.Get(vrId);
                 var branchRecord = branchRepository.Get(branchId);
+                int? doctorId;
+                string eSignature = "";
+                if (record.DoctorId != null)
+                {
+                    doctorId = record.DoctorId;
+                    eSignature = doctorRepository.Get(doctorId).SignatureAttachmentFileName;
+                }
 
                 string owner = record.Customer;
                 string patientName = record.PetName;
@@ -130,7 +139,7 @@ namespace WPF.VetApp.Reports
                 string branchContact = branchRecord.ContactNumber;
                 string imagePath = "/Images/StreetSmartLogo.png";
                 string rxPath = "/Images/RX.png";
-                string esignaturePath = "/Images/ESignature.png";
+                string esignaturePath = "/ESignature/" + eSignature;
                 
 
                 PdfPTable header = new PdfPTable(2);

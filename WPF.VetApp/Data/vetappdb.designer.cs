@@ -8835,6 +8835,10 @@ namespace WPF.VetApp.Data
 		
 		private System.DateTime _UpdatedDateTime;
 		
+		private string _SignatureAttachmentFilePath;
+		
+		private string _SignatureAttachmentFileName;
+		
 		private EntitySet<TrnVetRecord> _TrnVetRecords;
 		
 		private EntityRef<MstUser> _MstUser;
@@ -8863,6 +8867,10 @@ namespace WPF.VetApp.Data
     partial void OnUpdatedByIdChanged();
     partial void OnUpdatedDateTimeChanging(System.DateTime value);
     partial void OnUpdatedDateTimeChanged();
+    partial void OnSignatureAttachmentFilePathChanging(string value);
+    partial void OnSignatureAttachmentFilePathChanged();
+    partial void OnSignatureAttachmentFileNameChanging(string value);
+    partial void OnSignatureAttachmentFileNameChanged();
     #endregion
 		
 		public MstDoctor()
@@ -9057,6 +9065,46 @@ namespace WPF.VetApp.Data
 					this._UpdatedDateTime = value;
 					this.SendPropertyChanged("UpdatedDateTime");
 					this.OnUpdatedDateTimeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SignatureAttachmentFilePath", DbType="NVarChar(MAX)")]
+		public string SignatureAttachmentFilePath
+		{
+			get
+			{
+				return this._SignatureAttachmentFilePath;
+			}
+			set
+			{
+				if ((this._SignatureAttachmentFilePath != value))
+				{
+					this.OnSignatureAttachmentFilePathChanging(value);
+					this.SendPropertyChanging();
+					this._SignatureAttachmentFilePath = value;
+					this.SendPropertyChanged("SignatureAttachmentFilePath");
+					this.OnSignatureAttachmentFilePathChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SignatureAttachmentFileName", DbType="NVarChar(MAX)")]
+		public string SignatureAttachmentFileName
+		{
+			get
+			{
+				return this._SignatureAttachmentFileName;
+			}
+			set
+			{
+				if ((this._SignatureAttachmentFileName != value))
+				{
+					this.OnSignatureAttachmentFileNameChanging(value);
+					this.SendPropertyChanging();
+					this._SignatureAttachmentFileName = value;
+					this.SendPropertyChanged("SignatureAttachmentFileName");
+					this.OnSignatureAttachmentFileNameChanged();
 				}
 			}
 		}

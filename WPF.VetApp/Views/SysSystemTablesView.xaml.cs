@@ -36,6 +36,7 @@ namespace WPF.VetApp.Views
             unitListView.Visibility = Visibility.Collapsed;
             taxTypeListView.Visibility = Visibility.Collapsed;
             termListView.Visibility = Visibility.Collapsed;
+            doctorListView.Visibility = Visibility.Collapsed;
 
             control.Visibility = Visibility.Visible;
         }
@@ -152,6 +153,22 @@ namespace WPF.VetApp.Views
                 btnTerm.Background = (Brush)bc.ConvertFrom("#17709a");
                 btnTerm.Height = 40;
             }
+
+            if (control.Name == "doctorListView")
+            {
+                if (control.Visibility == Visibility.Visible)
+                {
+                    BrushConverter bc = new BrushConverter();
+                    btnDoctor.Background = (Brush)bc.ConvertFrom("#049CE4");
+                    btnDoctor.Height = 36;
+                }
+            }
+            else
+            {
+                BrushConverter bc = new BrushConverter();
+                btnDoctor.Background = (Brush)bc.ConvertFrom("#17709a");
+                btnDoctor.Height = 40;
+            }
         }
 
         private void btnAccount_Click(object sender, RoutedEventArgs e)
@@ -223,6 +240,12 @@ namespace WPF.VetApp.Views
         {
             SetActiveUserControl(categoryListView);
             SetBackGroundColor(categoryListView);
+        }
+
+        private void btnDoctor_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveUserControl(doctorListView);
+            SetBackGroundColor(doctorListView);
         }
     }
 }

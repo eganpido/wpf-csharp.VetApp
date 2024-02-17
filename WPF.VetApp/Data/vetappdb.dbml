@@ -346,6 +346,8 @@
       <Column Name="CreatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedDateTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="SignatureAttachmentFilePath" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SignatureAttachmentFileName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Association Name="MstDoctor_TrnVetRecord" Member="TrnVetRecords" ThisKey="Id" OtherKey="DoctorId" Type="TrnVetRecord" />
       <Association Name="MstUser_MstDoctor" Member="MstUser" ThisKey="CreatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />
       <Association Name="MstUser_MstDoctor1" Member="MstUser1" ThisKey="UpdatedById" OtherKey="Id" Type="MstUser" IsForeignKey="true" />

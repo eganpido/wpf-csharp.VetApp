@@ -15,25 +15,34 @@ namespace WPF.VetApp.DataAccess
 		{
 			db = new vetappdbDataContext(SysConnectionStringRepository.GetConnectionString());
 		}
-		public MstDoctorModel Get(int id)
+		public MstDoctorModel Get(int? id)
 		{
-			var record = from d in db.MstDoctors
-						 where d.Id == id
-						 select new MstDoctorModel
-						 {
-							 Id = d.Id,
-							 DoctorName = d.DoctorName,
-							 ContactNumber = d.ContactNumber,
-							 Address = d.Address,
-							 IsLocked = d.IsLocked,
-							 CreatedById = d.CreatedById,
-							 CreatedByUsername = d.MstUser.UserName,
-							 CreatedDateTime = d.CreatedDateTime,
-							 UpdatedById = d.UpdatedById,
-							 UpdatedByUsername = d.MstUser1.UserName,
-							 UpdatedDateTime = d.UpdatedDateTime
-						 };
-			return record.Single();
+			if(id != null)
+            {
+				var record = from d in db.MstDoctors
+							 where d.Id == id
+							 select new MstDoctorModel
+							 {
+								 Id = d.Id,
+								 DoctorName = d.DoctorName,
+								 ContactNumber = d.ContactNumber,
+								 Address = d.Address,
+								 IsLocked = d.IsLocked,
+								 CreatedById = d.CreatedById,
+								 CreatedByUsername = d.MstUser.UserName,
+								 CreatedDateTime = d.CreatedDateTime,
+								 UpdatedById = d.UpdatedById,
+								 UpdatedByUsername = d.MstUser1.UserName,
+								 UpdatedDateTime = d.UpdatedDateTime,
+								 SignatureAttachmentFilePath = d.SignatureAttachmentFilePath,
+								 SignatureAttachmentFileName = d.SignatureAttachmentFileName
+							 };
+				return record.Single();
+			}
+            else
+            {
+				return null;
+            }
 		}
 		public List<MstDoctorModel> GetAll()
 		{
@@ -50,7 +59,9 @@ namespace WPF.VetApp.DataAccess
 							  CreatedDateTime = d.CreatedDateTime,
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
-							  UpdatedDateTime = d.UpdatedDateTime
+							  UpdatedDateTime = d.UpdatedDateTime,
+							  SignatureAttachmentFilePath = d.SignatureAttachmentFilePath,
+							  SignatureAttachmentFileName = d.SignatureAttachmentFileName
 						  };
 			return records.ToList();
 		}
@@ -69,7 +80,9 @@ namespace WPF.VetApp.DataAccess
 							  CreatedDateTime = d.CreatedDateTime,
 							  UpdatedById = d.UpdatedById,
 							  UpdatedByUsername = d.MstUser1.UserName,
-							  UpdatedDateTime = d.UpdatedDateTime
+							  UpdatedDateTime = d.UpdatedDateTime,
+							  SignatureAttachmentFilePath = d.SignatureAttachmentFilePath,
+							  SignatureAttachmentFileName = d.SignatureAttachmentFileName
 						  };
 			return records.Where(d => d.DoctorName.ToUpper().Contains(filter.ToUpper())).ToList();
 		}
@@ -110,6 +123,8 @@ namespace WPF.VetApp.DataAccess
 				record.IsLocked = true;
 				record.UpdatedById = data.UpdatedById;
 				record.UpdatedDateTime = DateTime.Now;
+				record.SignatureAttachmentFilePath = data.SignatureAttachmentFilePath;
+				record.SignatureAttachmentFileName = data.SignatureAttachmentFileName;
 				db.SubmitChanges();
 			}
 		}

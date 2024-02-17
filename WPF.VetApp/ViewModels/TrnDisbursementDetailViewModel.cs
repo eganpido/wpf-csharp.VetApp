@@ -88,6 +88,9 @@ namespace WPF.VetApp.ViewModels
                 DisbursementModel.BranchId = sysCurrentRepository.GetCurrentSettings().CurrentBranchId;
                 DisbursementModel.DisbursementNumber = disbursementRepository.DisbursementNumber();
                 DisbursementModel.DisbursementDate = DateTime.Now.ToShortDateString();
+                DisbursementModel.ArticleId = 17;
+                DisbursementModel.PayTypeId = 1;
+                DisbursementModel.DisbursementType = "CREDIT";
                 DisbursementModel.Remarks = "NA";
                 DisbursementModel.Amount = string.Format("{0:#,0.00}", amount);
                 Amount1000 = string.Format("{0:0}", amount1000);
