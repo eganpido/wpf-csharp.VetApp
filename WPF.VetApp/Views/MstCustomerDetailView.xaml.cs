@@ -80,5 +80,20 @@ namespace WPF.VetApp.Views
             Keyboard.Focus(txtManualArticleCode);
             txtManualArticleCode.SelectAll();
         }
+
+        private void btnEditPet_Click(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
+
+        private void btnDeletePet_Click(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
+
+        private void btnAddPet_Click(object sender, RoutedEventArgs e)
+        {
+            dgPetList.SelectedItem = null;
+        }
     }
 }

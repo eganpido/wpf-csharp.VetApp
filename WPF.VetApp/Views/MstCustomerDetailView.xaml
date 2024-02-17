@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:WPF.VetApp.Views"
         mc:Ignorable="d"
-        Title="MstCustomerDetailView" Height="660" Width="745"
+        Title="MstCustomerDetailView" Height="800" Width="1200"
         AllowsTransparency="True"
         WindowStyle="None"
         Background="{x:Null}"
@@ -149,7 +150,7 @@
                                  KeyboardNavigation.TabIndex="5"/>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="380 10 10 10"
+                                Margin="10 480 10 10"
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Customer Group"
                                    FontFamily="Segoe UI"
@@ -181,7 +182,7 @@
                         </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="380 70 10 10"
+                                Margin="10 540 10 10"
                                 HorizontalAlignment="Left">
                         <TextBlock Text="Term"
                                    FontFamily="Segoe UI"
@@ -213,7 +214,7 @@
                         </Border>
                     </StackPanel>
                     <StackPanel Orientation="Vertical"
-                                Margin="380 130 10 10">
+                                Margin="380 10 10 10">
                         <TextBlock Text="Particulars"
                                    FontFamily="Segoe UI"/>
                         <TextBox x:Name="txtParticulars"
@@ -225,18 +226,112 @@
                                  GotFocus="txtParticulars_GotFocus"
                                  KeyboardNavigation.TabIndex="8"/>
                     </StackPanel>
-                    <StackPanel Orientation="Vertical"
-                            Height="50"
-                            Margin="380 300 10 10">
-                        <TextBlock Text="{Binding Path=CreatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"/>
-                        <TextBlock Text="{Binding Path=UpdatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"
-                                   Padding="0 10 0 0"/>
-                    </StackPanel>
+                    <!--#region Datagrid Pet List-->
+                    <Grid Grid.Row="1">
+                        <TextBlock Text="Pet Information"
+                           FontSize="18"
+                           FontWeight="DemiBold"
+                           Foreground="#046767"
+                           Margin="380 120 10 10"/>
+                    </Grid>
+                    <Grid x:Name="dgPetListContainer" Grid.Row="2"
+                          Width="800"
+                          Height="317"
+                          Margin="380 0 10 10">
+                        <DataGrid Style="{StaticResource DatagridStyle}" 
+                          x:Name="dgPetList"
+                          x:FieldModifier="public"
+                          AutoGenerateColumns="false"
+                          CanUserAddRows="False"
+                          ScrollViewer.CanContentScroll="True"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                          ItemsSource="{Binding ArticlePetModel.ArticlePetRecords}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Id"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Id}"
+                                            Visibility="Hidden"/>
+                                <DataGridTextColumn Header="CustomerId"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding CustomerId}"
+                                            Visibility="Hidden"/>
+                                <DataGridTextColumn Header="Name"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding PetName}"/>
+                                <DataGridTextColumn Header="Species"
+                                            IsReadOnly="True"
+                                            Width="*"
+                                            Binding="{Binding Species}"/>
+                                <DataGridTextColumn Header="Breed"
+                                                IsReadOnly="True"
+                                                Width="*"
+                                                Binding="{Binding Breed}"/>
+                                <DataGridTextColumn Header="Birth Date"
+                                                IsReadOnly="True"
+                                                Width="90"
+                                                Binding="{Binding DateOfBirth}"/>
+                                <DataGridTextColumn Header="Gender"
+                                                IsReadOnly="True"
+                                                Width="70"
+                                                Binding="{Binding Gender}"/>
+                                <DataGridCheckBoxColumn Header="Locked"
+                                                IsReadOnly="True"
+                                                Width="50"
+                                                Binding="{Binding IsLocked}"/>
+                                <DataGridTemplateColumn Header=""
+                                                IsReadOnly="True"
+                                                Width="70">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button x:Name="btnEditPet"
+                                                    Cursor="Hand"
+                                                    Style="{StaticResource ButtonEditDGStyle}"
+                                                    Grid.Column="0"
+                                                    Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.EditPetCommand}"
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnEditPet_Click"/>
+                                                <Button x:Name="btnDeletePet"
+                                                    Cursor="Hand"
+                                                    Style="{StaticResource ButtonDeleteDGStyle}"
+                                                    Grid.Column="1"
+                                                    Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.DeletePetCommand}"
+                                                    CommandParameter="{Binding Path=Id}"
+                                                    Click="btnDeletePet_Click"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.PetSelectionChangedCommand}" 
+                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </DataGrid>
+                    </Grid>
+                    <!--#endregion-->
                 </Grid>
+                <Button Style="{StaticResource ButtonDefaultStyle}"
+                        Content="Add Pet"
+                        Width="120"
+                        Height="40"
+                        x:Name="btnAddPet"
+                        Command="{Binding AddPetCommand}"
+                        Click="btnAddPet_Click"
+                        Margin="390 10 10 110"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        IsEnabled="{Binding Path=CanUnlock}"/>
                 <StackPanel Grid.Row="1" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">
@@ -245,7 +340,7 @@
                             Width="120"
                             Margin="5"
                             x:Name="btnUnlock"
-                            IsEnabled="{Binding Path=CanEdit}"
+                            IsEnabled="{Binding Path=CanUnlock}"
                             Command="{Binding UnlockCommand}"
                             FocusManager.FocusedElement="{Binding ElementName=txtManualArticleCode}"
                             Click="btnUnlock_Click"
@@ -267,6 +362,10 @@
                     Background="#17709a"
                     CornerRadius="0 0 10 10">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
                                Grid.Row="2"
                                Text="{Binding Path=CompanyName}"
@@ -289,6 +388,20 @@
                                Margin="10,0,0,15"
                                FontWeight="Light"
                                KeyboardNavigation.IsTabStop="False"/>
+                    <TextBlock Grid.Column="1" 
+                               Grid.Row="2"
+                               Text="{Binding Path=CreatedBy}"
+                               FontFamily="Segoe UI"
+                               FontStyle="Italic"
+                               Padding="0 5 0 0"
+                               Foreground="WhiteSmoke"/>
+                    <TextBlock Grid.Column="1" 
+                               Grid.Row="2"
+                               Text="{Binding Path=UpdatedBy}"
+                               FontFamily="Segoe UI"
+                               FontStyle="Italic"
+                               Padding="0 20 0 0"
+                               Foreground="WhiteSmoke"/>
                 </Grid>
             </Border>
             <!--#endregion-->

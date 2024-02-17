@@ -20,7 +20,12 @@ namespace WPF.VetApp.ViewModels
         public UserRights userRights;
         private ICommand unlockCommand;
         private ICommand lockCommand;
+        private ICommand addPetCommand;
+        private ICommand deletePetCommand;
+        private ICommand editPetCommand;
+        private ICommand petselectionChangedCommand;
         private MstCustomerRepository _repository;
+        private MstCustomerPetRepository petRepository;
         private MstArticleGroupRepository articleGrouprepository;
         private MstTermRepository termrepository;
         private SysCurrentRepository syscurrentrepository;
@@ -28,6 +33,7 @@ namespace WPF.VetApp.ViewModels
         AuditTrail auditTrail;
         private string oldRecord;
         public MstArticleModel ArticleModel { get; set; }
+        public MstArticlePetModel ArticlePetModel { get; set; }
         private bool canLock;
         private bool canUnlock;
         private bool enableInputs;
@@ -140,6 +146,46 @@ namespace WPF.VetApp.ViewModels
                 return lockCommand;
             }
         }
+        public ICommand PetSelectionChangedCommand
+        {
+            get
+            {
+                if (petselectionChangedCommand == null)
+                    petselectionChangedCommand = new RelayCommand(param => GetSelectedPetArticle((int)param), null);
+
+                return petselectionChangedCommand;
+            }
+        }
+        public ICommand EditPetCommand
+        {
+            get
+            {
+                if (editPetCommand == null)
+                    editPetCommand = new RelayCommand(param => ViewSelectedPetArticle((int)param), null);
+
+                return editPetCommand;
+            }
+        }
+        public ICommand DeletePetCommand
+        {
+            get
+            {
+                if (deletePetCommand == null)
+                    deletePetCommand = new RelayCommand(param => DeleteSelectedPetArticle((int)param), null);
+
+                return deletePetCommand;
+            }
+        }
+        public ICommand AddPetCommand
+        {
+            get
+            {
+                if (addPetCommand == null)
+                    addPetCommand = new RelayCommand(param => ViewAddPetArticle(), null);
+
+                return addPetCommand;
+            }
+        }
 
         public MstCustomerDetailViewModel(int id, MstCustomerDetailView mstCustomerDetailView)
         {
@@ -147,12 +193,15 @@ namespace WPF.VetApp.ViewModels
             userRights = new UserRights();
             formId = userRights.GetFormId("MstCustomerDetailView");
             _repository = new MstCustomerRepository();
+            petRepository = new MstCustomerPetRepository();
             articleGrouprepository = new MstArticleGroupRepository();
             termrepository = new MstTermRepository();
             syscurrentrepository = new SysCurrentRepository();
             customerDetailView = mstCustomerDetailView;
             ArticleModel = new MstArticleModel();
+            ArticlePetModel = new MstArticlePetModel();
             auditTrail = new AuditTrail();
+            YesNoDialog = (msg, caption) => MessageBox.Show(msg, caption, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             if (_id != 0)
             {
                 GetArticle(_id);
@@ -232,6 +281,27 @@ namespace WPF.VetApp.ViewModels
             UpdatedBy = SetUpdatedBy();
 
             oldRecord = auditTrail.GetObjectString(ArticleModel);
+
+            GetPetList(ArticleModel.Id);
+        }
+        public void GetPetList(int customerId)
+        {
+            ArticlePetModel.ArticlePetRecords = new ObservableCollection<MstArticlePetModel>();
+            petRepository.GetAll(customerId).ForEach(data => ArticlePetModel.ArticlePetRecords.Add(new MstArticlePetModel()
+            {
+                Id = data.Id,
+                CustomerId = data.CustomerId,
+                PetName = data.PetName,
+                Species = data.Species,
+                Breed = data.Breed,
+                DateOfBirth = data.DateOfBirth != null ? Convert.ToDateTime(data.DateOfBirth).ToShortDateString() : "",
+                Gender = data.Gender,
+                IsLocked = data.IsLocked,
+                CreatedById = data.CreatedById,
+                CreatedDateTime = data.CreatedDateTime,
+                UpdatedById = data.UpdatedById,
+                UpdatedDateTime = data.UpdatedDateTime
+            }));
         }
         public void GetArticleGroupList()
         {
@@ -409,6 +479,114 @@ namespace WPF.VetApp.ViewModels
                 {
                     MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+            }
+        }
+        public void GetSelectedPetArticle(int id)
+        {
+            var selected = petRepository.Get(id);
+            ArticlePetModel.SelectedArticlePet = new MstArticlePetModel();
+            ArticlePetModel.SelectedArticlePet.Id = selected.Id;
+            ArticlePetModel.SelectedArticlePet.CustomerId = selected.CustomerId;
+            ArticlePetModel.SelectedArticlePet.PetName = selected.PetName;
+            ArticlePetModel.SelectedArticlePet.Species = selected.Species;
+            ArticlePetModel.SelectedArticlePet.Breed = selected.Breed;
+            ArticlePetModel.SelectedArticlePet.DateOfBirth = selected.DateOfBirth;
+            ArticlePetModel.SelectedArticlePet.Gender = selected.Gender;
+            ArticlePetModel.SelectedArticlePet.IsLocked = selected.IsLocked;
+            ArticlePetModel.SelectedArticlePet.CreatedById = selected.CreatedById;
+            ArticlePetModel.SelectedArticlePet.CreatedByUsername = selected.CreatedByUsername;
+            ArticlePetModel.SelectedArticlePet.CreatedDateTime = selected.CreatedDateTime;
+            ArticlePetModel.SelectedArticlePet.UpdatedById = selected.UpdatedById;
+            ArticlePetModel.SelectedArticlePet.UpdatedByUsername = selected.UpdatedByUsername;
+            ArticlePetModel.SelectedArticlePet.UpdatedDateTime = selected.UpdatedDateTime;
+        }
+
+        private void ViewSelectedPetArticle(int petId)
+        {
+            proceed = userRights.CanEdit(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(petId, ArticleModel.Id);
+                mstCustomerPetDetailView.Closed += (ss, ee) =>
+                {
+                    GetPetList(ArticleModel.Id);
+                    ArticlePetModel.SelectedArticlePet = null;
+                };
+                mstCustomerPetDetailView.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void ViewAddPetArticle()
+        {
+            proceed = userRights.CanAdd(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                MstCustomerPetDetailView mstCustomerPetDetailView = new MstCustomerPetDetailView(0, ArticleModel.Id);
+                mstCustomerPetDetailView.Closed += (ss, ee) =>
+                {
+                    GetPetList(ArticleModel.Id);
+                    ArticlePetModel.SelectedArticlePet = null;
+                };
+                mstCustomerPetDetailView.ShowDialog();
+
+                SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                {
+                    UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+                    Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+                    AuditDateTime = DateTime.Now,
+                    TableInformation = "MstArticlePet",
+                    FormInformation = "MstCustomerDetailView",
+                    ActionInformation = "Add Pet",
+                    PreviousRecordInformation = "NA",
+                    NewRecordInformation = "NA",
+                };
+                auditTrail.AddRecord(auditEntity);
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void DeleteSelectedPetArticle(int petId)
+        {
+            proceed = userRights.CanDelete(syscurrentrepository.GetCurrentSettings().CurrentUserId, formId);
+            if (proceed)
+            {
+                if (YesNoDialog("Delete record?", "Delete"))
+                {
+                    if (ArticlePetModel.SelectedArticlePet.IsLocked == false)
+                    {
+                        petRepository.DeleteRecord(petId);
+                        GetPetList(ArticleModel.Id);
+
+                        string oldRecord = auditTrail.GetObjectString(ArticlePetModel.SelectedArticlePet);
+                        SysAuditTrailModel auditEntity = new SysAuditTrailModel
+                        {
+                            UserId = syscurrentrepository.GetCurrentSettings().CurrentUserId,
+                            Username = syscurrentrepository.GetCurrentSettings().CurrentUserName,
+                            AuditDateTime = DateTime.Now,
+                            TableInformation = "MstArticlePet",
+                            FormInformation = "MstCustomerDetailView",
+                            ActionInformation = "Delete Pet",
+                            PreviousRecordInformation = oldRecord,
+                            NewRecordInformation = "NA",
+                        };
+                        auditTrail.AddRecord(auditEntity);
+
+                        ArticlePetModel.SelectedArticlePet = null;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Cannot proceed! Please unlock first before deleting.", "Delete", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Cannot proceed. No sufficient rights!", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         public string SetCreatedBy()
