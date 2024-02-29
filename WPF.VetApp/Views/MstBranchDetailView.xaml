@@ -33,7 +33,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Row="0"
                        Grid.Column="0"
-                       Text="Company Detail"
+                       Text="Branch Detail"
                        FontSize="18"
                        FontWeight="DemiBold"
                        Foreground="WhiteSmoke"

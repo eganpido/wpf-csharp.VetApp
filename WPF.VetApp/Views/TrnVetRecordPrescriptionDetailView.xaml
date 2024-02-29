@@ -165,7 +165,7 @@
                                  HorizontalContentAlignment="Center"
                                  KeyboardNavigation.TabIndex="5"/>
                     </StackPanel>
-                    <StackPanel Orientation="Vertical"
+                    <!--<StackPanel Orientation="Vertical"
                             Height="50"
                             Margin="10 420 10 10">
                         <TextBlock Text="{Binding Path=CreatedBy}"
@@ -175,7 +175,7 @@
                                    FontFamily="Segoe UI"
                                    FontStyle="Italic"
                                    Padding="0 10 0 0"/>
-                    </StackPanel>
+                    </StackPanel>-->
                 </Grid>
 
                 <!--#region Save Button-->

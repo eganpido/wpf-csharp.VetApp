@@ -517,6 +517,10 @@
                     Background="#17709a"
                     CornerRadius="0 0 10 10">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
                        Grid.Row="2"
                        Text="{Binding Path=CompanyName}"
@@ -537,6 +541,20 @@
                        HorizontalAlignment="Left"
                        Margin="10,0,0,15"
                        FontWeight="Light"/>
+                    <TextBlock Grid.Column="1" 
+                        Grid.Row="2"
+                        Text="{Binding Path=CreatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"
+                               Padding="0 5 0 0"
+                               Foreground="WhiteSmoke"/>
+                    <TextBlock Grid.Column="1" 
+                        Grid.Row="2"
+                        Text="{Binding Path=UpdatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"
+                                   Padding="0 20 0 0"
+                               Foreground="WhiteSmoke"/>
                 </Grid>
             </Border>
             <!--#endregion-->

@@ -80,17 +80,6 @@
                                  IsEnabled="{Binding Path=EnableInputs}"
                              GotFocus="txtAccountCategory_GotFocus"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Height="50"
-                            Margin="10 100 10 10">
-                    <TextBlock Text="{Binding Path=CreatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"/>
-                    <TextBlock Text="{Binding Path=UpdatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"
-                                   Padding="0 10 0 0"/>
-                </StackPanel>
                 <StackPanel Grid.Row="1" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">
@@ -117,6 +106,10 @@
                     Background="#17709a"
                     CornerRadius="0 0 10 10">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
                        Grid.Row="2"
                        Text="{Binding Path=CompanyName}"
@@ -137,6 +130,17 @@
                        HorizontalAlignment="Left"
                        Margin="10,0,0,15"
                        FontWeight="Light"/>
+                    <TextBlock Grid.Column="1" 
+                        Grid.Row="2"
+                        Text="{Binding Path=CreatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"/>
+                    <TextBlock Grid.Column="1" 
+                        Grid.Row="2"
+                        Text="{Binding Path=UpdatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"
+                                   Padding="0 10 0 0"/>
                 </Grid>
             </Border>
             <!--#endregion-->

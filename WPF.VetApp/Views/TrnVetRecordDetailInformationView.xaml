@@ -202,17 +202,6 @@
                                  IsEnabled="{Binding Path=EnableInputs}"
                                  GotFocus="txtDiagnosis_GotFocus"/>
                 </StackPanel>
-                <StackPanel Orientation="Vertical"
-                            Height="50"
-                            Margin="380 380 10 10">
-                    <TextBlock Text="{Binding Path=CreatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"/>
-                    <TextBlock Text="{Binding Path=UpdatedBy}"
-                                   FontFamily="Segoe UI"
-                                   FontStyle="Italic"
-                                   Padding="0 10 0 0"/>
-                </StackPanel>
             </Grid>
 
             <!--#region  Edit and Save Button-->
@@ -221,6 +210,17 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" 
+                    Orientation="Vertical"
+                            Height="50">
+                    <TextBlock Text="{Binding Path=CreatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"/>
+                    <TextBlock Text="{Binding Path=UpdatedBy}"
+                                   FontFamily="Segoe UI"
+                                   FontStyle="Italic"
+                                   Padding="0 10 0 0"/>
+                </StackPanel>
                 <StackPanel Grid.Column="1" 
                             Orientation="Horizontal"
                             HorizontalAlignment="Right">
