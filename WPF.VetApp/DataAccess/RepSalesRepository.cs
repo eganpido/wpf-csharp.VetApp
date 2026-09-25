@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,89 +18,89 @@ namespace WPF.VetApp.DataAccess
         }
         public List<TrnVetRecordModel> BillingPerCustomerSummary(int customerId, string startDate, string endDate)
         {
+            DateTime sDate = Convert.ToDateTime(startDate);
+            DateTime eDate = Convert.ToDateTime(endDate);
+
+            var query = db.TrnVetRecords.AsNoTracking()
+                          .Where(d => d.IsLocked == true
+                                   && d.TrnCollections.Any(c => c.ORDate >= sDate && c.ORDate <= eDate));
+
             if (customerId != 0)
             {
-                var records = from d in db.TrnVetRecords
-                              where d.VetRecordDate >= Convert.ToDateTime(startDate)
-                              && d.VetRecordDate <= Convert.ToDateTime(endDate)
-                              && d.CustomerId == customerId
-                              && d.IsLocked == true
-                              select new TrnVetRecordModel
-                              {
-                                  Id = d.Id,
-                                  BranchId = d.BranchId,
-                                  BranchName = d.MstBranch.Branch,
-                                  VetRecordNumber = d.VetRecordNumber,
-                                  VetRecordDate = d.VetRecordDate.ToShortDateString(),
-                                  CustomerId = d.CustomerId,
-                                  Customer = d.MstArticle.Article,
-                                  ContactNumber = d.MstArticle.ContactNumber,
-                                  Address = d.MstArticle.Address,
-                                  PetId = d.PetId,
-                                  PetName = d.MstArticlePet.PetName,
-                                  Weight = string.Format("{0:#,0.00}", d.Weight),
-                                  Temperature = string.Format("{0:#,0.00}", d.Temperature),
-                                  Note = d.Note,
-                                  DoctorNotes = d.DoctorNotes,
-                                  Diagnosis = d.Diagnosis,
-                                  DoctorId = d.DoctorId,
-                                  Doctor = d.MstDoctor.DoctorName,
-                                  IsPrinted = d.IsPrinted,
-                                  IsLocked = d.IsLocked,
-                                  CreatedById = d.CreatedById,
-                                  CreatedByUsername = d.MstUser.UserName,
-                                  CreatedDateTime = d.CreatedDateTime,
-                                  UpdatedById = d.UpdatedById,
-                                  UpdatedByUsername = d.MstUser1.UserName,
-                                  UpdatedDateTime = d.UpdatedDateTime,
-                                  BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
-                                  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
-                                  ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
-                                  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
-                              };
-                return records.ToList();
+                query = query.Where(d => d.CustomerId == customerId);
             }
-            else
+
+            var rawData = query.Select(d => new
             {
-                var records = from d in db.TrnVetRecords
-                              where d.VetRecordDate >= Convert.ToDateTime(startDate)
-                              && d.VetRecordDate <= Convert.ToDateTime(endDate)
-                              && d.IsLocked == true
-                              select new TrnVetRecordModel
-                              {
-                                  Id = d.Id,
-                                  BranchId = d.BranchId,
-                                  BranchName = d.MstBranch.Branch,
-                                  VetRecordNumber = d.VetRecordNumber,
-                                  VetRecordDate = d.VetRecordDate.ToShortDateString(),
-                                  CustomerId = d.CustomerId,
-                                  Customer = d.MstArticle.Article,
-                                  ContactNumber = d.MstArticle.ContactNumber,
-                                  Address = d.MstArticle.Address,
-                                  PetId = d.PetId,
-                                  PetName = d.MstArticlePet.PetName,
-                                  Weight = string.Format("{0:#,0.00}", d.Weight),
-                                  Temperature = string.Format("{0:#,0.00}", d.Temperature),
-                                  Note = d.Note,
-                                  DoctorNotes = d.DoctorNotes,
-                                  Diagnosis = d.Diagnosis,
-                                  DoctorId = d.DoctorId,
-                                  Doctor = d.MstDoctor.DoctorName,
-                                  IsPrinted = d.IsPrinted,
-                                  IsLocked = d.IsLocked,
-                                  CreatedById = d.CreatedById,
-                                  CreatedByUsername = d.MstUser.UserName,
-                                  CreatedDateTime = d.CreatedDateTime,
-                                  UpdatedById = d.UpdatedById,
-                                  UpdatedByUsername = d.MstUser1.UserName,
-                                  UpdatedDateTime = d.UpdatedDateTime,
-                                  BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
-                                  PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
-                                  ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
-                                  BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
-                              };
-                return records.ToList();
-            }
+                d.Id,
+                d.BranchId,
+                BranchName = d.MstBranch.Branch,
+                d.VetRecordNumber,
+                d.VetRecordDate,
+                d.CustomerId,
+                Customer = d.MstArticle.Article,
+                ContactNumber = d.MstArticle.ContactNumber,
+                Address = d.MstArticle.Address,
+                d.PetId,
+                PetName = d.MstArticlePet.PetName,
+                d.Weight,
+                d.Temperature,
+                d.Note,
+                d.DoctorNotes,
+                d.Diagnosis,
+                d.DoctorId,
+                Doctor = d.MstDoctor.DoctorName,
+                d.IsPrinted,
+                d.IsLocked,
+                d.CreatedById,
+                CreatedByUsername = d.MstUser.UserName,
+                d.CreatedDateTime,
+                d.UpdatedById,
+                UpdatedByUsername = d.MstUser1.UserName,
+                d.UpdatedDateTime,
+                d.BilledAmount,
+                PaidAmount = d.TrnCollections
+                              .Where(c => c.ORDate >= sDate && c.ORDate <= eDate)
+                              .Sum(c => (decimal?)c.Amount) ?? 0,
+                d.ReturnAmount,
+                d.BalanceAmount
+            }).ToList();
+
+            var records = rawData.Select(d => new TrnVetRecordModel
+            {
+                Id = d.Id,
+                BranchId = d.BranchId,
+                BranchName = d.BranchName,
+                VetRecordNumber = d.VetRecordNumber,
+                VetRecordDate = d.VetRecordDate.ToShortDateString(),
+                CustomerId = d.CustomerId,
+                Customer = d.Customer,
+                ContactNumber = d.ContactNumber,
+                Address = d.Address,
+                PetId = d.PetId,
+                PetName = d.PetName,
+                Weight = string.Format("{0:#,0.00}", d.Weight),
+                Temperature = string.Format("{0:#,0.00}", d.Temperature),
+                Note = d.Note,
+                DoctorNotes = d.DoctorNotes,
+                Diagnosis = d.Diagnosis,
+                DoctorId = d.DoctorId,
+                Doctor = d.Doctor,
+                IsPrinted = d.IsPrinted,
+                IsLocked = d.IsLocked,
+                CreatedById = d.CreatedById,
+                CreatedByUsername = d.CreatedByUsername,
+                CreatedDateTime = d.CreatedDateTime,
+                UpdatedById = d.UpdatedById,
+                UpdatedByUsername = d.UpdatedByUsername,
+                UpdatedDateTime = d.UpdatedDateTime,
+                BilledAmount = string.Format("{0:#,0.00}", d.BilledAmount),
+                PaidAmount = string.Format("{0:#,0.00}", d.PaidAmount),
+                ReturnAmount = string.Format("{0:#,0.00}", d.ReturnAmount),
+                BalanceAmount = string.Format("{0:#,0.00}", d.BalanceAmount)
+            }).ToList();
+
+            return records;
         }
         public List<TrnVetRecordModel> BillingPerCustomerDetails(int customerId, string startDate, string endDate)
         {

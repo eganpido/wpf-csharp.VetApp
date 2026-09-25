@@ -122,7 +122,7 @@ namespace WPF.VetApp.Reports
                 Paragraph line = new Paragraph(new Chunk(new iTextSharp.text.pdf.draw.LineSeparator(0F, 100.0F, BaseColor.BLACK, Element.ALIGN_MIDDLE, 7F)));
 
                 string documentTitle = "Customer Information with Pet Details";
-                string imagePath = "/Images/StreetSmartLogo.png";
+                string imagePath = "/Images/Logo.png";
 
                 PdfPTable header = new PdfPTable(4);
                 header.SetWidths(new float[] { 20f, 30f, 20f, 50f });

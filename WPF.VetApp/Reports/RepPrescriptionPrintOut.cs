@@ -137,7 +137,7 @@ namespace WPF.VetApp.Reports
                 string returnOn = record.ReturnOn != null ? Convert.ToDateTime(record.ReturnOn).ToShortDateString() : null;
                 string branchAddress = branchRecord.Address;
                 string branchContact = branchRecord.ContactNumber;
-                string imagePath = "/Images/StreetSmartLogo.png";
+                string imagePath = "/Images/Logo.png";
                 string rxPath = "/Images/RX.png";
                 string esignaturePath = "/ESignature/" + eSignature;
                 
