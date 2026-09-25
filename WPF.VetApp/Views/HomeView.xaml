@@ -18,7 +18,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="60"/>
             </Grid.RowDefinitions>
-            
+
             <!--#region Title-->
             <StackPanel Grid.Row="0">
                 <TextBlock Text="Home"
@@ -111,7 +111,7 @@
                                 Margin="0 50 10 0"/>
                 </Grid>
             </Grid>
-            
+
             <!--#region Days Title-->
             <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
@@ -174,7 +174,7 @@
                 </Grid>
             </Grid>
             <!--#endregion-->
-            
+
             <!--#region Days-->
             <Grid Grid.Row="3">
                 <Grid.ColumnDefinitions>
@@ -187,45 +187,50 @@
                 </WrapPanel>
 
                 <!--#region Datagrid Activity List-->
-                <Grid x:Name="dgScheduleListContainer" 
-                  Grid.Column="1">
+                <Grid x:Name="dgScheduleListContainer" Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="260"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
                     <DataGrid Style="{StaticResource DatagridStyle}"
-                          Margin="0" x:Name="dgScheduleList"
-                          x:FieldModifier="public"
-                          AutoGenerateColumns="false"
-                          CanUserAddRows="False"
-                          ScrollViewer.CanContentScroll="True"
-                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                          ScrollViewer.HorizontalScrollBarVisibility="Hidden"
-                          ItemsSource="{Binding ServiceModel.VetRecordServices}">
+                      Margin="0" 
+                      x:Name="dgScheduleList"
+                      Grid.Row="0"
+                      x:FieldModifier="public"
+                      AutoGenerateColumns="false"
+                      CanUserAddRows="False"
+                      ScrollViewer.CanContentScroll="True"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                      ItemsSource="{Binding ServiceModel.VetRecordServices}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Id"
-                                            IsReadOnly="True"
-                                            Binding="{Binding Path=Id}"
-                                            Visibility="Hidden"/>
+                                IsReadOnly="True"
+                                Binding="{Binding Path=Id}"
+                                Visibility="Hidden"/>
                             <DataGridTextColumn Header="Owner"
-                                            IsReadOnly="True"
-                                            Width="110"
-                                            Binding="{Binding Path=Customer}"/>
+                                IsReadOnly="True"
+                                Width="110"
+                                Binding="{Binding Path=Customer}"/>
                             <DataGridTextColumn Header="Contact No."
-                                            IsReadOnly="True"
-                                            Width="100"
-                                            Binding="{Binding Path=ContactNumber}"/>
+                                IsReadOnly="True"
+                                Width="100"
+                                Binding="{Binding Path=ContactNumber}"/>
                             <DataGridTextColumn Header="Patient"
-                                            IsReadOnly="True"
-                                            Width="110"
-                                            Binding="{Binding Path=PetName}"/>
+                                IsReadOnly="True"
+                                Width="110"
+                                Binding="{Binding Path=PetName}"/>
                             <DataGridTextColumn Header="Activity"
-                                            IsReadOnly="True"
-                                            Width="*"
-                                            Binding="{Binding Path=Activity}"/>
+                                IsReadOnly="True"
+                                Width="*"
+                                Binding="{Binding Path=Activity}"/>
                             <DataGridTextColumn Header="Prepared By"
-                                            IsReadOnly="True"
-                                            Width="110"
-                                            Binding="{Binding Path=CreatedByUsername}"/>
+                                IsReadOnly="True"
+                                Width="110"
+                                Binding="{Binding Path=CreatedByUsername}"/>
                             <DataGridTemplateColumn Header=""
-                                                IsReadOnly="True"
-                                                Width="50">
+                                    IsReadOnly="True"
+                                    Width="50">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid>
@@ -233,13 +238,13 @@
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <Button x:Name="btnNotify"
-                                                Content="Notify"
-                                                Cursor="Hand"
-                                                Grid.Column="0"
-                                                Style="{StaticResource ButtonNotifyDGStyle}"
-                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.NotifyCommand}"
-                                                CommandParameter="{Binding Path=Id}"
-                                                Click="btnNotify_Click"/>
+                                    Content="Notify"
+                                    Cursor="Hand"
+                                    Grid.Column="0"
+                                    Style="{StaticResource ButtonNotifyDGStyle}"
+                                    Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.NotifyCommand}"
+                                    CommandParameter="{Binding Path=Id}"
+                                    Click="btnNotify_Click"/>
                                         </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -248,13 +253,124 @@
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="MouseDoubleClick">
                                 <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
-                                                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                                       CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </DataGrid>
+
+                    <!-- Region Appointment -->
+                    <Grid Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <StackPanel Grid.Column="0"
+                            Margin="0 0 0 0"
+                            Orientation="Horizontal">
+                                <TextBlock Text="Appointment"
+                               FontSize="18"
+                               FontWeight="DemiBold"
+                               Padding="10"
+                               Foreground="#046767"
+                               VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock  Grid.Column="1"
+                                    FontSize="16"
+                                    FontWeight="DemiBold"
+                                    FontFamily="Segoe UI"
+                                    FontStyle="Italic"
+                                    Foreground="Black"
+                                    x:Name="txtAppointment"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Right"
+                                    Margin="0 50 10 0"/>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <!--#region  Search Bar-->
+                            <StackPanel>
+                                <TextBox x:Name="txtSearchAppointment"
+                                 Style="{StaticResource SearchBarStyle}"
+                                 Margin="5 0 5 0"
+                                 Height="35"
+                                 Text="{Binding TextFilter, UpdateSourceTrigger=PropertyChanged}"
+                                 GotFocus="txtSearch_GotFocus"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="0">
+                                <Image Style="{StaticResource IconSearchStyle}"
+                                    Margin="10 5 5 5"/>
+                            </StackPanel>
+                            <!--#endregion-->
+                        </Grid>
+                        <DataGrid Style="{StaticResource DatagridStyle}"
+                              Margin="0" 
+                              x:Name="dgAppointmentList"
+                              Grid.Row="2"
+                              x:FieldModifier="public"
+                              AutoGenerateColumns="false"
+                              CanUserAddRows="False"
+                              ScrollViewer.CanContentScroll="True"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                              ItemsSource="{Binding ServiceModel.VetRecordServices}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Id"
+                                IsReadOnly="True"
+                                Binding="{Binding Path=Id}"
+                                Visibility="Hidden"/>       
+                                <DataGridTextColumn Header="Owner"
+                                IsReadOnly="True"
+                                Width="110"
+                                Binding="{Binding Path=Customer}"/>
+                                <DataGridTextColumn Header="Contact No."
+                                IsReadOnly="True"
+                                Width="100"
+                                Binding="{Binding Path=ContactNumber}"/>
+                                <DataGridTextColumn Header="Patient"
+                                IsReadOnly="True"
+                                Width="110"
+                                Binding="{Binding Path=PetName}"/>
+                                <DataGridTextColumn Header="Activity"
+                                IsReadOnly="True"
+                                Width="*"
+                                Binding="{Binding Path=Activity}"/>
+                                <DataGridTextColumn Header="Prepared By"
+                                IsReadOnly="True"
+                                Width="110"
+                                Binding="{Binding Path=CreatedByUsername}"/>
+                                <DataGridTemplateColumn Header=""
+                                    IsReadOnly="True"
+                                    Width="50">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button x:Name="btnNotify"
+                                                Content="Notify"
+                                                Cursor="Hand"
+                                                Grid.Column="0"
+                                                Style="{StaticResource ButtonNotifyDGStyle}"
+                                                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.NotifyCommand}"
+                                                CommandParameter="{Binding Path=Id}"
+                                                Click="btnNotify_Click"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseDoubleClick">
+                                    <i:InvokeCommandAction Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}, Path=DataContext.SelectionChangedCommand}" 
+                   CommandParameter="{Binding Path=SelectedItem.Id, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </DataGrid>
+                    </Grid>
                 </Grid>
                 <!--#endregion-->
-                
             </Grid>
             <!--#endregion-->
 

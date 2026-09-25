@@ -256,7 +256,7 @@ namespace WPF.VetApp.Reports
                 string patientName = vetRecord.PetName;
                 string address = vetRecord.Address;
                 string phone = vetRecord.ContactNumber;
-                string imagePath = "/Images/StreetSmartLogo.png";
+                string imagePath = "/Images/Logo.png";
 
                 PdfPTable header = new PdfPTable(4);
                 header.SetWidths(new float[] { 20f, 30f, 20f, 50f });
