@@ -1214,9 +1214,7 @@
   <ItemGroup>
     <Resource Include="Images\Calendar.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ESignature\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Resource Include="Images\UserSubMenu.png" />
   </ItemGroup>
@@ -1237,6 +1235,9 @@
     <Resource Include="Attachments\BUDDY PRES1202609245368.png" />
     <Resource Include="Attachments\BUDDY PRES22026092453628.png" />
     <Resource Include="Attachments\BUDDY VS2 &amp; 5 WAY2026092453542.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="ESignature\liteclerklogoimg2026120911045.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
