@@ -57,7 +57,7 @@ namespace WPF.VetApp.Reports
                 Encoding utf32 = Encoding.UTF32;
                 var fileName = "PaymentSummary" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
 
-                var pgSize = new iTextSharp.text.Rectangle(255, 13999);
+                var pgSize = new iTextSharp.text.Rectangle(215f, 13999f);
                 Document document = new Document(pgSize);
                 document.SetMargins(0f, 0f, 0f, 0f);
 

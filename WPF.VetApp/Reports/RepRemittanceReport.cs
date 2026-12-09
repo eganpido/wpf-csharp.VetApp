@@ -50,9 +50,11 @@ namespace WPF.VetApp.Reports
                 Encoding utf32 = Encoding.UTF32;
                 var fileName = "RemittanceReport" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
 
-                var pgSize = new iTextSharp.text.Rectangle(255, 13999);
+                // 76mm = ~215.4 points
+                var pgSize = new iTextSharp.text.Rectangle(215f, 13999f);
                 Document document = new Document(pgSize);
-                document.SetMargins(10f, 10f, 0f, 0f);
+
+                document.SetMargins(6f, 6f, 0f, 0f);
 
                 PdfWriter pdfWriter = PdfWriter.GetInstance(document, new FileStream(fileName, FileMode.Create));
 
